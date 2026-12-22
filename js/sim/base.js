@@ -5,7 +5,7 @@ export const GIORNO = 480, STAGIONI = 4, TPS = 8; // il giorno di calendario, su
 export const L_MAX = 576;
 export let L = 128, GPS = 1, STAGIONE = GIORNO, ANNO = GIORNO * STAGIONI, POP_MAX = 220, VIL_MAX = 7, BESTIE = 1, AREA = 1, LUCE = GIORNO;
 // LUCE: quanti passi durano davvero un dì e una notte. Nei mondi grandi quattro minuti a 1× (quasi tre di luce), così un anno vede tre notti e non dodici.
-export function misura(w) { L = w.L || 128; GPS = w.gps || 1; LUCE = GPS > 1 ? GIORNO * 4 : GIORNO * 2; STAGIONE = GIORNO * GPS; ANNO = STAGIONE * STAGIONI; AREA = (L / 128) ** 2; const largo = L >= 576; POP_MAX = largo ? 820 : Math.min(520, Math.round(220 * (1 + (AREA - 1) * 0.27))); VIL_MAX = largo ? 23 : Math.min(20, Math.round(7 * Math.sqrt(AREA))); BESTIE = Math.min(3.6, 1 + (AREA - 1) * 0.5); }
+export function misura(w) { L = w.L || 128; GPS = w.gps || 1; LUCE = GPS > 1 ? GIORNO * 4 : GIORNO * 2; STAGIONE = GIORNO * GPS; ANNO = STAGIONE * STAGIONI; AREA = (L / 128) ** 2; const largo = L >= 576; POP_MAX = largo ? 1240 : Math.min(520, Math.round(220 * (1 + (AREA - 1) * 0.27))); VIL_MAX = largo ? 27 : Math.min(20, Math.round(7 * Math.sqrt(AREA))); BESTIE = Math.min(3.6, 1 + (AREA - 1) * 0.5); }
 export const NOMI_STAGIONI = ['Primavera', 'Estate', 'Autunno', 'Inverno'];
 export const T = { ABISSO: 0, ACQUA: 1, SABBIA: 2, ERBA: 3, BOSCO: 4, SECCA: 5, DESERTO: 6, TUNDRA: 7, MONTE: 8, VETTA: 9, NEVE: 10 };
 export const NOMI_TERRENO = { acqua: 1, sabbia: 2, erba: 3, bosco: 4, secca: 5, deserto: 6, tundra: 7, neve: 10 };

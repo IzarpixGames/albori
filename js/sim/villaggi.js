@@ -11,8 +11,8 @@ export const mod = (v, k) => v.mod[k] ?? 1;
 export const abitanti = (w, v) => w._.pop.get(v.id) || [];
 // quanta gente un popolo riesce a tenere insieme: più è avanti, più le sue città sono grandi
 const META = [14, 20, 28, 36, 44, 50, 56, 62, 68, 74, 80];
-export const metaPop = (v) => META[Math.min(10, v.era || 0)];
-export const tettoVillaggi = (w) => (w.cal ? Math.min(VIL_MAX, 2 + Math.floor(w.t / ANNO / 62)) : VIL_MAX);
+export const metaPop = (v) => Math.round(META[Math.min(10, v.era || 0)] * (L >= 576 ? 1.25 : 1)); // nel mondo grande i popoli sono più numerosi
+export const tettoVillaggi = (w) => (w.cal ? Math.min(VIL_MAX, 2 + Math.floor(w.t / ANNO / 54)) : VIL_MAX);
 export const statoDi = (w, id) => w.stati?.find((s) => !s.fine && s.m.includes(id));
 export function lasciaStato(w, v) { const s = statoDi(w, v.id); if (!s) return; s.m = s.m.filter((id) => id !== v.id); if (v.col0 !== undefined) { v.colore = v.col0; delete v.col0; } }
 export const centro = (v) => ({ x: v.x + 1, y: v.y + 1 });

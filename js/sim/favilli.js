@@ -67,6 +67,7 @@ export function tickFavillo(w, R, p) {
   if (p.f?.k === 'eredi') p.fame = Math.min(p.fame, 55);
   if (p.f?.k === 'guerra') { p.fame = Math.min(p.fame, 55); return tickSoldato(w, R, p, v); }
   if (p.via) { muovi(w, R, p, v); return; }
+  if (p.st === 'parla' && p.con && (w.t + p.id) % 6 === 0) { const q = w._.id.get(p.con); if (!q || q.via || q.dentro || dist(q.x, q.y, p.x, p.y) > 3) { p.con = 0; p.st = p.f?.k === 'parla' ? 'guarda' : 'fermo'; } else voltati(p, q.x); } // l'altro se n'è andato
   if (p.att > 0) { if (--p.att === 0) compiuto(w, R, p, v); return; }
   pensa(w, R, p, v);
 }
@@ -77,7 +78,7 @@ function deposito(w, R, v, p) { let b = null, bd = dist(p.x, p.y, v.x + 1, v.y +
 function pensa(w, R, p, v) {
   const h = ora(w), e = eta(w, p); p.f = null; p.st = 'fermo'; p.dentro = 0; if (pericolo(w, R, p)) return;
   if (p.car) { p.f = { k: 'riporta' }; if (!vai(w, p, ...deposito(w, R, v, p), true)) { p.car = null; p.att = 10; } return; }
-  if (w._.bl[idx(p.x | 0, p.y | 0)] && !(barcaDi(v) && w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA)) { const q = libera(w._.bl, p.x, p.y); if (q) { p.x = q[0]; p.y = q[1]; } }
+  if (w._.bl[idx(p.x | 0, p.y | 0)] && !(barcaDi(v) && w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA)) { const q = libera(w._.bl, p.x, p.y); if (q) { if (dist(q[0], q[1], p.x, p.y) > 0.8) { p.f = { k: 'esci' }; p.via = [q[0], q[1]]; p.vi = 0; return; } p.x = q[0]; p.y = q[1]; } } // si esce camminando, non di scatto
   if (p.fame > 58) { let c = null; for (const r of R.elRisorse) if (r.tipo === 'cibo' && v.m[r.id] >= 1 && (!c || rnd(w) < 0.45)) c = r.id; if (c) { p.f = { k: 'mangia', r: c }; if (vai(w, p, ...(p.fame < 80 && tavola(w, v, p) || deposito(w, R, v, p)), true)) return; if (p.fame > 90) { p.x = v.x + 1; p.y = v.y + 2.4; } } else if (p.fame > 88 && prob(w, 0.4) && !p.lamento) { emo(w, p, 'i_carne', 60); } }
   if (h >= 21.4 || h < 5.4) { p.f = { k: 'dorme' }; const c = casaDi(w, p); const q = c ? porta(c) : [v.x + 1 + rf(w, -2.4, 2.4), v.y + 1.4 + rf(w, -1.2, 2)]; if (!vai(w, p, q[0], q[1], true)) { p.st = 'dorme'; p.att = 60; } return; }
   if (p.malato > 0 && prob(w, 0.5) && malato(w, v, p)) return; if (p.malato > 0 && prob(w, 0.8)) { p.f = { k: 'riposa' }; const c = casaDi(w, p); if (!vai(w, p, ...(c ? porta(c) : [v.x + 1, v.y + 2.5]), true)) p.att = 80; return; }
@@ -130,13 +131,21 @@ function inizia(w, R, p, v, j) {
 }
 const tempoLavoro = (p, v, a, base) => Math.max(8, Math.round(base * (1.75 - abilita(p, a) * 1.1) / mod(v, 'velocita.' + a))); // chi comincia è lento, chi ha pratica vola
 
+// ci si gira verso quello che si sta facendo
+const voltati = (p, x) => { if (Math.abs(x - p.x) > 0.12) p.dir = x < p.x ? -1 : 1; };
+// se il posto è già di qualcuno ci si ferma un passo più in là, non addosso
+const POSTO = { ricetta: 1, costruisci: 1, parla: 1, commercia: 1, prega: 1, gioca: 1, compito: 1 };
+function scansa(w, p, v, f) {
+  if (f.sc || !POSTO[f.k] || p.barca) return false; const o = f.k === 'commercia' && w._.vil.get(f.o); let c = null; for (const g of o ? [v, o] : [v]) { for (const q of abitanti(w, g)) if (q !== p && !q.via && !q.dentro && !q.nave && Math.abs(q.x - p.x) < 0.6 && Math.abs(q.y - p.y) < 0.34) { c = q; break; } if (c) break; } if (!c) return false; f.sc = 1;
+  const lato = p.x < c.x || (p.x === c.x && p.id % 2) ? -1 : 1; for (const [a, b] of [[lato * 0.75, 0], [-lato * 0.75, 0], [lato * 0.5, 0.5], [-lato * 0.5, 0.5]]) { const x = c.x + a, y = c.y + b; if (!dentro(x | 0, y | 0) || w._.bl[idx(x | 0, y | 0)] || abitanti(w, v).some((q) => q !== p && !q.via && !q.dentro && Math.abs(q.x - x) < 0.55 && Math.abs(q.y - y) < 0.34)) continue; p.via = [x, y]; p.vi = 0; return true; } return false;
+}
 function arrivato(w, R, p, v) {
-  const f = p.f; if (!f) { p.att = 5; return; }
+  const f = p.f; if (!f) { p.att = 5; return; } if (scansa(w, p, v, f)) return;
   switch (f.k) {
     case 'nodo': { const n = w._.nodo.get(f.n); if (!n || n.a < 1 || n.cep) return fallito(w, p); p.st = 'lavora'; p.dir = n.x + 0.5 < p.x ? -1 : 1; p.att = tempoLavoro(p, v, f.a, R.nodi[n.k].lavoro); break; }
     case 'caccia': caccia(w, R, p, v, f); break;
     case 'costruisci': { const e = w._.ed.get(f.b); if (!e || e.fatto) return fallito(w, p); p.st = 'lavora'; p.dir = e.x + e.w / 2 < p.x ? -1 : 1; p.att = 45; break; }
-    case 'ricetta': p.st = 'lavora'; p.att = tempoLavoro(p, v, f.a, R.ricette[f.r].lavoro); break;
+    case 'ricetta': { const e = w._.ed.get(f.b); if (e) voltati(p, e.x + e.w / 2); p.st = 'lavora'; p.att = tempoLavoro(p, v, f.a, R.ricette[f.r].lavoro); break; }
     case 'prova': p.st = 'lavora'; p.att = 70; emo(w, p, 'u_idea', 60); break;
     case 'esplora': p.st = 'guarda'; p.att = 30; break;
     case 'prega': p.st = 'prega'; p.att = 80; emo(w, p, 'u_preghiera', 80); break;
@@ -144,14 +153,14 @@ function arrivato(w, R, p, v) {
     case 'dorme': p.st = 'dorme'; p.att = ri(w, 60, 110); p.dentro = casaDi(w, p) ? 1 : 0; break;
     case 'riposa': p.st = 'dorme'; p.att = 110; break;
     case 'svago': arrivoSvago(w, R, p, v); break; case 'abit': arrivoAbitudine(w, R, p, v); break;
-    case 'parla': { p.st = 'parla'; p.att = ri(w, 40, 90); let q = null, bd = 2.1; for (const o of abitanti(w, v)) if (o !== p && o.st === 'parla' && !o.dentro) { const d = dist(o.x, o.y, p.x, p.y); if (d < bd) { bd = d; q = o; } } p.con = q ? q.id : 0; if (q) { p.dir = q.x < p.x ? -1 : 1; if (!q.con || w._.id.get(q.con)?.st !== 'parla') { q.con = p.id; q.dir = -p.dir; } } break; }
+    case 'parla': { p.st = 'parla'; p.att = ri(w, 40, 90); let q = null, bd = 2.1; for (const o of abitanti(w, v)) if (o !== p && !o.via && !o.dentro && (o.st === 'parla' || (o.st === 'guarda' && o.f?.k === 'parla'))) { const d = dist(o.x, o.y, p.x, p.y); if (d < bd) { bd = d; q = o; } } p.con = q ? q.id : 0; if (q) { p.dir = q.x < p.x ? -1 : 1; if (q.st !== 'parla' || !q.con || w._.id.get(q.con)?.st !== 'parla') { q.con = p.id; q.dir = -p.dir; q.st = 'parla'; } } else { p.st = 'guarda'; voltati(p, v.x + 1); } break; }
     case 'compito': arrivoCompito(w, R, p, v); break;
     case 'gioca': p.st = 'gioca'; p.att = ri(w, 20, 70); break;
     case 'riporta': case 'cadavere': p.att = 6; break;
-    case 'commercia': p.st = 'parla'; p.att = 50; break;
+    case 'commercia': { const o = w._.vil.get(f.o); let q = null, bd = 3; if (o) for (const c of abitanti(w, o)) if (!c.via && !c.dentro && !c.nave && (c.st === 'fermo' || c.st === 'parla' || c.st === 'guarda')) { const d = dist(c.x, c.y, p.x, p.y); if (d < bd) { bd = d; q = c; } } p.att = 50; p.con = q ? q.id : 0; if (q) { p.st = 'parla'; voltati(p, q.x); } else { p.st = 'fermo'; if (o) voltati(p, o.x + 1); } break; }
     case 'razzia': if (f.c1 && !f.c2) { f.c2 = 1; p.st = 'accampa'; p.att = ri(w, 110, 230); break; } p.st = 'combatte'; p.att = ri(w, 26, 60); break;
     case 'difendi': p.st = 'combatte'; p.att = 90; break;
-    case 'cura': { const q = w._.id.get(f.q); p.st = 'cura'; p.att = tempoLavoro(p, v, 'cura', 60); if (q) emo(w, q, 'u_cura', 60); break; }
+    case 'cura': { const q = w._.id.get(f.q); p.st = 'cura'; p.att = tempoLavoro(p, v, 'cura', 60); if (q) { voltati(p, q.x); emo(w, q, 'u_cura', 60); } break; }
     case 'migra': p.st = 'fermo'; p.att = ri(w, 10, 40); break; case 'eredi': p.st = 'fermo'; p.att = 24; break;
     default: p.att = 10;
   }
@@ -201,7 +210,7 @@ function compiuto(w, R, p, v) {
     case 'prega': pratica(w, R, p, 'prega'); v.fav = lim(v.fav + 0.4, -100, 100); p.f = null; break;
     case 'mangia': { const r = R.risorse[f.r]; if (r) for (let k = 0; k < 4 && p.fame > 14 && v.m[f.r] >= 1; k++) { v.m[f.r] -= 1; p.fame = Math.max(0, p.fame - 38 * r.cibo * mod(v, 'cibo')); } p.f = null; break; }
     case 'dorme': { const h = ora(w); p.dentro = 0; if (p.isp > w.t || prob(w, 0.3)) pratica(w, R, p, 'sogna', 0.7); if (h >= 21.4 || h < 5.4) { p.st = 'dorme'; p.att = 70; p.dentro = casaDi(w, p) ? 1 : 0; } else p.f = null; break; }
-    case 'parla': parla(w, R, p, v); p.f = null; break;
+    case 'parla': { parla(w, R, p, v); const q = p.con && w._.id.get(p.con); if (q && q.con === p.id && q.st === 'parla' && q.f?.k === 'parla') { q.st = 'guarda'; q.con = 0; voltati(q, v.x + 1); } p.con = 0; p.f = null; break; }
     case 'gioca': if (eta(w, p) < 13) pratica(w, R, p, 'gioca', 0.6); p.f = null; break;
     case 'riporta': for (const r in p.car || {}) if (p.car[r] > 0) deposita(w, R, v, r, p.car[r]); p.car = null; p.f = null; break;
     case 'commercia': {

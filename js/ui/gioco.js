@@ -2,7 +2,7 @@
 import { creaRegistro, sblocca } from '../sim/registro.js'; import { creaMondo, tick, congela, scongela, accogliNovita, gemello } from '../sim/mondo.js';
 import { L, TPS, GIORNO, ANNO, ora, eta, anno, stagione, semeNuovo, lim } from '../sim/base.js'; import { FORME, CLIMI } from '../sim/mondogen.js'; import { POTERI, MODI, permessi, usaPotere, posabili, stranezze, vicino } from '../sim/poteri.js';
 import { GOVERNI, carattere, giorniCibo, inGuerra, ambiente } from '../sim/villaggi.js'; import { nomeMondo } from '../sim/nomi.js'; import { pioggiaIn } from '../sim/cielo.js';
-import * as Ar from './archivio.js'; import { leggiPacchetti, perMondo } from './contenuti.js'; import { Disegno, COLORI } from './disegno.js'; import * as Su from './suoni.js'; import { esporta, importa } from './scambio.js'; import { mappina } from './terreno.js';
+import * as Ar from './archivio.js'; import { leggiPacchetti, perMondo } from './contenuti.js'; import { Disegno, COLORI } from './disegno.js'; import * as Su from './suoni.js'; import { esporta, importa } from './scambio.js'; import * as Nu from './nuvola.js'; import { mappina } from './terreno.js';
 import { annoDi, dataDi, escape as E, ruolo, pensiero, ICONE } from './testi.js'; import { statistiche, mira } from './statistiche.js'; import { Corsa } from './corsa.js'; import { eventiInCorso } from './eventi.js'; import * as St from './stili.js';
 
 const $ = (s) => document.querySelector(s), tela = $('#tela'), dis = new Disegno(tela), VEL = [[0, 'II'], [1, '1×'], [2, '2×'], [3, '3×'], [5, '5×'], [10, '10×'], [50, '50×'], [100, '100×'], [250, '250×']], TETTO = () => 60 * ANNO, PIANO = TPS / 4, assenza = (ms) => Math.min(TETTO(), Math.floor(ms / 1000 * PIANO));
@@ -21,18 +21,20 @@ let coda = Promise.resolve(), inCorso = new Map(); const fermi = new Set();
 // ferma il recupero in sottofondo e aspetta che quel mondo sia libero
 async function libera(id) { fermi.add(id); ui.fermaCoda?.(); await inCorso.get(id); fermi.delete(id); }
 async function casa() {
-  if (w) { await salva(); if (ui.nonSalva) throw new Error('Il mondo non si salva, quindi resta aperto. Riavvia Albori dalla sua icona e riprova.'); w = null; } ui.scelto = null; chiudi(); $('#gioco').hidden = true; $('#casa').hidden = false; document.title = 'Albori'; await elencoMondi(); aggiorna?.();
+  if (w) { await salva(); if (ui.nonSalva) throw new Error('Il mondo non si salva, quindi resta aperto. Riavvia Albori dalla sua icona e riprova.'); w = null; } ui.scelto = null; chiudi(); $('#gioco').hidden = true; $('#casa').hidden = false; document.title = 'Albori'; await elencoMondi(!Nu.accesa()); aggiorna?.(); allinea();
 }
-async function elencoMondi() {
+// prima ci si allinea con gli altri dispositivi, poi i mondi recuperano il tempo
+const fuori = () => !w && !ui.apre; async function allinea() { if (!Nu.accesa()) return; $('#sincro').classList.add('gira'); await Nu.sincronizza(fuori); $('#sincro').classList.remove('gira'); $('#sincro').classList.toggle('male', !!Nu.stato.errore); if (fuori()) await elencoMondi(); }
+async function elencoMondi(vivi = true) {
   const m = await Ar.elenco(), box = $('#mondi'); box.innerHTML = ''; for (const q of m) box.append(carta(q));
-  for (const q of m) if (q.continua && Date.now() - q.visto > 45000 && !inCorso.has(q.id)) { const pr = (coda = coda.then(() => recupera(q)).catch((e) => console.error(e))); inCorso.set(q.id, pr); pr.finally(() => inCorso.delete(q.id)); }
+  if (vivi) for (const q of m) if (q.continua && Date.now() - q.visto > 45000 && !inCorso.has(q.id)) { const pr = (coda = coda.then(() => recupera(q)).catch((e) => console.error(e))); inCorso.set(q.id, pr); pr.finally(() => inCorso.delete(q.id)); }
 }
 async function recupera(q) { if (w || ui.apre || fermi.has(q.id)) return; const s = await Ar.leggi(q.id), passi = assenza(Date.now() - s.visto); if (!s.continua || passi < 200) return; s.assenza ||= riassunto(s); let ferma; ui.fermaCoda = () => ferma?.(); const r = await avanza(s, passi, s.extra, (m, st) => { ferma = st; if (w || ui.apre || fermi.has(q.id)) st(); const c = $(`#m-${q.id} .anno`); if (c) c.textContent = `Anno ${m.anno}`; }); if (r.passi < passi) r.stato.visto = r.meta.visto = Date.now() - (passi - r.passi) / PIANO * 1000; await Ar.salvaStato(r.stato, r.meta); $(`#m-${q.id}`)?.replaceWith(carta(r.meta)); }
 function carta(q) {
   const c = el(`<div class="mondo" id="m-${E(q.id)}"><button class="apri"><h2>${E(q.nome)}</h2><span class="anno">Anno ${q.anno}</span>${q.terra ? `<span class="terra">${E(q.terra)}${q.clima ? ' · ' + E(q.clima) : ''}</span>` : ''}<dl><div><dt>Favilli</dt><dd>${q.gente}</dd></div><div><dt>Popoli</dt><dd>${q.popoli}</dd></div><div><dt>Scoperte</dt><dd>${q.scoperte}</dd></div></dl></button><div class="basso"><span>${MODI[q.modo]?.nome || ''}</span><button class="leva ${q.continua ? 'si' : ''}" role="switch" aria-checked="${!!q.continua}"><i></i>Vive da solo</button></div><button class="porta" title="Esporta" aria-label="Esporta">↓</button><button class="via" title="Elimina" aria-label="Elimina">×</button></div>`);
-  c.querySelector('.apri').onclick = () => apri(q.id).catch(guaio); c.querySelector('.leva').onclick = async () => { await libera(q.id); const s = await Ar.leggi(q.id); s.continua = !s.continua; s.visto = Date.now(); const m = { ...((await Ar.elenco()).find((x) => x.id === q.id) || q), continua: s.continua, visto: s.visto }; await Ar.salvaStato(s, m); await elencoMondi(); };
+  c.querySelector('.apri').onclick = () => apri(q.id).catch(guaio); c.querySelector('.leva').onclick = async () => { await libera(q.id); const s = await Ar.leggi(q.id); s.continua = !s.continua; s.visto = Date.now(); const m = { ...((await Ar.elenco()).find((x) => x.id === q.id) || q), continua: s.continua, visto: s.visto }; await Ar.salvaStato(s, m); Nu.tocca(q.id); await elencoMondi(); };
   c.querySelector('.porta').onclick = async (e) => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; try { await libera(q.id); await esporta((await Ar.elenco()).find((x) => x.id === q.id) || q); } catch (x) { guaio(x); } b.disabled = false; };
-  c.querySelector('.via').onclick = () => chiedi(`Eliminare «${E(q.nome)}»?`, '', 'Elimina', async () => { c.remove(); await libera(q.id); await Ar.butta(q.id); $(`#m-${q.id}`)?.remove(); }); return c;
+  c.querySelector('.via').onclick = () => chiedi(`Eliminare «${E(q.nome)}»?`, '', 'Elimina', async () => { c.remove(); await libera(q.id); await Ar.butta(q.id); Nu.cancella(q.id); allinea(); $(`#m-${q.id}`)?.remove(); }); return c;
 }
 function chiedi(tit, testo, si, fai) { const d = $('#finestra'); d.innerHTML = `<h2>${tit}</h2><p>${testo}</p><div class="piede"><button class="piccolo" data-no>Annulla</button><button class="piccolo si" data-si>${si}</button></div>`; d.showModal(); d.querySelector('[data-no]').onclick = () => d.close(); d.querySelector('[data-si]').onclick = () => { d.close(); fai(); }; }
 const guaio = (e) => { console.error(e); ui.apre = false; const d = $('#finestra'); d.innerHTML = `<h2>Qualcosa si è inceppato</h2><p>${E(e.message || e)}</p><div class="piede"><button class="piccolo si">Chiudi</button></div>`; d.querySelector('button').onclick = () => d.close(); if (!d.open) d.showModal(); };
@@ -46,7 +48,7 @@ function finestraNuovo() {
 
 // ---- entrare in un mondo ----
 async function apri(id) {
-  Su.sveglia(); ui.apre = true; await libera(id); let s = await Ar.leggi(id); const passi = s.continua ? assenza(Date.now() - s.visto) : 0, prima = s.assenza || riassunto(s); let m = null;
+  Su.sveglia(); ui.apre = true; if (Nu.accesa()) await Promise.race([Nu.attesa(), new Promise((r) => setTimeout(r, 6000))]); await libera(id); Nu.tocca(id); let s = await Ar.leggi(id); const passi = s.continua ? assenza(Date.now() - s.visto) : 0, prima = s.assenza || riassunto(s); let m = null;
   if (passi > 60) { m = await conAttesa('Il mondo recupera il tempo', s, passi, s.extra); s = m.stato; } entra(scongela(s, creaRegistro(perMondo(PK, s.extra))), false); delete w.assenza; if (m || prima.t < w.t) { salva(); mentreNonCeri(prima); }
 }
 const riassunto = (s) => ({ t: s.t, nati: s.contati.nati, morti: s.contati.morti, primi: Object.keys(s.primi), n: s.prossimo });
@@ -87,7 +89,7 @@ function giro(ora_) {
   } catch (e) { if (!ui.rotto) { ui.rotto = true; setTimeout(() => (ui.rotto = false), 15000); guaio(e); } }
 }
 dis.suTuono = (k) => Su.tuono(k); dis.suSparo = (k) => ui.vel <= 5 && Su.sparo(k);
-document.addEventListener('visibilitychange', async () => { if (!w || lavora) return; if (document.hidden) { ui.via = Date.now(); salva(); return; } if (!ui.via) return; const passi = assenza(Date.now() - ui.via); ui.via = 0; if (!w.continua || passi < 80) return; if (passi < 1500) { for (let i = 0; i < passi; i++) tick(w, R); return; } lavora = true; const p = riassunto(w), c = { ...cam }, v = ui.vel; try { const m = await conAttesa('Il mondo recupera il tempo', congela(w), passi, w.extra); entra(scongela(m.stato, R), false); cam = c; velocita(v); salva(); mentreNonCeri(p); } catch (e) { guaio(e); } lavora = false; });
+document.addEventListener('visibilitychange', async () => { if (!w || lavora) return; if (document.hidden) { ui.via = Date.now(); const id = w.id; Nu.tocca(id); salva().then(() => Nu.spingi(id)); return; } if (!ui.via) return; const passi = assenza(Date.now() - ui.via); ui.via = 0; if (!w.continua || passi < 80) return; if (passi < 1500) { for (let i = 0; i < passi; i++) tick(w, R); return; } lavora = true; const p = riassunto(w), c = { ...cam }, v = ui.vel; try { const m = await conAttesa('Il mondo recupera il tempo', congela(w), passi, w.extra); entra(scongela(m.stato, R), false); cam = c; velocita(v); salva(); mentreNonCeri(p); } catch (e) { guaio(e); } lavora = false; });
 addEventListener('pagehide', () => w && salva());
 
 // ---- la vista va dove si combatte, poi torna ----
@@ -213,4 +215,9 @@ if (Ar.WEB) { navigator.storage?.persist?.().catch(() => {}); document.addEventL
     navigator.serviceWorker.register('sw.js').then((g) => { const entra = () => { if (g.waiting && !w) g.waiting.postMessage('entra'); }; aggiorna = entra; entra(); let vista = Date.now(); const cerca = () => { if (Date.now() - vista < 60000) return; vista = Date.now(); g.update().catch(() => {}); }; document.addEventListener('visibilitychange', () => { if (!document.hidden) cerca(); }); setInterval(cerca, 1800000); g.addEventListener('updatefound', () => g.installing?.addEventListener('statechange', entra)); }).catch((e) => console.warn('senza rete non pronto', e)); } }
 
 // ---- mondi da file ----
-$('#importa').onclick = () => $('#fileMondo').click(); $('#fileMondo').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await importa(f); await elencoMondi(); } catch (x) { guaio(x); } };
+$('#importa').onclick = () => $('#fileMondo').click(); $('#fileMondo').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { await importa(f); await elencoMondi(); allinea(); } catch (x) { guaio(x); } };
+
+// ---- gli stessi mondi su più dispositivi ----
+setInterval(() => { if (w && Nu.accesa() && !document.hidden && !lavora) { const id = w.id; Nu.tocca(id); salva().then(() => Nu.spingi(id)); } }, 300000);
+$('#sincro').onclick = () => { const d = $('#finestra'), si = Nu.accesa(), o = Nu.stato; d.innerHTML = `<h2>Sincronia</h2>${si ? `<p>${E(o.errore || (o.quando ? 'I mondi sono allineati.' : 'Mi sto allineando.'))}</p>` : '<label class="campo">Codice<input id="codice" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"></label><p id="esito"></p>'}<div class="piede">${si ? '<button class="piccolo" data-via>Scollega</button><button class="piccolo si" data-ora>Allinea</button>' : '<button class="piccolo" data-no>Annulla</button><button class="piccolo si" data-si>Collega</button>'}</div>`;
+  const q = (s, f) => { const b = d.querySelector(s); if (b) b.onclick = f; }; q('[data-no]', () => d.close()); q('[data-via]', () => { Nu.scollega(); $('#sincro').classList.remove('male'); d.close(); }); q('[data-ora]', () => { d.close(); allinea(); }); q('[data-si]', async (e) => { const b = e.currentTarget; b.disabled = true; try { await Nu.collega($('#codice').value); d.close(); allinea(); } catch (x) { $('#esito').textContent = x.message; b.disabled = false; } }); d.showModal(); };

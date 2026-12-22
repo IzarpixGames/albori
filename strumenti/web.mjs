@@ -15,5 +15,5 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k
 self.addEventListener('message', (e) => { if (e.data === 'entra') self.skipWaiting(); });
 self.addEventListener('fetch', (e) => { const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return; u.search = ''; u.hash = ''; e.respondWith(caches.open(V).then((c) => c.match(u.href)).then((r) => r || fetch(e.request))); });
 `);
-fs.writeFileSync(path.join(W, '_headers'), "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self'\n  Cache-Control: no-cache\n");
+fs.writeFileSync(path.join(W, '_headers'), "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; worker-src 'self'; connect-src 'self' https://aulwyvfudfqtnrcrrkpq.supabase.co\n  Cache-Control: no-cache\n");
 const peso = file.reduce((s, f) => s + fs.statSync(path.join(W, f)).size, 0); console.log(`web/ pronta: ${file.length} file, ${(peso / 1e6).toFixed(1)} MB, versione ${vers}`);

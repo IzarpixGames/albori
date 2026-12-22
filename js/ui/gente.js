@@ -1,7 +1,7 @@
 // Le pose delle persone: quale disegno usare quando camminano, lavorano, giocano, si abbracciano, scendono sugli sci.
 // Una posa è { n: [fotogrammi], gd: verso in cui guarda il disegno (1 destra, -1 sinistra), v: velocità, salto, palla, taglio, centro }.
 import { armaDi } from '../sim/favilli.js';
-import { neveQui } from './terreno.js'; import { figura } from './stili.js';
+import { neveQui } from './terreno.js'; import { figura, abitoSec } from './stili.js';
 
 // attrezzo -> disegno, per abito e sesso
 const LAV = {
@@ -12,6 +12,8 @@ const LAV = {
   '5m': { ascia: 'l_6_asciam', pietra: 'l_5_piccone', zappa: 'l_5_zappam', martello: 'l_5_martello' }, '5f': { ascia: 'l_6_asciaf', pietra: 'l_6_martellof', zappa: 'l_6_zappaf', martello: 'l_6_martellof' },
   '6m': { ascia: 'l_7_asciam', pietra: 'l_7_martellom', zappa: 'l_7_zappam', martello: 'l_7_martellom' }, '6f': { ascia: 'l_7_asciaf', pietra: 'l_7_martellof', zappa: 'l_7_zappaf', martello: 'l_7_martellof' },
 };
+// chi veste alla moda del secolo lavora con l'attrezzo in mano (gesti.js)
+const MANO = { taglia: 'ascia', costruisci: 'martello', scava: 'piccone', artigianato: 'martello', raccogli: 'falcetto', cucina: 'mestolo', studia: 'libro' }, LATO = ['w_p1_x_a', 'w_p1_x_b'];
 const STRUM = { taglia: 'ascia', costruisci: 'martello', scava: 'pietra', artigianato: 'martello', coltiva: 'zappa', raccogli: 'zappa' };
 const due = (n) => [n + '_a', n + '_b'];
 const uno = (n, gd = 1, x) => ({ n: [n], gd, v: 0, ...x }), anim = (n, v = 5, gd = 1, x) => ({ n: due(n), gd, v, ...x });
@@ -21,11 +23,13 @@ const gesto = (ve, f, q) => `g_p${ve}_${f ? 'donna' : 'uomo'}_${q}`;
 const bim = (ve, a, b, c, v, x) => { const n = ve === 1 ? a : ve === 4 ? b : ve >= 5 ? c : null; return n ? anim(n, v, 1, x) : null; };
 const chiGuarda = (w, p) => (p.f?.q || (p.st === 'parla' && p.con)) && w._.id.get(p.f?.q || p.con);
 
+// in due si parla a turno: uno racconta, l'altro ascolta
+export const parlaOra = (p, t) => !!p.con && (Math.floor(t / 2.6 + Math.min(p.id, p.con) * 0.37) % 2 === 0) === p.id < p.con;
 export function posa(d, w, R, p, v, e, mov, vista) {
   if (!v) return null;
   const A = d.a, era = v?.era || 0, ve = +((R.ere[era]?.vesti || 'p1').slice(1)) || 1, f = p.s === 'f', k = v?.cul, bimbo = e < 12, vecchio = e > 58, fl = p.f, ok = (q) => (q && A[q.n[0]] && (q.n.length < 2 || A[q.n[1]]) ? q : null);
   const fi = figura(d, p, e); // le figure hanno i loro gesti
-  if (fi) { const F = R.figure?.[p.fi], ge = p.ge || 4; if (mov) { if (F?.vola && fl?.k === 'compito' && vista === 'lato') return ok(uno(fi + 5, 1, { salto: 6 })); return null; } if (p.st === 'compito') { const an = F?.anima && !['ronda', 'giro', 'spegni', 'arresto'].includes(fl?.g); return ok(an ? { n: [fi + 4, fi + 5], gd: 1, v: 2.2 } : uno(fi + ge)); } if (p.st === 'cura' || p.st === 'combatte') return ok(uno(fi + 4)); if (p.st === 'prega' && F?.compiti.includes('rito')) return ok(uno(fi + 5)); if (p.st === 'lavora') return null; }
+  if (fi) { const F = R.figure?.[p.fi], ge = p.ge || 4; if (mov) { if (F?.vola && fl?.k === 'compito' && vista === 'lato') return ok(uno(fi + 5, 1, { salto: 6 })); return null; } if (p.st === 'compito') { const an = F?.anima && !['ronda', 'giro', 'spegni', 'arresto'].includes(fl?.g); return ok(an ? { n: [fi + 4, fi + 5], gd: 1, v: 2.2 } : uno(fi + ge)); } if (p.st === 'cura' || p.st === 'combatte') return ok(uno(fi + 4)); if (p.st === 'prega' && F?.compiti.includes('rito')) return ok(uno(fi + 5)); }
   if (e < 1) return ok(anim('k_neonato1', 1.5)); if (e < 2.4 && ve !== 9) return mov ? ok(anim('k_gattona4', 6)) : null;
   const neve = k === 'gelo' && neveQui(w, p.x, p.y);
   if ((p.st === 'svago' && p.f) || (fl?.k === 'svago' && mov)) { const q = ok(svago(d, w, R, p, v, e, mov, ve, f, bimbo, vecchio, neve)); if (q) return q; }
@@ -33,14 +37,18 @@ export function posa(d, w, R, p, v, e, mov, vista) {
     if (vista !== 'lato') return null; if (p.car && !bimbo && !vecchio) { const c = Object.keys(p.car)[0]; if (neve && ve <= 4 && p.id % 3 === 0) return ok(anim('cg_slitta', 6, 1, { carico: 1 })); if (c === 'legno' && ve === 1 && !f) return ok(anim('t_legna1', 8, 1, { carico: 1 })); if (ve === 5 && !f && c !== 'pesce') return ok(anim('t_sacco5', 8, 1, { carico: 1 })); if (ve === 4 && f && R.risorse[c]?.cibo) return ok(anim('t_cesto4', 8, 1, { carico: 1 })); if (k === 'sabbia' && f && ve <= 4 && p.id % 2) return ok(anim('cg_anfora', 7)); }
     if (neve && v.sa.sci && ve <= 4 && !bimbo && !vecchio && (fl?.k === 'esplora' || fl?.k === 'nodo' && !p.car && p.id % 2)) return ok(anim('cg_sci', 6)); if (bimbo && !f && e > 3) return ok(bim(ve, 'k_corre1', 'k_corre4', 'k_corre5', 9)); return null;
   }
-  if (bimbo) return null; const g = (q) => (vecchio ? null : ok(uno(gesto(ve, f, q))));
+  if (bimbo) return null; const moda = fi || abitoSec(d, w, p, e);
+  if (moda) { const x = { n: LATO, gd: 1, v: 0, fermo: 1 }; switch (p.st) {
+    case 'prega': return { ...x, piega: 'prega' }; case 'accampa': case 'mangia': case 'guarda': return { ...x, piega: 'siede' }; case 'parla': return { ...x, parla: parlaOra(p, performance.now() / 1000) ? 1 : 0 };
+    case 'lavora': { const a = fl?.a, m = a === 'coltiva' ? (ve >= 5 ? 'vanga' : 'zappa') : MANO[a]; if (m) return { ...x, mano: m, v: (a === 'taglia' || a === 'scava' ? 4.4 : 5) * (vecchio ? 0.7 : 1), colpo: m !== 'libro' && m !== 'mestolo' ? 1 : 0 }; break; } } }
+  const g = (q) => (vecchio ? null : ok(uno(gesto(ve, f, q))));
   switch (p.st) {
-    case 'prega': return g('prega'); case 'parla': return g('parla'); case 'accampa': case 'mangia': case 'guarda': return g('siede');
+    case 'prega': return g('prega'); case 'parla': { const q = parlaOra(p, performance.now() / 1000) && g('parla'); return q ? { ...q, parla: 1 } : null; } case 'accampa': case 'mangia': case 'guarda': return g('siede');
     case 'combatte': { const ar = w.t - (p.tiro ?? -999) < 60 && armaDi(v); if (ar) { const n = 'so_' + (ar.k === 'arco' ? (ve === 1 ? (f ? 'arco2f' : 'arco1') : ve === 2 ? (f ? 'arco2f' : 'arco2m') : ve === 3 ? (f ? 'arco3f' : 'arco3m') : f ? 'arco3f' : 'balestra') : ar.k === 'moschetto' || ve <= 4 ? (f ? 'mosc4f' : 'mosc4m') : ve === 5 ? (f ? 'mosc4f' : 'fuc5') : f ? 'fuc6f' : 'fuc6m'); const q = ok({ n: [n + (w.t - p.tiro < 7 ? '_b' : '_a')], gd: 1, v: 0 }); if (q) return q; } }
-      return vecchio ? null : ok(anim(gesto(ve, f, 'lotta'), 7));
+      if (moda) return { n: LATO, gd: 1, v: 8, fermo: 1, colpo: 1, mano: v.sa.bronzo ? 'spada' : v.sa.lancia ? 'lancia' : 'clava' }; return vecchio ? null : ok(anim(gesto(ve, f, 'lotta'), 7));
     case 'lavora': { const a = fl?.a; if (a === 'pesca') return !f && !(k === 'riva' && ve <= 3) ? ok(anim('x_canna', 1.4)) : k === 'riva' && ve <= 3 ? ok(anim('cg_rete', 2)) : null; if (a === 'caccia' && k === 'bosco' && v.sa.trappole && ve <= 3) return ok(anim('cg_arco', 2)); if (a === 'raccogli' && k === 'bosco' && ve <= 3 && w._.nodo.get(fl.n)?.k === 'alveare') return ok(anim('cg_miele', 3));
       if (a === 'artigianato' && ve <= 4) { if (k === 'sabbia' && v.sa.ceramica && p.id % 2) return ok(anim('cg_tornio', 5)); if (k === 'bosco' && v.sa.carpenteria && p.id % 2) return ok(anim('cg_intaglia', 4)); } if (a === 'cucina' && f && ve >= 2 && ve <= 4 && v.sa.ceramica) return ok(anim('x_pentola', 3));
-      const s = !vecchio && STRUM[a] && LAV[ve + (f ? 'f' : 'm')]?.[STRUM[a]]; return s ? ok(anim(s, 3.6)) : null; }
+      const s = !vecchio && STRUM[a] && LAV[ve + (f ? 'f' : 'm')]?.[STRUM[a]]; return s ? ok(anim(s, a === 'taglia' || a === 'scava' ? 4.4 : 5, 1, { colpo: 1 })) : null; }
   }
   return null;
 }

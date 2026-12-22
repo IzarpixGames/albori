@@ -38,7 +38,7 @@ Gli eserciti si schierano: fanti davanti, tiratori dietro, cavalieri sulle ali. 
 - **La natura risponde.** Il fuoco corre col vento, gli alberi si piegano alle raffiche, i lupi scendono verso i recinti.
 - **Un mondo vivo anche a gioco chiuso.** Quando torni è passato del tempo.
 
-![Un bosco in fiamme](grafica/vetrina/incendio.jpg)
+![Un paese fra neve e mare, con un mammut e un galeone](grafica/vetrina/mare-e-neve.jpg)
 
 ## Tre modi di stare al mondo
 
@@ -81,6 +81,8 @@ Il gioco si apre su `http://127.0.0.1:4827`. I mondi restano sul tuo computer.
 ### Portare un mondo altrove
 
 La freccia sulla scheda di un mondo lo salva in un file `.albori`. Con *Importa* si riapre su un altro dispositivo. Se il mondo c'è già, quello nuovo entra accanto e non sostituisce niente.
+
+Chi ha un codice di sincronia può anche tenere gli stessi mondi allineati su più dispositivi. Senza codice il gioco resta tutto sul dispositivo.
 
 ## Com'è fatto
 

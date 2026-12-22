@@ -16,3 +16,6 @@ export async function importa(f) {
   if (!['reale', 'sussurri', 'divino'].includes(m.modo)) m.modo = 'reale'; m.id = id; m.nome = nome; m.visto = Date.now(); // il tempo riparte da adesso
   await Ar.salvaStato(m, { id, nome, modo: m.modo, continua: !!m.continua, visto: m.visto, anno: num(q.anno), gente: num(q.gente), popoli: num(q.popoli), scoperte: num(q.scoperte), era: String(q.era || '').slice(0, 60), creato: num(m.creato), terra: String(q.terra || '').slice(0, 60), clima: String(q.clima || '').slice(0, 60), lato: num(q.lato) });
 }
+// un mondo in una stringa corta, per la sincronia
+export async function chiudi(m) { const b = await passa(new Blob([JSON.stringify(m)]), new CompressionStream('gzip')); return new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(',') + 1)); r.onerror = no; r.readAsDataURL(b); }); }
+export async function dischiudi(t) { const g = atob(t), u = new Uint8Array(g.length); for (let i = 0; i < g.length; i++) u[i] = g.charCodeAt(i); return JSON.parse(await (await passa(new Blob([u]), new DecompressionStream('gzip'))).text()); }

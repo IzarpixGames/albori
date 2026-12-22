@@ -6,7 +6,7 @@ import { tempLocale } from './cielo.js';
 import { racconta } from './cronaca.js';
 import { portoDi } from './viaggi.js';
 
-const libero = (q) => !q.morto && !q.dentro && !q.car && !q.nave && !q.barca && !q.via && (q.st === 'fermo' || q.st === 'parla' || q.st === 'gioca') && (!q.f || q.f.k === 'parla' || q.f.k === 'gioca');
+const libero = (q) => !q.morto && !q.dentro && !q.car && !q.nave && !q.barca && !q.via && (q.st === 'fermo' || q.st === 'parla' || q.st === 'gioca' || (q.st === 'guarda' && q.f?.k === 'parla')) && (!q.f || q.f.k === 'parla' || q.f.k === 'gioca');
 const vicino = (w, p, v, r, ok) => { let b = null, bd = r; for (const q of abitanti(w, v)) { if (q === p || !libero(q)) continue; const d = Math.abs(q.x - p.x) + Math.abs(q.y - p.y); if (d < bd && ok(q)) { bd = d; b = q; } } return b; };
 const f0 = (g, extra) => ({ k: 'svago', g, ...extra });
 // due persone: la seconda si ferma e aspetta, la prima le va incontro
