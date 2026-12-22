@@ -1,5 +1,5 @@
 // Come si vedono fuoco, cenere, crepe del terremoto, acqua alta e trombe d'aria. Solo disegno: la simulazione è in sim/cielo.js.
-import { L, ANNO } from '../sim/base.js';
+import { L, ANNO } from '../sim/base.js'; import { bruciato } from './segni.js';
 
 const hash = (n) => { n = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b); n ^= n >>> 13; n = Math.imul(n, 0xc2b2ae35); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
 
@@ -9,7 +9,7 @@ export function suolo(d, w, vede, X, Y, s, C, t) {
   // terra bruciata: nera subito, poi grigia, poi l'erba se la riprende; qualche brace resta accesa per un po'
   if (w.cenere?.length) for (const c of w.cenere) {
     if (!vede(c[0], c[1])) continue; const k = 1 - (w.t - c[2]) / (ANNO * 1.5); if (k <= 0) continue; const h = hash(c[0] * 977 + c[1] * 13);
-    g.globalAlpha = 0.6 * Math.min(1, k * 1.6); g.fillStyle = k > 0.85 ? '#251b22' : k > 0.5 ? '#3d3236' : '#5a4e48'; d.ell(X(c[0] + 0.5), Y(c[1] + 0.6), (0.66 + h * 0.22) * C, (0.44 + h * 0.12) * C);
+    if (w.terra[c[1] * L + c[0]] <= 1) continue; bruciato(g, X(c[0] + 0.5), Y(c[1] + 0.6), s, k, c[0], c[1]);
     if (s > 0.5 && h > 0.35) { g.fillStyle = '#8e8086'; g.globalAlpha = 0.45 * k; g.fillRect(Math.round(X(c[0] + 0.2 + h * 0.5)), Math.round(Y(c[1] + 0.4 + h * 0.3)), Math.max(1, 2 * s), Math.max(1, s)); }
     if (k > 0.9 && h > 0.45) { g.fillStyle = '#ff6a2a'; g.globalAlpha = Math.max(0, (k - 0.9) * 10 * (0.55 + 0.45 * Math.sin(t * 3 + h * 9))); g.fillRect(Math.round(X(c[0] + 0.3 + h * 0.4)), Math.round(Y(c[1] + 0.5)), Math.max(1, 2 * s), Math.max(1, 2 * s)); }
   }

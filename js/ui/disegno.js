@@ -1,5 +1,5 @@
 // Il pittore: terra, ombre, Favilli, bestie, tempo atmosferico, luce del giorno.
-import * as Va from './varianti.js';
+import * as Va from './varianti.js'; import { cratere } from './segni.js';
 import { L, T, GIORNO, ANNO, ora, eta, idx, stagione, destino } from '../sim/base.js';
 import { pioggiaIn, tempLocale } from '../sim/cielo.js'; import { mestiere, barcaDi, aCavallo, BARCHE } from '../sim/favilli.js';
 import * as Te from './terreno.js'; import { cultura } from '../sim/culture.js';
@@ -67,7 +67,7 @@ export class Disegno {
     if (s > 0.45) this.luccichii(w, x0, x1, y0, y1, X, Y, s, t, notte);
     // segni a terra
     this.vx = Math.cos(w.vento || 0) * 0.3; Ca.suolo(this, w, vede, X, Y, s, C, t); if (w.resti?.length && s > 0.2) Ba.resti(this, w, vede, X, Y, s);
-    const px = Math.max(1, Math.round(2 * s)); for (const c of w.crateri) if (vede(c.x, c.y)) { const k = clamp(1 - (w.t - (c.t || 0)) / (ANNO * 12), 0, 1); if (!k) continue; g.globalAlpha = 0.6 * k; g.fillStyle = '#3a2236'; this.ell(X(c.x), Y(c.y), 2.6 * C, 1.7 * C); g.fillStyle = '#5a3a44'; this.ell(X(c.x), Y(c.y) + C * 0.2, 2 * C, 1.2 * C); }
+    const px = Math.max(1, Math.round(2 * s)); for (const c of w.crateri) if (vede(c.x, c.y)) { const k = clamp(1 - (w.t - (c.t || 0)) / (ANNO * 6), 0, 1); if (k && w.terra[idx(c.x | 0, c.y | 0)] > 1) cratere(g, X(c.x), Y(c.y), s, k, c.x, c.y); }
     if (this.opz.sangue) for (const b of w.sangue) if (vede(b.x, b.y)) { g.globalAlpha = clamp(1.2 - (w.t - b.t) / (GIORNO * 2.5), 0, 0.85); g.fillStyle = '#a3182f'; const n = 3 + b.n * 4; for (let k = 0; k < n; k++) { const q = Math.imul((b.x * 100) | 0, 7919) + k * 131 + ((b.y * 100) | 0), r = hash(q) * (0.12 + b.n * 0.09), a = hash(q + 9) * 6.28; g.fillRect(Math.round(X(b.x + Math.cos(a) * r)), Math.round(Y(b.y + Math.sin(a) * r * 0.6)), px * (k % 3 ? 1 : 2), px); } }
     g.globalAlpha = 1;
     // raccolta di tutto quello che sta in piedi
