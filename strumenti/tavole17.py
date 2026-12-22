@@ -170,7 +170,17 @@ for i, l in enumerate(_j.load(open(_b))): _T[f'bm_{i}'] = mezzi([(f'bm_{n}', W(B
 _T['ps_quiete'] = mezzi([(f'pq_{r}_{c}', W([50, 50, 48, 46, 38, 38][c])) for r in range(4) for c in range(6)])
 _T['ps_congedo'] = (6, 4, [([f'pc_{i}', f'pc_{i + 1}'], W(m), 'cella') for i, m in ((0, 74), (2, 74), (4, 66))] + [([f'pc_{i}'], m, 'centro') for i, m in enumerate([W(66), W(78), W(74), W(80), W(44), W(48), H(34), H(38), H(36), H(48), H(34), H(44), W(64), H(66), H(32), W(26), H(60), W(40)], 6)])
 _T['pn_peste'] = (6, 4, [([f'pn_{n}_{i}' for i in range(6)], ('secondo', 52), 'cella') for n in ('m', 'f')] + [(['pn_topo_0', 'pn_topo_1'], W(20), 'cella')] + [([f'pn_{n}'], m, 'centro') for n, m in [('carro', W(64)), ('porta', H(44)), ('falo', H(52)), ('campana', H(48)), ('erbe', H(28)), ('transenna', W(42)), ('candele', H(34)), ('pozzo', H(40)), ('bandiera', H(54)), ('letto', W(44))]])
+_DR = ['drfuoco', 'drgelo', 'drbosco', 'drlampo', 'droriente', 'drombra', 'drcristallo', 'drdorato', 'drmare', 'drlava', 'drluna', 'drferro']
+for i, x in enumerate('abc'):
+    _T[f'dr_{x}'] = (6, 4, [([f'{n}_{j}' for j in range(6)], F(.62), 'cella') for n in _DR[i * 4:i * 4 + 4]])
+    _T[f'dr_g{x}'] = (6, 4, [([f'{n}_{j + 6}' for j in range(6)], F(.62), 'cella') for n in _DR[i * 4:i * 4 + 4]])
+    _T[f'dr_f{x}'] = (6, 4, [([f'df_{n}_{j}' for j in range(6)], F(.62), 'cella') for n in _DR[i * 4:i * 4 + 4]])
+_T['dr_tana'] = mezzi([(f'dt_{i}', Q(m)) for i, m in enumerate([30] * 6 + [120, 120, 124, 120, 124, 130] + [46] * 6 + [60, 56, 76, 76, 84, 50])])
+_T['nl_slitta'] = (2, 2, [([f'nl_slitta_{i}'], W(230), 'centro') for i in range(4)])
+_T['nl_a'] = (6, 4, [([f'nl_babbo_{i}' for i in range(6)], ('secondo', 56), 'cella'), ([f'nl_elfo_{i}' for i in range(6)], ('secondo', 38), 'cella')] + [([f'nl_dono_{i}'], Q(24), 'centro') for i in range(6)] + [([n], m, 'centro') for n, m in [('nl_aperto', Q(34)), ('nl_albero', H(120)), ('nl_alberino', H(52)), ('nl_pupazzo', H(46)), ('nl_lampione', H(62)), ('nl_arco', W(70))]])
+_T['nl_b'] = mezzi([(f'nl_banco_{i}', W(76)) for i in range(6)] + [(f'nb2_{i}', Q(106)) for i in range(6)] + [('nl_renna_0', W(48)), ('nl_renna_1', W(48)), ('nl_renna_2', H(48)), ('nl_mucchio', W(48)), ('nl_slittino', W(42)), ('nl_corona', Q(32)), ('nl_luci', W(66)), ('nl_stella', H(50)), ('nl_camino', H(46)), ('nl_trenino', W(44)), ('nl_angeli', H(50)), ('nl_panca', W(46))])
 # le scuole di magia hanno un disegno solo per scuola: vale per tutti
 ALIAS = {f'fi_{n}_f_{i}': f'fi_{n}_m_{i}' for n in ['mfuoco', 'mgelo', 'mbosco', 'mstelle', 'mombra', 'mlampo', 'mluna', 'mferro', 'preside', 'volatore'] for i in range(6)}
+ALIAS['nl_mercatino'] = 'nl_banco_0'
 for n, q in _T.items():
     if os.path.exists(os.path.join(_o, n + '.png')): T[n] = q

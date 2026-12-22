@@ -10,7 +10,7 @@ export const SCUOLE = {
   mluna: { eff: { cura: 1.35, umore: 1.08 }, r: 7, forza: 0.5, col: '#e3d4ff' }, mferro: { eff: { 'velocita.costruisci': 1.4, 'velocita.scava': 1.25 }, r: 8, forza: 0.9, col: '#e0a860' },
 };
 export const scuola = (p) => (p?.fi && SCUOLE[p.fi] ? p.fi : '');
-export const lancia_ = (w, k, x, y) => { (w.magie = (w.magie || []).filter((m) => w.t - m.t < 80)).push({ k, x: +x.toFixed(2), y: +y.toFixed(2), t: w.t }); };
+export const lancia_ = (w, k, x, y, r) => { (w.magie = (w.magie || []).filter((m) => w.t - m.t < 80)).push({ k, x: +x.toFixed(2), y: +y.toFixed(2), t: w.t, ...(r ? { r } : {}) }); };
 // più maghi della stessa scuola, più la città prende da lei
 export function modScuole(w, v) { const n = {}; let c = 0; for (const p of abitanti(w, v)) if (SCUOLE[p.fi]) { n[p.fi] = (n[p.fi] || 0) + 1; c++; } if (!c) return {}; const m = {}; let mx = 0; v.scu = ''; for (const k in n) { if (n[k] > mx) { mx = n[k]; v.scu = k; } const q = Math.min(1, n[k] / 5); for (const e in SCUOLE[k].eff) m[e] = (m[e] ?? 1) * (1 + (SCUOLE[k].eff[e] - 1) * q); } return m; }
 
@@ -32,7 +32,7 @@ export function incanto(w, R, p, v) {
 }
 // ---- in guerra: cosa succede dove l'incantesimo arriva. nem e ami sono liste di persone o di strani; danno(q, n) toglie salute ----
 export function colpoMagico(w, k, p, q, nem, ami, danno) {
-  const altri = (r, n) => nem.filter((o) => o !== q && !o.morto && o.hp > 0 && !o.f?.giu && dist(o.x, o.y, q.x, q.y) < r).slice(0, n); lancia_(w, k, q.x, q.y + 0.2);
+  const altri = (r, n) => nem.filter((o) => o !== q && !o.morto && o.hp > 0 && !o.f?.giu && dist(o.x, o.y, q.x, q.y) < r).slice(0, n), l = dist(p.x, p.y, q.x, q.y), r = k === 'mlampo' ? 0 : Math.round(k === 'mstelle' ? Math.max(5, l * 0.9) : Math.max(3, l * 1.1)); lancia_(w, k, q.x, q.y + 0.2, r); // si vede quando il colpo arriva
   if (k === 'mfuoco') for (const o of altri(1.6, 4)) danno(o, rf(w, 5, 10)); else if (k === 'mgelo') { for (const o of [q, ...altri(1.3, 2)]) { o.gelo = w.t + 46; if (o.f) o.f.cp = 0; } } else if (k === 'mbosco') { q.gelo = w.t + 34; p.hp = Math.min(100, p.hp + 8); }
   else if (k === 'mombra') { p.hp = Math.min(100, p.hp + 6); if (q.f) q.f.ca = Math.max(q.f.ca || 0, w.t + 40); q.gelo = w.t + 14; emo(w, q, 'u_teschio', 30); } else if (k === 'mlampo') { let da = q; for (const o of altri(3.4, 2)) { lancia_(w, k, o.x, o.y + 0.2); danno(o, rf(w, 7, 13)); da = o; } }
   else if (k === 'mluna') { for (const o of ami.filter((o) => !o.morto && o.hp > 0 && o.hp < 85).sort((a, b) => a.hp - b.hp).slice(0, 2)) { o.hp = Math.min(100, o.hp + 13); lancia_(w, k, o.x, o.y); } } else if (k === 'mferro') danno(q, rf(w, 4, 9));

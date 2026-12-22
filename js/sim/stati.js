@@ -3,7 +3,7 @@ import { stagioneMoneta, cercaSede, incasso } from './moneta.js'; import { stagi
 import { L, GIORNO, STAGIONE, ANNO, VIL_MAX, POP_MAX, rnd, rf, ri, prob, uno, lim, idx, dist, eta } from './base.js';
 import { racconta } from './cronaca.js';
 import { nomeLuogo } from './nomi.js';
-import { assegnaRami, cambiaRamo } from './rami.js'; import { stagioneMestieri } from './mestieri.js'; import { stagionePeste } from './peste.js'; import { stagioneSvolte } from './svolte.js'; import { abitanti, centro, letti, giorniCibo, metaPop, statoDi, lasciaStato, dichiara, inGuerra, insegna, aggiornaMod, aggiornaEra, scissione, cercaTerra, trapela, tettoVillaggi } from './villaggi.js';
+import { assegnaRami, cambiaRamo } from './rami.js'; import { stagioneMestieri } from './mestieri.js'; import { stagionePeste } from './peste.js'; import { inverno } from './natale.js'; import { stagioneSvolte } from './svolte.js'; import { abitanti, centro, letti, giorniCibo, metaPop, statoDi, lasciaStato, dichiara, inGuerra, insegna, aggiornaMod, aggiornaEra, scissione, cercaTerra, trapela, tettoVillaggi } from './villaggi.js';
 import { vai } from './favilli.js';
 import { carico, inLotta } from './viaggi.js';
 import { deposita } from './villaggi.js';
@@ -22,7 +22,7 @@ export function annetti(w, A, B) {
   entra(w, s, B); return s;
 }
 export function stagioneStati(w, R) {
-  stagioneMoneta(w, R); cercaSede(w, R); stagioneIndole(w, R); const l = vivi(w); assegnaRami(w); for (const v of l) { stagioneFigure(w, R, v); stagioneMestieri(w, R, v); } stagioneSvolte(w, R, l); if (l.length) stagionePeste(w, R, l); stagioneGoverni(w, R, l); if (l.length < 2) return; scambi(w, R, l); stati(w, R, l); richiamo(w, R, l); colonie(w, R, l); vuoti(w, R);
+  stagioneMoneta(w, R); cercaSede(w, R); stagioneIndole(w, R); const l = vivi(w); assegnaRami(w); for (const v of l) { stagioneFigure(w, R, v); stagioneMestieri(w, R, v); inverno(w, v, R); } stagioneSvolte(w, R, l); if (l.length) stagionePeste(w, R, l); stagioneGoverni(w, R, l); if (l.length < 2) return; scambi(w, R, l); stati(w, R, l); richiamo(w, R, l); colonie(w, R, l); vuoti(w, R);
 }
 // ---- scambi: chi si vuole bene si manda gente, merci, mestieri ----
 function scambi(w, R, l) {

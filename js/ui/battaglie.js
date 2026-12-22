@@ -1,13 +1,13 @@
 // Le battaglie come si vedono: soldati, cavalieri, macchine, colpi, esplosioni, quel che resta sul campo.
 import { CAVALLERIA } from '../sim/battaglie.js';
-import { T, idx } from '../sim/base.js'; import { scheggia, zolle } from './meteore.js';
+import { T, idx } from '../sim/base.js'; import { scheggia, zolle } from './meteore.js'; import { eMago, magoGuerra, tiro as tiroMagico, bloccato } from './magia.js';
 const lim = (v, a, b) => (v < a ? a : v > b ? b : v);
 const col = (v) => 'c' + (v?.colore ?? 0);
 
 const LANCIO = new Set(['fionda', 'giavellotto', 'arco', 'balestra', 'razzo']), dolce = (k) => k * k * (3 - 2 * k), scatto = (k) => 1 - (1 - k) ** 3;
 // la scia dell'arma: una mezzaluna chiara che si apre e svanisce
 function scia(g, x, y, u, dir, k, lunga, col) { if (k <= 0 || k >= 1) return; const r = (lunga ? 30 : 24) * u, a0 = -1.9 + k * 0.7, a1 = a0 + 0.5 + scatto(k) * 1.75; g.save(); g.translate(x, y - 22 * u); g.scale(dir, 1); g.globalAlpha = (1 - k) * 0.75; g.fillStyle = col; g.beginPath(); g.arc(0, 0, r, a0, a1); g.arc(3 * u, 1.5 * u, r * (0.66 + k * 0.28), a1, a0, true); g.fill(); g.globalAlpha = (1 - k) * 0.9; g.strokeStyle = '#fff8e0'; g.lineWidth = Math.max(1, 1.4 * u); g.beginPath(); g.arc(0, 0, r, a0 + 0.35, a1); g.stroke(); g.restore(); g.globalAlpha = 1; }
-export function soldato(D, w, p, X, Y, s, t, dt, v) {
+export function soldato(D, w, p, X, Y, s, t, dt, v) { if (eMago(D, p)) { magoGuerra(D, w, p, X, Y, s, t, dt, v); return; }
   const f = p.f, mg = f.tp === 'fiamma' && D.a[`fi_${p.fi}_${p.s}_2`], q = D.liscia(p, p.x, p.y, dt), n = 'tr_' + (D.a[`tr_${f.tp}_0`] ? f.tp : 'lancia'), cav = CAVALLERIA.has(f.tp), g = D.g, e = w.t - (p.cl ?? -99) + D.quota(w), corre = q.m > 0.3, u = s * 0.84; let i = 2, ox = 0, oy = 0, rot = 0; const dir = corre && Math.abs(q.vx) > 0.02 && p.st !== 'mira' ? (q.vx < 0 ? -1 : 1) : p.dir || 1;
   const colp = w.t - (p.colpito ?? -99) + D.quota(w), par = w.t - (p.para ?? -99) + D.quota(w), giu = f.giu ? w.t - f.giu + D.quota(w) : 0, carico = f.cp ? 1 - lim((f.cp - w.t - D.quota(w)) / 4, 0, 1) : 0, male = p.hp < 48 && !cav && !mg; let alt = null, colpoS = 0; // alt: pose in più, se la tavola di quel soldato c'è
   if (f.giu && !f.vm && giu < 3) { f.vm = 1; if (s > 0.35) { for (const [c, z] of [['#cfd3e6', 4], ['#8a5a3a', 3.4]]) scheggia(D, { x: q.x, y: q.y, h: 0.9, vx: -dir * (0.8 + Math.random() * 1.6), vy: Math.random() - 0.5, vh: 3 + Math.random() * 1.6, z, d: 1.6, col: c, rim: 1 }); D.fumo(q.x, q.y, 0.6); } }
@@ -28,7 +28,7 @@ export function soldato(D, w, p, X, Y, s, t, dt, v) {
   if (corre && s > 0.4 && Math.random() < dt * (cav ? 7 : 2.4)) D.fumo(q.x - dir * 0.35, q.y - 0.05, cav ? 0.5 : 0.32);
   if (e < 1.5 && p.st === 'combatte' && !f.vl) { f.vl = 1; if (s > 0.4) D.fumo(q.x - dir * 0.3, q.y, 0.4); } else if (e > 3) f.vl = 0; if (colp < 2 && !f.vc) { f.vc = 1; D.fxs('fx_cozzo', q.x + dir * 0.2, q.y - 0.5, 0.22, 0.75); if (s > 0.4) for (let z = 0; z < 5; z++) scheggia(D, { x: q.x, y: q.y, h: 0.6, vx: -dir * (0.6 + Math.random() * 2), vy: (Math.random() - 0.5) * 0.8, vh: 1 + Math.random() * 2, z: 2, d: 0.5, col: z % 2 ? '#ffe9b8' : '#d9c0a0' }); } else if (colp > 3) f.vc = 0; if (w.t - (p.para ?? -99) < 2) { if (!f.vp) { f.vp = 1; D.fxs(Math.random() < 0.5 ? 'fx_stella' : 'fx_schegge', q.x + dir * 0.4, q.y - 0.55, 0.25, 0.8); if (s > 0.4) for (let z = 0; z < 6; z++) scheggia(D, { x: q.x + dir * 0.4, y: q.y, h: 0.6, vx: (Math.random() - 0.5) * 4, vh: 1 + Math.random() * 2.5, z: 1.6, d: 0.35 + Math.random() * 0.2, fuoco: 1, cala: 1 }); D.suSparo?.('ferro'); } } else f.vp = 0;
   if (s > 0.35 && i !== 5) { const h = lim(p.hp / 100, 0, 1), W = 16 * u; if (h < 0.98) { const yy = Math.round(y - (cav ? 74 : 50) * u); g.fillStyle = '#2a1540'; g.fillRect(Math.round(x - W / 2 - 1), yy - 1, Math.round(W + 2), Math.max(3, Math.round(4 * u))); g.fillStyle = h > 0.5 ? '#7fd46b' : h > 0.25 ? '#ffc857' : '#ff5a4a'; g.fillRect(Math.round(x - W / 2), yy, Math.round(W * h), Math.max(1, Math.round(2 * u))); } }
-  D.luci.push([q.x, q.y - 0.6, 1.5, '#ffb765']); D.cand.push([x, y - 20 * u, 20 * u, 'p', p]);
+  if (p.gelo > w.t) bloccato(D, w, p, x, y, u, t); D.luci.push([q.x, q.y - 0.6, 1.5, '#ffb765']); D.cand.push([x, y - 20 * u, 20 * u, 'p', p]);
 }
 const QUANTI = { catapulta: 3, trabucco: 3, cannone: 3, carro: 3, tank: 3, drone: 3, robot: 3, hover: 3, ariete: 2, balista: 2, obice: 2, razzi: 2, canna: 2, cristallo: 2 };
 export function macchina(D, w, b, m, X, Y, s, t, dt) {
@@ -43,7 +43,7 @@ export function resti(D, w, vede, X, Y, s) {
 }
 // pietre, giavellotti, granate, razzi e raggi
 export function tiro(D, w, c, e, X, Y, s) {
-  const dx = c.x - c.x0, dy = c.y - c.y0, l = Math.hypot(dx, dy) || 1, g = D.g; if (c.k === 'laser') { if (e > 2) return true; const x0 = X(c.x0 + dx / l * 0.7), y0 = Y(c.y0) - 18 * s, x1 = X(c.x), y1 = Y(c.y) - 15 * s; for (const [z, k, a] of [[7, '#3fd2ff', 0.35], [3.4, '#8fe9ff', 0.8], [1.4, '#ffffff', 1]]) { g.globalAlpha = a * (1 - e * 0.3); g.strokeStyle = k; g.lineWidth = Math.max(1, z * s); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); } g.globalAlpha = 1; D.luci.push([c.x, c.y - 0.4, 2.6, '#8fe3ff'], [c.x0, c.y0 - 0.4, 2, '#8fe3ff']); arrivo(D, c, 'fx_stella', 0.8); return true; }
+  if (tiroMagico(D, w, c, e, X, Y, s)) return true; const dx = c.x - c.x0, dy = c.y - c.y0, l = Math.hypot(dx, dy) || 1, g = D.g; if (c.k === 'laser') { if (e > 2) return true; const x0 = X(c.x0 + dx / l * 0.7), y0 = Y(c.y0) - 18 * s, x1 = X(c.x), y1 = Y(c.y) - 15 * s; for (const [z, k, a] of [[7, '#3fd2ff', 0.35], [3.4, '#8fe9ff', 0.8], [1.4, '#ffffff', 1]]) { g.globalAlpha = a * (1 - e * 0.3); g.strokeStyle = k; g.lineWidth = Math.max(1, z * s); g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); } g.globalAlpha = 1; D.luci.push([c.x, c.y - 0.4, 2.6, '#8fe3ff'], [c.x0, c.y0 - 0.4, 2, '#8fe3ff']); arrivo(D, c, 'fx_stella', 0.8); return true; }
   const d = Math.max(4, l * (c.k === 'razzo' ? 0.9 : 1.5)), k = (e + D.quota(w)) / d; if (k >= 1) { if (c.k === 'razzo' || c.k === 'granata') arrivo(D, c, 'fx_botto', 0.55); else if (c.k === 'fuoco') arrivo(D, c, 'ma_fuoco', 0.9); else arrivo(D, c, 'fx_schegge', 0.4); return true; }
   const al = (q) => [X(c.x0 + dx * q), Y(c.y0 + dy * q) - (18 + Math.sin(q * Math.PI) * l * (c.k === 'razzo' ? 1.5 : 6)) * s], [x, y] = al(k), [x2, y2] = al(Math.max(0, k - 0.03)), an = Math.atan2(y - y2, x - x2); g.save(); g.translate(x, y);
   if (c.k === 'razzo') { g.rotate(an); D.sp('fx_missile', 0, 8 * s, s, 0, 0.7); g.restore(); if (Math.random() < 0.6) D.fumo(c.x0 + dx * k, c.y0 + dy * k - 0.7, 0.35); return true; }

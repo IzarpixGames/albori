@@ -5,10 +5,10 @@ import { racconta } from './cronaca.js';
 import { abitanti } from './villaggi.js';
 import { emo, muore, nuovoFavillo, vai, nuovoMorbo, ammala, sangue } from './favilli.js';
 import { mortaBestia } from './bestie.js';
-import { incendia } from './cielo.js'; import { tickMembro, cittadino } from './orde.js';
+import { incendia } from './cielo.js'; import { tickMembro, cittadino } from './orde.js'; import { STRANI_DRAGHI, DRAGHI, tickDrago } from './draghi.js';
 
 // passo, vita, vista, durata (passi), f: quanto è alto il disegno rispetto a una persona
-export const STRANI = {
+export const STRANI = { ...STRANI_DRAGHI,
   zombie: { r: 'mo', nome: 'Zombie', ic: 'sx_zombie_2', passo: 0.05, vita: 85, vede: 16, dura: ANNO, gruppo: 3 }, zombia: { r: 'mo', nome: 'Zombie donna', ic: 'sx_zombia_2', passo: 0.055, vita: 80, vede: 16, dura: ANNO, gruppo: 3 },
   zombone: { r: 'mo', nome: 'Zombie gigante', ic: 'sx_zombone_2', passo: 0.035, vita: 340, vede: 16, dura: ANNO }, scheletro: { r: 'mo', nome: 'Scheletri', ic: 'sx_scheletro_2', passo: 0.07, vita: 70, vede: 18, dura: ANNO, gruppo: 4 },
   tomba: { nome: 'Tomba inquieta', ic: 'sx_lapide', passo: 0, vita: 120, vede: 0, dura: STAGIONE * 2, fermo: 1 },
@@ -18,6 +18,12 @@ export const STRANI = {
   remorti: { r: 'mo', nome: 'Signore dei morti', ic: 'sx_remorti_2', passo: 0.05, vita: 620, vede: 20, dura: ANNO }, redemoni: { r: 'de', nome: 'Signore dei demoni', ic: 'sx_redemoni_2', passo: 0.08, vita: 700, vede: 20, dura: ANNO, tira: 'fuoco' },
   robotino: { r: 'ro', nome: 'Robot soldato', ic: 'sx_robotino_2', passo: 0.07, vita: 190, vede: 16, dura: ANNO, gruppo: 3, tira: 'laser' }, rerobot: { r: 'ro', nome: 'Re dei robot', ic: 'sx_rerobot_2', passo: 0.06, vita: 640, vede: 20, dura: ANNO, tira: 'laser' },
   lucertolino: { r: 'lu', nome: 'Popolo delle lucertole', ic: 'sx_lucertolino_2', passo: 0.1, vita: 175, vede: 18, dura: ANNO, gruppo: 3 }, paperotto: { r: 'pa', nome: 'Papere soldato', ic: 'sx_paperotto_2', passo: 0.08, vita: 90, vede: 12, dura: ANNO, gruppo: 3, buffo_: 1 },
+  grigio: { r: 'al', nome: 'Grigi', ic: 'sx_grigio_2', passo: 0.08, vita: 140, vede: 18, dura: STAGIONE * 2, gruppo: 3, tira: 'laser' }, insetto: { r: 'al', nome: 'Insettoni', ic: 'sx_insetto_2', passo: 0.13, vita: 190, vede: 16, dura: STAGIONE * 2, gruppo: 3 },
+  cristallo: { r: 'al', nome: 'Uomini di cristallo', ic: 'sx_cristallo_2', passo: 0.06, vita: 340, vede: 16, dura: STAGIONE * 2, gruppo: 2, tira: 'laser', galla: 1 }, polpo: { r: 'al', nome: 'Polpi spaziali', ic: 'sx_polpo_2', passo: 0.08, vita: 150, vede: 18, dura: STAGIONE * 2, gruppo: 3, tira: 'laser' },
+  melma: { r: 'al', nome: 'Melme', ic: 'sx_melma_2', passo: 0.05, vita: 260, vede: 12, dura: STAGIONE * 2, gruppo: 3, molle: 1 }, medusa: { r: 'al', nome: 'Meduse dell\'aria', ic: 'sx_medusa_2', passo: 0.07, vita: 150, vede: 18, dura: STAGIONE * 2, gruppo: 3, tira: 'laser', galla: 1 },
+  fiorone: { r: 'al', nome: 'Fiori ambulanti', ic: 'sx_fiorone_2', passo: 0.08, vita: 210, vede: 14, dura: STAGIONE * 2, gruppo: 3 }, cervello: { r: 'al', nome: 'Cervelloni', ic: 'sx_cervello_2', passo: 0.07, vita: 240, vede: 20, dura: STAGIONE * 2, tira: 'laser', gruppo: 2 },
+  monaco_luce: { r: 'al', nome: 'Cavalieri della luce', ic: 'sx_monaco_luce_2', passo: 0.12, vita: 420, vede: 20, dura: ANNO, lama: '#5fe8d0' }, corazziere: { r: 'al', nome: 'Corazzieri', ic: 'sx_corazziere_2', passo: 0.09, vita: 210, vede: 18, dura: ANNO, gruppo: 4, tira: 'laser' },
+  sire_buio: { r: 'al', nome: 'Signore oscuro', ic: 'sx_sire_buio_2', passo: 0.09, vita: 900, vede: 22, dura: ANNO, lama: '#ff8a45' }, droide: { r: 'al', nome: 'Droidi', ic: 'sx_droide_2', passo: 0.1, vita: 90, vede: 14, dura: ANNO, gruppo: 3, tira: 'laser' },
   temerario: { nome: 'Kamikaze', ic: 'sx_temerario_2', passo: 0.13, vita: 70, vede: 90, dura: STAGIONE }, temeraria: { nome: 'Kamikaze donna', ic: 'sx_temeraria_2', passo: 0.13, vita: 70, vede: 90, dura: STAGIONE },
   lucertolone: { r: 'lu', nome: 'Lucertolone', ic: 'sx_lucertolone_2', passo: 0.07, vita: 1900, vede: 60, dura: STAGIONE * 2, grande: 1, tira: 'fuoco' }, robot: { r: 'ro', nome: 'Robot impazzito', ic: 'sx_robot_2', passo: 0.06, vita: 1800, vede: 60, dura: STAGIONE * 2, grande: 1 },
   fantasma: { r: 'fa', nome: 'Fantasma', ic: 'sx_fantasma_2', passo: 0.06, vita: 9999, vede: 12, dura: ANNO, etereo: 1 }, demone: { r: 'de', nome: 'Diavoletti', ic: 'sx_demone_2', passo: 0.1, vita: 170, vede: 20, dura: STAGIONE * 2, gruppo: 3, tira: 'fuoco' }, sarcofago: { nome: 'Sarcofago', ic: 'sx_sarcofago', passo: 0, vita: 200, dura: STAGIONE * 2, fermo: 1 },
@@ -35,12 +41,13 @@ const FRASI = {
   zombie: ['Vicino a {v} la terra si muove da sotto. Qualcuno esce, e non saluta.', 'Alle porte di {v} bussa gente che era già stata salutata.'], alieno: ['Tre ospiti verdi chiedono a {v} dove sia il capo. Nessuno sa chi indicare.'], disco: ['Una luce si ferma sopra {v}. Le mucche guardano in su, tutte insieme.'], madre: ['Su {v} cala un\'ombra grande come un paese. Ma è mezzogiorno.'],
   tripode: ['Sopra i tetti di {v} si vedono tre gambe di ferro. Poi arriva il resto.'], temerario: ['Qualcuno corre verso {v} con una bomba in braccio e gli occhiali da aviatore.'], lucertolone: ['Dal bosco vicino a {v} esce una lucertola alta come il campanile.'], robot: ['Una cosa di ferro cammina verso {v}, e non si ferma quando glielo chiedono.'], fantasma: ['A {v} qualcuno cammina senza toccare terra.'],
   robotino: ['A {v} arrivano in fila, con lo stesso passo e lo stesso occhio acceso.'], lucertolino: ['Vicino a {v} qualcuno con la coda chiede di chi sia questa terra. Non aspetta la risposta.'], paperotto: ['Tre papere con l\'elmo passano da {v} marciando. Una saluta.'],
+  sire_buio: ['Un signore col mantello guarda {v} dall\'alto della collina. Respira forte, e si sente fin qui.'], monaco_luce: ['Vicino a {v} qualcuno col cappuccio accende un bastone di luce. Fa un ronzio, come un\'ape educata.'], medusa: ['Sopra i campi di {v} passano meduse. Il mare è lontano.'],
   demone: ['A {v} c\'è odore di zolfo e qualcuno che ride.'], papera: ['Una papera grande come una casa si siede vicino a {v}. Non vuole niente.'], pollo: ['Un pollo gigante attraversa la strada di {v}. Nessuno chiede perché.'],
 };
 export function nascono(w, k, x, y, zitto) {
   const s = STRANI[k]; if (!s) return false; w.strani ||= []; if (w.strani.length > 230) return false;
   for (let i = 0; i < (zitto ? 1 : s.gruppo || 1); i++) { const X = lim(x + (i ? rf(w, -1.4, 1.4) : 0), 2, L - 3), Y = lim(y + (i ? rf(w, -1, 1) : 0), 2, L - 3); w.strani.push({ id: w.prossimo++, k, x: X, y: Y, hp: s.vita, da: w.t, fine: w.t + s.dura * rf(w, 0.7, 1.2), tx: X, ty: Y, dir: 1, st: 'nasce', att: s.vola ? 0 : 20, ca: 0, p: 0 }); }
-  if (!zitto) { const q = { zombia: 'zombie', zombone: 'zombie', scheletro: 'zombie', temeraria: 'temerario' }[k] || k; if (FRASI[q]) dillo(w, k, x, y, FRASI[q]); } return true;
+  if (!zitto && DRAGHI[k]) dillo(w, 'drago', x, y, ['Dal cielo di {v} scende qualcosa con le ali. I vecchi avevano ragione, e adesso lo ripetono a tutti.', 'Un ruggito arriva fino a {v}. I vetri tremano, anche dove i vetri non ci sono ancora.']); if (!zitto) { const q = { zombia: 'zombie', zombone: 'zombie', scheletro: 'zombie', temeraria: 'temerario' }[k] || k; if (FRASI[q]) dillo(w, k, x, y, FRASI[q]); } return true;
 }
 export function innesca(w, k, x, y) { const b = BOMBE[k]; if (!b) return false; (w.bombe ||= []).push({ id: w.prossimo++, k, x, y, da: w.t, a: b.passo ? 0 : w.t + b.m }); if (w.bombe.length > 80) w.bombe.shift(); return true; }
 
@@ -68,7 +75,7 @@ export function tickStrani(w, R) {
   if (w.bombe?.length) { let via = 0; for (const b of w.bombe) { if (b.a ? w.t >= b.a : (w.t + b.id) % 6 === 0 && w.t - b.da > 40 && [w.gente, w.bestie, w.strani || []].some((l) => l.some((p) => !p.dentro && Math.abs(p.x - b.x) + Math.abs(p.y - b.y) < 0.9))) { b.via = via = 1; scoppia(w, R, b.k, b.x, b.y); } } if (via) w.bombe = w.bombe.filter((b) => !b.via); }
   if (!w.strani?.length) return; let via = 0;
   for (const s of w.strani) {
-    const D = STRANI[s.k]; if (!D || s.hp <= 0 || w.t > s.fine) { s.via = via = 1; if (s.hp <= 0 && D && !D.etereo) { w.anime.push({ x: s.x, y: s.y, t: w.t }); if (D.grande || D.vola) { racconta(w, 'potere', 3, `${s.k === 'madre' ? "L'" : ['papera', 'pianta', 'zombia', 'tomba'].includes(s.k) ? 'La ' : ['scheletro', 'zombone', 'zombie'].includes(s.k) ? 'Lo ' : 'Il '}${D.nome.toLowerCase()} è a terra. Per un momento nessuno ci crede.`, { x: s.x, y: s.y }); (w.scoppi ||= []).push({ k: 'fuoco', x: s.x, y: s.y, r: 2, t: w.t }); if (s.k === 'disco' || s.k === 'madre') nascono(w, 'schianto', s.x, s.y, 1); } } continue; }
+    const D = STRANI[s.k]; if (D?.drago) { if (s.st === 'nasce' && s.att > 0) s.att--; else tickDrago(w, R, s); if (s.hp <= 0) s.via = via = 1; continue; } if (!D || s.hp <= 0 || w.t > s.fine) { s.via = via = 1; if (s.hp <= 0 && D && !D.etereo) { w.anime.push({ x: s.x, y: s.y, t: w.t }); if (D.grande || D.vola) { racconta(w, 'potere', 3, `${s.k === 'madre' ? "L'" : ['papera', 'pianta', 'zombia', 'tomba'].includes(s.k) ? 'La ' : ['scheletro', 'zombone', 'zombie'].includes(s.k) ? 'Lo ' : 'Il '}${D.nome.toLowerCase()} è a terra. Per un momento nessuno ci crede.`, { x: s.x, y: s.y }); (w.scoppi ||= []).push({ k: 'fuoco', x: s.x, y: s.y, r: 2, t: w.t }); if (s.k === 'disco' || s.k === 'madre') nascono(w, 'schianto', s.x, s.y, 1); } } continue; }
     if (s.o || s.c) { if (s.att > 0) { s.att--; if (s.st !== 'nasce' && s.st !== 'colpo') s.st = 'fermo'; continue; } if (s.o ? tickMembro(w, R, s, D, cammina, spara) : cittadino(w, R, s, D, cammina, spara)) continue; }
     if (s.att > 0) { s.att--; if (s.st !== 'nasce' && s.st !== 'colpo') s.st = 'fermo'; continue; } const giro = (w.t + s.id) % 8 === 0;
     if (giro && !D.etereo && !D.buffo && !D.buffo_) difesa(w, R, s, D); if (giro && !D.buffo && !D.buffo_ && s.k !== 'schianto') paura(w, s, D);

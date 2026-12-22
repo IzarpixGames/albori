@@ -10,7 +10,7 @@ import { cuore } from './braciere.js'; import { incendia } from './cielo.js'; im
 import { STRANI, nascono } from './strani.js'; import { terraLibera, spiana, alza, forzaMagica } from './maghi.js'; import { armato } from './mestieri.js'; import { SCUOLE, colpoMagico, gelato } from './scuole.js';
 
 export const RAZZE = {
-  al: { nome: 'Invasione aliena', citta: 'Città aliena', ic: 'sx_capoalieno_5', capo: 'capoalieno', truppa: ['alieno', 'alieno', 'alieno', 'corazzato', 'alieno', 'tripode'], causa: 'alieni' },
+  al: { nome: 'Invasione aliena', citta: 'Città aliena', ic: 'sx_capoalieno_5', capo: 'capoalieno', truppa: ['alieno', 'grigio', 'insetto', 'corazzato', 'polpo', 'tripode', 'cristallo', 'corazziere', 'medusa', 'droide', 'fiorone', 'cervello', 'melma', 'monaco_luce'], causa: 'alieni' },
   mo: { nome: 'Marcia dei morti', citta: 'Città dei morti', ic: 'sx_remorti_5', capo: 'remorti', truppa: ['zombie', 'scheletro', 'zombia', 'zombie', 'zombone'], causa: 'zombie' },
   de: { nome: 'Calata dei demoni', citta: 'Città dei demoni', ic: 'sx_redemoni_5', capo: 'redemoni', truppa: ['demone', 'demone', 'demone'], causa: 'fuoco' },
   ro: { nome: 'Rivolta dei robot', citta: 'Città dei robot', ic: 'sx_rerobot_5', capo: 'rerobot', truppa: ['robotino', 'robotino', 'robotino', 'robotino', 'robotino', 'robot'], causa: 'alieni' },
@@ -22,7 +22,7 @@ const NASCITA = {
   al: ['Dove sono scesi, la terra diventa liscia e si alza da sola. In una notte c\'è una città che nessuno sa disegnare: {v}.'], mo: ['Fra le tombe si accendono finestre. I vivi, da lontano, la chiamano {v}.'], de: ['La terra si apre e quello che esce resta. Il posto adesso si chiama {v}, e la neve non ci si posa.'],
   ro: ['Si montano le case a vicenda, senza dire una parola. Il primo cartello è un numero, poi qualcuno scrive {v}.'], lu: ['Portano le uova al caldo, poi le pietre intorno alle uova, poi un nome intorno alle pietre: {v}.'], fa: ['Nella nebbia ci sono case che prima non c\'erano, e una campana che non fa rumore. Chi passa la chiama {v}.'], pa: ['Hanno scelto uno stagno, poi un re, poi una bandiera. Il regno di {v} comincia con molto rumore.'],
 };
-const PESO = { lucertolone: 4, robot: 4, rerobot: 3, papera: 2, madre: 5, tripode: 3, capoalieno: 3, remorti: 3, redemoni: 3, zombone: 2, disco: 2, corazzato: 2 }, peso = (l) => l.reduce((n, s) => n + (PESO[s.k] || 1), 0);
+const PESO = { lucertolone: 4, robot: 4, rerobot: 3, papera: 2, madre: 5, tripode: 3, capoalieno: 3, sire_buio: 4, monaco_luce: 3, cristallo: 2, cervello: 2, melma: 1, remorti: 3, redemoni: 3, zombone: 2, disco: 2, corazzato: 2 }, peso = (l) => l.reduce((n, s) => n + (PESO[s.k] || 1), 0);
 const gruppi = (w) => (w._.gru ||= { t: -9, m: new Map() }).m; export const membri = (w, id) => gruppi(w).get(id) || [];
 const vive = (w, v) => v && !v.al && abitanti(w, v).length > 0, orda = (w, id) => w.orde?.find((o) => o.id === id);
 const terra = (w, x, y) => w._.zona[idx(lim(x | 0, 0, L - 1), lim(y | 0, 0, L - 1))];
@@ -93,7 +93,7 @@ function guarnigione(w, O, v, C) { const l = (w.strani || []).filter((s) => s.c 
 function difende(w, R, O, l, v) { const A = orda(w, O.con); if (!A || !v) return congeda_(w, O); const C = cuore(w, R, v), a = Math.atan2(A.y - C.y, A.x - C.x), r = Math.min(5.5, Math.max(1.6, dist(A.x, A.y, C.x, C.y) - 4)); O.d = giraVerso(O.d, a, 0.15); const X = C.x + Math.cos(a) * r, Y = C.y + Math.sin(a) * r * 0.85; O.x += (X - O.x) * 0.12; O.y += (Y - O.y) * 0.12; if (w.t % 12 < 4) O.q = bersaglio(O, membri(w, A.id).filter((s) => !STRANI[s.k]?.vola || s.k !== 'madre'))?.id || 0; }
 
 // ---- ognuno dei loro, a ogni passo. Torna true se ha già fatto quel che doveva ----
-const RAGGIO = { robotino: 7, rerobot: 8.5, robot: 4, lucertolone: 6, alieno: 7.6, capoalieno: 9, corazzato: 6.6, tripode: 9.5, demone: 5.5, redemoni: 7, disco: 6 }, DANNO = { robotino: 30, rerobot: 46, robot: 66, lucertolone: 70, lucertolino: 40, alieno: 30, capoalieno: 46, corazzato: 34, tripode: 62, demone: 24, redemoni: 42, disco: 30, zombie: 32, zombia: 32, scheletro: 28, zombone: 60, remorti: 60 };
+const RAGGIO = { grigio: 8, cristallo: 7, polpo: 7.4, medusa: 6.5, cervello: 8.5, corazziere: 8.5, droide: 6, robotino: 7, rerobot: 8.5, robot: 4, lucertolone: 6, alieno: 7.6, capoalieno: 9, corazzato: 6.6, tripode: 9.5, demone: 5.5, redemoni: 7, disco: 6 }, DANNO = { grigio: 28, insetto: 36, cristallo: 38, polpo: 30, melma: 34, medusa: 28, fiorone: 36, cervello: 40, monaco_luce: 62, corazziere: 32, sire_buio: 74, droide: 18, robotino: 30, rerobot: 46, robot: 66, lucertolone: 70, lucertolino: 40, alieno: 30, capoalieno: 46, corazzato: 34, tripode: 62, demone: 24, redemoni: 42, disco: 30, zombie: 32, zombia: 32, scheletro: 28, zombone: 60, remorti: 60 };
 export function tickMembro(w, R, s, D, mossa, spara) {
   const O = orda(w, s.o); if (!O) { s.o = 0; return false; } const [X, Y] = posto(O, s), lon = RAGGIO[s.k];
   if (D.vola) return volante(w, R, s, D, O, mossa, spara); const nemici = O.dif ? membri(w, O.con) : O.dife > 0 ? membri(w, O.dife) : [];

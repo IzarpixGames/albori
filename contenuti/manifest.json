@@ -60,6 +60,14 @@
   {
    "file": "15-moneta.json",
    "ingresso": "subito"
+  },
+  {
+   "file": "16-popoli-e-palazzi.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "17-natale.json",
+   "ingresso": "subito"
   }
  ]
 }

@@ -1,5 +1,5 @@
 // I Favilli: bisogni, scelte, lavori, legami. Ogni Favillo decide da solo che cosa fare.
-import { corpoPersona, corpoBestia, arrivoCorpo, fineCorpo } from './corpi.js'; import { voglia, armato } from './mestieri.js'; import { affare } from './moneta.js'; import { arrivoPresidio } from './braciere.js';
+import { corpoPersona, corpoBestia, arrivoCorpo, fineCorpo } from './corpi.js'; import { voglia, armato } from './mestieri.js'; import { arrivoDono, apreDono } from './natale.js'; import { affare } from './moneta.js'; import { arrivoPresidio } from './braciere.js';
 import { compito, arrivoCompito, fineCompito } from './figure.js';
 import { abitudine, arrivoAbitudine, fineAbitudine, malato, pericolo, tavola, sepolto } from './abitudini.js';
 import { L, GIORNO, STAGIONE, ANNO, T, POP_MAX, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta, ora, stagione } from './base.js';
@@ -159,7 +159,7 @@ function arrivato(w, R, p, v) {
     case 'parla': { p.st = 'parla'; p.att = ri(w, 40, 90); let q = null, bd = 2.1; for (const o of abitanti(w, v)) if (o !== p && !o.via && !o.dentro && (o.st === 'parla' || (o.st === 'guarda' && o.f?.k === 'parla'))) { const d = dist(o.x, o.y, p.x, p.y); if (d < bd) { bd = d; q = o; } } p.con = q ? q.id : 0; if (q) { p.dir = q.x < p.x ? -1 : 1; if (q.st !== 'parla' || !q.con || w._.id.get(q.con)?.st !== 'parla') { q.con = p.id; q.dir = -p.dir; q.st = 'parla'; } } else { p.st = 'guarda'; voltati(p, v.x + 1); } break; }
     case 'compito': arrivoCompito(w, R, p, v); break;
     case 'gioca': p.st = 'gioca'; p.att = ri(w, 20, 70); break;
-    case 'riporta': case 'cadavere': p.att = 6; break; case 'corpo': arrivoCorpo(w, R, p, v); break; case 'portato': p.att = 900; break;
+    case 'riporta': case 'cadavere': p.att = 6; break; case 'corpo': arrivoCorpo(w, R, p, v); break; case 'dono': arrivoDono(w, p); break; case 'portato': p.att = 900; break;
     case 'commercia': { const o = w._.vil.get(f.o); let q = null, bd = 3; if (o) for (const c of abitanti(w, o)) if (!c.via && !c.dentro && !c.nave && (c.st === 'fermo' || c.st === 'parla' || c.st === 'guarda')) { const d = dist(c.x, c.y, p.x, p.y); if (d < bd) { bd = d; q = c; } } p.att = 50; p.con = q ? q.id : 0; if (q) { p.st = 'parla'; voltati(p, q.x); } else { p.st = 'fermo'; if (o) voltati(p, o.x + 1); } break; }
     case 'razzia': if (f.c1 && !f.c2) { f.c2 = 1; p.st = 'accampa'; p.att = ri(w, 110, 230); break; } p.st = 'combatte'; p.att = ri(w, 26, 60); break;
     case 'difendi': p.st = 'combatte'; p.att = 90; break;
@@ -192,7 +192,7 @@ function compiuto(w, R, p, v) {
       p.f = { k: 'riporta' }; if (!vai(w, p, ...deposito(w, R, v, p), true)) fallito(w, p); break;
     }
     case 'mare': { p.st = 'fermo'; if (prob(w, 0.2)) { muore(w, R, p, 'mare'); } else { p.bagnato = w.t + 200; p.f = null; const q = deposito(w, R, v, p); p.x = f.x; p.y = f.y; vai(w, p, q[0], q[1]); p.f = { k: 'riposa' }; racconta(w, 'mare', 1, `${p.nome} cade in mare e torna a riva a nuoto.`, p, p.id); } break; }
-    case 'caccia': caccia(w, R, p, v, f); break; case 'corpo': fineCorpo(w, R, p, v); break;
+    case 'caccia': caccia(w, R, p, v, f); break; case 'corpo': fineCorpo(w, R, p, v); break; case 'dono': apreDono(w, R, p, v); break;
     case 'costruisci': {
       const e = w._.ed.get(f.b); if (!e || e.fatto) { p.f = null; break; } e.lav -= 45 * (0.6 + abilita(p, 'costruisci') * 1.1) * mod(v, 'velocita.costruisci'); pratica(w, R, p, 'costruisci', 0.4); f.g = (f.g || 0) + 1;
       if (e.lav <= 0) { finito(w, R, e); p.f = null; } else if (f.g < 4) { p.st = 'lavora'; p.att = 45; } else p.f = null; break;

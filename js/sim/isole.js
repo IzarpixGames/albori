@@ -15,7 +15,7 @@ function sposta(o, M) {
   if (Array.isArray(o)) { for (const q of o) if (q && typeof q === 'object') sposta(q, M); return; }
   for (const k in o) { const q = o[k]; if (typeof q === 'number') { if (XX.has(k) || YY.has(k)) o[k] = q + M; } else if (Array.isArray(q) && VIE.has(k) && typeof q[0] === 'number') { for (let i = 0; i < q.length; i++) q[i] += M; } else if (q && typeof q === 'object') sposta(q, M); }
 }
-const POSTI = ['nodi', 'edifici', 'villaggi', 'gente', 'bestie', 'mezzi', 'carri', 'barche', 'fronti', 'fuochi', 'lampi', 'meteore', 'botti', 'crateri', 'tornado', 'sangue', 'ossa', 'anime', 'cronaca', 'rovine', 'pirati', 'tana', 'scontro', 'tiri', 'colpi', 'assedi', 'relitti', 'battaglie', 'resti', 'scosse', 'piene', 'effetti', 'strani', 'bombe', 'scoppi'];
+const POSTI = ['nodi', 'edifici', 'villaggi', 'gente', 'bestie', 'mezzi', 'carri', 'barche', 'fronti', 'fuochi', 'lampi', 'meteore', 'botti', 'crateri', 'tornado', 'sangue', 'ossa', 'anime', 'cronaca', 'rovine', 'pirati', 'tana', 'scontro', 'tiri', 'colpi', 'assedi', 'relitti', 'battaglie', 'resti', 'scosse', 'piene', 'effetti', 'strani', 'bombe', 'scoppi', 'corpi', 'orde', 'doni', 'fiati'];
 
 export function allargaMondo(w) {
   const V = w.L, M = MARGINE, N = LATO, vt = w.terra, vte = w.temp, vu = w.usura, vs = w.strade, n = N * N, terra = new Uint8Array(n), temp = new Float32Array(n), usura = new Float32Array(n), strade = new Uint8Array(n), g = { caso: (w.semeTerra ^ 0x3c6ef372) | 0 }, C = rumore(ri(g, 1, 1e9));

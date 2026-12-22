@@ -140,7 +140,7 @@ export function lavori(w, R, v) {
 // ---- costruire ----
 export function letti(w, R, v) { let n = 0; for (const e of w.edifici) if (e.v === v.id) n += R.edifici[e.k]?.letti || 0; return n; }
 // pochi impianti e grandi: uno ogni venticinque abitanti, e il calcio solo dove piace
-function vuoleSport(w, R, v, miei, pop) { const n = miei.filter((e) => R.edifici[e.k]?.svago).length, c = (k) => /campetto|campo_tribuna|stadio/.test(k), calcio = miei.some((e) => c(e.k)); return (d) => n < 1 + Math.floor(pop / 25) && (!c(d.id) || !calcio && destino(w, 'calcio:' + v.id) < 0.6); }
+function vuoleSport(w, R, v, miei, pop) { const n = miei.filter((e) => R.edifici[e.k]?.svago).length, c = (k) => /campetto|campo_tribuna|stadio|campo_moderno/.test(k), calcio = miei.some((e) => c(e.k)); return (d) => n < 1 + Math.floor(pop / 25) && (!c(d.id) || !calcio && destino(w, 'calcio:' + v.id) < 0.6); }
 export function pianifica(w, R, v) {
   // un cantiere che in quattro anni nessuno ha finito si smonta, e il materiale torna in magazzino
   for (const e of w.edifici) if (e.v === v.id && !e.fatto && w.t - e.t > ANNO * 4) { e.smonta = true; const d = R.edifici[e.k]; for (const [r, n] of Object.entries(d.costo)) v.m[r] = (v.m[r] || 0) + n * 0.8; w._.sporco = true; w._.lav.delete(v.id); }
@@ -153,7 +153,7 @@ export function pianifica(w, R, v) {
     const case_ = R.elEdifici.filter((d) => d.letti && sa(v, d.serve) && ottiene(d)).sort((a, b) => b.grado - a.grado);
     if (case_.length && lib < 2) cand.push({ d: case_[0], p: 5 + (lib < 0 ? 2 : 0) });
     if (case_.length && lib >= 0) { const vecchia = miei.filter((e) => e.fatto && R.edifici[e.k].letti && R.edifici[e.k].grado < case_[0].grado).sort((a, b) => R.edifici[a.k].grado - R.edifici[b.k].grado)[0]; if (vecchia) cand.push({ d: case_[0], p: 2.3, su: vecchia.id }); }
-    for (const d of R.elEdifici) { if (d.letti || d.centro || !sa(v, d.serve) || (d.luogo !== undefined && v.sec === undefined) || (d.svago && !(sport ??= vuoleSport(w, R, v, miei, pop))(d)) || pop < (d.da || 0) || (d.cultura && !d.cultura.includes(v.cul)) || (d.fino && v.sa[d.fino]) || (d.mondo && w.mon?.sede !== v.id) || (d.meraviglia && !(opere ||= opereLibere(w, R, v)).has(d.id))) continue; const n = conta[d.id] || 0, max = d.unico ? 1 : Math.ceil(pop / (d.ogni || 40)); if (n >= max || !ottiene(d)) continue; cand.push({ d, p: d.prio * (n ? 0.8 : d.svago?.g === 'calcio' ? 2.2 : /^(cp|ci|pz)_/.test(d.id) ? 1.45 : 1) }); }
+    for (const d of R.elEdifici) { if (d.letti || d.centro || !sa(v, d.serve) || (d.luogo !== undefined && v.sec === undefined) || (d.svago && !(sport ??= vuoleSport(w, R, v, miei, pop))(d)) || pop < (d.da || 0) || (d.cultura && !d.cultura.includes(v.cul)) || (d.fino && v.sa[d.fino]) || (d.mondo && w.mon?.sede !== v.id) || (d.solo && !(d.solo === 'mag' && v.mag)) || (d.meraviglia && !(opere ||= opereLibere(w, R, v)).has(d.id))) continue; const n = conta[d.id] || 0, max = d.unico ? 1 : Math.ceil(pop / (d.ogni || 40)); if (n >= max || !ottiene(d)) continue; cand.push({ d, p: d.prio * (n ? 0.8 : d.svago?.g === 'calcio' ? 2.2 : /^(cp|ci|pz)_/.test(d.id) ? 1.45 : 1) }); }
     if (!cand.length) return; cand.sort((a, b) => b.p * rf(w, 0.8, 1.2) - a.p * rf(w, 0.8, 1.2)); v.piano = { k: cand[0].d.id, su: cand[0].su, t: w.t }; w._.lav.delete(v.id);
   }
   const d = R.edifici[v.piano.k]; if (!d) { v.piano = null; return; } if (!Object.entries(d.costo).every(([r, n]) => (v.m[r] || 0) >= n)) return;

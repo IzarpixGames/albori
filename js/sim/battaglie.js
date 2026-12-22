@@ -24,7 +24,7 @@ const e_ = (v) => Math.min(v.era, TRUPPE.length - 1);
 // che armi ha chi sta di guardia davanti a una porta
 export const guardiaDi = (v, p) => { if (v.era === 0) return v.sa.lancia ? 'lancia' : 'clava'; const [mi, ti] = TRUPPE[e_(v)]; return v.era > 5 ? ti[0] : mi[p.id % mi.length]; };
 export function ruolo(w, v, p, i) {
-  if (SCUOLE[p.fi]) return p.fi; // ogni scuola di magia combatte a modo suo
+  if (SCUOLE[p.fi]) return p.fi; if (p.fi === 'allievo' || p.fi === 'preside' || p.fi === 'volatore') return Object.keys(SCUOLE)[p.id % 8]; // ogni scuola di magia combatte a modo suo
   if (p.fi && i && w._.R?.figure?.[p.fi]?.compiti.includes('magia')) return 'fiamma'; // chi conosce la magia combatte con quella
   const [mi, ti, ca] = TRUPPE[e_(v)]; if (i === 0 && v.era < 2) return 'capotribu'; if (i === 0 && (v.era === 3 || v.era === 4)) return 'stendardo';
   if (ca && v.sa.cavalcare && i % 4 === 3) return v.cul === 'sabbia' && v.era >= 2 ? 'cammelliere' : ca; if (i % 5 < 2 && (v.era > 0 || v.sa.scheggiatura)) { const t = ti[p.id % ti.length]; if (t !== 'arco' || v.sa.arco || v.era > 2) return t; return 'fionda'; }

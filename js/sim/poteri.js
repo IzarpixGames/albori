@@ -5,7 +5,7 @@ import { nuovoFronte, incendia, pioggiaIn } from './cielo.js';
 import { liberaSpecie, mortaBestia, nuovaBestia } from './bestie.js';
 import { abitanti, centro, deposita, aggiornaMod, aggiornaEra, nuovoVillaggio, finito, inGuerra, dichiara } from './villaggi.js';
 import { vai, emo, muore, sangue, nuovoFavillo, sposa, ammala, nuovoMorbo } from './favilli.js';
-import { MAGICI, radunoMaghi } from './maghi.js'; import { arrivi, eseguiOp } from './eventi.js'; import { schiera } from './battaglie.js'; import { piovono } from './moneta.js'; import { STRANI, BOMBE, nascono, innesca } from './strani.js';
+import { MAGICI, radunoMaghi } from './maghi.js'; import { arrivi, eseguiOp } from './eventi.js'; import { schiera } from './battaglie.js'; import { piovono } from './moneta.js'; import { STRANI, BOMBE, nascono, innesca } from './strani.js'; import { liberaBabbo } from './natale.js';
 
 // blocco: dio (quello che fa paura), aiuta (quello che serve a loro). Quello che si posa sulla mappa sta in posabili()
 export const POTERI = [
@@ -33,6 +33,7 @@ export const POTERI = [
   { id: 'pace', nome: 'Pace', icona: 'u2_pace', blocco: 'aiuta', fav: 6, info: 'Ferma le guerre del villaggio più vicino.' },
   { id: 'monete', nome: 'Monete', icona: 'mv_mucchio', blocco: 'aiuta', fav: 6, info: 'Fa piovere monete sul villaggio più vicino. Tutti ricchi, finché i prezzi non se ne accorgono.' },
   { id: 'borse', nome: 'Borse vuote', icona: 'mv_buco', blocco: 'dio', fav: -6, paura: 4, info: 'Fa sparire quasi metà del denaro del villaggio più vicino.' },
+  { id: 'natale', nome: 'Babbo Natale', icona: 'nl_babbo_2', blocco: 'aiuta', fav: 6, info: 'Attraversa tutto il mondo con la slitta e lascia regali. Chi li vede corre ad aprirli, e dentro c\'è sempre qualcosa di utile.' },
   { id: 'sereno', nome: 'Sereno', icona: 'u_sole', blocco: 'aiuta', fav: 3, info: 'Scaccia le nuvole, ferma il gelo e la siccità.' },
 ];
 const PERSONE = [['uomo', 'Uomo'], ['donna', 'Donna'], ['bimbo', 'Bambino'], ['bimba', 'Bambina'], ['vecchio', 'Anziano'], ['vecchia', 'Anziana'], ['famiglia', 'Famiglia'], ['popolo', 'Popolo nuovo']];
@@ -47,7 +48,7 @@ export function posabili(w, R) {
     opere: ['Grandi opere', 'm_testa', R.elEdifici.filter((d) => d.meraviglia && noto(d)).map((d) => ({ id: 'e:' + d.id, nome: d.nome, icona: d.sprite }))] };
 }
 // le cose strane e le bombe stanno nella Modalità Dio, accanto alle catastrofi
-export const stranezze = () => ({ strani: ['Cose strane', 'sx_zombie_2', Object.entries(STRANI).map(([k, d]) => ({ id: 's:' + k, nome: d.nome, icona: d.ic }))], bombe: ['Bombe', 'sx_b_tonda', Object.entries(BOMBE).map(([k, d]) => ({ id: 'x:' + k, nome: d.nome, icona: d.ic }))] });
+export const stranezze = () => ({ strani: ['Cose strane', 'sx_zombie_2', Object.entries(STRANI).filter(([, d]) => !d.drago).map(([k, d]) => ({ id: 's:' + k, nome: d.nome, icona: d.ic }))], draghi: ['Draghi', 'drfuoco_3', Object.entries(STRANI).filter(([, d]) => d.drago).map(([k, d]) => ({ id: 's:' + k, nome: d.nome, icona: d.ic }))], bombe: ['Bombe', 'sx_b_tonda', Object.entries(BOMBE).map(([k, d]) => ({ id: 'x:' + k, nome: d.nome, icona: d.ic }))] });
 export const MODI = {
   reale: { nome: 'Reale', info: 'Guardi e basta. Si parte dall\'anno 0 e il tempo non corre oltre 10×.' },
   divino: { nome: 'Divina', info: 'Tutti i poteri, senza limiti. Puoi aiutarli, distruggerli, o mettere sulla mappa quello che vuoi.' },
@@ -85,6 +86,7 @@ export function usaPotere(w, R, id, x, y, primo) {
     case 'siccita': w.siccita = w.t + 3 * GIORNO; w.fronti = []; break;
     case 'eclissi': w.eclissi = w.t + 260; break;
     case 'peste': { const m = nuovoMorbo(w); let n = 0; for (const p of gente(6)) if (n < 9 && ammala(w, p, m)) { n++; emo(w, p, 'u_teschio', 90); } if (!n) return 'nessuno'; break; }
+    case 'natale': if (!liberaBabbo(w, x, y)) return 'gia'; break;
     case 'locuste': { const v = vicino(w, x, y); if (!v) return 'nessuno'; for (const o of w.nodi) if (dist(o.x, o.y, x, y) < 10 && R.nodi[o.k].rigenera) o.a = 0; for (const r of R.elRisorse) if (r.tipo === 'cibo' && v.m[r.id]) v.m[r.id] *= 0.5; break; }
     case 'guerra': { const a = w._.vil.get(primo), b = vicino(w, x, y); if (!a || !b || a === b) return 'nessuno'; if (abitanti(w, a).length < 6 || abitanti(w, b).length < 6) return 'pochi'; if (inGuerra(w, a).some(([k]) => k.split(':').includes(String(b.id)))) return 'guerra'; dichiara(w, R, a, b); const g = Object.values(w.guerre).find((g) => !g.fine && g.a === a.id && g.b === b.id); if (g && !schiera(w, R, g, a, b)) schiera(w, R, g, b, a); break; }
     case 'pace': { const v = vicino(w, x, y), l = v ? inGuerra(w, v) : []; if (!l.length) return 'pace'; for (const [k, g] of l) { g.fine = w.t; const o = w._.vil.get(+k.split(':').find((i) => i !== String(v.id))); if (o) { v.rel[o.id] = o.rel[v.id] = 15; racconta(w, 'alleanza', 3, `Una colomba si posa fra ${v.nome} e ${o.nome}. Nessuno ha il coraggio di tirare per primo, e la guerra ${g.nome} finisce lì.`, centro(v)); } } break; }

@@ -1,9 +1,9 @@
 // Temperatura, pioggia, neve, siccità, fuochi, tornado.
-import { L, GIORNO, ANNO, T, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, stagione, ora } from './base.js';
+import { L, GIORNO, ANNO, T, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, stagione, ora, luce } from './base.js';
 import { racconta } from './cronaca.js';
 
 export const scartoStagione = (w) => 8.5 * Math.sin(2 * Math.PI * ((w.t % ANNO) / ANNO - 0.125));
-export function tempLocale(w, x, y) { const h = ora(w); return w.temp[idx(lim(x | 0, 0, L - 1), lim(y | 0, 0, L - 1))] + w.clima + scartoStagione(w) + (h < 6 || h > 20 ? -3 : 1.5) + (w.gelo > w.t ? w.geloGradi : 0); }
+export function tempLocale(w, x, y) { const h = luce(w); return w.temp[idx(lim(x | 0, 0, L - 1), lim(y | 0, 0, L - 1))] + w.clima + scartoStagione(w) + (h < 6 || h > 20 ? -3 : 1.5) + (w.gelo > w.t ? w.geloGradi : 0); }
 export function pioggiaIn(w, x, y) { let m = 0; for (const f of w.fronti) { const d = dist(x, y, f.x, f.y) / f.r; if (d < 1) m = Math.max(m, lim((1 - d) * 2.4, 0, 1) * f.f); } return m; }
 
 export function tickCielo(w, R) {

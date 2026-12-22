@@ -2,7 +2,7 @@
 import { L, ANNO, GIORNO, rnd, rf, ri, prob, uno, lim, idx, dist, dentro, eta, destino } from './base.js';
 import { abitanti, nuovoVillaggio, aggiornaMod, trovaPosto, centro } from './villaggi.js';
 import { racconta } from './cronaca.js'; import { emo, vai } from './favilli.js'; import { libera } from './strade.js'; import { magia } from './figure.js'; import { SCUOLE, scuola } from './scuole.js';
-export const MAGICI = ['mago', 'strega', 'illusionista', 'alchimista', ...Object.keys(SCUOLE)]; const BASTANO = 6;
+export const MAGICI = ['mago', 'strega', 'illusionista', 'alchimista', ...Object.keys(SCUOLE), 'allievo', 'preside', 'volatore']; const BASTANO = 6;
 export const MOD = { difesa: 1.35, sapere: 1.25, cura: 1.3, passo: 1.35, umore: 1.08, 'velocita.taglia': 0.8, 'velocita.scava': 0.8 };
 // un posto libero e asciutto per una piazza nuova, il più vicino possibile
 export function terraLibera(w, x, y, da, a, stacco = 24) {
@@ -22,9 +22,9 @@ export function radunoMaghi(w, R, x, y) {
 export function tickMaghi(w, R) {
   for (const v of w.villaggi) { if (!v.mag) continue; const g = abitanti(w, v); if (!g.length) continue;
     if (v.magN > 0 && w.t >= v.magP) { v.magN--; v.magP = w.t + 30; const l = R.elEdifici.filter((d) => d.letti && (!d.serve || v.sa[d.serve])).sort((a, b) => b.grado - a.grado), k = l[Math.min(l.length - 1, v.magN % 3)]?.id, e = alza(w, R, v, v.magN === 3 && R.edifici.cp_torre_mago ? 'cp_torre_mago' : k); if (e) for (let i = 0; i < 3; i++) magia(w, 'stelle', e.x + rf(w, 0, e.w), e.y + rf(w, 0, e.h)); }
-    if (w.t % GIORNO < 24) for (const p of g) if (!p.fi && eta(w, p) >= 15 && p.id !== v.capo) { p.fi = impara(w, p, g); p.fis = 1; }
+    if (w.t % GIORNO < 24) for (const p of g) if (!p.fi && eta(w, p) >= 15 || p.fi === 'allievo' && eta(w, p) > 22 && prob(w, 0.05)) { p.fi = impara(w, p, g); p.fis = 1; }
     if (prob(w, 0.25)) { const p = uno(w, g); if (p.fi && !p.dentro && !p.nave && p.st !== 'dorme') magia(w, scuola(p) || 'stelle', p.x + (p.dir || 1) * 0.6, p.y - 0.4); } }
 }
 // chi cresce qui prende la scuola di un genitore, o quella di un maestro, o la sua
-function impara(w, p, g) { const c = [p.ma, p.pd].map((q) => scuola(w._.id.get(q))).filter(Boolean); if (c.length && prob(w, 0.6)) return uno(w, c); const m = g.filter((q) => scuola(q)); if (m.length && prob(w, 0.5)) return uno(w, m).fi; return prob(w, 0.8) ? uno(w, Object.keys(SCUOLE)) : p.s === 'f' ? 'strega' : 'mago'; }
+function impara(w, p, g) { if (eta(w, p) < 20) return 'allievo'; if (p.id % 9 === 0) return 'volatore'; const c = [p.ma, p.pd].map((q) => scuola(w._.id.get(q))).filter(Boolean); if (c.length && prob(w, 0.6)) return uno(w, c); const m = g.filter((q) => scuola(q)); if (m.length && prob(w, 0.5)) return uno(w, m).fi; return prob(w, 0.8) ? uno(w, Object.keys(SCUOLE)) : p.s === 'f' ? 'strega' : 'mago'; }
 export const forzaMagica = (w, p) => (w._.vil.get(p.v)?.mag && MAGICI.includes(p.fi) ? 1.7 : 1);
