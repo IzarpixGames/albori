@@ -47,7 +47,6 @@ Gli eserciti si schierano: fanti davanti, tiratori dietro, cavalieri sulle ali. 
 | Modalità | Cosa puoi fare |
 |---|---|
 | **Reale** | Guardare. |
-| **Sussurri** | Dare tre piccoli aiuti: pioggia, ispirazione, abbondanza. Hai tre soffi e ne torna uno al giorno. |
 | **Divina** | Tutto: animali, piante, edifici, catastrofi, guerre, zombie e alieni. |
 
 ## Come si gioca
