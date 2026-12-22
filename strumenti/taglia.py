@@ -260,9 +260,22 @@ def taglia17(foglio):
                 elif anc == 'testa': cx = round(np.where(img[:max(3, int(img.shape[0] * .4)), :, 3] > 0)[1].mean())
                 else: p = np.where(img[-max(3, img.shape[0] // 9):, :, 3] > 0)[1]; cx = int(round((p.min() + p.max()) / 2)) if not (nome.endswith('_5')) else img.shape[1] // 2
                 lato = max(cx, img.shape[1] - cx); img = np.pad(img, ((0, 0), (max(0, lato - cx), max(0, lato - (img.shape[1] - cx))), (0, 0)))
-                if anc == 'cella': giu = round((terra - (y1 - (ind[i] // cols) * ch)) * k); img = np.pad(img, ((0, max(0, giu)), (0, 0), (0, 0)))
+                if anc == 'cella' and not (nome[:2] == 'dr' and nome.split('_')[-1] in ('3', '4', '5', '8', '9', '10')): giu = round((terra - (y1 - (ind[i] // cols) * ch)) * k); img = np.pad(img, ((0, max(0, giu)), (0, 0), (0, 0)))
             img = tinta(img, foglio == 'colture'); img[..., :3] = np.minimum(255, (img[..., :3].astype(np.uint16) + 4) // 8 * 8); out[nome] = img
     return out
+
+# ogni tavola già ritagliata resta in memoria finché non cambiano il disegno, le misure o questo programma
+def in_memoria(foglio):
+    import hashlib, pickle
+    from tavole17 import T
+    base = os.path.expanduser('~/Library/Caches/albori-ritagli'); os.makedirs(base, exist_ok=True)
+    k = hashlib.md5(open(f'{SRC}/{foglio}.png', 'rb').read() + repr(T[foglio]).encode() + open(os.path.abspath(__file__), 'rb').read()).hexdigest(); p = f'{base}/{foglio}.pkl'
+    if os.path.exists(p):
+        try:
+            v, r = pickle.load(open(p, 'rb'))
+            if v == k: return r
+        except Exception: pass
+    r = taglia17(foglio); pickle.dump((k, r), open(p, 'wb')); return r
 
 if __name__ == '__main__':
     import sys
@@ -271,8 +284,8 @@ if __name__ == '__main__':
     from tavole17 import T
     ci = [f for f in T if os.path.exists(f'{SRC}/{f}.png')]; print('mancano', [f for f in T if f not in ci]); nuovi = {}
     with ProcessPoolExecutor(6) as ex:
-        for r in ex.map(taglia17, ci): nuovi.update(r)
-    vecchi(); LARGO, ALTO = 2048, 4096; pos = {}; pagine = []
+        for r in ex.map(in_memoria, ci): nuovi.update(r)
+    vecchi(); LARGO, ALTO = 2048, 4096; from concurrent.futures import ThreadPoolExecutor; scrive = ThreadPoolExecutor(3); salva = []; pos = {}; pagine = []
     def impagina(gruppo, primo):
         x = y = riga = 0; pag = primo; fogli = {}
         for n in sorted(gruppo, key=lambda n: -gruppo[n].shape[0]):
@@ -283,11 +296,11 @@ if __name__ == '__main__':
         for p, l in fogli.items():
             at = np.zeros((max(pos[n][1] + pos[n][3] for n in l) + 1, LARGO, 4), np.uint8)
             for n in l: px, py, w, h = pos[n][:4]; at[py:py + h, px:px + w] = gruppo[n]
-            Image.fromarray(at).save(f'{OUT}/atlante{p or ""}.png', compress_level=9); pagine.append(at.shape)
+            salva.append(scrive.submit(Image.fromarray(at).save, f'{OUT}/atlante{p or ""}.png', compress_level=9)); pagine.append(at.shape)
         return pag + 1
     # le icone nuove stanno nella prima pagina, quella che usa anche l'interfaccia
     for n in [n for n in nuovi if n.startswith('u2_')]: sprite[n] = nuovi.pop(n)
-    prox = impagina(sprite, 0); prox = impagina(nuovi, prox)
+    prox = impagina(sprite, 0); prox = impagina(nuovi, prox); [s.result() for s in salva]
     for n, da in {'pecora': 'c_pecora_b', 'mucca': 'c_mucca_b'}.items(): pos.setdefault(n, pos[da]) # le bestie che hanno solo la camminata stanno ferme sul secondo passo
     from tavole17 import ALIAS
     for n, da in ALIAS.items():

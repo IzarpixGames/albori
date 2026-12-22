@@ -24,12 +24,39 @@ export const nomeEd = (w, v, e, d) => (d.nomi ? d.nomi[Math.min(19, foglioSec(w,
 // la banca centrale cambia faccia ogni cinquant'anni, il Braciere ogni secolo
 export const etaBanca = (w) => Math.max(0, Math.min(47, w.cal ? Math.floor((w.t / ANNO - 100) / 50) : Math.round((Math.max(0, ...w.villaggi.map((v) => v.era || 0))) * 4.6)));
 // le città prese cambiano una casa alla volta, dal Braciere in fuori
-const ALC = { al: { p: 'al_', cuore: 12, g: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 16, 17], q: [8, 14, 15, 19, 20, 21, 22], poi: 'al_23' }, mo: { p: 'mz_', cuore: 7, g: [0, 1, 2, 3, 4, 5, 6, 10], q: [8, 9, 11], poi: 'mz_6' }, de: { p: 'mz_', cuore: 19, g: [12, 13, 14, 15, 16, 17, 18], q: [20, 21, 23], poi: 'mz_18' } };
-function presa(D, v, e, d) { const Z = ALC[v.al.r], h = H(e.id * 7 + 3), n = v.al.n; if (!Z || d.piano) return null; if (e.k === 'braciere' || d.centro) return D.a[Z.p + Z.cuore] ? Z.p + Z.cuore : null; if (h > n + 0.22) return null; if (h > n) return Z.poi; const l = (e.w || 3) > 2 ? Z.g : Z.q; return Z.p + l[Math.floor(H(e.id * 5 + 1) * l.length)]; }
+const N = (p, ...l) => l.flatMap((q) => (Array.isArray(q) ? Array.from({ length: q[1] - q[0] + 1 }, (_, i) => p + (q[0] + i)) : [p + q]));
+const ALC = { al: { cuore: 'al_12', g: N('al_', [0, 7], 9, 10, 11, 13, 16, 17), q: N('al_', 8, 14, 15, [19, 22]), poi: 'al_23' }, mo: { cuore: 'mz_7', g: N('mz_', [0, 6], 10), q: N('mz_', 8, 9, 11), poi: 'mz_6' }, de: { cuore: 'mz_19', g: N('mz_', [12, 18]), q: N('mz_', 20, 21, 23), poi: 'mz_18' },
+  ro: { cuore: 'ro_12', g: N('ro_', [0, 11], [13, 17]), q: N('ro_', [18, 22]), poi: 'ro_23' }, lu: { cuore: 'lu_12', g: N('lu_', [0, 11], [13, 17]), q: N('lu_', [18, 22]), poi: 'lu_23' }, fa: { cuore: 'nb_6', g: N('nb_', [0, 5], [7, 9]), q: N('nb_', 10, 11), poi: 'nb_3' }, pa: { cuore: 'nb_18', g: N('nb_', [12, 17], 20, 21), q: N('nb_', 19, 22, 23), poi: 'nb_17' },
+  // le città che gli alieni fondano da zero: una tutta di vetro e luce, una di cupole nella sabbia e astronavi
+  af: { cuore: 'af_12', g: N('af_', [0, 11], [13, 17]), q: N('af_', [18, 23]), poi: 'af_4' }, aw: { cuore: 'aw_19', g: N('aw_', [0, 17]), q: N('aw_', 18, [20, 23]), poi: 'aw_3' } };
+function presa(D, v, e, d) { const r = v.al.r, Z = (r === 'al' && (v.al.nat || v.id % 3 === 0) && ALC[v.id % 2 ? 'af' : 'aw']) || ALC[r], h = H(e.id * 7 + 3), n = v.al.nat ? 1 : v.al.n; if (!Z || d.piano) return null; if (e.k === 'braciere' || d.centro) return D.a[Z.cuore] ? Z.cuore : ALC.al.cuore; if (h > n + 0.22) return null; if (h > n) return Z.poi; const l = (e.w || 3) > 1 && (d.letti || H(e.id * 3) < 0.6) ? Z.g : Z.q; return l[Math.floor(H(e.id * 5 + 1) * l.length)]; }
+// la città dei maghi non ha due case uguali; chi serve a tutti ha la sua: bacchette, pozioni, libri, scuola, gufi, mercato
+const MAGO = { forno: 41, erborista: 13, officina: 12, forgia: 12, biblioteca: 14, universita: 15, stamperia: 14, mercato: 17, tempio: 8, torre: 6, osservatorio: 8, consiglio: 15, pozzo: 20, deposito: 16, ospedale: 13, mulino: 11, cp_torre_mago: 9, cp_scuola_a: 15, cp_scuola_m: 15, cp_locanda: 4, cp_tribunale: 36, cp_posta: 16, banca: 38 };
+const SCU = { mfuoco: 32, mgelo: 31, mbosco: 33, mstelle: 30, mombra: 34, mlampo: 8, mluna: 8, mferro: 35 };
+function maga(D, v, e, d) { if (d.piano || d.svago || d.centro || d.meraviglia || d.gov !== undefined) return null; let k; if (d.id === 'braciere') k = 15; else if (d.letti) k = H(e.id * 11 + 5) < 0.14 && v.scu ? SCU[v.scu] : [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 24, 25, 26, 27, 28, 29][Math.floor(H(e.id * 13 + 7) * 16)]; else k = MAGO[d.id] ?? ((e.w || 2) < 2 ? [18, 19, 20, 22, 43, 45][Math.floor(H(e.id * 5) * 6)] : [11, 16, 21, 23, 36, 37, 38, 39, 40, 41][Math.floor(H(e.id * 5) * 10)]); return D.a['mc_' + k] ? 'mc_' + k : null; }
+// ogni governo ha il suo palazzo, il suo monumento, la sua casa pubblica e la sua insegna; dopo il vapore cambiano faccia
+export function delGoverno(v, riga, moderno) { const g = v?.gov || 0, c = g <= 3 ? 0 : g <= 8 ? g - 3 : g - 9; return `gv_${g <= 8 ? (moderno ? 'c' : 'a') : moderno ? 'd' : 'b'}_${riga * 6 + (g > 13 ? 5 : c)}`; }
+export const moderna = (v) => (v?.sec !== undefined ? v.sec >= 18 : (v?.era || 0) >= 5);
+// le architetture lontane: ogni popolo ne prende una, e uno su cinque resta com'era
+export const LONTANI = { bosco: ['gi', 'lo', 'pa', 'an', null], gelo: ['no', 'lo', 'no', 'gi', null], sabbia: ['ar', 'sa', 'an', null], riva: ['ve', 'gi', 'pa', 've', null] }; let rW = null, rN = -1, rM = new Map();
+export function lontano(w, v) {
+  if (!v || v.raT === undefined) return null; if (rW !== w || rN !== w.villaggi.length) { rW = w; rN = w.villaggi.length; rM = new Map(); const turno = {}; for (const o of w.villaggi) { const l = LONTANI[o.cul] || LONTANI.bosco, t = (turno[o.cul] = (turno[o.cul] ?? Math.floor(H((w.semeTerra | 0) + l.length * 3) * l.length)) + 1); rM.set(o.id, l[t % l.length]); } }
+  return rM.get(v.stile !== undefined && v.stile !== null && rM.has(v.stile) ? v.stile : v.id) ?? null;
+}
+// il primo foglio fino al Seicento, il secondo dopo; una casa alla volta, in trent'anni
+const foglioLon = (w, v, id, anni = 30) => { const r = lontano(w, v); if (!r || H(id * 17 + 5) * anni > (w.t - v.raT) / ANNO) return null; const c = foglioSec(w, v, id)?.[1] ?? [0, 3, 6, 10, 14, 17, 18, 19, 20][v.era || 0]; return [r, c >= 16 ? 1 : 0, c]; };
+const SERVE = { forno: 12, erborista: 12, officina: 13, fornace: 13, forgia: 13, fonderia: 13, stamperia: 13, deposito: 13, mercato: 14, biblioteca: 15, universita: 15, cp_scuola_a: 15, cp_scuola_m: 15, cp_locanda: 16, cp_ristorante: 16, tempio: 17, cp_chiesetta: 17, cp_monastero: 17 };
+function diLontano(D, w, v, e, d) {
+  if (d.piano || d.svago || d.centro || d.meraviglia || d.mondo || d.gov !== undefined || d.id === 'braciere') return null; const sr = d.letti ? null : d.luogo === 2 ? 16 : SERVE[d.id]; if (!d.letti && sr === undefined) return null; const F = foglioLon(w, v, e.id); if (!F || F[2] >= 20 && H(e.id * 5 + 9) < 0.45 || H(e.id * 19 + 3) > (d.letti ? 0.8 : sr === 13 ? 0.4 : 0.75)) return null;
+  const k = d.letti ? (d.letti >= 9 ? 6 : 0) + Math.floor(H(e.id * 13 + 7) * 6) : sr, n = `ra_${F[0]}_${F[1]}_${k}`; return D.a[n] ? n : null;
+}
 export function casa(D, w, v, e, d) {
   if (v?.al) { const n = presa(D, v, e, d); if (n && D.a[n]) return n; }
+  if (d.gov !== undefined) { const n = delGoverno(v, d.gov, moderna(v)); return D.a[n] ? n : d.sprite; }
+  if (v?.mag) { const n = maga(D, v, e, d); if (n) return n; }
   if (d.mondo) { const n = 'mo_s_' + etaBanca(w); return D.a[n] ? n : d.sprite; }
   if (d.id === 'braciere') { const S = foglioSec(w, v, e.id), c = S ? S[1] : Math.min(21, (v?.era || 0) * 2), n = 'mo_c_' + (c > 5 && c < 15 && v?.cul === 'gelo' ? 22 : c > 5 && c < 15 && v?.cul === 'riva' && e.id % 2 ? 23 : c >= 20 ? 20 + (e.id % 2) : c); return D.a[n] ? n : d.sprite; }
+  { const n = diLontano(D, w, v, e, d); if (n) return n; }
   const S = foglioSec(w, v, e.id); if (d.luogo !== undefined) { const n = (S ? S[0] : 'se_10_') + (6 + d.luogo); return D.a[n] ? n : ['cp_campo_armi', 'cp_sciamano', 'cp_locanda', 'cp_teatrino', 'cp_cerchio', 'cp_guardia'][d.luogo]; }
   if (S && d.letti && H(e.id * 11 + 5) < (S[1] === 20 ? 0.3 : 0.72)) { const n = S[0] + Math.floor(H(e.id * 13 + 7) * 6); if (D.a[n]) return n; }
   if (v && !d.meraviglia) { const era = eraDi(w, v, e.id, 12), ep = era >= 4 && epoca(era), l = ep ? EM[d.id] : ST[d.id];
@@ -51,6 +78,7 @@ export const figura = (D, p, e) => (p.fi && e > 15 && D.a[`fi_${p.fi}_${p.s}_2`]
 // i grandi vestono quasi tutti alla moda del loro secolo: due passi e il fronte (schiena e gesti usano gli stessi)
 const SEC_ERA = ['01', '04', '07', '10', '15', '17', '18', '19']; // i mondi vecchi non hanno il secolo: si guarda l'epoca
 export function abitoSec(D, w, p, e = eta(w, p)) { const v = w._.vil.get(p.v), S = foglioSec(w, v, p.id, 8) || (v && v.era > 0 && v.era < 8 ? [`se_${SEC_ERA[v.era]}_`] : null); if (!S || H(p.id * 3 + 11) > 0.84) return null;
+  { const F = H(p.id * 29 + 7) < 0.74 && foglioLon(w, v, p.id, 18); if (F) { const c = p.s === 'f' ? 4 : 0, b = `rp_${F[0]}_${F[1]}_${c + (e < 16 ? 3 : e > 58 ? 2 : p.id % 2)}_`; if (e > 3 && D.a[b + '2']) return b; } }
   const f = p.s === 'f', pg = S[0].replace('se_', 'pg_'), c = f ? 4 : 0; if (e < 16 || e > 58) { const b = `${pg}${c + (e < 16 ? 3 : 2)}_`; return e > 3 && D.a[b + '2'] ? b : null; } const q = Math.floor(H(p.id * 7 + 23) * 3); if (q < 2 && D.a[`${pg}${c + q}_2`]) return `${pg}${c + q}_`; const b = S[0] + (p.s === 'f' ? 's' : 'r'); return D.a[b + '2'] ? b : null; }
 function vestiFigura(D, b, n) {
   const RI = [0, 1, 2, 2, 2, 2], q = (i, m) => { const z = D.a[b + i] ? b + i : b + RI[i]; return (m && D.tinto(z, 'm')) || z; }; let m; if ((m = /^(w|k|t)_\w+?_(a|b)$/.exec(n))) return q(m[2] === 'a' ? 0 : 1); if (/^p\d_/.test(n)) return q(2); if ((m = /^(f|b)_p\d_\w+?_(a|b)$/.exec(n))) return q(m[1] === 'f' ? 2 : 3, m[2] === 'b');
