@@ -22,10 +22,12 @@ export const uno = (w, arr) => arr[Math.floor(rnd(w) * arr.length)];
 export const lim = (v, a, b) => (v < a ? a : v > b ? b : v);
 export const semeNuovo = () => (globalThis.crypto?.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 4294967296)) | 0;
 
-export const anno = (w, t = w.t) => Math.floor(t / ANNO) + 1;
+export const anno = (w, t = w.t) => Math.floor(t / ANNO); // si parte dall'anno 0
 export const giornoAnno = (t) => Math.floor((t % ANNO) / STAGIONE);
 export const stagione = (w, t = w.t) => giornoAnno(t);
-export const ora = (w, t = w.t) => ((t % LUCE) / LUCE * 24 + 6) % 24; // il giorno comincia alle 6
+export const ora = (w, t = w.t) => (((t + (w.so || 0)) % LUCE) / LUCE * 24 + 6) % 24; // il giorno comincia alle 6; w.so: quanti passi ha fatto saltare chi guarda
+export const luce = (w) => (w.fissa === 'g' ? 12.5 : w.fissa === 'n' ? 23.5 : ora(w)); // l'ora del cielo: può stare ferma. La gente segue lo stesso la sua, se no con la notte eterna nessuno mangia
+export function saltaA(w, h) { w.fissa = 0; w.so = ((w.so || 0) + Math.round(((h - ora(w) + 24) % 24) / 24 * LUCE)) % LUCE; }
 export const eta = (w, p) => (w.t - p.nato) / ANNO;
 export const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
 export const idx = (x, y) => y * L + x;

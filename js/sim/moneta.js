@@ -39,8 +39,8 @@ function contagio(w, R, v, o) { if (!w.mon || morta(w)) return; for (const [a, b
 export function incasso(w, R, v, o, c) { if (c?.r && usa(w, v) && usa(w, o) && !morta(w)) { w.mon.giro = (w.mon.giro || 0) + 1; paga(w, o, v, c.n * prezzo(w, R, o, c.r)); } else contagio(w, R, v, o); }
 
 // ---- ogni stagione ----
-export function stagioneMoneta(w, R) {
-  const primo = w.villaggi.find((v) => v.sa.monete && abitanti(w, v).length); if (!primo || w.t / ANNO + 1 < DOPO) return; if (!w.mon) nasce(w, primo);
+export function stagioneMoneta(w, R, giorni = 0) { // giorni: solo per i secoli raccontati, dove i giorni non si vivono uno per uno
+  const primo = w.villaggi.find((v) => v.sa.monete && abitanti(w, v).length); if (!primo || w.t / ANNO < DOPO) return; if (!w.mon) nasce(w, primo);
   const M = w.mon, tutti = w.villaggi.filter((v) => v.sa.monete && abitanti(w, v).length); for (const v of tutti) if (v.soldi === undefined) { v.soldi = prodotto(w, v) * 10 * M.px; v.px = M.px; v.inf = 0; v.pan = 0; }
   const l = vivi(w); if (!l.length) return; const B = sede(w); let Y = 0, S = 0; for (const v of l) { v._y = prodotto(w, v); Y += v._y; S += v.soldi; }
   // da dove vengono i soldi: finché non c'è una banca li dà la terra, e quando valgono tanto conviene cercarne di più
@@ -49,17 +49,36 @@ export function stagioneMoneta(w, R) {
     if (prob(w, 0.004)) { const v = uno(w, l); v.soldi += S * rf(w, 0.2, 0.5); racconta(w, 'moneta', 3, uno(w, [`Vicino a ${v.nome} trovano una vena mai toccata. Per un anno tutti si credono ricchi, poi il pane rincara.`, `A ${v.nome} scavando un pozzo viene fuori un tesoro antico. I ${valuta(w, 2)} sono tanti, le cose da comprare sempre quelle.`.replace(/^(.*antico\. )I /, (_, a) => a + (NOMI[M.nome][2] === 'f' ? 'Le ' : 'I '))]), centro(v), 0, { tit: 'Troppa ricchezza' }); }
   } else governa(w, R, B, l, Y, S);
   S = 0; for (const v of l) S += v.soldi; M.massa = S;
-  // il credito: con il denaro a buon mercato si compra a debito, con il denaro caro si aspetta
-  if (B) { const reale = M.tasso - M.att, vuole = lim(0.5 * Math.exp(-9 * (reale - OBIETTIVO)), 0.05, 1.8) * (1 - M.pan * 0.7); M.cred += (vuole - M.cred) * 0.16; }
-  const att = attivita(w), V = lim((1 + (M.att > 0 ? M.att * 1.5 : M.att * 1.2)) * (1 + (0.9 - M.fid) * 0.7), 0.6, 3.6), leva = (1 + M.cred) / (B ? 1.5 : 1);
-  // prezzi di ogni villaggio: vischiosi, ci mettono qualche anno ad arrivare dove li spingono i soldi
-  let P = 0; for (const v of l) { const p0 = v.px, giusto = Math.max(1e-6, v.soldi * leva * V / (v._y * att * 10)); v.px *= Math.exp(lim(Math.log(giusto / v.px) * (0.16 + v.pan * 0.2), -0.12, 0.9)); const i = Math.log(v.px / p0) * 4; v.inf += (i - v.inf) * 0.3; P += v.px * v._y / Y; }
-  const i = Math.log(P / M.px) * 4; M.px = P; M.inf += (i - M.inf) * 0.35; M.att += (M.inf - M.att) * 0.14;
+  for (let k = 0; k < giorni; k++) respiro(w, l, B);
+  const P = M.px;
   // dove i prezzi sono più alti si compra fuori: escono soldi, entrano cose
   for (let k = 0; k < l.length * 3; k++) { const a = uno(w, l), b = uno(w, l); if (a === b || a.px <= b.px || morta(w) || dist(a.x, a.y, b.x, b.y) > 220 || (a.rel[b.id] ?? -99) < -30) continue; const n = Math.min(a.soldi, b.soldi * 4) * 0.12 * Math.min(1, Math.log(a.px / b.px)); a.soldi -= n; b.soldi += n; }
   umori(w, R, l, B, P); if (B) sportello(w, R, B, l); riforma(w, R, B, l);
   if (w.t % ANNO < STAGIONE) { M.storia.push([anno(w), +M.px.toPrecision(5), +M.inf.toFixed(4), Math.round(M.massa), +M.pan.toFixed(3), +M.fid.toFixed(3), +M.tasso.toFixed(4)]); if (M.storia.length > 500) M.storia = M.storia.filter((_, i) => i % 2 === 0 || i > M.storia.length - 80); }
 }
+// Il credito e i prezzi si muovono un poco ogni giorno (un terzo di stagione): così una scelta si vede presto, e il resto arriva negli anni.
+const T3 = 1 / 3, da = (k) => 1 - Math.pow(1 - k, T3);
+const vuoleCredito = (M) => lim(0.5 * Math.exp(-16 * (M.tasso - M.att - OBIETTIVO)), 0.05, 2.2) * (1 - M.pan * 0.7);
+const velocita = (M) => lim((1 + (M.att > 0 ? M.att * 1.5 : M.att * 1.2)) * (1 + (0.9 - M.fid) * 0.7), 0.6, 3.6);
+function respiro(w, l, B) {
+  const M = w.mon; if (B) M.cred += (vuoleCredito(M) - M.cred) * da(0.2); const att = attivita(w), V = velocita(M), leva = (1 + M.cred) / (B ? 1.5 : 1); let Y = 0, P = 0; for (const v of l) Y += v._y ??= prodotto(w, v); const kp = da(0.2);
+  // i prezzi sono vischiosi: ci mettono qualche anno ad arrivare dove li spingono i soldi
+  for (const v of l) { const p0 = v.px, giusto = Math.max(1e-6, v.soldi * leva * V / (v._y * att * 10)); v.px *= Math.exp(lim(Math.log(giusto / v.px) * (kp + v.pan * 0.07), -0.04, 0.3)); const i = Math.log(v.px / p0) * 12; v.inf += (i - v.inf) * da(0.3); P += v.px * v._y / Y; }
+  const i = Math.log(P / M.px) * 12; M.px = P; M.inf += (i - M.inf) * da(0.35); M.att += (M.inf - M.att) * da(0.14);
+}
+export function giornoMoneta(w) { if (!w.mon) return; const l = vivi(w); if (l.length) respiro(w, l, sede(w)); }
+// Dove si va a finire se nessuno tocca più niente: la stessa macchina dei prezzi, in piccolo, su un villaggio solo. Torna [anno, pane, rincari, affari, panico]
+export function prevedi(w, anni = 12) {
+  const M = w.mon, B = sede(w), m = { ...M }, out = []; let Y = 1; const l = vivi(w), S = l.reduce((n, v) => n + v.soldi, 0), y = l.reduce((n, v) => n + (v._y ??= prodotto(w, v)), 0), K = (S / (y * 10)) / m.px, a0 = anno(w); let s = 1; const lav = () => lim(1 + (B ? (m.cred - 0.5) * 0.14 : 0) + Math.min(0, m.inf + 0.01) * 1.2 - m.pan * 0.22, 0.7, 1.12);
+  const px0 = m.px; for (let k = 0; k < anni * 4; k++) {
+    if (B) { if (!m.mano) { const meta = m.conv ? 0 : OBIETTIVO; m.tasso += (lim(NATURALE + (m.att - meta) * 1.6 + (m.inf - m.att) * 0.5, 0, 0.6) - m.tasso) * 0.4; m.stampa = lim(meta - (m.inf - meta) * 0.6, -0.12, 0.09); } s *= Math.pow(Math.max(0.05, 1 + m.stampa + crescita(m)), 0.25); Y *= 1 + m.cresce / 4; }
+    for (let g = 0; g < 3; g++) { if (B) m.cred += (vuoleCredito(m) - m.cred) * da(0.2); const giusto = px0 * K * s * (1 + m.cred) / (B ? 1.5 : 1) * velocita(m) / (Y * lav()), p0 = m.px; m.px *= Math.exp(lim(Math.log(giusto / m.px) * (da(0.2) + m.pan * 0.07), -0.04, 0.3)); m.inf += (Math.log(m.px / p0) * 12 - m.inf) * da(0.35); m.att += (m.inf - m.att) * da(0.14); }
+    const t = Math.max(caro(m.inf), caro(m.att) * 0.8, m.pan * 0.45); m.pan += (t - m.pan) * (t > m.pan ? 0.5 : 0.22); const f = lim(0.92 - m.pan * 0.95 - Math.max(0, -m.inf - 0.04) * 1.5, 0, 1); m.fid += (f - m.fid) * (f < m.fid ? 0.16 : 0.05); if (k % 4 === 3) out.push([a0 + (k + 1) / 4, m.px, m.inf, lav(), m.pan]);
+  } return out;
+}
+// chi presta crea moneta: con il credito facile ne gira di più anche a presse ferme
+const crescita = (M) => M.cresce + (M.cred - 0.45) * 0.07;
+
 // quanto si lavora e si vende: il credito spinge, i prezzi che scendono e il panico frenano
 export const attivita = (w) => { const M = w.mon; return lim(1 + (sede(w) ? (M.cred - 0.5) * 0.14 : 0) + Math.min(0, M.inf + 0.01) * 1.2 - M.pan * 0.22, 0.7, 1.12); };
 const caro = (i) => lim((i - 0.13) / 0.65, 0, 1);
@@ -92,10 +111,10 @@ function governa(w, R, B, l, Y, S) {
   const meta = M.conv ? 0 : OBIETTIVO;
   if (!M.mano) { // decide il governatore: alza il tasso quando i prezzi corrono, stampa quanto basta alle cose nuove
     const occhio = 0.6 + saggio(w, Math.floor(w.t / ANNO / 25)) * 0.8, t = NATURALE + (M.att - meta) * 1.6 * occhio + (M.inf - M.att) * 0.5; M.tasso += (lim(t, 0, 0.6) - M.tasso) * 0.4;
-    M.stampa = lim(M.cresce + meta - (M.inf - meta) * 0.6 * occhio, -0.12, 0.09); M.chiuso = M.chiuso > w.t ? M.chiuso : 0;
+    M.stampa = lim(meta - (M.inf - meta) * 0.6 * occhio, -0.12, 0.09); M.chiuso = M.chiuso > w.t ? M.chiuso : 0;
   }
   if (M.conv && copertura(w) < 0.15) { M.conv = false; M.fid = Math.max(0, M.fid - 0.2); if (M.chiede?.k === 'oro') M.chiede = null; racconta(w, 'moneta', 3, 'In banca l\'oro non basta più per tutti. Da oggi una moneta vale solo perché tutti ci credono.', { x: B.x + 1, y: B.y + 2 }, 0, { tit: 'Finisce l\'oro' }); }
-  M.oro += (S * 0.45 / (M.conv ? M.par : M.px) - M.oro) * (M.conv ? 0.004 : 0.01); emetti(w, l, S * (Math.pow(1 + M.stampa, 0.25) - 1), B.v);
+  M.oro += (S * 0.45 / (M.conv ? M.par : M.px) - M.oro) * (M.conv ? 0.004 : 0.01); emetti(w, l, S * (Math.pow(Math.max(0.05, 1 + M.stampa + crescita(M)), 0.25) - 1), B.v);
 }
 // i soldi nuovi non arrivano a tutti insieme: chi li riceve per primo compra ancora ai prezzi di ieri
 function emetti(w, l, n, dove) { if (!n) return; let S = 0; for (const v of l) S += v.soldi; const primi = n > 0 ? l.find((v) => v.id === dove) : null, q = primi ? n * 0.25 : 0; if (primi) primi.soldi += q; for (const v of l) v.soldi = Math.max(1e-9, v.soldi + (n - q) * v.soldi / S); }
@@ -124,17 +143,22 @@ export function rispondi(w, R, si, sola) {
 function riforma(w, R, B, l) { const M = w.mon; if (M.mano || !B) return; if ((M.px > 500 && M.pan < 0.3) || (M.morta && w.t - M.morta > ANNO * 2 && M.inf < 0.25)) moneteNuove(w); }
 export function moneteNuove(w) {
   const M = w.mon, B = sede(w); if (!M || !B) return false; const k = M.px, l = vivi(w), sano = M.stampa < 0.12; M.nuova++; M.cambi = [...(M.cambi || []), [w.t, k]].slice(-30);
-  for (const v of w.villaggi) if (v.soldi !== undefined) { v.soldi /= k; v.px /= k; } M.massa /= k; if (M.conv) M.oro *= (M.par ?? k) / k; M.px = 1; M.par = 1; for (const q of M.storia) { q[1] = +(q[1] / k).toPrecision(5); q[3] = +(q[3] / k).toPrecision(5); }
+  for (const v of w.villaggi) if (v.soldi !== undefined) { v.soldi /= k; v.px /= k; if (v.teso) v.teso /= k; } M.massa /= k; if (M.conv) M.oro *= (M.par ?? k) / k; M.px = 1; M.par = 1; for (const q of M.storia) { q[1] = +(q[1] / k).toPrecision(5); q[3] = +(q[3] / k).toPrecision(5); }
   if (sano) { M.fid = Math.min(0.9, M.fid + 0.35); M.att *= 0.3; M.inf *= 0.4; M.morta = 0; for (const v of l) { v.inf *= 0.3; v.pan *= 0.5; } } else M.fid = Math.max(0, M.fid - 0.05);
   racconta(w, 'moneta', 3, `La banca ritira le vecchie monete e ne dà di nuove: ${k >= 2 ? `una vale quanto ${Math.round(k).toLocaleString('it-IT')} di prima` : 'stesso valore, altra faccia'}. ${sano ? 'Stavolta promette di farne poche.' : 'Ma le presse non si sono mai fermate.'}`, { x: B.x + 1, y: B.y + 2 }, 0, { tit: 'Monete nuove' }); return true;
 }
 // Le leve di chi guarda. Ognuna fa quello che farebbe davvero, con i suoi tempi.
+// le fermate che si toccano nella scheda
+export const FERME = { tasso: [[0, 'Regalato'], [0.02, 'Basso'], [0.04, 'Giusto'], [0.1, 'Alto'], [0.25, 'Durissimo']], stampa: [[-0.15, 'Ritira'], [-0.05, 'Poche'], [0, 'Giuste'], [0.25, 'Tante'], [1.5, 'A valanga']] };
+export const fermata = (M, k) => FERME[k].reduce((b, q, i, l) => (Math.abs(Math.log(1.2 + q[0]) - Math.log(1.2 + M[k])) < Math.abs(Math.log(1.2 + l[b][0]) - Math.log(1.2 + M[k])) ? i : b), 0);
+// quando la banca parla la gente ascolta, e comincia subito a comportarsi di conseguenza
+function annuncio(w, B) { const M = w.mon, f = prevedi(w, 5).at(-1); M.att += (f[2] - M.att) * 0.35 * M.fid; M.detto = w.t; let n = 0; for (const p of w.gente) if (n < 12 && !p.morto && !p.dentro && p.st !== 'dorme' && dist(p.x, p.y, B.x + 2, B.y + 3) < 11) { emo(w, p, f[2] > 0.12 ? 'mv_buco' : f[2] < -0.04 ? 'mo_sacco' : 'mv_dono', 100); n++; } }
 export const PASSI_T = [0, 0.01, 0.02, 0.04, 0.06, 0.09, 0.13, 0.2, 0.3, 0.45, 0.6], PASSI_S = [-0.3, -0.15, -0.05, 0, 0.02, 0.05, 0.1, 0.25, 0.6, 1.5, 3];
 const scatto = (l, x, d) => { let b = 0; l.forEach((q, i) => { if (Math.abs(q - x) < Math.abs(l[b] - x)) b = i; }); if (d > 0 && l[b] > x + 1e-9 || d < 0 && l[b] < x - 1e-9) return l[b]; return l[lim(b + d, 0, l.length - 1)]; };
 export function leva(w, R, k, d) {
   const M = w.mon, B = sede(w); if (!M || !B || w.modo === 'reale') return false; const dove = { x: B.x + 1, y: B.y + 2 };
-  if (k === 'mano') { M.mano = d ? 1 : 0; return true; } if (k === 'si' || k === 'no') return rispondi(w, R, k === 'si');
-  if (k === 'tasso' || k === 'stampa') { M.mano = 1; M[k] = scatto(k === 'tasso' ? PASSI_T : PASSI_S, M[k], d); return true; }
+  if (k === 'mano') { M.mano = d ? 1 : 0; return true; } if (k === 'tasso=' || k === 'stampa=') { const c = k.slice(0, -1); M.mano = 1; M[c] = FERME[c][lim(d, 0, 4)][0]; annuncio(w, B); return true; } if (k === 'aiuti') { M.aiuti = M.aiuti ? 0 : 1; racconta(w, 'moneta', 2, M.aiuti ? 'La banca apre un conto per chi è rimasto indietro: soldi alle città che non ce la fanno, finché non si rialzano.' : 'La banca chiude il conto degli aiuti. Da oggi ognuno fa con quello che ha.', dove); return true; } if (k === 'si' || k === 'no') return rispondi(w, R, k === 'si');
+  if (k === 'tasso' || k === 'stampa') { M.mano = 1; M[k] = scatto(k === 'tasso' ? PASSI_T : PASSI_S, M[k], d); annuncio(w, B); return true; }
   if (k === 'oro') { M.mano = 1; const c = copertura(w); if (!M.conv && c < 0.2) return 'oro'; M.conv = !M.conv; if (M.conv) M.par = M.px; M.fid = lim(M.fid + (M.conv ? 0.1 : -0.1), 0, 0.97); racconta(w, 'moneta', 2, M.conv ? 'La banca riapre il caveau: chi vuole può cambiare le monete in oro.' : 'La banca non cambia più le monete in oro. Chi le ha in tasca deve crederci e basta.', dove); return true; }
   if (k === 'chiudi') { if (M.chiuso > w.t) { M.chiuso = 0; return true; } M.chiuso = w.t + STAGIONE; for (const v of vivi(w)) { v.pan *= 0.6; v.umore = Math.max(0, v.umore - 5); } M.pan *= 0.6; M.fid = Math.max(0, M.fid - 0.06); racconta(w, 'moneta', 2, 'La banca chiude gli sportelli per una stagione. Senza soldi in mano si urla di meno, ma non si compra niente.', dove); return true; }
   if (k === 'nuove') return moneteNuove(w); return false;
@@ -148,7 +172,7 @@ export function piovono(w, R, v, x, y, segno) {
   if (w.t - (v.piov ?? -1e9) > ANNO) { v.piov = w.t; racconta(w, 'potere', 2, segno > 0 ? `A ${v.nome} piovono ${valuta(w, 2)}. Per un giorno sono tutti ricchi.` : `A ${v.nome} le borse si svegliano più leggere. Nessuno è entrato, eppure manca quasi metà del denaro.`, centro(v)); } return true;
 }
 // un villaggio preso con le armi: chi vince porta via la cassa
-export function sacco(w, A, B) { if (!usa(w, A) || !usa(w, B)) return; const n = B.soldi * 0.35; B.soldi -= n; A.soldi += n; }
+export function sacco(w, A, B) { if (!usa(w, A) || !usa(w, B)) return; const n = B.soldi * 0.35; B.soldi -= n; A.soldi += n; if (B.teso > 0) { A.teso = (A.teso || 0) + B.teso; } B.teso = 0; }
 
 // ---- dove nasce la banca: una sola in tutto il mondo ----
 export function cercaSede(w, R) {

@@ -7,11 +7,11 @@ import { creaLingua } from './nomi.js';
 import { tickCielo, giornoCielo, tempLocale } from './cielo.js';
 import { nuovoVillaggio, giornoVillaggio, giorniCibo, abitanti, capienza, aggiornaMod, lavori, mod } from './villaggi.js';
 import { tickFavillo, giornoFavilli, inAcqua, emo } from './favilli.js';
-import { tickBattaglie, giornoBattaglie } from './battaglie.js';
+import { tickCorpi } from './corpi.js'; import { tickPeste } from './peste.js'; import { tickMaghi } from './maghi.js'; import { tickBattaglie, giornoBattaglie } from './battaglie.js';
 import { recinti, liberaSpecie, tickBestia, giornoBestie } from './bestie.js';
 import { giornoEventi, coppia } from './eventi.js';
 import { impatto, allarmeCielo } from './poteri.js'; import { stagioneStati, tickEredi } from './stati.js'; import { tickFigure } from './figure.js'; import { stagioneCitta, mappaCitta } from './urbano.js'; import { partite } from './svago.js';
-import { presidia } from './braciere.js'; import { tickStrani } from './strani.js';
+import { presidia } from './braciere.js'; import { giornoMoneta } from './moneta.js'; import { tickStrani } from './strani.js'; import { tickNatale } from './natale.js'; import { tickOrde } from './orde.js';
 import { tickMare, stagioneMare } from './marina.js'; import { daAllargare, allargaMondo, popolaIsole, arricchisci, abitaIsole } from './isole.js';
 import { tickNave, tickCarro, giornoBarche, giornoVie, stagioneVie } from './viaggi.js';
 
@@ -33,7 +33,7 @@ export const rinfresca = (w, R) => { indiciMappa(w, R); if (w._.sporcoGente) { w
 export function creaMondo(R, o = {}) {
   const w = { ver: VERSIONE, id: o.id || 'm' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36), nome: o.nome || 'Senza nome', modo: o.modo || 'reale', continua: o.continua !== false, creato: Date.now(), semeTerra: o.semeTerra ?? semeNuovo(), semeFato: o.semeFato ?? semeNuovo(), t: 0, prossimo: 1,
     noti: { nodi: {}, specie: {}, scoperte: {}, pacchetti: {} }, nodi: [], edifici: [], villaggi: [], gente: [], bestie: [], mezzi: [], fronti: [], fuochi: [], lampi: [], meteore: [], botti: [], crateri: [], tornado: [], effetti: [], sangue: [], ossa: [], anime: [], cronaca: [], storia: [], albero: {}, primi: {}, specie: {}, ultimi: {}, unici: {}, contati: { nati: 0, morti: 0, cause: {} },
-    clima: 0, climaMeta: 0, climaCambia: 0, gelo: 0, geloGradi: 0, siccita: 0, eclissi: 0, vento: 0, soffi: 3, arrivoAlle: 0, vuoto: 0 };
+    clima: 0, climaMeta: 0, climaCambia: 0, gelo: 0, geloGradi: 0, siccita: 0, eclissi: 0, vento: 0, soffi: 3, a0: 1, arrivoAlle: 0, vuoto: 0 };
   w.L = o.L || 384; w.gps = o.gps || 3; misura(w); w.caso = w.semeFato; creaTerra(w, o.forma, o.clima); if (daAllargare(w)) { allargaMondo(w); w.cal = 2000; } runtime(w, R); w.lingua = creaLingua(w); w.vento = rnd(w) * 6.28; w.climaCambia = rf(w, 30, 80) * ANNO; w.arrivoAlle = Math.round(rf(w, 1.1, 2.4) * ANNO);
   popola(w, R); if (w.isole) arricchisci(w, R); const p = scegliPartenza(w, R); w.nodi = w.nodi.filter((n) => !(n.x >= p.x - 2 && n.x <= p.x + 3 && n.y >= p.y - 2 && n.y <= p.y + 3)); indiciMappa(w, R);
   const v = nuovoVillaggio(w, R, p.x, p.y); indiciMappa(w, R); const [a, b] = coppia(w, v);
@@ -66,9 +66,9 @@ export function tick(w, R) {
   const g = w.gente; for (let i = 0; i < g.length; i++) if (!g[i].morto) tickFavillo(w, R, g[i]);
   const b = w.bestie; for (let i = 0; i < b.length; i++) if (!b[i].morta) tickBestia(w, R, b[i]);
   if (m.sporcoBe) { w.bestie = w.bestie.filter((q) => !q.morta); m.be = new Map(w.bestie.map((q) => [q.id, q])); m.sporcoBe = false; }
-  for (const q of w.mezzi) tickMezzo(w, R, q); if (w.carri) for (const q of w.carri) tickCarro(w, R, q); tickMare(w, R); if (w.battaglie?.length) tickBattaglie(w, R); if (w.strani?.length || w.bombe?.length) tickStrani(w, R);
+  for (const q of w.mezzi) tickMezzo(w, R, q); if (w.carri) for (const q of w.carri) tickCarro(w, R, q); tickMare(w, R); if (w.battaglie?.length) tickBattaglie(w, R); if (w.strani?.length || w.bombe?.length) tickStrani(w, R); if (w.babbo || w.doni?.length) tickNatale(w, R); if (w.strani?.length || w.orde?.length || w.citAl) tickOrde(w, R);
   if (w.t % 60 === 0) { for (const e of w.edifici) if (e.hp <= 0) crolla(w, R, e); if (m.crolli) { w.edifici = w.edifici.filter((e) => e.hp > 0); m.crolli = false; m.sporco = true; } }
-  if (w.t % 24 === 0) { tickEredi(w, R); tickFigure(w, R); presidia(w); if (w.t % 48 === 0) partite(w, R); } if (w.coda?.length) chiudiStagione(w, R);
+  if (w.t % 24 === 0) { tickEredi(w, R); tickFigure(w, R); presidia(w); tickMaghi(w, R); tickCorpi(w, R); if (w.pst?.fo) tickPeste(w); if (w.t % 48 === 0) partite(w, R); } if (w.coda?.length) chiudiStagione(w, R);
   const d = w.t % GIORNO; if (d === 0) giornata(w, R); else if (d === 160 || d === 320) for (const v of w.villaggi) if (abitanti(w, v).length) lavori(w, R, v); else if (d === 400) notte(w, R);
   if (d === 420) notte(w, R);
 }
@@ -86,11 +86,11 @@ function giornata(w, R, prima) { // ogni giorno il cielo e la natura; ogni stagi
   if (!prima) { giornoCielo(w, R); giornoNatura(w, R); giornoVie(w); giornoBarche(w); indiciMappa(w, R); }
   const stag = prima || w.t % STAGIONE === 0;
   w.effetti = w.effetti.filter((e) => e.fine > w.t); w.sangue = w.sangue.filter((s) => w.t - s.t < GIORNO * 2.5); w.ossa = w.ossa.filter((s) => w.t - s.t < GIORNO * 6); w.anime = w.anime.filter((s) => w.t - s.t < 200); w.rovine = (w.rovine || []).filter((s) => w.t - s.t < GIORNO * 12); if (w.assedi?.length) w.assedi = w.assedi.filter((q) => q.fine > w.t); if (w.cenere?.length) w.cenere = w.cenere.filter((c) => w.t - c[2] < ANNO * 1.5);
-  giornoBattaglie(w); if (stag) { if (w.soffi < 3) w.soffi = Math.min(3, w.soffi + 1);
+  if (!prima) giornoMoneta(w); giornoBattaglie(w); if (stag) { if (w.soffi < 3) w.soffi = Math.min(3, w.soffi + 1);
     // la stagione di ogni villaggio si chiude in un passo suo: niente scatti quando i villaggi sono tanti
     const coda = w.villaggi.filter((v) => abitanti(w, v).length).map((v) => v.id); if (!prima) coda.push('bestie', 'eventi', 'vie'); w.coda = coda;
     if (prima) while (w.coda.length) chiudiStagione(w, R); }
-  for (const e of w.edifici) { const v = w._.vil.get(e.v); if (e.hp < 100 && v && abitanti(w, v).length) e.hp = Math.min(100, e.hp + 12); else if (v && !abitanti(w, v).length && !R.edifici[e.k]?.centro) e.hp -= R.edifici[e.k]?.meraviglia ? 0.08 : 0.8; }
+  for (const e of w.edifici) { const v = w._.vil.get(e.v); if (e.hp < 100 && v && (v.al || abitanti(w, v).length)) e.hp = Math.min(100, e.hp + 12); else if (v && !v.al && !abitanti(w, v).length && !R.edifici[e.k]?.centro) e.hp -= R.edifici[e.k]?.meraviglia ? 0.08 : 0.8; }
   if (w.t % ANNO === 0) { w.storia.push([anno(w), w.gente.length, Object.keys(w.primi).length, w.villaggi.filter((v) => abitanti(w, v).length).length, w.bestie.length, w.contati.nati, w.contati.morti]); if (w.storia.length > 600) w.storia = w.storia.filter((_, i) => i % 2 === 0 || i > w.storia.length - 60); }
   if (w._.sporco) indiciMappa(w, R);
 }
@@ -129,7 +129,7 @@ function tickMezzo(w, R, q) {
 const b64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode(...u8.subarray(i, i + 8192)); return btoa(s); };
 const u8 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 export function congela(w) { const o = { ...w }; o.terra = b64(w.terra); o.temp = b64(new Uint8Array(w.temp.buffer, w.temp.byteOffset, w.temp.byteLength)); o.usura = b64(Uint8Array.from(w.usura, (v) => Math.min(255, Math.round(v * 4)))); if (w.strade) o.strade = b64(w.strade); return o; }
-export function scongela(o, R) { const w = { ...o }; misura(w); w.terra = u8(o.terra); w.temp = new Float32Array(u8(o.temp).buffer); w.usura = Float32Array.from(u8(o.usura), (v) => v / 4); w.strade = o.strade ? u8(o.strade) : new Uint8Array(L * L); w.gente = w.gente.filter((p) => !p.morto); w.bestie = w.bestie.filter((b) => !b.morta && R.specie[b.k]); w.nodi = w.nodi.filter((n) => R.nodi[n.k]); w.edifici = w.edifici.filter((e) => R.edifici[e.k]); w.mezzi = (w.mezzi || []).filter((q) => !(q.hp <= 0)); if (w.pirati) w.pirati = w.pirati.filter((q) => q.hp > 0); if (!daAllargare(w)) return prepara(w, R);
+export function scongela(o, R) { const w = { ...o }; misura(w); if (w.modo === 'sussurri') w.modo = 'divino'; if (!w.a0) { w.a0 = 1; for (const l of [w.storia, w.mon?.storia, ...w.villaggi.map((v) => v.anni)]) if (l) for (const q of l) q[0] = Math.max(0, q[0] - 1); } /* gli anni si contavano da 1 */ w.terra = u8(o.terra); w.temp = new Float32Array(u8(o.temp).buffer); w.usura = Float32Array.from(u8(o.usura), (v) => v / 4); w.strade = o.strade ? u8(o.strade) : new Uint8Array(L * L); w.gente = w.gente.filter((p) => !p.morto); w.bestie = w.bestie.filter((b) => !b.morta && R.specie[b.k]); w.nodi = w.nodi.filter((n) => R.nodi[n.k]); w.edifici = w.edifici.filter((e) => R.edifici[e.k]); w.mezzi = (w.mezzi || []).filter((q) => !(q.hp <= 0)); if (w.pirati) w.pirati = w.pirati.filter((q) => q.hp > 0); if (!daAllargare(w)) return prepara(w, R);
   allargaMondo(w); popolaIsole(w, R); prepara(w, R); abitaIsole(w, R); w._.be = new Map(w.bestie.map((b) => [b.id, b])); mappaCitta(w); return w; }
 export function gemello(o, nome, modo) { const n = { ...structuredClone(o), id: 'm' + Date.now().toString(36), nome, creato: Date.now(), semeFato: semeNuovo() }; if (modo) n.modo = modo; n.caso = n.semeFato; return n; }
 export { TPS };

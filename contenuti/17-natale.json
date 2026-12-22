@@ -1,0 +1,98 @@
+{
+ "id": "natale",
+ "nome": "Natale",
+ "descrizione": "Alberi con la stella, bancarelle nella neve, e un vecchio con la slitta se qualcuno lo libera.",
+ "presagio": "In una notte d'inverno si sentono dei campanelli. Non c'è nessuna pecora in giro.",
+ "edifici": {
+  "nl_albero": {
+   "nome": "Albero di Natale",
+   "sesso": "m",
+   "sprite": "nl_albero",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 24
+   },
+   "lavoro": 420,
+   "prio": 1.2,
+   "serve": "templi",
+   "da": 16,
+   "unico": true,
+   "raggio": 4,
+   "luce": true,
+   "effetti": {
+    "umore": 1.03
+   }
+  },
+  "nl_mercatino": {
+   "nome": "Mercatino di Natale",
+   "sesso": "m",
+   "sprite": "nl_mercatino",
+   "dim": [
+    6,
+    4
+   ],
+   "costo": {
+    "legno": 24
+   },
+   "lavoro": 420,
+   "prio": 1.1,
+   "serve": "mercati_notte",
+   "da": 34,
+   "unico": true,
+   "raggio": 4,
+   "luce": true,
+   "effetti": {
+    "umore": 1.03
+   },
+   "scala": 1
+  },
+  "nl_giocattoli": {
+   "nome": "Bottega dei giocattoli",
+   "sesso": "f",
+   "sprite": "nb2_1",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 24
+   },
+   "lavoro": 420,
+   "prio": 1.2,
+   "serve": "orologi",
+   "da": 36,
+   "unico": true,
+   "raggio": 4,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "nl_lettere": {
+   "nome": "Posta delle letterine",
+   "sesso": "f",
+   "sprite": "nb2_4",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 24
+   },
+   "lavoro": 420,
+   "prio": 1.2,
+   "serve": "stampa",
+   "da": 40,
+   "unico": true,
+   "raggio": 4,
+   "luce": true,
+   "effetti": {
+    "umore": 1.03,
+    "sapere": 1.02
+   }
+  }
+ }
+}

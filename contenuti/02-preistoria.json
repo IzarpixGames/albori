@@ -9,9 +9,9 @@
    "sprite": "trex",
    "alto": 3,
    "indole": "predatore",
-   "vita": 160,
+   "vita": 560,
    "passo": 0.16,
-   "danno": 26,
+   "danno": 46,
    "resa": {
     "carne": 30,
     "pelle": 5
@@ -47,9 +47,9 @@
    "sprite": "triceratopo",
    "alto": 2.1,
    "indole": "placido",
-   "vita": 130,
+   "vita": 330,
    "passo": 0.06,
-   "danno": 14,
+   "danno": 22,
    "resa": {
     "carne": 26,
     "pelle": 6
@@ -85,7 +85,7 @@
    "sprite": "brachiosauro",
    "alto": 4.4,
    "indole": "placido",
-   "vita": 300,
+   "vita": 760,
    "passo": 0.045,
    "resa": {
     "carne": 50,
@@ -117,9 +117,9 @@
    "sprite": "stegosauro",
    "alto": 2.2,
    "indole": "placido",
-   "vita": 120,
+   "vita": 300,
    "passo": 0.055,
-   "danno": 12,
+   "danno": 20,
    "resa": {
     "carne": 24,
     "pelle": 5
@@ -153,9 +153,9 @@
    "sprite": "raptor",
    "alto": 1.1,
    "indole": "predatore",
-   "vita": 20,
+   "vita": 58,
    "passo": 0.19,
-   "danno": 8,
+   "danno": 14,
    "resa": {
     "carne": 4,
     "pelle": 1
@@ -226,9 +226,9 @@
    "sprite": "mammut",
    "alto": 2.7,
    "indole": "placido",
-   "vita": 170,
+   "vita": 300,
    "passo": 0.06,
-   "danno": 16,
+   "danno": 20,
    "resa": {
     "carne": 40,
     "pelle": 10
@@ -264,9 +264,9 @@
    "sprite": "smilodonte",
    "alto": 1.4,
    "indole": "predatore",
-   "vita": 45,
+   "vita": 70,
    "passo": 0.17,
-   "danno": 15,
+   "danno": 18,
    "resa": {
     "carne": 6,
     "pelle": 4

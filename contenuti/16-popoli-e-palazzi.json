@@ -1,0 +1,942 @@
+{
+ "id": "popoli",
+ "nome": "Palazzi, campi e bacchette",
+ "descrizione": "Ogni governo costruisce a modo suo, gli sport si moltiplicano, e chi scende dal cielo con una bacchetta porta la sua scuola.",
+ "presagio": "Qualcuno ha disegnato un cerchio per terra e nessuno è d'accordo se serva a giocare, a votare o a fare magie.",
+ "figure": {
+  "mfuoco": {
+   "nome": [
+    "mago del fuoco",
+    "maga del fuoco"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "magia",
+    "magia",
+    "magia",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "Il fuoco non ha fame. Ha curiosità.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "mgelo": {
+   "nome": [
+    "mago dei ghiacci",
+    "maga dei ghiacci"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "magia",
+    "magia",
+    "magia",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "Zitti. La neve sta pensando.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "mbosco": {
+   "nome": [
+    "mago dei boschi",
+    "maga dei boschi"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "magia",
+    "magia",
+    "magia",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "Quell'albero oggi è di cattivo umore.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "mstelle": {
+   "nome": [
+    "mago delle stelle",
+    "maga delle stelle"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "magia",
+    "magia",
+    "magia",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "C'è una stella che non c'era. O non c'ero io.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "mombra": {
+   "nome": [
+    "mago delle ombre",
+    "maga delle ombre"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "magia",
+    "magia",
+    "magia",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "La mia ombra è uscita. Torna per cena.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "mlampo": {
+   "nome": [
+    "mago delle tempeste",
+    "maga delle tempeste"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "magia",
+    "magia",
+    "magia",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "Tre, due, uno. Ecco, il tuono.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "mluna": {
+   "nome": [
+    "mago della luna",
+    "maga della luna"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "magia",
+    "magia",
+    "magia",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "Stanotte la luna è piena di gente.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "mferro": {
+   "nome": [
+    "mago degli ingranaggi",
+    "maga degli ingranaggi"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "magia",
+    "magia",
+    "magia",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "Se fa tic, va bene. Se fa toc, correte.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "allievo": {
+   "nome": [
+    "allievo di magia",
+    "allieva di magia"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "magia",
+    "giro",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "Se dico male la parola divento un rospo. Di nuovo.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "preside": {
+   "nome": [
+    "preside di magia",
+    "preside di magia"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "scuola",
+    "magia",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 90,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "Chi ha incantato le scale lo sa. E lo so anch'io.",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "vola": 1
+  },
+  "volatore": {
+   "nome": [
+    "campione di scopa",
+    "campionessa di scopa"
+   ],
+   "ere": [
+    99,
+    99
+   ],
+   "compiti": [
+    "giro",
+    "spettacolo",
+    "giro"
+   ],
+   "da": 6,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "cor",
+   "pensiero": "La palla rossa va dove vuole lei. Io la seguo.",
+   "casa": [
+    "sp_scope"
+   ],
+   "vola": 1
+  }
+ },
+ "edifici": {
+  "sp_basket": {
+   "nome": "Campo da basket",
+   "sesso": "m",
+   "sprite": "sg_basket",
+   "dim": [
+    8,
+    5
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 22,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "basket",
+    "campo": [
+     1.04,
+     2.3,
+     6.96,
+     4.5
+    ],
+    "posti": 6,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_palazzetto": {
+   "nome": "Palazzetto",
+   "sesso": "m",
+   "sprite": "sg_palazzetto",
+   "dim": [
+    9,
+    6
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "cinema",
+   "da": 34,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "basket",
+    "campo": [
+     1.08,
+     2.76,
+     7.92,
+     5.52
+    ],
+    "posti": 8,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_boxe": {
+   "nome": "Ring",
+   "sesso": "m",
+   "sprite": "sg_boxe",
+   "dim": [
+    6,
+    4
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "gare",
+   "da": 26,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "boxe",
+    "campo": [
+     1.44,
+     1.8,
+     4.56,
+     2.8
+    ],
+    "posti": 2,
+    "duro": 1,
+    "fermi": 1,
+    "coppie": 1,
+    "gara": "Incontro di boxe"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_dojo": {
+   "nome": "Sala della lotta",
+   "sesso": "f",
+   "sprite": "sg_dojo",
+   "dim": [
+    7,
+    5
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "leggi",
+   "da": 22,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "sumo",
+    "campo": [
+     2.1,
+     2.9,
+     4.9,
+     4.1
+    ],
+    "posti": 2,
+    "duro": 1,
+    "fermi": 1,
+    "coppie": 1,
+    "gara": "Lotta"
+   },
+   "effetti": {
+    "umore": 1.04
+   },
+   "cultura": [
+    "bosco",
+    "riva",
+    "gelo"
+   ]
+  },
+  "sp_rugby": {
+   "nome": "Campo da rugby",
+   "sesso": "m",
+   "sprite": "sg_rugby",
+   "dim": [
+    10,
+    6
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 36,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "rugby",
+    "campo": [
+     1.3,
+     2.76,
+     8.7,
+     5.4
+    ],
+    "posti": 10,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_skate": {
+   "nome": "Parco dello skate",
+   "sesso": "m",
+   "sprite": "sg_skate",
+   "dim": [
+    8,
+    5
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "plastica",
+   "da": 26,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "skate",
+    "campo": [
+     1.44,
+     2.1,
+     6.56,
+     4.3
+    ],
+    "posti": 5,
+    "duro": 1
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_baseball": {
+   "nome": "Campo da baseball",
+   "sesso": "m",
+   "sprite": "sg_baseball",
+   "dim": [
+    10,
+    6
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "radio",
+   "da": 34,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "base",
+    "campo": [
+     2.0,
+     2.7,
+     8.0,
+     5.28
+    ],
+    "posti": 8,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_arrampicata": {
+   "nome": "Parete da arrampicata",
+   "sesso": "f",
+   "sprite": "sg_arrampicata",
+   "dim": [
+    7,
+    5
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 24,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "roccia",
+    "campo": [
+     1.4,
+     1.5,
+     5.6,
+     4.1
+    ],
+    "posti": 4,
+    "su": 1,
+    "duro": 1
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_pista_rossa": {
+   "nome": "Pista rossa",
+   "sesso": "f",
+   "sprite": "sg_pista_rossa",
+   "dim": [
+    10,
+    6
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 26,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "scia",
+    "campo": [
+     1.8,
+     1.2,
+     8.8,
+     5.64
+    ],
+    "posti": 8,
+    "curve": [
+     [
+      0.05,
+      0
+     ],
+     [
+      0.2,
+      0.2
+     ],
+     [
+      0.1,
+      0.36
+     ],
+     [
+      0.42,
+      0.5
+     ],
+     [
+      0.35,
+      0.66
+     ],
+     [
+      0.72,
+      0.8
+     ],
+     [
+      0.92,
+      0.96
+     ]
+    ],
+    "giri": 6,
+    "duro": 1,
+    "gara": "Slalom gigante"
+   },
+   "effetti": {
+    "umore": 1.04
+   },
+   "cultura": [
+    "gelo"
+   ]
+  },
+  "sp_trampolino": {
+   "nome": "Trampolino",
+   "sesso": "m",
+   "sprite": "sg_trampolino",
+   "dim": [
+    9,
+    6
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "elettricita",
+   "da": 30,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "scia",
+    "campo": [
+     0.9,
+     0.48,
+     8.1,
+     5.64
+    ],
+    "posti": 4,
+    "curve": [
+     [
+      0.05,
+      0
+     ],
+     [
+      0.14,
+      0.22
+     ],
+     [
+      0.27,
+      0.4
+     ],
+     [
+      0.62,
+      0.62
+     ],
+     [
+      0.95,
+      0.97
+     ]
+    ],
+    "salto": 2,
+    "giri": 4,
+    "duro": 1,
+    "gara": "Salto con gli sci"
+   },
+   "effetti": {
+    "umore": 1.04
+   },
+   "cultura": [
+    "gelo"
+   ]
+  },
+  "sp_campo_moderno": {
+   "nome": "Campo nuovo",
+   "sesso": "m",
+   "sprite": "sg_campo_moderno",
+   "dim": [
+    10,
+    6
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "televisione",
+   "da": 36,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "calcio",
+    "campo": [
+     0.9,
+     2.16,
+     9.1,
+     5.4
+    ],
+    "posti": 10,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_scherma": {
+   "nome": "Sala di scherma",
+   "sesso": "f",
+   "sprite": "sg_scherma",
+   "dim": [
+    7,
+    4
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "borghi",
+   "da": 28,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "scherma",
+    "campo": [
+     0.84,
+     2.08,
+     6.16,
+     3.6
+    ],
+    "posti": 4,
+    "duro": 1,
+    "fermi": 1,
+    "coppie": 1,
+    "gara": "Scherma"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_scacchi": {
+   "nome": "Scacchiera gigante",
+   "sesso": "f",
+   "sprite": "sg_scacchi",
+   "dim": [
+    7,
+    5
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 20
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "scacchi",
+   "da": 26,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "scacchi",
+    "campo": [
+     1.05,
+     1.5,
+     5.95,
+     4.25
+    ],
+    "posti": 4,
+    "fermi": 1,
+    "gara": "Scacchi"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_scope": {
+   "nome": "Campo delle scope",
+   "sesso": "m",
+   "sprite": "sg_scope",
+   "dim": [
+    11,
+    7
+   ],
+   "costo": {
+    "legno": 10
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "fuoco",
+   "da": 6,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "scope",
+    "campo": [
+     1.32,
+     1.75,
+     9.68,
+     5.95
+    ],
+    "posti": 8,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.08
+   },
+   "solo": "mag"
+  },
+  "sp_duelli": {
+   "nome": "Pedana dei duelli",
+   "sesso": "f",
+   "sprite": "sg_duelli",
+   "dim": [
+    8,
+    5
+   ],
+   "costo": {
+    "legno": 10
+   },
+   "lavoro": 720,
+   "prio": 2.3,
+   "serve": "fuoco",
+   "da": 6,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "duello",
+    "campo": [
+     1.28,
+     2.5,
+     6.72,
+     3.75
+    ],
+    "posti": 2,
+    "duro": 1,
+    "fermi": 1,
+    "coppie": 1,
+    "gara": "Duello di magia"
+   },
+   "effetti": {
+    "umore": 1.04
+   },
+   "solo": "mag"
+  },
+  "gv_palazzo": {
+   "nome": "Palazzo del governo",
+   "sesso": "m",
+   "sprite": "consiglio",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "legno": 50,
+    "pietra": 70
+   },
+   "lavoro": 1300,
+   "prio": 1.7,
+   "serve": "leggi",
+   "da": 22,
+   "unico": true,
+   "raggio": 4,
+   "gov": 0,
+   "luce": true,
+   "effetti": {
+    "umore": 1.03,
+    "difesa": 1.04
+   }
+  },
+  "gv_monumento": {
+   "nome": "Monumento della piazza",
+   "sesso": "m",
+   "sprite": "cp_monumento",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 40
+   },
+   "lavoro": 700,
+   "prio": 1.3,
+   "serve": "leggi",
+   "da": 30,
+   "unico": true,
+   "raggio": 3,
+   "gov": 1,
+   "effetti": {
+    "umore": 1.03
+   }
+  },
+  "gv_sede": {
+   "nome": "Casa pubblica",
+   "sesso": "f",
+   "sprite": "cp_tribunale",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 30,
+    "pietra": 40
+   },
+   "lavoro": 900,
+   "prio": 1.4,
+   "serve": "muratura",
+   "da": 34,
+   "unico": true,
+   "raggio": 5,
+   "gov": 2,
+   "luce": true,
+   "effetti": {
+    "umore": 1.03,
+    "sapere": 1.03
+   }
+  }
+ }
+}
