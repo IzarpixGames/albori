@@ -1,0 +1,6 @@
+{
+  // Il gioco su Cloudflare: solo file fermi. Prima si prepara web/ con: npm run web
+  "name": "albori",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./web" }
+}
