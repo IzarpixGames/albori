@@ -1,2 +1,2 @@
-{ "name": "albori", "version": "0.1.0", "private": true, "type": "module", "scripts": { "start": "node strumenti/serve.mjs --apri", "test": "node strumenti/prova.mjs", "pubblica": "node strumenti/pubblica.mjs", "web": "node strumenti/web.mjs",
+{ "name": "albori", "version": "0.1.0", "private": true, "author": "Izarpix", "license": "SEE LICENSE IN LICENSE", "type": "module", "scripts": { "start": "node strumenti/serve.mjs --apri", "test": "node strumenti/prova.mjs", "pubblica": "node strumenti/pubblica.mjs", "web": "node strumenti/web.mjs",
     "valida": "node strumenti/valida.mjs" } }

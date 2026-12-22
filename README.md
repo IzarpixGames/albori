@@ -2,6 +2,8 @@
 
 <p align="center"><b>Un mondo in pixel art che va avanti da solo.</b><br>Due persone si svegliano in una terra senza nomi. Il resto lo fanno loro.</p>
 
+<p align="center">Un gioco originale <a href="https://github.com/Izarpix"><b>Izarpix</b></a></p>
+
 <p align="center"><img src="grafica/vetrina/copertina.jpg" alt="Un accampamento al tramonto, con un villaggio e un tempio all'orizzonte" width="860"></p>
 
 Albori è una simulazione da guardare. Un **Favillo** e una **Favilla** accendono il primo fuoco, fanno figli, costruiscono una capanna e poi un villaggio. I villaggi si dividono, commerciano, si alleano e si fanno la guerra. Dopo duemila anni ci sono strade asfaltate, aeroporti e qualcuno che si lamenta del traffico.
@@ -95,6 +97,12 @@ node strumenti/prova.mjs 200 1      # vive 200 anni senza schermo
 
 Gli sprite sono stati disegnati con ChatGPT, tavola per tavola, e ritagliati con `strumenti/taglia.py`.
 
----
+## Autore
 
-Creato da [Izarpix](https://github.com/Izarpix).
+Albori è ideato e realizzato da me, [fenicola](https://github.com/fenicola). **Izarpix** è il mio marchio: il nome con cui firmo e pubblico i miei giochi.
+
+## Licenza
+
+© 2026 Izarpix. Tutti i diritti riservati.
+
+Il codice è pubblico perché chi è curioso possa leggerlo, ma **non è open source**. Puoi giocare e guardare come è fatto. Per qualunque altro uso, anche gratuito (copiare, modificare, ripubblicare, riprendere codice o grafica), serve il mio permesso scritto: [apri una segnalazione](https://github.com/fenicola/albori/issues) e raccontami che cosa vorresti farne. I dettagli sono nel file [LICENSE](LICENSE). I caratteri tipografici hanno le loro licenze, in [font/LICENZE.txt](font/LICENZE.txt).
