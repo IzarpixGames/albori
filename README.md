@@ -42,12 +42,26 @@ Gli eserciti si schierano: fanti davanti, tiratori dietro, cavalieri sulle ali. 
 
 ![Un paese fra neve e mare, con un mammut e un galeone](grafica/vetrina/mare-e-neve.jpg)
 
-## Tre modi di stare al mondo
+- **Ogni popolo costruisce a modo suo.** Case di legno e carta, palazzi sulla laguna, tetti d'ardesia, cupole turchesi, mura incastrate, villaggi del nord. Chi conquista si porta dietro il suo stile.
+- **I governi cambiano.** Consigli, regni, parlamenti, dittature e nove altri modi di stare insieme: ognuno ha il suo palazzo, la sua piazza e le sue leggi.
+- **La peste arriva con le navi.** Per anni si gira col becco e la lanterna, e poi si ricomincia.
+
+![Una città sulla laguna nel 1900](grafica/vetrina/laguna.jpg)
+
+## Quello che scende dal cielo
+
+Solo in modalità Divina. Dodici draghi, ognuno col suo soffio e la sua indole: c'è chi brucia i tetti e chi fa piovere sui campi. Otto scuole di magia con le loro città. Alieni di molte specie, robot, lucertole, fantasmi e papere, che si organizzano, assediano e governano. E, se lo liberi, un vecchio con la slitta che lascia regali in tutto il mondo.
+
+![Dodici draghi e dodici soffi](grafica/vetrina/draghi.jpg)
+
+![Una città di maghi](grafica/vetrina/maghi.jpg)
+
+## Due modi di stare al mondo
 
 | Modalità | Cosa puoi fare |
 |---|---|
 | **Reale** | Guardare. |
-| **Divina** | Tutto: animali, piante, edifici, catastrofi, guerre, zombie e alieni. |
+| **Divina** | Tutto: animali, piante, edifici, catastrofi, guerre, draghi, maghi e alieni, e decidere se è giorno o notte. |
 
 ## Come si gioca
 

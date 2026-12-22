@@ -22,7 +22,7 @@ export function annetti(w, A, B) {
   entra(w, s, B); return s;
 }
 export function stagioneStati(w, R) {
-  stagioneMoneta(w, R); cercaSede(w, R); stagioneIndole(w, R); const l = vivi(w); assegnaRami(w); for (const v of l) { stagioneFigure(w, R, v); stagioneMestieri(w, R, v); if (v.raT === undefined && (v.era || 0) >= 1) v.raT = w.t; inverno(w, v, R); } stagioneSvolte(w, R, l); if (l.length) stagionePeste(w, R, l); stagioneGoverni(w, R, l); if (l.length < 2) return; scambi(w, R, l); stati(w, R, l); richiamo(w, R, l); colonie(w, R, l); vuoti(w, R);
+  stagioneMoneta(w, R); cercaSede(w, R); stagioneIndole(w, R); const l = vivi(w); assegnaRami(w); for (const v of l) { stagioneFigure(w, R, v); stagioneMestieri(w, R, v); inverno(w, v, R); } stagioneSvolte(w, R, l); if (l.length) stagionePeste(w, R, l); stagioneGoverni(w, R, l); if (l.length < 2) return; scambi(w, R, l); stati(w, R, l); richiamo(w, R, l); colonie(w, R, l); vuoti(w, R);
 }
 // ---- scambi: chi si vuole bene si manda gente, merci, mestieri ----
 function scambi(w, R, l) {

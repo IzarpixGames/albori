@@ -37,14 +37,9 @@ function maga(D, v, e, d) { if (d.piano || d.svago || d.centro || d.meraviglia |
 // ogni governo ha il suo palazzo, il suo monumento, la sua casa pubblica e la sua insegna; dopo il vapore cambiano faccia
 export function delGoverno(v, riga, moderno) { const g = v?.gov || 0, c = g <= 3 ? 0 : g <= 8 ? g - 3 : g - 9; return `gv_${g <= 8 ? (moderno ? 'c' : 'a') : moderno ? 'd' : 'b'}_${riga * 6 + (g > 13 ? 5 : c)}`; }
 export const moderna = (v) => (v?.sec !== undefined ? v.sec >= 18 : (v?.era || 0) >= 5);
-// le architetture lontane: ogni popolo ne prende una, e uno su cinque resta com'era
-export const LONTANI = { bosco: ['gi', 'lo', 'pa', 'an', null], gelo: ['no', 'lo', 'no', 'gi', null], sabbia: ['ar', 'sa', 'an', null], riva: ['ve', 'gi', 'pa', 've', null] }; let rW = null, rN = -1, rM = new Map();
-export function lontano(w, v) {
-  if (!v || v.raT === undefined) return null; if (rW !== w || rN !== w.villaggi.length) { rW = w; rN = w.villaggi.length; rM = new Map(); const turno = {}; for (const o of w.villaggi) { const l = LONTANI[o.cul] || LONTANI.bosco, t = (turno[o.cul] = (turno[o.cul] ?? Math.floor(H((w.semeTerra | 0) + l.length * 3) * l.length)) + 1); rM.set(o.id, l[t % l.length]); } }
-  return rM.get(v.stile !== undefined && v.stile !== null && rM.has(v.stile) ? v.stile : v.id) ?? null;
-}
+// l'architettura del popolo la decide il motore (js/sim/rami.js): v.ra adesso, v.ra0 prima; '' = le case di sempre
 // il primo foglio fino al Seicento, il secondo dopo; una casa alla volta, in trent'anni
-const foglioLon = (w, v, id, anni = 30) => { const r = lontano(w, v); if (!r || H(id * 17 + 5) * anni > (w.t - v.raT) / ANNO) return null; const c = foglioSec(w, v, id)?.[1] ?? [0, 3, 6, 10, 14, 17, 18, 19, 20][v.era || 0]; return [r, c >= 16 ? 1 : 0, c]; };
+const foglioLon = (w, v, id, anni = 30) => { if (!v || (v.era || 0) < 1) return null; const r = H(id * 17 + 5) * anni > (w.t - (v.raT ?? w.t)) / ANNO ? v.ra0 : v.ra; if (!r) return null; const c = foglioSec(w, v, id)?.[1] ?? [0, 3, 6, 10, 14, 17, 18, 19, 20][v.era || 0]; return [r, c >= 16 ? 1 : 0, c]; };
 const SERVE = { forno: 12, erborista: 12, officina: 13, fornace: 13, forgia: 13, fonderia: 13, stamperia: 13, deposito: 13, mercato: 14, biblioteca: 15, universita: 15, cp_scuola_a: 15, cp_scuola_m: 15, cp_locanda: 16, cp_ristorante: 16, tempio: 17, cp_chiesetta: 17, cp_monastero: 17 };
 function diLontano(D, w, v, e, d) {
   if (d.piano || d.svago || d.centro || d.meraviglia || d.mondo || d.gov !== undefined || d.id === 'braciere') return null; const sr = d.letti ? null : d.luogo === 2 ? 16 : SERVE[d.id]; if (!d.letti && sr === undefined) return null; const F = foglioLon(w, v, e.id); if (!F || F[2] >= 20 && H(e.id * 5 + 9) < 0.45 || H(e.id * 19 + 3) > (d.letti ? 0.8 : sr === 13 ? 0.4 : 0.75)) return null;
