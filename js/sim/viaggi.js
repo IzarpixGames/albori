@@ -4,7 +4,7 @@ import { L, GIORNO, STAGIONE, ANNO, T, rnd, rf, ri, prob, uno, lim, idx, dentro,
 import { rotta, sfoltisci, percorso, libera } from './strade.js';
 import { racconta } from './cronaca.js';
 import { abitanti, deposita, mod, trapela, inGuerra, centro } from './villaggi.js';
-import { un, Su } from './parole.js'; import { avvista } from './isole.js';
+import { incasso } from './moneta.js'; import { un, Su } from './parole.js'; import { avvista } from './isole.js';
 import { BARCHE, barcaDi } from './favilli.js';
 
 // ---- il mare ----
@@ -102,7 +102,7 @@ function arrivoNave(w, R, q, d, v) {
   const o = w._.vil.get(q.o); q.att = ri(w, 260, 620); if (!o || !abitanti(w, o).length) { q.gente && scendi(w, q, v, v); return; }
   if (v.rel[o.id] === undefined) { const r = rf(w, -6, 30); v.rel[o.id] = o.rel[v.id] = r; racconta(w, 'incontro', 3, uno(w, [`Una vela entra nella baia di ${o.nome}: sono quelli di ${v.nome}. ${r > 5 ? 'Si scambiano pesci e parole.' : 'Nessuno abbassa le lance.'}`, `Da ${v.nome} si naviga finché la costa cambia colore. Lì vive ${o.nome}.`]), { x: q.x, y: q.y }); }
   else if (!(v.rotte ||= {})[o.id]) { v.rotte[o.id] = w.t; racconta(w, 'mezzo', 2, uno(w, [`Da ${v.nome} parte la prima nave per ${o.nome}, con la stiva piena.`, `${v.nome} e ${o.nome} ora sono unite da una rotta sul mare.`]), { x: q.x, y: q.y }); }
-  scarica(w, R, o, q.car); q.car = carico(w, R, o, v, d.carico || 12); v.rel[o.id] = o.rel[v.id] = lim((v.rel[o.id] ?? 0) + 1.5, -100, 100); trapela(w, R, o, v); trapela(w, R, v, o); if (q.gente) scendi(w, q, v, o);
+  scarica(w, R, o, q.car); incasso(w, R, v, o, q.car); q.car = carico(w, R, o, v, d.carico || 12); v.rel[o.id] = o.rel[v.id] = lim((v.rel[o.id] ?? 0) + 1.5, -100, 100); trapela(w, R, o, v); trapela(w, R, v, o); if (q.gente) scendi(w, q, v, o);
 }
 function scendi(w, q, v, o) {
   const po = portoDi(w, o), nomi = []; for (const id of q.gente) { const p = w._.id.get(id); if (!p || p.morto) continue; aTerra(w, p, po?.tx ?? o.x + 1, po?.ty ?? o.y + 3); if (o !== v) { p.v = o.id; p.casa = 0; p.leg = {}; p.bio.push({ t: w.t, s: `arriva a ${o.nome} per mare` }); nomi.push(p.nome); } }
@@ -161,5 +161,5 @@ export function tickCarro(w, R, q) {
 }
 function arrivoCarro(w, R, q, d, v) {
   if (q.fuori === 2) { scarica(w, R, v, q.car); q.car = null; q.fuori = 0; q.att = ri(w, 120, 420); return; } const o = q.o && w._.vil.get(q.o); q.att = ri(w, 60, 220); if (!viva(w, o)) return;
-  q.att += 120; scarica(w, R, o, q.car); q.car = carico(w, R, o, v, d.carico || 6); v.rel[o.id] = o.rel[v.id] = lim((v.rel[o.id] ?? 0) + 0.4, -100, 100); trapela(w, R, o, v);
+  q.att += 120; scarica(w, R, o, q.car); incasso(w, R, v, o, q.car); q.car = carico(w, R, o, v, d.carico || 6); v.rel[o.id] = o.rel[v.id] = lim((v.rel[o.id] ?? 0) + 0.4, -100, 100); trapela(w, R, o, v);
 }

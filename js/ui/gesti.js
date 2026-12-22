@@ -12,6 +12,9 @@ const DIS = {
   spada: ['...b...', '..bMb..', '..bMmb.', '..bMmb.', '..bMmb.', '..bMmb.', '..bMmb.', '..bMmb.', '..bMmb.', '.bbbbbb', '.blLLlb', '..bbbb.', '..bllb.', '...bb..'],
   clava: ['..bbbb.', '.bLLllb', '.bLlllb', '.bLlllb', '.bLlllb', '..bllb.', '..bLlb.', '..bLlb.', '..bllb.', '..bLlb.', '...bb..'],
   lancia: ['...b...', '..bMb..', '.bMMmb.', '.bMmmb.', '..bmb..', ...Array(15).fill(0).map((_, i) => (i % 2 ? '..bLb..' : '..blb..')), '...b...'],
+  canna: ['.b.', ...Array(30).fill(0).map((_, i) => (i % 3 ? 'bLb' : 'blb')), '.b.'],
+  bastone: ['.bbb..', 'bLLlb.', 'bLbblb', '.b.blb', ...Array(17).fill(0).map((_, i) => (i % 2 ? '...bLb' : '...blb')), '....b.'],
+  flauto: ['.b.', 'blb', 'bLb', 'bbb', 'bLb', 'blb', 'bbb', 'bLb', 'blb', '.b.'],
   libro: ['bbbbbbbbb', 'brcccbccrb'.slice(0, 9), 'brcccbccr', 'brcccbccr', 'brcccbccr', 'bbbbbbbbb'],
 };
 const METALLI = [['#8d8798', '#bcb6c6'], ['#c9803a', '#f0b765'], ['#8f96b3', '#dfe4f5']], fatti = new Map();

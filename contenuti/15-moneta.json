@@ -1,0 +1,101 @@
+{
+ "id": "moneta",
+ "nome": "La moneta",
+ "descrizione": "Prima si baratta, poi una moneta sola per tutto il mondo: prezzi che salgono e scendono, panico, e una banca centrale che si può guidare. Ogni villaggio ha il suo Braciere, la casa di chi comanda, sorvegliata da chi sa combattere.",
+ "presagio": "Sulla riva qualcuno mette da parte le conchiglie più belle, senza sapere ancora perché.",
+ "scoperte": {
+  "banca_centrale": {
+   "nome": "Banca centrale",
+   "era": "villaggi",
+   "richiede": [
+    "monete"
+   ],
+   "da": {
+    "commercia": 2,
+    "studia": 1,
+    "parla": 0.2
+   },
+   "costo": 300,
+   "anno": 150,
+   "dopo": 150,
+   "minPop": 12,
+   "effetti": {
+    "commercio": 1.1
+   },
+   "descrizione": "Una porta sola da cui escono le monete di tutti.",
+   "racconto": "Troppe monete, e tutte diverse. {chi} propone una casa sola dove farle e contarle, con qualcuno di guardia. A {villaggio} si comincia a scavare."
+  }
+ },
+ "edifici": {
+  "banca_centrale": {
+   "nome": "Banca centrale",
+   "sprite": "mo_s_0",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "legno": 40
+   },
+   "lavoro": 520,
+   "prio": 9,
+   "serve": "banca_centrale",
+   "da": 6,
+   "unico": true,
+   "mondo": true,
+   "luce": true,
+   "raggio": 4
+  },
+  "braciere": {
+   "nome": "Braciere",
+   "sprite": "mo_c_0",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 20
+   },
+   "lavoro": 300,
+   "prio": 4.5,
+   "serve": "capanna",
+   "da": 7,
+   "unico": true,
+   "luce": true,
+   "raggio": 3,
+   "effetti": {
+    "umore": 1.05,
+    "velocita.costruisci": 1.05
+   }
+  }
+ },
+ "ritocchi": {
+  "scoperte": {
+   "baratto": {
+    "anno": 60,
+    "costo": 160
+   },
+   "monete": {
+    "anno": 101,
+    "dopo": 101,
+    "richiede": [
+     "baratto"
+    ],
+    "era": "villaggi",
+    "da": {
+     "commercia": 2,
+     "artigianato": 0.5,
+     "parla": 0.2
+    },
+    "costo": 200,
+    "descrizione": "Una conchiglia che vale una capra, se ci credono tutti.",
+    "racconto": "{chi} vuole una capra, ma ha solo vasi, e chi ha la capra i vasi non li vuole. A {villaggio} si mettono d'accordo sulle conchiglie: quelle le vogliono tutti."
+   }
+  },
+  "edifici": {
+   "consiglio": {
+    "da": 34
+   }
+  }
+ }
+}

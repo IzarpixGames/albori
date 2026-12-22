@@ -31,10 +31,12 @@ Gli eserciti si schierano: fanti davanti, tiratori dietro, cavalieri sulle ali. 
 ## Le cose più interessanti
 
 - **Ognuno ha una giornata.** I bambini vanno a scuola, gli adulti al turno e poi a fare la spesa. Quando piove si cerca riparo, quando muore qualcuno ci si ferma.
-- **Le scoperte nascono da quello che si fa.** Sono 131, e ogni villaggio ci arriva con i suoi tempi: chi lavora la terra non pensa alle stesse cose di chi va per mare.
+- **Le scoperte nascono da quello che si fa.** Sono 132, e ogni villaggio ci arriva con i suoi tempi: chi lavora la terra non pensa alle stesse cose di chi va per mare.
 - **Quattro culture.** Boschi, nevi, sabbie e coste: il posto in cui un popolo nasce decide come costruisce e come si veste.
 - **Un continente e le sue isole.** Ghiaccio a nord, deserto a sud, una calotta polare e un'isola del tesoro da qualche parte.
 - **Popoli che si uniscono.** Più villaggi possono diventare uno stato, e un paese rimasto vuoto può essere ereditato da altri.
+- **Prima il baratto, poi la moneta.** Se ne circola troppa il pane rincara, la gente ha paura e qualcuno finisce cacciato. A un certo punto nasce una banca centrale: cliccandola puoi decidere tu tasso, stampa e cambio in oro, e vedere che cosa succede.
+- **Ogni villaggio ha il suo Braciere.** È la casa di chi comanda, con le guardie alla porta. In guerra si punta lì: chi lo prende si tiene la città.
 - **La natura risponde.** Il fuoco corre col vento, gli alberi si piegano alle raffiche, i lupi scendono verso i recinti.
 - **Un mondo vivo anche a gioco chiuso.** Quando torni è passato del tempo.
 

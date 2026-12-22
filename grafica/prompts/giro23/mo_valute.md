@@ -1,0 +1,12 @@
+Use your built-in image generation tool, exactly ONE generation call, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the image at length, do not run tests. After the generation copy the PNG from ~/.codex/generated_images to grafica/originali/mo_valute.png (other sheets are being generated at the same time by other processes: copy the file YOUR call produced). At the end only write the file name.
+The attached image shows existing sprites of the game: match exactly that pixel art style, pixel size, outline and chibi proportions, but NOT its subjects.
+
+STYLE: charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta, pink or purple inside the sprites.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one sprite centred in each cell, filling about 75% of the cell, never touching the neighbours, at least 24 px of empty space around it.
+
+SUBJECT: 24 ICONS about money, each a single object seen from the front, bold readable shape, no letters, no numbers, no symbols of real currencies.
+Row 1, money through the ages: string of cowrie shells; round shell disc with a hole; clay token with a carved sheep; bronze ring money; bronze coin with a square hole; silver coin with an owl.
+Row 2, money through the ages: gold coin with a sun; gold coin with a crowned head in profile; big copper coin with a sailing ship; old ornate paper banknote with a castle; modern blue banknote with a flying bird; golden digital coin with circuit lines glowing over a small phone.
+Row 3, action icons: heap of shiny gold coins with sparkles; coins falling into a dark hole; printing press spitting out banknotes; banknotes on fire; gold coin with a big red arrow pointing up; gold coin with a big green arrow pointing down.
+Row 4, action icons: loaf of bread beside a tall tower of coins; shield with a gold coin in the centre and a handshake; three gold bars; open hand offering a coin; front of a small bank with columns; old cracked coin next to a brand new shining coin.

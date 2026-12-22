@@ -116,5 +116,11 @@ _T['mf_mongolfiere'] = mezzi([(f'mf_{i}', H(m) if i < 16 else W(156)) for i, m i
 _T['nv_navi'] = mezzi([(f'nv_{i}', W(m)) for i, m in enumerate([66, 84, 78, 122, 104, 116, 112, 100, 118, 114, 142, 142, 128, 130, 120, 90, 210, 104, 84, 60, 160, 210, 110, 116])])
 _T['fu_fiamme'] = (6, 4, [([f'fu_{n}_{i}' for i in range(6)], ('q', m), 'cella') for n, m in [('p', 34), ('m', 46), ('g', 96), ('f', 62)]])
 _T['nt_alberi'] = mezzi([(f'nt_{i}', H(m)) for i, m in enumerate([104, 98, 88, 100, 108, 104, 100, 90, 92, 92, 90, 94, 98, 80, 92, 74, 90, 96, 96, 86, 78, 76, 106, 88])])
+# ---- giro 23: la moneta, la banca che cambia ogni cinquant'anni, i Bracieri ----
+_T['mo_banca'] = mezzi([(f'mo_b_{i}', Q(130)) for i in range(8)] + [(n, W(m)) for n, m in [('mo_carro', 58), ('mo_forziere', 40), ('mo_lingotti', 44), ('mo_caveau', 48), ('mo_stuoia', 46), ('mo_incudine', 44), ('mo_pressa', 46), ('mo_carriola', 44), ('mo_falo', 46), ('mo_rotta', 40), ('mo_sacco', 26), ('mo_bilancia', 40), ('mo_strappo', 36), ('mo_mucchio_0', 20), ('mo_mucchio_1', 32), ('mo_mucchio_2', 46)]])
+_T['mo_valute'] = mezzi([(f'mv_{i}', Q(48)) for i in range(12)] + [('mv_' + n, Q(40)) for n in ['mucchio', 'buco', 'pressa', 'falo', 'su', 'giu', 'pane', 'fiducia', 'oro', 'mano', 'banca', 'nuova']])
+_T['mo_ev1'] = mezzi([(f'mo_s_{i}', Q(92 + i * 2)) for i in range(24)])
+_T['mo_ev2'] = mezzi([(f'mo_s_{i + 24}', Q(140 + i)) for i in range(24)])
+_T['mo_comuni'] = mezzi([(f'mo_c_{i}', Q(96 + min(i, 19) * 1.5)) for i in range(24)])
 for n, q in _T.items():
     if os.path.exists(os.path.join(_o, n + '.png')): T[n] = q

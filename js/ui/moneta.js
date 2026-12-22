@@ -1,0 +1,37 @@
+// La moneta nel pannello e nella scheda della banca: quanto costa il pane, perché, e le leve per cambiarlo.
+import { anno, STAGIONE } from '../sim/base.js';
+import { escape as E } from './testi.js'; import { grafico, SERIE } from './statistiche.js';
+import { sede, valuta, nomeMoneta, copertura, attivita, usa, morta, DOMANDE } from '../sim/moneta.js';
+
+const N = (v, d = 0) => v.toLocaleString('it-IT', { maximumFractionDigits: d, minimumFractionDigits: d });
+const prezzo = (v) => (v >= 1e6 ? N(v / 1e6, 1) + ' mln' : v >= 100 ? N(v) : N(v, v < 10 ? 2 : 1)), pc = (x, d = 1) => N(Math.abs(Math.expm1(x)) * 100, d) + '%', p100 = (x, d = 0) => N(x * 100, d) + '%';
+// la faccia della moneta, epoca per epoca: conchiglie, metallo, carta, numeri su uno schermo
+export const faccia = (w) => { const s = w.cal ? Math.floor((anno(w) - 100) / 175) : Math.round(Math.max(0, ...w.villaggi.map((v) => v.era || 0)) * 1.25); return 'mv_' + Math.max(0, Math.min(11, s)); };
+// perché i prezzi si muovono adesso: la causa che pesa di più
+export function perche(w) {
+  const M = w.mon, B = sede(w), n = valuta(w, 2); if (morta(w)) return 'Nessuno si fida più della moneta: si è tornati a scambiare cose con cose.';
+  if (M.inf > 0.05) return B && M.stampa > 0.12 ? `I prezzi salgono perché la banca stampa molto più di quanto si produce: più ${n}, stesso pane.` : M.att > M.inf ? 'I prezzi salgono anche perché tutti se lo aspettano: chi teme rincari compra subito, e così li fa arrivare.' : B && M.cred > 0.8 ? 'I prezzi salgono perché prendere in prestito costa poco: tutti comprano a debito nello stesso momento.' : `I prezzi salgono perché in giro ci sono più ${n} che cose da comprare.`;
+  if (M.inf < -0.02) return B && M.tasso - M.att > 0.08 ? 'I prezzi scendono perché il denaro costa caro: pochi prestiti, pochi acquisti.' : `I prezzi scendono: ci sono più cose che ${n}. Sembra un bene, ma chi aspetta a comprare lascia le botteghe vuote.`;
+  return 'I prezzi sono quasi fermi: la moneta cresce quanto le cose da comprare.';
+}
+const barra = (n, x, col) => `<span>${n}</span><div class="barra"><i style="width:${Math.max(0, Math.min(100, x * 100))}%;background:${col}"></i></div>`;
+export function schedaMoneta(w, ic, info) {
+  const M = w.mon; if (!M) return `<div class="fermo">${ic('mo_stuoia', 92)}<p class="vuoto">Per ora si baratta.</p></div>`; const B = sede(w), st = M.storia, S = (k, f = (x) => x) => { const l = st.map((q) => [q[0], f(q[k])]), n = Math.ceil(l.length / 140); return l.filter((_, i) => i % n === 0 || i === l.length - 1); }, l = w.villaggi.filter((v) => usa(w, v) && w._.pop.get(v.id)?.length).sort((a, b) => b.soldi / w._.pop.get(b.id).length - a.soldi / w._.pop.get(a.id).length), max = Math.max(...l.map((v) => v.px), 1e-9);
+  let h = `<div class="moneta">${ic(faccia(w), 58)}<div><h3>${E(nomeMoneta(w)[0].toUpperCase() + nomeMoneta(w).slice(1))}</h3><span>dall'anno ${Math.floor(M.da / (STAGIONE * 4)) + 1}</span></div></div>`;
+  h += `<div class="riass"><div><b>${prezzo(M.px)}</b>un pane ${info('Quanti ' + valuta(w, 2) + ' servono per un pane. Una moneta non ha un valore suo: vale le cose che ci si comprano.')}</div><div class="${M.inf > 0.1 ? 'caldo' : ''}"><b>${pc(M.inf)}</b>${M.inf < 0 ? 'ribassi' : 'rincari'} ${info('Di quanto cambiano i prezzi in un anno. ' + perche(w))}</div><div><b>${p100(M.fid)}</b>fiducia ${info('Quanti credono che la moneta varrà qualcosa anche domani. Se crolla, tutti se ne liberano in fretta e i prezzi scappano. Sotto una certa soglia si torna al baratto.')}</div></div>`;
+  h += `<div class="barre">${barra('Panico', M.pan, 'var(--rosso)')}${barra('Affari', (attivita(w) - 0.7) / 0.42, 'var(--acqua)')}</div>`;
+  if (B) h += `<button class="piccolo si" data-banca>${ic('mv_banca', 22)} Vai alla banca</button>`;
+  if (st.length > 2) h += `<h4>Rincari in un anno, in percento</h4>${grafico([{ nome: 'Rincari', col: SERIE.morti, dati: S(2, (x) => +(Math.expm1(x) * 100).toFixed(1)) }], 118)}<h4>Quanto costa un pane</h4>${grafico([{ nome: 'Pane', col: SERIE.nati, dati: S(1) }], 104)}<h4>Moneta in giro ${info('Tutta la moneta che c\'è nel mondo. Se cresce più in fretta delle cose da comprare, prima o poi i prezzi la seguono.')}</h4>${grafico([{ nome: valuta(w, 2), col: '#d79a2b', dati: S(3) }], 104)}`;
+  return h + `<h4>Villaggi ${info('Quanti soldi ha in media ognuno, e quanto costa lì un pane. Dove i prezzi sono alti conviene comprare fuori: così i soldi se ne vanno e i prezzi si riavvicinano.')}</h4><div class="cassa">${l.map((v) => `<button data-vai="${v.id}"><b>${E(v.nome)}</b><span>${prezzo(v.soldi / w._.pop.get(v.id).length)} a testa</span><span class="barra"><i style="width:${v.px / max * 100}%;background:${v.pan > 0.4 ? 'var(--rosso)' : 'var(--brace)'}"></i></span><span>${prezzo(v.px)}</span></button>`).join('')}</div>`;
+}
+export function schedaBanca(w, ic, info) {
+  const M = w.mon, B = sede(w); if (!M || !B) return ''; const q = M.chiede, v = q && w._.vil.get(q.v), puoi = w.modo !== 'reale', carta = w.villaggi.some((v) => v.sa.stampa), cop = copertura(w), scat = (k, n, val, inf) => `<div class="leva2"><span>${n} ${info(inf)}</span>${puoi ? `<button data-leva="${k}" data-d="-1" aria-label="${n}: meno">−</button>` : ''}<b>${val}</b>${puoi ? `<button data-leva="${k}" data-d="1" aria-label="${n}: più">+</button>` : ''}</div>`;
+  let h = `<div class="numeri3"><div><b>${prezzo(M.px)}</b>un pane</div><div class="${M.inf > 0.1 ? 'caldo' : ''}"><b>${pc(M.inf)}</b>${M.inf < 0 ? 'ribassi' : 'rincari'} ${info(perche(w))}</div><div><b>${p100(M.fid)}</b>fiducia</div></div>`;
+  if (q && v) h += `<div class="chiede"><p>${E(DOMANDE[q.k].s(v))}</p>${puoi ? `<div class="scelte"><button data-leva="si">${DOMANDE[q.k].si}</button><button data-leva="no">${DOMANDE[q.k].no}</button></div>` : ''}</div>`;
+  if (puoi) h += `<div class="scelte due"><button data-leva="mano" data-d="0" class="${M.mano ? '' : 'si'}">Decide la banca</button><button data-leva="mano" data-d="1" class="${M.mano ? 'si' : ''}">Decidi tu</button></div>`;
+  h += scat('tasso', 'Tasso', p100(M.tasso, 1), 'Quanto costa prendere in prestito. Alto: si compra meno, i prezzi rallentano, ma le botteghe soffrono. Basso: tutti a comprare, e dopo un po\' i prezzi salgono. Ci mette qualche anno a farsi sentire.');
+  h += scat('stampa', carta ? 'Stampa' : 'Conio', (M.stampa > 0 ? '+' : '') + p100(M.stampa, 1), 'Quanta moneta nuova ogni anno. Se cresce quanto le cose da comprare i prezzi stanno fermi. Di più, e la moneta vale meno. Sotto zero la banca ritira moneta.');
+  h += `<div class="barre">${barra('Panico', M.pan, 'var(--rosso)')}${barra('Prestiti', M.cred / 1.8, 'var(--acqua)')}${barra(`Oro ${N(cop * 100)}%`, cop, 'var(--brace)')}</div>`;
+  if (puoi) h += `<div class="azioni3"><button class="piccolo ${M.conv ? 'si' : ''}" data-leva="oro">${ic('mv_oro', 22)}Cambio in oro</button>${info('Acceso: ogni moneta si può cambiare in oro. Dà fiducia, ma se si stampa troppo l\'oro non basta e il cambio salta. Per riaccenderlo serve abbastanza oro in cassa.')}<button class="piccolo ${M.chiuso > w.t ? 'si' : ''}" data-leva="chiudi">${ic('mo_caveau', 22)}Chiudi gli sportelli</button>${info('Per una stagione non si compra e non si vende. Calma il panico, ma la gente se ne ricorda.')}<button class="piccolo" data-leva="nuove">${ic('mv_nuova', 22)}Monete nuove</button>${info('Si tolgono gli zeri e si ricomincia con una moneta nuova. Ridà fiducia solo se intanto si è smesso di stampare.')}</div>`;
+  return h;
+}

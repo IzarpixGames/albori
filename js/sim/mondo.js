@@ -11,7 +11,7 @@ import { tickBattaglie, giornoBattaglie } from './battaglie.js';
 import { recinti, liberaSpecie, tickBestia, giornoBestie } from './bestie.js';
 import { giornoEventi, coppia } from './eventi.js';
 import { impatto, allarmeCielo } from './poteri.js'; import { stagioneStati, tickEredi } from './stati.js'; import { tickFigure } from './figure.js'; import { stagioneCitta, mappaCitta } from './urbano.js'; import { partite } from './svago.js';
-import { tickStrani } from './strani.js';
+import { presidia } from './braciere.js'; import { tickStrani } from './strani.js';
 import { tickMare, stagioneMare } from './marina.js'; import { daAllargare, allargaMondo, popolaIsole, arricchisci, abitaIsole } from './isole.js';
 import { tickNave, tickCarro, giornoBarche, giornoVie, stagioneVie } from './viaggi.js';
 
@@ -68,7 +68,7 @@ export function tick(w, R) {
   if (m.sporcoBe) { w.bestie = w.bestie.filter((q) => !q.morta); m.be = new Map(w.bestie.map((q) => [q.id, q])); m.sporcoBe = false; }
   for (const q of w.mezzi) tickMezzo(w, R, q); if (w.carri) for (const q of w.carri) tickCarro(w, R, q); tickMare(w, R); if (w.battaglie?.length) tickBattaglie(w, R); if (w.strani?.length || w.bombe?.length) tickStrani(w, R);
   if (w.t % 60 === 0) { for (const e of w.edifici) if (e.hp <= 0) crolla(w, R, e); if (m.crolli) { w.edifici = w.edifici.filter((e) => e.hp > 0); m.crolli = false; m.sporco = true; } }
-  if (w.t % 24 === 0) { tickEredi(w, R); tickFigure(w, R); if (w.t % 48 === 0) partite(w, R); } if (w.coda?.length) chiudiStagione(w, R);
+  if (w.t % 24 === 0) { tickEredi(w, R); tickFigure(w, R); presidia(w); if (w.t % 48 === 0) partite(w, R); } if (w.coda?.length) chiudiStagione(w, R);
   const d = w.t % GIORNO; if (d === 0) giornata(w, R); else if (d === 160 || d === 320) for (const v of w.villaggi) if (abitanti(w, v).length) lavori(w, R, v); else if (d === 400) notte(w, R);
   if (d === 420) notte(w, R);
 }

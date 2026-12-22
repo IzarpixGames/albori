@@ -21,7 +21,11 @@ const EM = { riparo: [0, 1], tenda: [0, 1, 2], capanna: [0, 1, 2, 3], casa_legno
 // nel calendario lungo ogni secolo ha le sue tavole (se_01..se_20): case, luoghi, oggetti, vestiti. Il resto lo mettono la cultura e l'epoca
 export const foglioSec = (w, v, id, anni = 25) => { if (v?.sec === undefined) return null; let c = v.sec; if (c > 0 && H(id * 7 + 3) * anni > (w.t - v.secT) / ANNO) c--; return [`se_${String(Math.min(20, c + 1)).padStart(2, '0')}_`, c]; };
 export const nomeEd = (w, v, e, d) => (d.nomi ? d.nomi[Math.min(19, foglioSec(w, v, e.id)?.[1] ?? 9)] : d.nome);
+// la banca centrale cambia faccia ogni cinquant'anni, il Braciere ogni secolo
+export const etaBanca = (w) => Math.max(0, Math.min(47, w.cal ? Math.floor((w.t / ANNO - 100) / 50) : Math.round((Math.max(0, ...w.villaggi.map((v) => v.era || 0))) * 4.6)));
 export function casa(D, w, v, e, d) {
+  if (d.mondo) { const n = 'mo_s_' + etaBanca(w); return D.a[n] ? n : d.sprite; }
+  if (d.id === 'braciere') { const S = foglioSec(w, v, e.id), c = S ? S[1] : Math.min(21, (v?.era || 0) * 2), n = 'mo_c_' + (c > 5 && c < 15 && v?.cul === 'gelo' ? 22 : c > 5 && c < 15 && v?.cul === 'riva' && e.id % 2 ? 23 : c >= 20 ? 20 + (e.id % 2) : c); return D.a[n] ? n : d.sprite; }
   const S = foglioSec(w, v, e.id); if (d.luogo !== undefined) { const n = (S ? S[0] : 'se_10_') + (6 + d.luogo); return D.a[n] ? n : ['cp_campo_armi', 'cp_sciamano', 'cp_locanda', 'cp_teatrino', 'cp_cerchio', 'cp_guardia'][d.luogo]; }
   if (S && d.letti && H(e.id * 11 + 5) < (S[1] === 20 ? 0.3 : 0.72)) { const n = S[0] + Math.floor(H(e.id * 13 + 7) * 6); if (D.a[n]) return n; }
   if (v && !d.meraviglia) { const era = eraDi(w, v, e.id, 12), ep = era >= 4 && epoca(era), l = ep ? EM[d.id] : ST[d.id];

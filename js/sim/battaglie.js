@@ -7,7 +7,7 @@ import { libera } from './strade.js';
 import { racconta } from './cronaca.js';
 import { abitanti, mod, centro, insedia, pratica } from './villaggi.js';
 import { muore, ferisci, vai, muovi, emo } from './favilli.js';
-import { incendia } from './cielo.js'; import { occupa } from './stati.js';
+import { assalto, cuore } from './braciere.js'; import { incendia } from './cielo.js'; import { occupa } from './stati.js';
 
 // chi scende in campo, epoca per epoca: [corpo a corpo], [da lontano], cavalleria
 const TRUPPE = [
@@ -20,6 +20,8 @@ const MACCHINE = [null, null, ['balista', 'catapulta'], ['trabucco', 'catapulta'
 export const CAVALLERIA = new Set(['lanciere', 'paladino', 'ussaro', 'cammelliere']);
 const e_ = (v) => Math.min(v.era, TRUPPE.length - 1);
 
+// che armi ha chi sta di guardia davanti a una porta
+export const guardiaDi = (v, p) => { if (v.era === 0) return v.sa.lancia ? 'lancia' : 'clava'; const [mi, ti] = TRUPPE[e_(v)]; return v.era > 5 ? ti[0] : mi[p.id % mi.length]; };
 function ruolo(w, v, p, i) {
   if (p.fi && i && w._.R?.figure?.[p.fi]?.compiti.includes('magia')) return 'fiamma'; // chi conosce la magia combatte con quella
   const [mi, ti, ca] = TRUPPE[e_(v)]; if (i === 0 && v.era < 2) return 'capotribu'; if (i === 0 && (v.era === 3 || v.era === 4)) return 'stendardo';
@@ -41,7 +43,7 @@ const verso_ = (b, l) => (l ? b.s : -b.s); // da che parte guarda una fila
 export const parte = (tp) => (tp === 'stendardo' ? 's' : CAVALLERIA.has(tp) ? 'c' : TIRO[tp] ? 't' : 'f');
 function disponi(b, lato, lista) {
   const ver = verso_(b, lato), g = { f: [], t: [], c: [], s: [] }; for (const p of lista) g[parte(p.f.tp)].push(p); if (!g.f.length && g.t.length > 5) g.f = g.t.splice(0, Math.floor(g.t.length / 2));
-  const riga = (l, x0, passo, largo) => { const n = Math.min(l.length, largo); l.forEach((p, i) => { const r = Math.floor(i / n), c = i % n, m = Math.min(n, l.length - r * n); p.f.sx = +(b.x - ver * (x0 + r * passo)).toFixed(2); p.f.sy = +(b.y + (c - (m - 1) / 2) * 1.22 + (r % 2) * 0.5).toFixed(2); }); return n; };
+  const riga = (l, x0, passo, largo) => { const n = Math.min(l.length, largo); l.forEach((p, i) => { const r = Math.floor(i / n), c = i % n, m = Math.min(n, l.length - r * n); p.f.rr = r; p.f.sx = +(b.x - ver * (x0 + r * passo)).toFixed(2); p.f.sy = +(b.y + (c - (m - 1) / 2) * 1.22 + (r % 2) * 0.5).toFixed(2); }); return n; };
   const n = riga(g.f, 3.8, 1.2, Math.min(9, Math.max(4, Math.ceil(g.f.length / 1.7)))), k = g.f.length ? Math.ceil(g.f.length / n) : 0; riga(g.t, 4.3 + k * 1.2, 1.2, 8);
   g.c.forEach((p, i) => { const a = i % 2 ? 1 : -1; p.f.sx = +(b.x - ver * (4.4 + Math.floor(i / 2) * 1.5)).toFixed(2); p.f.sy = +(b.y + a * Math.min(6.6, Math.max(n, 5) * 0.61 + 1.5)).toFixed(2); p.f.al = a; }); g.s.forEach((p) => { p.f.sx = +(b.x - ver * (4.6 + k * 0.6)).toFixed(2); p.f.sy = b.y; });
 }
@@ -83,7 +85,8 @@ function tickBattaglia(w, R, b) {
   if (b.f === 2) { const t = l[0].some((p) => TIRO[p.f?.tp]) || l[1].some((p) => TIRO[p.f?.tp]) || b.mac.length; if (e > (t ? 230 : 50)) { fase(w, b, 3); b.on = 0; b.ot = w.t; } }
   if (b.f === 3) ordina(w, b, l);
   if (b.f === 2 || b.f === 3) { const r0 = v0 / Math.max(1, b.n[0]), r1 = v1 / Math.max(1, b.n[1]); if (r0 < 0.5 || r1 < 0.46 || !v1 || b.f === 3 && e > 950) { const vA = r1 < 0.46 || !v1 ? !(r0 < 0.5 && r0 < r1) : r0 < 0.5 ? false : r0 > r1; b.vince = vA ? b.a : b.o; fase(w, b, 4); w._.camp.delete(b.id); for (const p of l[vA ? 1 : 0]) if (p.f && !p.f.giu) { const q = vA ? B : A; p.f.scappa = 1; p.f.cp = 0; vai(w, p, q.x + 1 + rf(w, -3, 3), q.y + 3); emo(w, p, 'u_teschio', 60); } } return; }
-  if (b.f === 4) { const vA = b.vince === b.a; if (vA && e === 80 && !b.per) for (const p of l[0]) if (p.f && !p.f.giu) { p.f.sacco = 1; vai(w, p, B.x + 1 + rf(w, -5, 5), B.y + 2.6 + rf(w, -1, 4)); } if (e > (vA ? 420 : 170)) chiudi(w, R, b, l, vA ? A : B); }
+  if (b.f === 4) { const vA = b.vince === b.a; if (vA && e === 80 && !b.per) for (const p of l[0]) if (p.f && !p.f.giu) { p.f.sacco = 1; const C = cuore(w, R, B), q = b.nsa = (b.nsa || 0) + 1; vai(w, p, C.x + (q % 2 ? 1 : -1) * (0.4 + (q >> 1) % 5 * 0.75), C.y + 0.9 + Math.floor(q / 10) * 0.7); }
+    if (vA && !b.per && !b.preso && e > 100 && e % 12 === 0) assalto(w, R, b, l[0], A, B); if (b.preso ? w.t - b.preso > 190 : e > (vA ? 700 : 170)) chiudi(w, R, b, l, vA ? A : B); }
 }
 // Chi affronta chi. Le coppie restano finché uno dei due cade: niente rincorse incrociate da una parte all'altra del campo.
 const sciogli = (p) => { p.f.q = 0; p.f.ai = 0; p.f.cp = 0; };
@@ -126,7 +129,7 @@ export function tickSoldato(w, R, p, v) {
   if (p.via) { const c = p.x; muovi(w, R, p, v); if (p.f) p.st = b.f === 4 ? (f.scappa ? 'fugge' : 'carica') : 'marcia'; if (c !== p.x) p.mu = w.t; return; }
   if (f.pa > 0) { f.pa--; return; } const io = f.l, cav = CAVALLERIA.has(f.tp), ver = io ? b.s : -b.s;
   if (b.f < 2) { p.st = 'schierato'; if (!verso(w, p, f.sx, f.sy, 0.16)) p.dir = ver; return; }
-  if (b.f === 4) { if (f.scappa) { p.st = 'fermo'; return; } if (f.sacco) { p.st = 'combatte'; f.pa = 30; const o = w._.vil.get(b.o), l = w.edifici.filter((e) => e.v === o.id && e.fatto && !R.edifici[e.k].centro && Math.abs(e.x + e.w / 2 - p.x) + Math.abs(e.y + e.h / 2 - p.y) < 6); if (l.length) { const e = uno(w, l); e.hp -= rf(w, 3, 11) * (R.edifici[e.k].meraviglia || R.edifici[e.k].svago ? 0.2 : 1); p.cl = w.t; if (prob(w, 0.05) && v.sa.fuoco) incendia(w, e.x, e.y + e.h - 1); } return; } if (!f.scappa && w.t - b.t < 56 + (p.id % 3) * 8 && w.t - b.t > 6 && parte(f.tp) !== 't' && verso(w, p, p.x + ver, p.y, 0.2)) { p.st = 'carica'; return; } p.st = 'esulta'; p.dir = ver; return; }
+  if (b.f === 4) { if (f.scappa) { p.st = 'fermo'; return; } if (f.sacco && b.preso) { p.st = 'esulta'; f.pa = 20; return; } if (f.sacco) { p.st = 'combatte'; f.pa = 30; const o = w._.vil.get(b.o), l = w.edifici.filter((e) => e.v === o.id && e.fatto && !R.edifici[e.k].centro && e.k !== 'braciere' && Math.abs(e.x + e.w / 2 - p.x) + Math.abs(e.y + e.h / 2 - p.y) < 6); if (l.length) { const e = uno(w, l); e.hp -= rf(w, 3, 11) * (R.edifici[e.k].meraviglia || R.edifici[e.k].svago ? 0.2 : 1); p.cl = w.t; if (prob(w, 0.05) && v.sa.fuoco) incendia(w, e.x, e.y + e.h - 1); } return; } if (!f.scappa && w.t - b.t < 56 + (p.id % 3) * 8 && w.t - b.t > 6 && parte(f.tp) !== 't' && verso(w, p, p.x + ver, p.y, 0.2)) { p.st = 'carica'; return; } p.st = 'esulta'; p.dir = ver; return; }
   const nem = campo(w, b)[io ? 0 : 1], pt = parte(f.tp); if (b.f === 3 && f.q && pt !== 'c') return duello(w, R, b, p, v, ver);
   if (pt === 't') return tiratore(w, R, b, p, v, ver, nem); if (b.f === 2) { p.st = 'schierato'; if (!verso(w, p, f.sx, f.sy, 0.1)) p.dir = ver; return; }
   if (pt === 'c') return cavaliere(w, R, b, p, v, ver, nem);
@@ -145,7 +148,7 @@ function mena(w, R, b, p, q, v, danno, bravura) {
 function duello(w, R, b, p, v, ver) {
   const f = p.f, q = w._.id.get(f.q); if (!q || q.morto || !q.f || q.f.bt !== b.id || q.f.giu) { sciogli(p); p.st = 'schierato'; return; }
   const X = f.ai ? q.x - ver * 0.25 : f.mx - ver * 0.52, Y = f.ai ? q.y + f.ai * 0.78 : f.my, d = dist(p.x, p.y, X, Y), l = dist(p.x, p.y, q.x, q.y);
-  if (d > 0.22 && (l > 1.25 || !f.cp)) { if (l > 1.5) f.cp = 0; p.st = l > 1.6 ? (l > 6 ? 'marcia' : 'carica') : 'combatte'; const c = verso(w, p, X, Y, l > 6 ? 0.12 : l > 1.6 ? 0.24 : 0.09); if (l <= 1.6 || !c) p.dir = q.x < p.x ? -1 : 1; if (!c && l > 1.6) f.pa = 3; if (l > 1.6) { scosta(w, b, p); return; } } else { p.st = 'combatte'; p.dir = q.x < p.x ? -1 : 1; }
+  if (d > 0.22 && (l > 1.25 || !f.cp)) { if (l > 1.5) f.cp = 0; p.st = l > 1.6 ? (l > 6 ? 'marcia' : 'carica') : 'combatte'; const c = verso(w, p, X, Y, l > 6 ? 0.12 : l > 1.6 ? 0.24 : 0.09); if (l <= 1.6 || !c) p.dir = q.x < p.x ? -1 : 1; if (!c && l > 1.6) f.pa = 3; if (l > 1.6) { scosta(w, b, p); return; } if ((w.t + p.id) % 3 === 0) scosta(w, b, p); } else { if ((w.t + p.id) % 3 === 0) scosta(w, b, p); p.st = 'combatte'; p.dir = q.x < p.x ? -1 : 1; }
   if (l < 1.35) mena(w, R, b, p, q, v, rf(w, 18, 36) * (f.ai ? 0.7 : 1), 0.62);
 }
 // un nemico troppo vicino: ci si difende dove si è
@@ -155,6 +158,7 @@ const SALVA = { fionda: 30, giavellotto: 44, arco: 36, balestra: 48, moschetto: 
 function tiratore(w, R, b, p, v, ver, nem) {
   const f = p.f, T_ = TIRO[f.tp], e = w.t - b.t, casa = (f.sx - b.x) * -ver, fx = b.f === 3 ? b.fx ?? b.x : b.x; if (addosso(w, R, b, p, v, nem, 1.2)) return;
   let X, Y = f.sy, corre = false; if (SALVA[f.tp]) X = b.f === 2 ? b.x - ver * Math.min(casa, Math.max(1.3, T_[0] - 5.3)) : fx - ver * Math.max(2.4, Math.min(4.4 + (p.id % 3) * 0.5, T_[0] - 0.8)); else { const a = Math.floor((w.t - (b.f === 3 ? b.t - 230 : b.t) + (p.id % 2) * 55) / 110); X = b.x - ver * Math.max(1.8 + (p.id % 4) * 0.7, casa - a * 1.3); corre = true; }
+  X -= ver * (f.rr || 0) * 1.05; if ((w.t + p.id) % 2) scosta(w, b, p); // le file dei tiratori restano una dietro l'altra
   const d = dist(p.x, p.y, X, Y); if (d > 0.3 && (!f.fermo || d > 1)) { f.fermo = 0; if (verso(w, p, X, Y, corre || d > 2 ? 0.2 : 0.12)) { p.st = corre ? 'carica' : 'marcia'; return; } } f.fermo = 1; p.dir = ver;
   let q = f.q && w._.id.get(f.q), m = null, bd = 1e9; for (const o of nem) { if (o.morto || !o.f || o.f.giu) continue; const l = Math.hypot(o.x - p.x, (o.y - p.y) * 1.3) + ((o.id * 7 + p.id) % 5) * 0.4; if (l < bd) { bd = l; m = o; } } q = m; if (!q) { p.st = 'schierato'; return; } p.dir = q.x < p.x ? -1 : 1; if (dist(p.x, p.y, q.x, q.y) > T_[0] + 0.6) { p.st = 'mira'; if (verso(w, p, q.x, p.y, 0.07)) p.st = 'marcia'; return; }
   p.st = 'mira'; const g = SALVA[f.tp], turno = g ? (e + f.l * (g >> 1)) % g : 0; if ((f.ca || 0) > w.t || (g && turno !== p.id % 4)) return; f.ca = w.t + (g ? g - 6 : ri(w, 14, 30)); p.tiro = p.cl = w.t; const ok = prob(w, 0.32 + p.cor * 0.18);
@@ -163,17 +167,17 @@ function tiratore(w, R, b, p, v, ver, nem) {
 // I cavalieri non si fermano a duellare: girano sull'ala, attraversano le file nemiche al galoppo, tornano dai loro e ripartono
 function cavaliere(w, R, b, p, v, ver, nem) {
   const f = p.f, a = f.al || (p.id % 2 ? 1 : -1), fx = b.fx ?? b.x, T = [[fx - ver * 2.6, b.y + a * 6], [fx + ver * 2.4, b.y + a * 5.4], [fx + ver * 5.6, b.y - a * 0.6], [fx + ver * 5.4, b.y - a * 5.6], [fx - ver * 3.2, b.y - a * 6]]; f.gi ??= 0;
-  if ((f.at || 0) > w.t) { p.st = 'schierato'; p.dir = ver; return; } const [X, Y] = T[f.gi], c = verso(w, p, X, Y + ((p.id % 5) - 2) * 0.35, f.gi === 2 || f.gi === 1 ? 0.36 : 0.26); p.st = 'carica';
+  if ((f.at || 0) > w.t) { p.st = 'schierato'; p.dir = ver; return; } const [X, Y] = T[f.gi], c = verso(w, p, X, Y + ((p.id % 5) - 2) * 0.35, f.gi === 2 || f.gi === 1 ? 0.36 : 0.26); p.st = 'carica'; scosta(w, b, p);
   if (!c || dist(p.x, p.y, X, Y) < 1) { f.gi++; if (f.gi >= T.length) { f.gi = 0; f.al = -a; f.at = w.t + ri(w, 16, 50); } }
   if ((f.ca || 0) > w.t) return; for (const o of nem) if (!o.morto && o.f && !o.f.giu && o.id !== f.ul && dist(p.x, p.y, o.x, o.y) < 1.25) { f.ul = o.id; p.cl = w.t; f.ca = w.t + 7; if (prob(w, 0.45 + p.cor * 0.25)) { if (colpo(w, R, b, o, rf(w, 14, 30), v)) p.fama += 1; else verso(w, o, o.x + (o.x - p.x), o.y + (o.y - p.y), 0.3); } else o.para = w.t; break; }
 }
 function chiudi(w, R, b, l, vince) {
   b.fine = w.t; w._.finite = 1; const A = w._.vil.get(b.a), B = w._.vil.get(b.o); for (const p of [...l[0], ...l[1]]) if (p.f?.k === 'guerra' && p.f.bt === b.id && !p.morto) { if (p.f.giu) p.hp = Math.max(p.hp, 30); p.st = 'fermo'; p.via = null; p.att = ri(w, 2, 40); p.f = { k: 'migra' }; } if (!vince || !A || !B) return;
   const k = Math.min(A.id, B.id) + ':' + Math.max(A.id, B.id), g = w.guerre?.[k], perde = vince === A ? B : A, m = b.m[0] + b.m[1]; for (const c of b.mac) if (prob(w, 0.35)) resto(w, c.k === 'carro' || c.k === 'tank' ? `mg_${c.k}_rotto` : c.k === 'robot' ? 'mg_robot_rotto' : 're_cratere', c.x, c.y); for (let i = 0; i < 5; i++) resto(w, uno(w, ['re_frecce', 're_armi', 're_scudo', 're_elmo']), b.x + rf(w, -5, 5), b.y + rf(w, -3, 3)); resto(w, 're_bandiera', b.x, b.y, vince.colore, 1);
-  if (g && !g.fine) { (g.vin ||= {})[vince.id] = (g.vin[vince.id] || 0) + 1; g.nb_ = (g.nb_ || 0) + 1; g.ultv = vince.id; }
+  if (g && !g.fine) { (g.vin ||= {})[vince.id] = (g.vin[vince.id] || 0) + 1; g.nb_ = (g.nb_ || 0) + 1; g.ultv = vince.id; perde.perse = (perde.perse || 0) + 1; perde.stanca = (perde.stanca || 0) + 5; }
   if (b.per) { const V = w._.vil.get(b.per), chi = l[vince === A ? 0 : 1].filter((p) => !p.morto); if (V && !abitanti(w, V).length && chi.length) { racconta(w, 'guerra', 2, `Davanti alle case vuote di ${V.nome} vince ${vince.nome}. ${perde.nome} torna indietro con ${m ? 'meno gente di prima' : 'la testa bassa'}.`, { x: b.x, y: b.y }); occupa(w, R, vince, V, chi); } return; }
   const van = g?.vin ? (g.vin[vince.id] || 0) - (g.vin[perde.id] || 0) : 0, pp = abitanti(w, perde).length;
-  if (g && !g.fine && vince === A && (van >= 2 || pp < 10 || (g.a === B.id ? g.ma / g.na : g.mb / g.nb) > 0.35)) { insedia(w, R, g, A, B); return; }
-  racconta(w, 'guerra', 3, vince === A ? uno(w, [`${A.nome} vince la battaglia davanti a ${B.nome}. ${m ? `Restano a terra in ${m}.` : 'Nessuno muore, per miracolo.'}`, `La fila di ${B.nome} si spezza. ${A.nome} arriva fino alle case.`]) : uno(w, [`${B.nome} resiste: ${A.nome} si ritira lasciando gli scudi nell'erba.`, `${A.nome} torna indietro. A ${B.nome} si canta, con la voce bassa.`]), { x: b.x, y: b.y }, 0, { tit: 'Battaglia di ' + B.nome });
+  if (g && !g.fine && vince === A && (b.preso || pp < 10)) { insedia(w, R, g, A, B); return; }
+  racconta(w, 'guerra', 3, vince === A ? uno(w, [`${A.nome} vince la battaglia davanti a ${B.nome}. ${m ? `Restano a terra in ${m}.` : 'Nessuno muore, per miracolo.'}`, `La fila di ${B.nome} si spezza. ${A.nome} arriva fino alle case, ma la porta del Braciere non si apre.`]) : uno(w, [`${B.nome} resiste: ${A.nome} si ritira lasciando gli scudi nell'erba.`, `${A.nome} torna indietro. A ${B.nome} si canta, con la voce bassa.`]), { x: b.x, y: b.y }, 0, { tit: 'Battaglia di ' + B.nome });
 }
 export function giornoBattaglie(w) { if (w.resti?.length) w.resti = w.resti.filter((r) => w.t - r.t < GIORNO * (r.k.startsWith('tr_') ? 1.2 : 7)); w.battaglie ||= []; }

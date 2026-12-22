@@ -1,4 +1,5 @@
 // I Favilli: bisogni, scelte, lavori, legami. Ogni Favillo decide da solo che cosa fare.
+import { affare } from './moneta.js'; import { arrivoPresidio } from './braciere.js';
 import { compito, arrivoCompito, fineCompito } from './figure.js';
 import { abitudine, arrivoAbitudine, fineAbitudine, malato, pericolo, tavola, sepolto } from './abitudini.js';
 import { L, GIORNO, STAGIONE, ANNO, T, POP_MAX, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta, ora, stagione } from './base.js';
@@ -64,6 +65,7 @@ export function tickFavillo(w, R, p) {
   if (p.fame >= 100) { p.hp -= 0.075; p.male = 'fame'; } else if (p.malato > 0) { p.malato--; p.hp -= 0.05 / mod(w._.vil.get(p.v), 'cura'); p.male = 'malattia'; } else if (p.hp < 100) p.hp = Math.min(100, p.hp + 0.035);
   if (p.hp <= 0) { if (w.t < ANNO * 14 && (p.id === w.primo || p.id === w.prima)) { p.hp = 25; p.fame = Math.min(p.fame, 60); } else { muore(w, R, p, p.male || 'eta'); return; } } // i primi due sono protetti: senza di loro non c'è storia
   const v = w._.vil.get(p.v); if (!v) return;
+  if (p.f?.k === 'presidio') p.fame = Math.min(p.fame, 50);
   if (p.f?.k === 'eredi') p.fame = Math.min(p.fame, 55);
   if (p.f?.k === 'guerra') { p.fame = Math.min(p.fame, 55); return tickSoldato(w, R, p, v); }
   if (p.via) { muovi(w, R, p, v); return; }
@@ -162,6 +164,7 @@ function arrivato(w, R, p, v) {
     case 'difendi': p.st = 'combatte'; p.att = 90; break;
     case 'cura': { const q = w._.id.get(f.q); p.st = 'cura'; p.att = tempoLavoro(p, v, 'cura', 60); if (q) { voltati(p, q.x); emo(w, q, 'u_cura', 60); } break; }
     case 'migra': p.st = 'fermo'; p.att = ri(w, 10, 40); break; case 'eredi': p.st = 'fermo'; p.att = 24; break;
+    case 'presidio': arrivoPresidio(w, p); break;
     default: p.att = 10;
   }
 }
@@ -214,7 +217,7 @@ function compiuto(w, R, p, v) {
     case 'gioca': if (eta(w, p) < 13) pratica(w, R, p, 'gioca', 0.6); p.f = null; break;
     case 'riporta': for (const r in p.car || {}) if (p.car[r] > 0) deposita(w, R, v, r, p.car[r]); p.car = null; p.f = null; break;
     case 'commercia': {
-      const o = w._.vil.get(f.o); if (o && !f.torna) { if (f.r) deposita(w, R, o, f.r, f.q); let r = null, m = 9; for (const k in o.m) if (o.m[k] - (v.m[k] || 0) > m && R.risorse[k]) { m = o.m[k] - (v.m[k] || 0); r = k; } if (r) { const n = Math.min(8, o.m[r] * 0.3); o.m[r] -= n; p.car = { [r]: n }; } v.rel[o.id] = o.rel[v.id] = lim((v.rel[o.id] || 0) + 0.5, -100, 100); { const m = (w.morbi || []).at(-1); if (m && p.malato > 0) { const q = uno(w, abitanti(w, o)); if (q) ammala(w, q, m); } const z = abitanti(w, o).find((q) => q.malato > 0); if (z && m && prob(w, 0.5)) ammala(w, p, m); } trapela(w, R, o, v); trapela(w, R, v, o); pratica(w, R, p, 'commercia');
+      const o = w._.vil.get(f.o); if (o && !f.torna) { const af = affare(w, R, v, o, f.r, f.q); if (f.r) deposita(w, R, o, f.r, f.q); if (af !== undefined && af?.r) p.car = { [af.r]: af.n }; if (af !== undefined) emo(w, p, 'mv_mano', 70); let r = null, m = 9; if (af === undefined) for (const k in o.m) if (o.m[k] - (v.m[k] || 0) > m && R.risorse[k]) { m = o.m[k] - (v.m[k] || 0); r = k; } if (r) { const n = Math.min(8, o.m[r] * 0.3); o.m[r] -= n; p.car = { [r]: n }; } v.rel[o.id] = o.rel[v.id] = lim((v.rel[o.id] || 0) + 0.5, -100, 100); { const m = (w.morbi || []).at(-1); if (m && p.malato > 0) { const q = uno(w, abitanti(w, o)); if (q) ammala(w, q, m); } const z = abitanti(w, o).find((q) => q.malato > 0); if (z && m && prob(w, 0.5)) ammala(w, p, m); } trapela(w, R, o, v); trapela(w, R, v, o); pratica(w, R, p, 'commercia');
         if (!p.pa && prob(w, 0.25)) { const c = abitanti(w, o).find((q) => q.s !== p.s && !q.pa && eta(w, q) > 15 && eta(w, q) < 40 && eta(w, p) > 15 && eta(w, p) < 45); if (c) { sposa(w, p, c); c.v = v.id; c.casa = 0; c.f = { k: 'migra' }; c.via = null; c.att = 5; w._.sporcoGente = true; } } }
       p.f = p.car ? { k: 'riporta' } : { k: 'gioca' }; if (!vai(w, p, v.x + 1 + rf(w, -1.5, 1.5), v.y + 2.6, true)) fallito(w, p); break;
     }
@@ -225,6 +228,7 @@ function compiuto(w, R, p, v) {
     case 'eredi': { const o = w._.vil.get(p.f.o); if (!o?.eredi) { p.f = null; break; } p.fame = Math.min(p.fame, 55); if (dist(p.x, p.y, o.x + 1, o.y + 2) < 5) { p.att = 24; p.st = 'fermo'; break; } p.f.g = (p.f.g || 0) + 1; if (p.f.g > 9 || !vai(w, p, o.x + 1 + rf(w, -2.5, 2.5), o.y + 2.6 + rf(w, 0, 1.6), true)) { if (p.f.g > 9) p.f = null; else p.att = 60; } break; }
     case 'migra': { if (dist(p.x, p.y, v.x + 1, v.y + 2) < 5) { p.f = null; break; } p.f.g = (p.f.g || 0) + 1; if (p.f.g > 6 || !vai(w, p, v.x + 1 + rf(w, -2, 2), v.y + 2.4 + rf(w, 0, 1), true)) { p.x = v.x + 1; p.y = v.y + 2.5; p.f = null; } break; }
     case 'riposa': if (p.malato > 0 && p.fame < 70) { p.st = 'dorme'; p.att = 110; pratica(w, R, p, 'cura', 0.3); } else p.f = null; break;
+    case 'presidio': arrivoPresidio(w, p); break;
     default: p.f = null;
   }
   if (p.f && (p.f.k === 'migra' || p.f.k === 'eredi') && !p.via && !p.att) p.att = 1;

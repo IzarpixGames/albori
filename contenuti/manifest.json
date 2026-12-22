@@ -56,6 +56,10 @@
   {
    "file": "14-duemila.json",
    "ingresso": "subito"
+  },
+  {
+   "file": "15-moneta.json",
+   "ingresso": "subito"
   }
  ]
 }

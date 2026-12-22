@@ -1,4 +1,5 @@
 // I popoli fra loro: scambi di gente e di merci, stati che uniscono più villaggi e a volte si spezzano, colonie sulle isole, villaggi vuoti da ereditare.
+import { stagioneMoneta, cercaSede, incasso } from './moneta.js'; import { stagioneIndole } from './braciere.js';
 import { L, GIORNO, STAGIONE, ANNO, VIL_MAX, POP_MAX, rnd, rf, ri, prob, uno, lim, idx, dist, eta } from './base.js';
 import { racconta } from './cronaca.js';
 import { nomeLuogo } from './nomi.js';
@@ -15,14 +16,19 @@ export const raggiunge = (w, a, b) => w._.zona[idx(a.x, a.y)] === w._.zona[idx(b
 function famiglia(w, v, max) { const g = abitanti(w, v), l = g.filter((p) => { const e = eta(w, p); return e > 17 && e < 44 && p.id !== v.capo && !p.morto && !p.nave && !p.barca && p.f?.k !== 'guerra' && p.f?.k !== 'razzia' && p.f?.k !== 'eredi'; }); if (!l.length) return []; const a = uno(w, l), f = [a], c = w._.id.get(a.pa); if (c && c.v === v.id && c.id !== v.capo && !c.morto && !c.nave && c.f?.k !== 'guerra' && c.f?.k !== 'eredi') f.push(c); for (const b of g) if (f.length < max && !b.nave && eta(w, b) < 15 && (b.ma === a.id || b.pd === a.id)) f.push(b); return f; }
 function trasloca(w, f, da, a, frase) { for (const p of f) { p.v = a.id; p.casa = 0; p.f = { k: 'migra' }; p.via = null; p.car = null; p.dentro = 0; p.att = ri(w, 1, 40); p.bio.push({ t: w.t, s: frase }); } if (f.length) w._.sporcoGente = true; }
 
+// una città presa con le armi entra nello stato di chi l'ha presa; se lo stato non c'è, nasce lì
+export function annetti(w, A, B) {
+  lasciaStato(w, B); w.stati ||= []; let s = statoDi(w, A.id); if (!s) { const usati = new Set(w.stati.map((s) => s.colore)); s = { id: w.prossimo++, nome: A.nome, tipo: FORMA(A.era), m: [], cap: A.id, colore: usati.has(A.colore) ? [0, 1, 2, 3, 4, 5, 6, 7].find((c) => !usati.has(c)) ?? A.colore : A.colore, da: w.t, cambio: w.t }; w.stati.push(s); entra(w, s, A); }
+  entra(w, s, B); return s;
+}
 export function stagioneStati(w, R) {
-  const l = vivi(w); for (const v of l) stagioneFigure(w, R, v); if (l.length < 2) return; scambi(w, R, l); stati(w, R, l); richiamo(w, R, l); colonie(w, R, l); vuoti(w, R);
+  stagioneMoneta(w, R); cercaSede(w, R); stagioneIndole(w, R); const l = vivi(w); for (const v of l) stagioneFigure(w, R, v); if (l.length < 2) return; scambi(w, R, l); stati(w, R, l); richiamo(w, R, l); colonie(w, R, l); vuoti(w, R);
 }
 // ---- scambi: chi si vuole bene si manda gente, merci, mestieri ----
 function scambi(w, R, l) {
   for (let k = 0; k < Math.ceil(l.length / 3); k++) {
     const a = uno(w, l), b = uno(w, l); if (a === b || (a.rel[b.id] ?? -99) < 12 || inLotta(w, a, b) || !raggiunge(w, a, b) || dist(a.x, a.y, b.x, b.y) > 190) continue; const na = abitanti(w, a).length, nb = abitanti(w, b).length;
-    for (const [x, y] of [[a, b], [b, a]]) { const c = carico(w, R, x, y, 14); if (c) deposita(w, R, y, c.r, c.n); trapela(w, R, x, y); } a.rel[b.id] = b.rel[a.id] = lim(a.rel[b.id] + 1.2, -100, 100);
+    for (const [x, y] of [[a, b], [b, a]]) { const c = carico(w, R, x, y, 14); if (c) deposita(w, R, y, c.r, c.n); incasso(w, R, x, y, c); trapela(w, R, x, y); } a.rel[b.id] = b.rel[a.id] = lim(a.rel[b.id] + 1.2, -100, 100);
     if (na < 12 || nb < 12 || !prob(w, 0.4)) continue; const fa = famiglia(w, a, 4), fb = famiglia(w, b, 4); if (!fa.length || !fb.length) continue; trasloca(w, fa, a, b, `si trasferisce da ${a.nome} a ${b.nome}`); trasloca(w, fb, b, a, `si trasferisce da ${b.nome} a ${a.nome}`);
     if (prob(w, 0.35)) racconta(w, 'incontro', 1, uno(w, [`${a.nome} e ${b.nome} si scambiano due famiglie. ${fa[0].nome} parte da una parte, ${fb[0].nome} dall'altra, e a metà strada si salutano.`, `Tra ${a.nome} e ${b.nome} passano carri, ricette e parenti. Da oggi ${fa[0].nome} abita a ${b.nome}.`]), centro(b));
   }
