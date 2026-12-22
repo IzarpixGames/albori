@@ -288,7 +288,7 @@ export function giornoFavilli(w, R, v) {
 }
 function nasce(w, R, m, d, v) {
   const n = prob(w, 0.02) ? 2 : 1; m.ult = w.t;
-  for (let i = 0; i < n; i++) { const p = nuovoFavillo(w, { ma: m, pd: d, v: v.id, x: m.x + 0.3, y: m.y + 0.2, eta: 0 }); p.casa = m.casa; m.figli++; d.figli++; w.contati.nati++; (v.cn ||= { n: 0, m: 0, g: 0, e: 0 }).n++; emo(w, m, 'u_neonato', 160); racconta(w, 'nascita', w.contati.nati === 1 ? 3 : 1, w.contati.nati === 1 ? `Nasce ${p.nome}, la prima vita nuova del mondo. ${m.nome} e ${d.nome} non smettono di guardarla.` : `Nasce ${p.nome}, ${gen(p, 'figlio', 'figlia')} di ${m.nome} e ${d.nome}.`, m, p.id, { nome: p.nome }); }
+  for (let i = 0; i < n; i++) { const p = nuovoFavillo(w, { ma: m, pd: d, v: v.id, x: m.x + 0.3, y: m.y + 0.2, eta: 0 }); p.casa = m.casa; m.figli++; d.figli++; w.contati.nati++; (v.cn ||= { n: 0, m: 0, g: 0, e: 0 }).n++; emo(w, m, 'u_neonato', 160); racconta(w, 'nascita', w.contati.nati === 1 && w.t < ANNO * 40 ? 3 : 1, w.contati.nati === 1 && w.t < ANNO * 40 ? `Nasce ${p.nome}, la prima vita nuova del mondo. ${m.nome} e ${d.nome} non smettono di guardarla.` : `Nasce ${p.nome}, ${gen(p, 'figlio', 'figlia')} di ${m.nome} e ${d.nome}.`, m, p.id, { nome: p.nome }); }
 }
 
 // ---- malattie ----

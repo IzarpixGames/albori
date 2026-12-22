@@ -4,7 +4,7 @@ import { L, GIORNO, STAGIONE, ANNO, T, POP_MAX, VIL_MAX, rnd, rf, ri, prob, uno,
 import { calpestabile } from './mondogen.js'; import { approdo } from './viaggi.js';
 import { racconta, mito } from './cronaca.js';
 import { nomeLuogo } from './nomi.js';
-import { emo, muore, sangue } from './favilli.js'; import { un, il, Su, minuscolo, primo as primoDi } from './parole.js';
+import { emo, muore, sangue } from './favilli.js'; import { un, il, Su, minuscolo, primo as primoDi, plurale } from './parole.js';
 import { eseguiOp } from './eventi.js'; import { schiera } from './battaglie.js'; import { annetti } from './stati.js'; import { sacco } from './moneta.js'; import { indole, braciereDi } from './braciere.js'; import { cultura, culturaDi } from './culture.js'; import { gare, allarga } from './svago.js';
 
 export const mod = (v, k) => v.mod[k] ?? 1;
@@ -193,7 +193,7 @@ export function trovaPosto(w, R, v, d) {
 }
 export function finito(w, R, e) {
   e.fatto = true; e.lav = 0; const v = w._.vil.get(e.v), d = R.edifici[e.k]; w._.sporco = true; if (!v) return; aggiornaMod(w, R, v); w._.lav.delete(v.id); w._.cap.set(v.id, capienza(w, R, v)); v.fatti ||= {};
-  if (!v.fatti[e.k]) { v.fatti[e.k] = 1; const q = minuscolo(d), f = q.sesso === 'f', T_ = /ie$/.test(q.nome) ? [`A ${v.nome} arrivano le prime ${q.nome}.`] : [`A ${v.nome} si alza ${il(q)}, ${f ? 'la prima' : 'il primo'} del villaggio.`, `Giorni di fatica, poi a ${v.nome} c'è ${un(q)}.`, `${Su(un(q))} ${f ? 'nuova' : 'nuovo'} a ${v.nome}: per un po' tutti passano a guardar${f ? 'la' : 'lo'}.`, `${v.nome} ha ${f ? 'la sua prima' : 'il suo primo'} ${q.nome}.`];
+  if (!v.fatti[e.k]) { v.fatti[e.k] = 1; const q = minuscolo(d), f = q.sesso === 'f', T_ = plurale(q.nome) ? [`A ${v.nome} arrivano ${f ? 'le prime' : 'i primi'} ${q.nome}.`] : [`A ${v.nome} si alza ${il(q)}, ${f ? 'la prima' : 'il primo'} del villaggio.`, `Giorni di fatica, poi a ${v.nome} c'è ${un(q)}.`, `${Su(un(q))} ${f ? 'nuova' : 'nuovo'} a ${v.nome}: per un po' tutti passano a guardar${f ? 'la' : 'lo'}.`, `${v.nome} ha ${f ? 'la sua prima' : 'il suo primo'} ${q.nome}.`];
     if (d.meraviglia) racconta(w, 'meraviglia', 3, `${d.racconto || `A ${v.nome} finisce una grande opera: ${q.nome}.`}`.replaceAll('{villaggio}', v.nome), { x: e.x + e.w / 2, y: e.y + e.h / 2 }, 0, { tit: d.nome }), v.umore = Math.min(100, v.umore + 8); else racconta(w, 'costruzione', d.unico || d.grado > 3 ? 2 : 1, T_[Math.floor(rnd(w) * T_.length)], { x: e.x, y: e.y }); }
   for (const k of (d.mezzi || []).slice(1)) w.mezzi.push({ id: w.prossimo++, k, b: e.id, v: v.id, x: e.x + e.w / 2, y: e.y + e.h + 0.5, tx: null, ty: null, att: 60 + Math.floor(rnd(w) * 500) });
   if (d.mezzo) { w.mezzi.push({ id: w.prossimo++, k: d.mezzo, b: e.id, v: v.id, x: e.x + e.w / 2, y: e.y + e.h + 0.5, tx: null, ty: null, att: 60 }); const pr = !(w.visti_mezzi ||= {})[d.mezzo]; w.visti_mezzi[d.mezzo] = 1; const M = R.mezzi[d.mezzo]; racconta(w, 'mezzo', pr ? 3 : 1, pr ? `È ${primoDi(M)} del mondo, e parte da ${v.nome}.` : `A ${v.nome} c'è ${un(M)}, pront${M.sesso === 'f' ? 'a' : 'o'} a partire.`, { x: e.x, y: e.y }); }
@@ -211,7 +211,7 @@ export function giornoVillaggio(w, R, v) {
   governo(w, R, v, gente, gc); gare(w, R, v); allarga(w, R, v);
   if (stagione(w) === 0) { const c = v.cn || { n: 0, m: 0, g: 0, e: 0 }; (v.anni ||= []).push([anno(w), pop, c.n, c.m, c.g, c.e]); v.cn = { n: 0, m: 0, g: 0, e: 0 }; if (v.anni.length > 260) v.anni = sfoltisci(v.anni); }
   // tradizioni
-  for (const t of Object.values(R.tradizioni)) if ((v.segni[t.segno] || 0) >= t.soglia && !v.trad.includes(t.id) && !v.trad.some((o) => R.tradizioni[o]?.gruppo === t.gruppo)) { v.trad.push(t.id); aggiornaMod(w, R, v); racconta(w, 'tradizione', 3, `A ${v.nome} nasce una tradizione: «${t.nome}». ${t.descrizione}`, centro(v), 0, { tit: t.nome }); }
+  for (const t of Object.values(R.tradizioni)) if ((v.segni[t.segno] || 0) >= t.soglia && !v.trad.includes(t.id) && !v.trad.some((o) => R.tradizioni[o]?.gruppo === t.gruppo)) { const nota = w.villaggi.some((o) => o.trad.includes(t.id)); v.trad.push(t.id); aggiornaMod(w, R, v); racconta(w, 'tradizione', nota ? 1 : 3, `A ${v.nome} nasce una tradizione: «${t.nome}». ${t.descrizione}`, centro(v), 0, { tit: t.nome }); }
   // preghiere
   const malati = gente.filter((p) => p.malato > 0).length;
   if (v.prega) { const bisogno = { pioggia: w.siccita > w.t, cibo: gc < 0.8, guarigione: malati > 0, segno: true }[v.prega.k]; if (!bisogno) { v.prega = null; v.fav = lim(v.fav + 6, -100, 100); racconta(w, 'fede', 1, `A ${v.nome} sono convinti che il cielo abbia ascoltato.`, centro(v)); } else if (v.prega.fine < w.t) { v.prega = null; v.fav = lim(v.fav - 7, -100, 100); v.segni.preghiera_ignorata = (v.segni.preghiera_ignorata || 0) + 1; } }

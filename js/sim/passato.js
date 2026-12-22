@@ -39,6 +39,10 @@ export function* mondoAdulto(R, o, anni) {
   w.t = fine; const fr = Math.min(1, POP_MAX * 0.84 / V.reduce((n, v) => n + popDi(v, anni), 0)); let i = 0;
   for (const v of V) { w._.pop.set(v.id, finti(Math.round(popDi(v, anni) * fr))); rinfresca(w, R); costruisci(w, R, v, 90); popolo(w, R, v, Math.max(6, Math.round(popDi(v, anni) * fr))); yield { fatto: 0.62 + 0.1 * ++i / V.length, anno: anni, gente: w.gente.length }; }
   w._.sporcoGente = true; rinfresca(w, R); if (anni > (w.cal ? 300 : 90)) w.bestie = w.bestie.filter((b) => !R.specie[b.k]?.colosso || w.isole?.some((s) => dist(s.x, s.y, b.x, b.y) < s.r + 3) || prob(w, 0.15));
+  // chi era rimasto in due o tre è già scomparso da secoli: non se ne va tutto insieme appena si arriva
+  if (anni > (w.cal ? 300 : 90)) { const n = {}; for (const b of w.bestie) n[b.k] = (n[b.k] || 0) + 1; for (const k in w.specie) { const d = R.specie[k]; if (!d || d.indole === 'domestico' || w.specie[k].fine || (n[k] || 0) > 3) continue; w.specie[k].fine = Math.round(ANNO * rf(w, 30, 260)); if (d.fine) for (const v of V) v.segni.estinzione = (v.segni.estinzione || 0) + 1; } w.bestie = w.bestie.filter((b) => !w.specie[b.k]?.fine);
+    for (const v of V) for (const t of Object.values(R.tradizioni)) if (t.segno === 'estinzione' && (v.segni.estinzione || 0) >= t.soglia && !v.trad.some((o) => o === t.id || R.tradizioni[o]?.gruppo === t.gruppo)) { v.trad.push(t.id); aggiornaMod(w, R, v); } }
+  w.contati.nati = Math.max(w.contati.nati, w.gente.length);
   // la moneta ha già la sua storia: la banca è in piedi e gli ultimi sessant'anni di prezzi sono veri
   if (w.mon) { const n = Math.floor(Math.min(60, Math.max(0, (fine - w.mon.da) / ANNO))) * 4; w.t = fine - n * STAGIONE; stagioneMoneta(w, R); cercaSede(w, R); const b = w._.vil.get(w.mon.sede); if (b) { costruisci(w, R, b, 30); cercaSede(w, R); } for (const v of V) { scorte(w, R, v); delete v._gc; } for (let k = n - 1; k > 0; k--) { w.t = fine - k * STAGIONE; stagioneMoneta(w, R); } w.t = fine; }
   for (const v of V) { for (let k = 0; k < 9; k++) stagioneFigure(w, R, v); scorte(w, R, v); }
