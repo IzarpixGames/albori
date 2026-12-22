@@ -1,0 +1,1 @@
+{ "name": "Albori", "short_name": "Albori", "lang": "it", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#21122f", "theme_color": "#21122f", "icons": [{ "src": "img/icona.png", "sizes": "256x256", "type": "image/png" }] }

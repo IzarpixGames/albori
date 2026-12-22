@@ -1,0 +1,19 @@
+{
+  "id": "cristalli",
+  "nome": "Cristalli del cielo",
+  "descrizione": "Schegge azzurre cadono in pochi punti lontani. Non assomigliano a niente di conosciuto.",
+  "presagio": "Una notte senza rumore, qualcosa di azzurro è caduto lontano dalle case.",
+  "risorse": {
+    "cristallo": { "nome": "Cristalli", "icona": "cristallo", "tipo": "materiale", "scorta": 0.15, "minimo": 2 },
+    "lampade": { "nome": "Lampade fredde", "icona": "cristallo", "tipo": "bene", "perTesta": 0.25, "usura": 0.004, "effetti": { "sapere": 1.25, "umore": 1.08, "cura": 1.2 } }
+  },
+  "nodi": {
+    "cristallo": { "nome": "Cristallo del cielo", "sprite": "cristallo", "attivita": "scava", "da": { "cristallo": 1 }, "qta": 60, "lavoro": 110, "dopo": "sparisce", "brilla": "#7fe3ff", "serve": "cristalli", "genera": { "dove": ["erba", "secca", "tundra", "deserto", "bosco"], "modo": "vena", "gruppi": 6, "temp": [-40, 60] } }
+  },
+  "ricette": {
+    "lampade": { "nome": "incastona cristalli", "edificio": "officina", "attivita": "artigianato", "usa": { "cristallo": 1, "legno": 1 }, "fa": { "lampade": 2 }, "lavoro": 130, "serve": "cristalli" }
+  },
+  "scoperte": {
+    "cristalli": { "nome": "La pietra che fa luce", "era": "villaggi", "richiede": ["scheggiatura", "racconti"], "da": { "scava": 1, "esplora": 2, "sogna": 0.2 }, "costo": 120, "effetti": { "fede": 1.1 }, "visti": ["cristallo"], "descrizione": "Illumina senza bruciare. Nessuno sa perché.", "racconto": "{chi} porta a {villaggio} una scheggia che fa luce da sola. Quella notte nessuno accende il fuoco." }
+  }
+}

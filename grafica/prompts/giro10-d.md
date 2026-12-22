@@ -1,0 +1,11 @@
+Use your built-in image generation tool, exactly ONE generation call per image listed below, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the images at length, do not run tests. After each generation copy the PNG from ~/.codex/generated_images to the path given. At the end only list the files.
+The attached image shows existing sprites of the game: match exactly that pixel art style, palette, outline and chibi proportions.
+
+STYLE (identical for every sheet): charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, each sprite designed as if on a 48x48 pixel canvas, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one sprite centred in each cell, filling about 75% of the cell height, never touching the neighbours, at least 24 px of empty space around it. All people on one sheet have the same scale and stand on the same baseline. The background is one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta or pink inside the sprites.
+
+IMAGE 1 -> grafica/originali/speciali-cammina.png  (12 special characters, each as TWO walk cycle frames A and B side by side, SIDE VIEW walking to the RIGHT, left leg forward in A, right leg forward in B). Copy exactly the faces, hair, clothes and headgear of the special characters in the last row of the first two attached images.
+Row 1: tribal chief with big feather headdress A, B; shaman with mask or antlers and staff A, B; hooded wanderer with backpack and stick A, B.
+Row 2: prehistoric hunter with spear A, B; prehistoric girl with flower crown and basket A, B; blacksmith with leather apron and hammer A, B.
+Row 3: king with golden crown and red cape A, B; knight in armour with sword A, B; scientist with white coat and glasses A, B.
+Row 4: aviator with leather cap, goggles and scarf A, B; doctor with white coat and bag A, B; priest with long robe and staff A, B.

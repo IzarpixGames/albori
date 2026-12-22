@@ -1,0 +1,8 @@
+Use your built-in image generation tool, exactly ONE generation call, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not run tests. After generation copy the PNG from ~/.codex/generated_images to grafica/originali/icone.png and stop.
+
+STYLE: high quality 16-bit era pixel art interface icons, chunky clearly visible square pixels, each icon designed as if on a 32x32 pixel canvas, crisp hard edges, no anti-aliasing, no blur, 1-pixel dark warm-brown outline (#2b1d1a), light from top-left, warm natural palette with saturated accents, bold simple silhouettes readable at 32 px. ABSOLUTELY NO text, letters, numbers, labels, grid lines, frames or button backgrounds.
+LAYOUT: landscape 1536x1024, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one icon centred in each cell, filling about 70% of the cell, never touching the neighbours. Background one perfectly flat solid pure magenta #FF00FF everywhere; never use magenta or pink inside the icons.
+Row 1: yellow lightning bolt; blue rain cloud with drops; white snow cloud with snowflakes; bright smiling-less sun; grey tornado; flaming meteor.
+Row 2: tree growing from open soil; basket full of fruit; deer head; wolf head growling; glowing light spark idea over a head silhouette; green healing heart with leaf.
+Row 3: walking traveller footprints; open old book; group of three villagers heads; crossed hammer and axe; small globe planet with green land; wrapped present box with ribbon.
+Row 4: crescent moon with stars; open eye; two hands praying with light rays; red flame; grey skull; baby wrapped in cloth.

@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+*.log
+*.tmp
+# pesanti o rifatti dagli strumenti
+grafica/originali/
+web/
+Albori.app
+app/build/
+__pycache__/
+# appunti di lavoro
+CLAUDE.md
+PROSSIMI.md
+IDEE.md
+RIPRENDI.txt
+.claude/

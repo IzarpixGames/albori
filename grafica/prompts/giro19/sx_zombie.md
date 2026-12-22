@@ -1,0 +1,12 @@
+Use your built-in image generation tool, exactly ONE generation call, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the image at length, do not run tests. After the generation copy the PNG from ~/.codex/generated_images to grafica/originali/sx_zombie.png (other sheets are being generated at the same time by other processes: copy the file YOUR call produced). At the end only write the file name.
+The attached image shows existing sprites of the game: match exactly that pixel art style, pixel size, outline and chibi proportions, but NOT its subjects.
+
+STYLE: charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta, pink or purple inside the sprites.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one sprite centred in each cell, filling about 75% of the cell, never touching the neighbours, at least 24 px of empty space around it.
+
+SUBJECT: animation frames of FOUR characters, one per row, six frames each. Same character, same clothes, same colours and same body size across the six frames of a row, all feet on the same line. Funny and cartoonish, no gore, no blood. No purple or pink anywhere.
+Row 1: ZOMBIE MAN, green skin, torn brown clothes, one eye bigger than the other, arms stretched forward. Six frames: walking in profile facing RIGHT frame 1 (legs wide apart); walking in profile facing RIGHT frame 2 (legs together, passing); standing still seen from the FRONT; walking away seen from BEHIND; lunging to bite with arms forward facing right; climbing out of the ground, only upper half visible with dirt around.
+Row 2: ZOMBIE WOMAN, green skin, messy hair, torn blue dress. Same six frames.
+Row 3: FAT BIG ZOMBIE, one third bigger, green skin, tiny torn shirt, belly out. Same six frames.
+Row 4: SKELETON with rusty helmet and small round shield. Same six frames.

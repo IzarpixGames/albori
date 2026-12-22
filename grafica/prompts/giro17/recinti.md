@@ -1,0 +1,9 @@
+Use your built-in image generation tool, exactly ONE generation call, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the image at length, do not run tests. After the generation copy the PNG from ~/.codex/generated_images to grafica/originali/recinti.png (other sheets are being generated at the same time by other processes: copy the file YOUR call produced). At the end only write the file name.
+The attached image shows existing sprites of the game: match exactly that pixel art style, pixel size, outline and chibi proportions, but NOT its subjects.
+
+STYLE: charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta, pink or purple inside the sprites.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 3 columns x 2 rows (each cell 512x512). Exactly one sprite centred in each cell, about 420 px wide and 300 px high, never touching the neighbours.
+
+SUBJECT: EMPTY animal pens seen in 3/4 top-down view: a wide rectangular LOW fence all around with a small gate in the front side. The inside is completely EMPTY and is pure magenta #FF00FF like the background (only the fence is drawn: back side, left side, right side, front side). The fence is thin and low, about one tenth of the pen width.
+1 rough branches tied with rope; 2 squared wooden rails and posts; 3 dry stone wall with wooden gate; 4 dark timber fence with snow on top; 5 adobe clay low wall with turquoise gate; 6 bamboo and rope fence with shells.

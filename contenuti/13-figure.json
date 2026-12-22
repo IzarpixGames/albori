@@ -1,0 +1,2493 @@
+{
+ "id": "figure",
+ "nome": "Figure e mestieri",
+ "descrizione": "Maghi, preti, guardie, pompieri, maestri e ladri. Ogni epoca ha i suoi, con le case e i mezzi che servono.",
+ "presagio": "Qualcuno, in paese, ha cominciato a vestirsi in modo strano. Gli altri fanno finta di niente.",
+ "figure": {
+  "sciamano": {
+   "nome": [
+    "sciamano",
+    "sciamana"
+   ],
+   "ere": [
+    0,
+    2
+   ],
+   "compiti": [
+    "rito",
+    "magia"
+   ],
+   "da": 10,
+   "ogni": 40,
+   "peso": 2,
+   "tratto": "cur",
+   "pensiero": "Gli spiriti oggi fanno rumore.",
+   "serve": "riti",
+   "poi": "druido",
+   "casa": [
+    "cp_sciamano"
+   ],
+   "racconto": "{chi} si mette addosso ossa e piume, e a {villaggio} fanno silenzio.",
+   "anima": 1
+  },
+  "druido": {
+   "nome": [
+    "druido",
+    "druida"
+   ],
+   "ere": [
+    1,
+    4
+   ],
+   "compiti": [
+    "rito",
+    "magia",
+    "giro"
+   ],
+   "da": 12,
+   "ogni": 40,
+   "peso": 1.4,
+   "tratto": "cur",
+   "pensiero": "Il bosco sa già tutto.",
+   "serve": "calendario",
+   "cultura": [
+    "bosco"
+   ],
+   "casa": [
+    "cp_druidi"
+   ],
+   "racconto": "{chi} parla agli alberi vicino a {villaggio}. Pare che rispondano."
+  },
+  "strega": {
+   "nome": [
+    "stregone",
+    "strega"
+   ],
+   "ere": [
+    1,
+    5
+   ],
+   "compiti": [
+    "magia",
+    "giro"
+   ],
+   "da": 14,
+   "ogni": 70,
+   "peso": 1.1,
+   "tratto": "cur",
+   "pensiero": "Manca solo un baffo di gatto.",
+   "serve": "erboristeria",
+   "casa": [
+    "cp_strega"
+   ],
+   "gesti": {
+    "magia": 4,
+    "giro": 5
+   },
+   "racconto": "In fondo a {villaggio} una pentola bolle di verde. È di {chi}, e nessuno chiede cosa ci sia dentro.",
+   "vola": 1
+  },
+  "mago": {
+   "nome": [
+    "mago",
+    "maga"
+   ],
+   "ere": [
+    2,
+    6
+   ],
+   "compiti": [
+    "magia",
+    "magia",
+    "spettacolo",
+    "giro"
+   ],
+   "da": 14,
+   "ogni": 45,
+   "peso": 1.7,
+   "tratto": "cur",
+   "pensiero": "Le stelle, stanotte, sono in ritardo.",
+   "serve": "scrittura",
+   "poi": "illusionista",
+   "casa": [
+    "cp_torre_mago"
+   ],
+   "racconto": "{chi} accende una luce senza legna. A {villaggio} c'è chi applaude e chi fa un passo indietro."
+  },
+  "alchimista": {
+   "nome": [
+    "alchimista",
+    "alchimista"
+   ],
+   "ere": [
+    3,
+    4
+   ],
+   "compiti": [
+    "bottega",
+    "magia"
+   ],
+   "da": 18,
+   "ogni": 80,
+   "peso": 1,
+   "tratto": "cur",
+   "pensiero": "Quasi oro. Quasi.",
+   "serve": "scienza",
+   "poi": "scienziato",
+   "casa": [
+    "cp_alchimista"
+   ],
+   "racconto": "{chi} mescola cose che non andrebbero mescolate. {villaggio} trema un pochino.",
+   "anima": 1
+  },
+  "sole": {
+   "nome": [
+    "sacerdote del sole",
+    "sacerdotessa del sole"
+   ],
+   "ere": [
+    1,
+    5
+   ],
+   "compiti": [
+    "rito",
+    "rito",
+    "magia"
+   ],
+   "da": 12,
+   "ogni": 50,
+   "peso": 1.7,
+   "tratto": "soc",
+   "pensiero": "Sorgi. Anche domani.",
+   "serve": "calendario",
+   "cultura": [
+    "sabbia"
+   ],
+   "poi": "prete_m",
+   "casa": [
+    "cp_sole"
+   ],
+   "racconto": "{chi} aspetta l'alba con le braccia alzate. Il sole arriva, e {villaggio} ringrazia.",
+   "anima": 1
+  },
+  "veggente": {
+   "nome": [
+    "veggente",
+    "veggente"
+   ],
+   "ere": [
+    1,
+    5
+   ],
+   "compiti": [
+    "rito",
+    "magia"
+   ],
+   "da": 12,
+   "ogni": 50,
+   "peso": 1.7,
+   "tratto": "cur",
+   "pensiero": "Lo vedo. Fa freddo anche lì.",
+   "serve": "calendario",
+   "cultura": [
+    "gelo"
+   ],
+   "poi": "prete_m",
+   "casa": [
+    "cp_ghiaccio"
+   ],
+   "racconto": "{chi} guarda dentro un cristallo di ghiaccio e a {villaggio} trattengono il fiato."
+  },
+  "mare": {
+   "nome": [
+    "sacerdote del mare",
+    "sacerdotessa del mare"
+   ],
+   "ere": [
+    1,
+    5
+   ],
+   "compiti": [
+    "rito",
+    "magia"
+   ],
+   "da": 12,
+   "ogni": 50,
+   "peso": 1.7,
+   "tratto": "soc",
+   "pensiero": "Il mare ha detto di sì.",
+   "serve": "calendario",
+   "cultura": [
+    "riva"
+   ],
+   "poi": "prete_m",
+   "casa": [
+    "cp_mare"
+   ],
+   "racconto": "{chi} soffia in una conchiglia. A {villaggio} giurano che l'onda si sia fermata."
+  },
+  "monaco": {
+   "nome": [
+    "monaco",
+    "monaca"
+   ],
+   "ere": [
+    2,
+    8
+   ],
+   "compiti": [
+    "rito",
+    "giro"
+   ],
+   "da": 20,
+   "ogni": 60,
+   "peso": 1,
+   "tratto": "lab",
+   "pensiero": "Un respiro. Poi un altro.",
+   "serve": "templi",
+   "casa": [
+    "cp_monastero",
+    "cp_zen"
+   ],
+   "racconto": "{chi} lascia tutto e tiene una ciotola. {villaggio} la riempie."
+  },
+  "prete": {
+   "nome": [
+    "prete",
+    "priora"
+   ],
+   "ere": [
+    2,
+    4
+   ],
+   "compiti": [
+    "rito",
+    "rito",
+    "giro"
+   ],
+   "da": 12,
+   "ogni": 45,
+   "peso": 1.7,
+   "tratto": "soc",
+   "pensiero": "Ancora due righe e ho finito.",
+   "serve": "templi",
+   "poi": "prete_m",
+   "casa": [
+    "cp_chiesetta",
+    "tempio"
+   ],
+   "racconto": "{chi} apre un libro consumato in mezzo a {villaggio}. Anche chi non crede si toglie il cappello."
+  },
+  "prete_m": {
+   "nome": [
+    "prete",
+    "suora"
+   ],
+   "ere": [
+    5,
+    8
+   ],
+   "compiti": [
+    "rito",
+    "rito",
+    "giro",
+    "cura"
+   ],
+   "da": 12,
+   "ogni": 45,
+   "peso": 1.4,
+   "tratto": "soc",
+   "pensiero": "Tornate anche domenica.",
+   "serve": "templi",
+   "poi": "custode",
+   "casa": [
+    "cp_chiesetta",
+    "tempio"
+   ]
+  },
+  "custode": {
+   "nome": [
+    "custode della luce",
+    "custode della luce"
+   ],
+   "ere": [
+    8,
+    10
+   ],
+   "compiti": [
+    "rito",
+    "magia"
+   ],
+   "da": 14,
+   "ogni": 50,
+   "peso": 1.3,
+   "tratto": "soc",
+   "pensiero": "Siamo fatti della stessa luce.",
+   "serve": "robotica",
+   "casa": [
+    "cp_cappella",
+    "cp_tempio_stelle"
+   ],
+   "racconto": "{chi} parla di stelle a {villaggio}, e nessuno guarda più l'orologio."
+  },
+  "bardo": {
+   "nome": [
+    "bardo",
+    "bardo"
+   ],
+   "ere": [
+    1,
+    5
+   ],
+   "compiti": [
+    "spettacolo",
+    "giro"
+   ],
+   "da": 12,
+   "ogni": 60,
+   "peso": 1.2,
+   "tratto": "soc",
+   "pensiero": "Che cosa fa rima con Favilli?",
+   "serve": "racconti",
+   "poi": "musicista",
+   "racconto": "{chi} mette in musica i fatti di {villaggio}. Qualcuno non è contento della sua strofa.",
+   "anima": 1
+  },
+  "giullare": {
+   "nome": [
+    "giullare",
+    "giullare"
+   ],
+   "ere": [
+    3,
+    4
+   ],
+   "compiti": [
+    "spettacolo"
+   ],
+   "da": 20,
+   "ogni": 90,
+   "peso": 1,
+   "tratto": "soc",
+   "pensiero": "Se cadono, era previsto.",
+   "serve": "borghi",
+   "poi": "bardo",
+   "casa": [
+    "cp_teatrino"
+   ],
+   "racconto": "{chi} fa volare tre palline e un uovo. A {villaggio} si ride, l'uovo no.",
+   "anima": 1
+  },
+  "nobile": {
+   "nome": [
+    "nobile",
+    "nobile"
+   ],
+   "ere": [
+    3,
+    4
+   ],
+   "compiti": [
+    "giro",
+    "bottega"
+   ],
+   "da": 22,
+   "ogni": 50,
+   "peso": 0.9,
+   "tratto": "soc",
+   "pensiero": "Il fango. Sempre questo fango.",
+   "serve": "borghi",
+   "poi": "impiegato",
+   "racconto": "{chi} si fa cucire un mantello rosso. A {villaggio} nasce l'inchino."
+  },
+  "mercante": {
+   "nome": [
+    "mercante",
+    "mercante"
+   ],
+   "ere": [
+    1,
+    5
+   ],
+   "compiti": [
+    "bottega",
+    "giro"
+   ],
+   "da": 12,
+   "ogni": 40,
+   "peso": 1.1,
+   "tratto": "soc",
+   "pensiero": "Per te, solo per te, metà prezzo.",
+   "serve": "baratto",
+   "poi": "impiegato",
+   "racconto": "{chi} stende un tappeto in piazza a {villaggio}. Domani lo stende ancora, un po' più caro."
+  },
+  "locandiere": {
+   "nome": [
+    "locandiere",
+    "locandiera"
+   ],
+   "ere": [
+    2,
+    5
+   ],
+   "compiti": [
+    "bottega"
+   ],
+   "da": 14,
+   "ogni": 60,
+   "peso": 1,
+   "tratto": "soc",
+   "pensiero": "Chi è senza sete alzi la mano.",
+   "serve": "pane",
+   "poi": "cuoco",
+   "casa": [
+    "cp_locanda"
+   ],
+   "racconto": "{chi} apre una porta e mette due boccali sul tavolo. {villaggio} ha la sua locanda."
+  },
+  "lampionaio": {
+   "nome": [
+    "lampionaio",
+    "lampionaia"
+   ],
+   "ere": [
+    4,
+    4
+   ],
+   "compiti": [
+    "ronda"
+   ],
+   "da": 16,
+   "ogni": 60,
+   "peso": 1,
+   "tratto": "lab",
+   "pensiero": "Uno acceso, trenta da accendere.",
+   "serve": "vapore",
+   "poi": "operaio",
+   "racconto": "Al tramonto {chi} accende una luce dopo l'altra. {villaggio} va a dormire più tardi."
+  },
+  "guardia": {
+   "nome": [
+    "guardia",
+    "guardia"
+   ],
+   "ere": [
+    2,
+    3
+   ],
+   "compiti": [
+    "ronda",
+    "ronda",
+    "marcia"
+   ],
+   "da": 12,
+   "ogni": 24,
+   "peso": 1.9,
+   "tratto": "cor",
+   "pensiero": "Chi va là?",
+   "serve": "guardia",
+   "poi": "gendarme",
+   "casa": [
+    "cp_guardia",
+    "torre"
+   ],
+   "racconto": "{chi} gira di notte con una lanterna. A {villaggio} si dorme meglio.",
+   "legge": 1
+  },
+  "gendarme": {
+   "nome": [
+    "gendarme",
+    "gendarme"
+   ],
+   "ere": [
+    4,
+    5
+   ],
+   "compiti": [
+    "ronda"
+   ],
+   "da": 12,
+   "ogni": 24,
+   "peso": 2,
+   "tratto": "cor",
+   "pensiero": "Circolare, prego.",
+   "serve": "guardia",
+   "poi": "poliziotto",
+   "casa": [
+    "cp_polizia_a"
+   ],
+   "racconto": "{chi} ha un fischietto e lo usa. {villaggio} impara a camminare piano.",
+   "legge": 1
+  },
+  "poliziotto": {
+   "nome": [
+    "poliziotto",
+    "poliziotta"
+   ],
+   "ere": [
+    6,
+    7
+   ],
+   "compiti": [
+    "ronda"
+   ],
+   "da": 12,
+   "ogni": 20,
+   "peso": 2.2,
+   "tratto": "cor",
+   "pensiero": "Tutto tranquillo, passo.",
+   "serve": "guardia",
+   "poi": "agente",
+   "casa": [
+    "cp_polizia_m"
+   ],
+   "racconto": "{chi} indossa una divisa blu nuova. A {villaggio} i bambini chiedono di provare il cappello.",
+   "legge": 1
+  },
+  "agente": {
+   "nome": [
+    "agente",
+    "agente"
+   ],
+   "ere": [
+    8,
+    8
+   ],
+   "compiti": [
+    "ronda"
+   ],
+   "da": 12,
+   "ogni": 20,
+   "peso": 2.2,
+   "tratto": "cor",
+   "pensiero": "Scansione completa. Era un gatto.",
+   "serve": "guardia",
+   "poi": "sentinella",
+   "casa": [
+    "cp_polizia_f"
+   ],
+   "racconto": "{chi} pattuglia {villaggio} con uno scudo di luce.",
+   "legge": 1
+  },
+  "sentinella": {
+   "nome": [
+    "sentinella",
+    "sentinella"
+   ],
+   "ere": [
+    9,
+    10
+   ],
+   "compiti": [
+    "ronda",
+    "marcia"
+   ],
+   "da": 12,
+   "ogni": 20,
+   "peso": 2.2,
+   "tratto": "cor",
+   "pensiero": "Da qui si vede tutto.",
+   "serve": "guardia",
+   "casa": [
+    "cp_cittadella",
+    "cp_polizia_f"
+   ],
+   "legge": 1
+  },
+  "soldato_a": {
+   "nome": [
+    "soldato",
+    "soldata"
+   ],
+   "ere": [
+    4,
+    5
+   ],
+   "compiti": [
+    "marcia",
+    "marcia",
+    "ronda"
+   ],
+   "da": 16,
+   "ogni": 14,
+   "peso": 1.8,
+   "tratto": "cor",
+   "pensiero": "Sinistr. Destr. Sinistr.",
+   "serve": "fucili",
+   "poi": "militare",
+   "casa": [
+    "cp_caserma_a"
+   ],
+   "racconto": "A {villaggio} si marcia in fila. {chi} tiene il passo, gli altri quasi."
+  },
+  "militare": {
+   "nome": [
+    "militare",
+    "militare"
+   ],
+   "ere": [
+    6,
+    7
+   ],
+   "compiti": [
+    "marcia",
+    "marcia",
+    "ronda"
+   ],
+   "da": 16,
+   "ogni": 14,
+   "peso": 1.9,
+   "tratto": "cor",
+   "pensiero": "Tutto fermo a nord.",
+   "serve": "cemento",
+   "poi": "milite",
+   "casa": [
+    "cp_base"
+   ],
+   "racconto": "{chi} guarda l'orizzonte col binocolo. {villaggio} ha un esercito vero."
+  },
+  "milite": {
+   "nome": [
+    "milite corazzato",
+    "milite corazzata"
+   ],
+   "ere": [
+    8,
+    10
+   ],
+   "compiti": [
+    "marcia",
+    "ronda"
+   ],
+   "da": 16,
+   "ogni": 16,
+   "peso": 1.7,
+   "tratto": "cor",
+   "pensiero": "Scudi al massimo.",
+   "serve": "robotica",
+   "casa": [
+    "cp_fortezza"
+   ],
+   "racconto": "{chi} cammina e il terreno trema. A {villaggio} le armature si caricano di notte."
+  },
+  "pompiere_a": {
+   "nome": [
+    "pompiere",
+    "pompiera"
+   ],
+   "ere": [
+    4,
+    5
+   ],
+   "compiti": [
+    "spegni",
+    "ronda"
+   ],
+   "da": 14,
+   "ogni": 26,
+   "peso": 2,
+   "tratto": "cor",
+   "pensiero": "Prima l'acqua, poi le domande.",
+   "serve": "vapore",
+   "poi": "pompiere",
+   "casa": [
+    "cp_pompieri_a"
+   ],
+   "racconto": "{chi} lucida un elmo di ottone. Se {villaggio} brucia, qualcuno adesso corre dalla parte giusta."
+  },
+  "pompiere": {
+   "nome": [
+    "pompiere",
+    "pompiera"
+   ],
+   "ere": [
+    6,
+    10
+   ],
+   "compiti": [
+    "spegni",
+    "ronda"
+   ],
+   "da": 14,
+   "ogni": 26,
+   "peso": 2,
+   "tratto": "cor",
+   "pensiero": "Il gatto è sceso da solo. Di nuovo.",
+   "serve": "cemento",
+   "casa": [
+    "cp_pompieri_m",
+    "cp_soccorso_f"
+   ]
+  },
+  "medico": {
+   "nome": [
+    "medico",
+    "medica"
+   ],
+   "ere": [
+    5,
+    7
+   ],
+   "compiti": [
+    "cura",
+    "giro"
+   ],
+   "da": 14,
+   "ogni": 26,
+   "peso": 2,
+   "tratto": "cur",
+   "pensiero": "Dica trentatré.",
+   "serve": "medicina",
+   "poi": "curatore",
+   "casa": [
+    "ospedale"
+   ],
+   "gesti": {
+    "giro": 5
+   },
+   "racconto": "{chi} apre una valigetta bianca. A {villaggio} la febbre fa un po' meno paura."
+  },
+  "curatore": {
+   "nome": [
+    "curatore",
+    "curatrice"
+   ],
+   "ere": [
+    8,
+    10
+   ],
+   "compiti": [
+    "cura",
+    "giro"
+   ],
+   "da": 14,
+   "ogni": 26,
+   "peso": 2,
+   "tratto": "cur",
+   "pensiero": "Il drone dice che stai benissimo.",
+   "serve": "robotica",
+   "casa": [
+    "cp_soccorso_f"
+   ],
+   "gesti": {
+    "giro": 5
+   }
+  },
+  "insegnante": {
+   "nome": [
+    "maestro",
+    "maestra"
+   ],
+   "ere": [
+    3,
+    9
+   ],
+   "compiti": [
+    "scuola"
+   ],
+   "da": 14,
+   "ogni": 36,
+   "peso": 1.9,
+   "tratto": "cur",
+   "pensiero": "Chi ha mangiato il gesso?",
+   "serve": "scrittura",
+   "casa": [
+    "cp_scuola_a",
+    "cp_scuola_m"
+   ],
+   "racconto": "{chi} disegna una lettera per terra. I bambini di {villaggio} la copiano storta, tutti insieme."
+  },
+  "postino": {
+   "nome": [
+    "postino",
+    "postina"
+   ],
+   "ere": [
+    4,
+    7
+   ],
+   "compiti": [
+    "giro"
+   ],
+   "da": 14,
+   "ogni": 50,
+   "peso": 1.1,
+   "tratto": "lab",
+   "pensiero": "Questa è per te. Pesa.",
+   "serve": "stampa",
+   "poi": "impiegato",
+   "casa": [
+    "cp_posta"
+   ],
+   "racconto": "{chi} bussa a tutte le porte di {villaggio}. Finalmente non è una brutta notizia."
+  },
+  "operaio": {
+   "nome": [
+    "operaio",
+    "operaia"
+   ],
+   "ere": [
+    5,
+    8
+   ],
+   "compiti": [
+    "bottega",
+    "giro"
+   ],
+   "da": 14,
+   "ogni": 24,
+   "peso": 1.3,
+   "tratto": "lab",
+   "pensiero": "Cinque minuti e finisco. O cinque anni.",
+   "serve": "elettricita",
+   "poi": "robotico"
+  },
+  "robotico": {
+   "nome": [
+    "robotico",
+    "robotica"
+   ],
+   "ere": [
+    8,
+    10
+   ],
+   "compiti": [
+    "bottega",
+    "giro"
+   ],
+   "da": 16,
+   "ogni": 40,
+   "peso": 1.3,
+   "tratto": "cur",
+   "pensiero": "Non farmi quegli occhi, ti riparo.",
+   "serve": "robotica",
+   "casa": [
+    "cp_robot"
+   ],
+   "racconto": "{chi} stringe l'ultima vite. A {villaggio} qualcosa di piccolo e giallo dice ciao."
+  },
+  "cuoco": {
+   "nome": [
+    "cuoco",
+    "cuoca"
+   ],
+   "ere": [
+    4,
+    9
+   ],
+   "compiti": [
+    "bottega"
+   ],
+   "da": 16,
+   "ogni": 50,
+   "peso": 1.1,
+   "tratto": "lab",
+   "pensiero": "Il sale. Dov'è il sale?",
+   "serve": "pane",
+   "casa": [
+    "cp_ristorante",
+    "cp_locanda"
+   ],
+   "anima": 1
+  },
+  "musicista": {
+   "nome": [
+    "musicista",
+    "musicista"
+   ],
+   "ere": [
+    6,
+    10
+   ],
+   "compiti": [
+    "spettacolo"
+   ],
+   "da": 16,
+   "ogni": 55,
+   "peso": 1.2,
+   "tratto": "soc",
+   "pensiero": "Questa la sentono fino al mare.",
+   "serve": "televisione",
+   "casa": [
+    "cp_palco",
+    "cp_teatro_olo"
+   ],
+   "racconto": "{chi} attacca la spina. {villaggio} scopre che il rumore si può ballare.",
+   "anima": 1
+  },
+  "giornalista": {
+   "nome": [
+    "giornalista",
+    "giornalista"
+   ],
+   "ere": [
+    5,
+    8
+   ],
+   "compiti": [
+    "giro"
+   ],
+   "da": 18,
+   "ogni": 70,
+   "peso": 1,
+   "tratto": "soc",
+   "pensiero": "Posso citarla?",
+   "serve": "stampa",
+   "casa": [
+    "cp_giornale",
+    "cp_tv"
+   ],
+   "racconto": "{chi} fa domande a tutti. A {villaggio} si scopre che tutti avevano una risposta."
+  },
+  "impiegato": {
+   "nome": [
+    "impiegato",
+    "impiegata"
+   ],
+   "ere": [
+    5,
+    9
+   ],
+   "compiti": [
+    "giro",
+    "bottega"
+   ],
+   "da": 18,
+   "ogni": 30,
+   "peso": 1,
+   "tratto": "lab",
+   "pensiero": "È già lunedì?",
+   "serve": "elettricita"
+  },
+  "ladro": {
+   "nome": [
+    "ladro",
+    "ladra"
+   ],
+   "ere": [
+    2,
+    9
+   ],
+   "compiti": [
+    "furto",
+    "giro"
+   ],
+   "da": 18,
+   "ogni": 60,
+   "peso": 0.9,
+   "tratto": "cor",
+   "pensiero": "Io? Passavo.",
+   "serve": "leggi",
+   "gesti": {
+    "giro": 4
+   }
+  },
+  "scienziato": {
+   "nome": [
+    "scienziato",
+    "scienziata"
+   ],
+   "ere": [
+    5,
+    10
+   ],
+   "compiti": [
+    "bottega",
+    "scuola"
+   ],
+   "da": 18,
+   "ogni": 45,
+   "peso": 1.4,
+   "tratto": "cur",
+   "pensiero": "Interessante. Ha fatto puf.",
+   "serve": "elettricita",
+   "casa": [
+    "cp_laboratorio",
+    "universita"
+   ],
+   "racconto": "{chi} fa puf con una provetta e lo scrive su un foglio. A {villaggio} la chiamano scienza."
+  },
+  "illusionista": {
+   "nome": [
+    "illusionista",
+    "illusionista"
+   ],
+   "ere": [
+    7,
+    10
+   ],
+   "compiti": [
+    "spettacolo",
+    "magia"
+   ],
+   "da": 16,
+   "ogni": 60,
+   "peso": 1.4,
+   "tratto": "cur",
+   "pensiero": "Guardate bene le mani.",
+   "serve": "rete",
+   "casa": [
+    "cp_teatro_olo"
+   ],
+   "racconto": "{chi} fa volare una colomba di luce sopra {villaggio}. Non c'era, eppure tutti l'hanno vista.",
+   "anima": 1
+  },
+  "astronauta": {
+   "nome": [
+    "astronauta",
+    "astronauta"
+   ],
+   "ere": [
+    7,
+    10
+   ],
+   "compiti": [
+    "giro",
+    "spettacolo"
+   ],
+   "da": 18,
+   "ogni": 45,
+   "peso": 1.3,
+   "tratto": "cor",
+   "pensiero": "Da lassù siete piccolissimi.",
+   "serve": "razzi",
+   "casa": [
+    "aerostazione"
+   ],
+   "racconto": "{chi} cammina per {villaggio} in tuta bianca, e saluta come se fosse già lontano."
+  }
+ },
+ "edifici": {
+  "cp_sciamano": {
+   "nome": "Capanna dello sciamano",
+   "sprite": "cp_sciamano",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 14
+   },
+   "lavoro": 340,
+   "prio": 1.2,
+   "serve": "riti",
+   "da": 9,
+   "unico": true,
+   "luce": true,
+   "fino": "scrittura",
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "cp_druidi": {
+   "nome": "Cerchio dei druidi",
+   "sprite": "cp_druidi",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 14
+   },
+   "lavoro": 340,
+   "prio": 1.2,
+   "serve": "calendario",
+   "da": 16,
+   "unico": true,
+   "luce": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "cp_torre_mago": {
+   "nome": "Torre del mago",
+   "sprite": "cp_torre_mago",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.7,
+   "serve": "scrittura",
+   "da": 16,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.08
+   }
+  },
+  "cp_alchimista": {
+   "nome": "Laboratorio dell'alchimista",
+   "sprite": "cp_alchimista",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.2,
+   "serve": "scienza",
+   "da": 20,
+   "unico": true,
+   "luce": true,
+   "fino": "elettricita",
+   "effetti": {
+    "sapere": 1.08
+   }
+  },
+  "cp_sole": {
+   "nome": "Santuario del sole",
+   "sprite": "cp_sole",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.5,
+   "serve": "templi",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "umore": 1.06
+   }
+  },
+  "cp_ghiaccio": {
+   "nome": "Cappella di ghiaccio",
+   "sprite": "cp_ghiaccio",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.5,
+   "serve": "templi",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "cultura": [
+    "gelo"
+   ],
+   "effetti": {
+    "umore": 1.06
+   }
+  },
+  "cp_mare": {
+   "nome": "Santuario del mare",
+   "sprite": "cp_mare",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.5,
+   "serve": "templi",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "cultura": [
+    "riva"
+   ],
+   "effetti": {
+    "umore": 1.06
+   }
+  },
+  "cp_monastero": {
+   "nome": "Monastero",
+   "sprite": "cp_monastero",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.2,
+   "serve": "muratura",
+   "da": 26,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.06
+   }
+  },
+  "cp_chiesetta": {
+   "nome": "Chiesetta",
+   "sprite": "cp_chiesetta",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.5,
+   "serve": "muratura",
+   "da": 15,
+   "unico": true,
+   "luce": true,
+   "fino": "robotica",
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "cp_locanda": {
+   "nome": "Locanda",
+   "sprite": "cp_locanda",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.6,
+   "serve": "borghi",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "fino": "cemento",
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "cp_guardia": {
+   "nome": "Corpo di guardia",
+   "sprite": "cp_guardia",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.5,
+   "serve": "borghi",
+   "da": 18,
+   "unico": true,
+   "luce": true,
+   "fino": "vapore",
+   "effetti": {
+    "difesa": 1.12
+   }
+  },
+  "cp_caserma": {
+   "nome": "Caserma",
+   "sprite": "cp_caserma",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.2,
+   "serve": "borghi",
+   "da": 26,
+   "unico": true,
+   "luce": true,
+   "fino": "fucili",
+   "effetti": {
+    "difesa": 1.12
+   }
+  },
+  "cp_polizia_a": {
+   "nome": "Gendarmeria",
+   "sprite": "cp_polizia_a",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.7,
+   "serve": "vapore",
+   "da": 16,
+   "unico": true,
+   "luce": true,
+   "fino": "cemento",
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "cp_pompieri_a": {
+   "nome": "Pompieri",
+   "sprite": "cp_pompieri_a",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.7,
+   "serve": "vapore",
+   "da": 16,
+   "unico": true,
+   "luce": true,
+   "fino": "cemento"
+  },
+  "cp_caserma_a": {
+   "nome": "Caserma",
+   "sprite": "cp_caserma_a",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.4,
+   "serve": "fucili",
+   "da": 24,
+   "unico": true,
+   "luce": true,
+   "fino": "cemento",
+   "effetti": {
+    "difesa": 1.15
+   }
+  },
+  "cp_scuola_a": {
+   "nome": "Scuola",
+   "sprite": "cp_scuola_a",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.8,
+   "serve": "stampa",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "fino": "cemento",
+   "effetti": {
+    "sapere": 1.12
+   }
+  },
+  "cp_posta": {
+   "nome": "Ufficio postale",
+   "sprite": "cp_posta",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.2,
+   "serve": "stampa",
+   "da": 18,
+   "unico": true,
+   "luce": true,
+   "fino": "rete",
+   "effetti": {
+    "commercio": 1.05
+   }
+  },
+  "cp_prigione": {
+   "nome": "Prigione",
+   "sprite": "cp_prigione",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1,
+   "serve": "borghi",
+   "da": 28,
+   "unico": true,
+   "luce": true,
+   "fino": "robotica"
+  },
+  "cp_polizia_m": {
+   "nome": "Polizia",
+   "sprite": "cp_polizia_m",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2,
+   "serve": "cemento",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "fino": "robotica",
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "cp_pompieri_m": {
+   "nome": "Pompieri",
+   "sprite": "cp_pompieri_m",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2,
+   "serve": "cemento",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "fino": "robotica"
+  },
+  "cp_base": {
+   "nome": "Base militare",
+   "sprite": "cp_base",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.5,
+   "serve": "cemento",
+   "da": 28,
+   "unico": true,
+   "luce": true,
+   "fino": "robotica",
+   "effetti": {
+    "difesa": 1.2
+   }
+  },
+  "cp_scuola_m": {
+   "nome": "Scuola",
+   "sprite": "cp_scuola_m",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2,
+   "serve": "cemento",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.12
+   }
+  },
+  "cp_ristorante": {
+   "nome": "Ristorante",
+   "sprite": "cp_ristorante",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.5,
+   "serve": "elettricita",
+   "da": 16,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "cp_palco": {
+   "nome": "Palco dei concerti",
+   "sprite": "cp_palco",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.2,
+   "serve": "televisione",
+   "da": 22,
+   "unico": true,
+   "luce": true,
+   "fino": "robotica",
+   "effetti": {
+    "umore": 1.06
+   }
+  },
+  "cp_strega": {
+   "nome": "Casa della strega",
+   "sprite": "cp_strega",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 14
+   },
+   "lavoro": 340,
+   "prio": 1.2,
+   "serve": "erboristeria",
+   "da": 18,
+   "unico": true,
+   "luce": true,
+   "fino": "elettricita",
+   "effetti": {
+    "cura": 1.05
+   }
+  },
+  "cp_fontana": {
+   "nome": "Fontana incantata",
+   "sprite": "cp_fontana",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.2,
+   "serve": "muratura",
+   "da": 22,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "cp_circo": {
+   "nome": "Circo",
+   "sprite": "cp_circo",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.2,
+   "serve": "stampa",
+   "da": 26,
+   "unico": true,
+   "luce": true,
+   "fino": "rete",
+   "effetti": {
+    "umore": 1.06
+   }
+  },
+  "cp_teatrino": {
+   "nome": "Teatro dei burattini",
+   "sprite": "cp_teatrino",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 14
+   },
+   "lavoro": 340,
+   "prio": 1.2,
+   "serve": "borghi",
+   "da": 18,
+   "unico": true,
+   "luce": true,
+   "fino": "elettricita",
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "cp_astrologo": {
+   "nome": "Osservatorio dell'astrologo",
+   "sprite": "cp_astrologo",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 1.2,
+   "serve": "scienza",
+   "da": 24,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.08
+   }
+  },
+  "cp_cerchio": {
+   "nome": "Portale di pietra",
+   "sprite": "cp_cerchio",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 0.8,
+   "serve": "scrittura",
+   "da": 28,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.03
+   }
+  },
+  "cp_tribunale": {
+   "nome": "Tribunale",
+   "sprite": "cp_tribunale",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.2,
+   "serve": "stampa",
+   "da": 26,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "cp_giornale": {
+   "nome": "Redazione del giornale",
+   "sprite": "cp_giornale",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.2,
+   "serve": "stampa",
+   "da": 24,
+   "unico": true,
+   "luce": true,
+   "fino": "rete",
+   "effetti": {
+    "sapere": 1.05
+   }
+  },
+  "cp_laboratorio": {
+   "nome": "Laboratorio",
+   "sprite": "cp_laboratorio",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.6,
+   "serve": "elettricita",
+   "da": 22,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.12
+   }
+  },
+  "cp_supermercato": {
+   "nome": "Supermercato",
+   "sprite": "cp_supermercato",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.7,
+   "serve": "cemento",
+   "da": 16,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "commercio": 1.08
+   }
+  },
+  "cp_hotel": {
+   "nome": "Grand hotel",
+   "sprite": "cp_hotel",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 1.2,
+   "serve": "elettricita",
+   "da": 26,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "commercio": 1.06
+   }
+  },
+  "cp_tv": {
+   "nome": "Studi televisivi",
+   "sprite": "cp_tv",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.2,
+   "serve": "televisione",
+   "da": 26,
+   "unico": true,
+   "luce": true,
+   "fino": "robotica",
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "cp_polizia_f": {
+   "nome": "Centro di sicurezza",
+   "sprite": "cp_polizia_f",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2,
+   "serve": "robotica",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "cp_soccorso_f": {
+   "nome": "Centro di soccorso",
+   "sprite": "cp_soccorso_f",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2,
+   "serve": "robotica",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "cura": 1.1
+   }
+  },
+  "cp_fortezza": {
+   "nome": "Fortezza",
+   "sprite": "cp_fortezza",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.4,
+   "serve": "robotica",
+   "da": 28,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "difesa": 1.25
+   }
+  },
+  "cp_robot": {
+   "nome": "Officina dei robot",
+   "sprite": "cp_robot",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.7,
+   "serve": "robotica",
+   "da": 18,
+   "unico": true,
+   "luce": true
+  },
+  "cp_teatro_olo": {
+   "nome": "Teatro degli ologrammi",
+   "sprite": "cp_teatro_olo",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.6,
+   "serve": "robotica",
+   "da": 22,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.07
+   }
+  },
+  "cp_cappella": {
+   "nome": "Cappella dello spazio",
+   "sprite": "cp_cappella",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.6,
+   "serve": "cupole",
+   "da": 14,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.06
+   }
+  },
+  "cp_tempio_stelle": {
+   "nome": "Tempio delle stelle",
+   "sprite": "cp_tempio_stelle",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.8,
+   "serve": "luce_solida",
+   "da": 18,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.08
+   }
+  },
+  "cp_cittadella": {
+   "nome": "Cittadella di cristallo",
+   "sprite": "cp_cittadella",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.8,
+   "serve": "portale",
+   "da": 28,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "difesa": 1.25
+   }
+  },
+  "cp_campo_armi": {
+   "nome": "Campo di addestramento",
+   "sprite": "cp_campo_armi",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 14
+   },
+   "lavoro": 340,
+   "prio": 1.2,
+   "serve": "guardia",
+   "da": 16,
+   "unico": true,
+   "luce": true,
+   "fino": "fucili",
+   "effetti": {
+    "difesa": 1.08
+   }
+  },
+  "cp_zen": {
+   "nome": "Giardino della calma",
+   "sprite": "cp_zen",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 14
+   },
+   "lavoro": 340,
+   "prio": 1.2,
+   "serve": "calendario",
+   "da": 20,
+   "unico": true,
+   "luce": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "cp_statua_mago": {
+   "nome": "Statua del mago",
+   "sprite": "cp_statua_mago",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 44,
+    "legno": 20
+   },
+   "lavoro": 560,
+   "prio": 0.9,
+   "serve": "borghi",
+   "da": 26,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.03
+   }
+  },
+  "cp_monumento": {
+   "nome": "Fiamma del ricordo",
+   "sprite": "cp_monumento",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 16,
+    "acciaio": 4
+   },
+   "lavoro": 760,
+   "prio": 0.9,
+   "serve": "stampa",
+   "da": 28,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.03
+   }
+  }
+ },
+ "mezzi": {
+  "me_pompa": {
+   "nome": "pompa a cavalli",
+   "sesso": "f",
+   "sprite": "me_pompa",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.24,
+   "alto": 1.6,
+   "serve": [
+    "vapore"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "motori"
+  },
+  "me_carro_pol": {
+   "nome": "carro della polizia",
+   "sesso": "m",
+   "sprite": "me_carro_pol",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.24,
+   "alto": 1.6,
+   "serve": [
+    "vapore"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "motori"
+  },
+  "me_teatro": {
+   "nome": "teatro viaggiante",
+   "sesso": "m",
+   "sprite": "me_teatro",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.18,
+   "alto": 1.6,
+   "serve": [
+    "borghi"
+   ],
+   "peso": 0.6,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "elettricita"
+  },
+  "me_tappeto": {
+   "nome": "tappeto volante",
+   "sesso": "m",
+   "sprite": "me_tappeto",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "serve": [
+    "scrittura",
+    "tessitura"
+   ],
+   "peso": 0.25,
+   "carico": 2,
+   "usi": "paese",
+   "cultura": [
+    "sabbia"
+   ],
+   "nuovo": "Non ha ruote, e nemmeno vergogna."
+  },
+  "me_camion_a": {
+   "nome": "camion militare",
+   "sesso": "m",
+   "sprite": "me_camion_a",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "serve": [
+    "motori",
+    "fucili"
+   ],
+   "peso": 0.8,
+   "carico": 8,
+   "usi": "paese",
+   "fino": "cemento"
+  },
+  "me_auto_pol_a": {
+   "nome": "auto della polizia",
+   "sesso": "f",
+   "sprite": "me_auto_pol_a",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.34,
+   "alto": 1.6,
+   "serve": [
+    "motori"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "cemento"
+  },
+  "me_autopompa_a": {
+   "nome": "autopompa",
+   "sesso": "f",
+   "sprite": "me_autopompa_a",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.32,
+   "alto": 1.6,
+   "serve": [
+    "motori"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "cemento"
+  },
+  "me_ambulanza_a": {
+   "nome": "ambulanza",
+   "sesso": "f",
+   "sprite": "me_ambulanza_a",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.34,
+   "alto": 1.6,
+   "serve": [
+    "motori",
+    "medicina"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "cemento"
+  },
+  "me_autopompa": {
+   "nome": "autopompa",
+   "sesso": "f",
+   "sprite": "me_autopompa",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "robotica"
+  },
+  "me_ambulanza": {
+   "nome": "ambulanza",
+   "sesso": "f",
+   "sprite": "me_ambulanza",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "robotica"
+  },
+  "me_moto_pol": {
+   "nome": "moto della polizia",
+   "sesso": "f",
+   "sprite": "me_moto_pol",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.42,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.8,
+   "carico": 1,
+   "usi": "paese",
+   "fino": "robotica"
+  },
+  "me_jeep": {
+   "nome": "jeep",
+   "sesso": "f",
+   "sprite": "me_jeep",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.7,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "robotica"
+  },
+  "me_camion_m": {
+   "nome": "camion militare",
+   "sesso": "m",
+   "sprite": "me_camion_m",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.34,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.6,
+   "carico": 8,
+   "usi": "paese",
+   "fino": "robotica"
+  },
+  "me_blindato": {
+   "nome": "blindato",
+   "sesso": "m",
+   "sprite": "me_blindato",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.5,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "robotica"
+  },
+  "me_scuolabus": {
+   "nome": "scuolabus",
+   "sesso": "m",
+   "sprite": "me_scuolabus",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "robotica"
+  },
+  "me_gelati": {
+   "nome": "furgone dei gelati",
+   "sesso": "m",
+   "sprite": "me_gelati",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.6,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "robotica"
+  },
+  "me_escavatore": {
+   "nome": "escavatore",
+   "sesso": "m",
+   "sprite": "me_escavatore",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.2,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.5,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "robotica"
+  },
+  "me_rifiuti": {
+   "nome": "camion della spazzatura",
+   "sesso": "m",
+   "sprite": "me_rifiuti",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.6,
+   "carico": 3,
+   "usi": "paese",
+   "fino": "levitazione"
+  },
+  "me_hover_pol": {
+   "nome": "volante della polizia",
+   "sesso": "f",
+   "sprite": "me_hover_pol",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.44,
+   "alto": 1.6,
+   "serve": [
+    "robotica"
+   ],
+   "peso": 0.9,
+   "carico": 3,
+   "usi": "paese"
+  },
+  "me_drone_med": {
+   "nome": "drone ambulanza",
+   "sesso": "m",
+   "sprite": "me_drone_med",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.44,
+   "alto": 1.6,
+   "serve": [
+    "robotica"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese"
+  },
+  "me_drone_pomp": {
+   "nome": "drone pompiere",
+   "sesso": "m",
+   "sprite": "me_drone_pomp",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.44,
+   "alto": 1.6,
+   "serve": [
+    "robotica"
+   ],
+   "peso": 0.8,
+   "carico": 3,
+   "usi": "paese"
+  },
+  "me_hover_mil": {
+   "nome": "corazzato sospeso",
+   "sesso": "m",
+   "sprite": "me_hover_mil",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.38,
+   "alto": 1.6,
+   "serve": [
+    "robotica"
+   ],
+   "peso": 0.6,
+   "carico": 3,
+   "usi": "paese"
+  },
+  "me_rover": {
+   "nome": "rover lunare",
+   "sesso": "m",
+   "sprite": "me_rover",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.26,
+   "alto": 1.6,
+   "serve": [
+    "razzi"
+   ],
+   "peso": 0.6,
+   "carico": 3,
+   "usi": "paese"
+  },
+  "me_cristallo": {
+   "nome": "carro di cristallo",
+   "sesso": "m",
+   "sprite": "me_cristallo",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.4,
+   "alto": 1.6,
+   "serve": [
+    "luce_solida"
+   ],
+   "peso": 1,
+   "carico": 4,
+   "usi": "paese"
+  }
+ }
+}

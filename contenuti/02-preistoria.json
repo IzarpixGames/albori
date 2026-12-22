@@ -1,0 +1,824 @@
+{
+ "id": "preistoria",
+ "nome": "Bestie del primo mattino",
+ "descrizione": "Dinosauri, mammut e creature strane. Col tempo si estinguono, oppure cambiano e diventano altro.",
+ "specie": {
+  "tirannosauro": {
+   "nome": "tirannosauro",
+   "plurale": "tirannosauri",
+   "sprite": "trex",
+   "alto": 3,
+   "indole": "predatore",
+   "vita": 160,
+   "passo": 0.16,
+   "danno": 26,
+   "resa": {
+    "carne": 30,
+    "pelle": 5
+   },
+   "n": 2,
+   "tetto": 3,
+   "nasce": 0.05,
+   "temp": [
+    12,
+    60
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "deserto",
+    "bosco"
+   ],
+   "serve": "trappole",
+   "fine": [
+    18,
+    90
+   ],
+   "colosso": true,
+   "muta": {
+    "in": "struzzo",
+    "p": 0.2
+   },
+   "sesso": "m"
+  },
+  "triceratopo": {
+   "nome": "triceratopo",
+   "plurale": "triceratopi",
+   "sprite": "triceratopo",
+   "alto": 2.1,
+   "indole": "placido",
+   "vita": 130,
+   "passo": 0.06,
+   "danno": 14,
+   "resa": {
+    "carne": 26,
+    "pelle": 6
+   },
+   "n": 5,
+   "tetto": 8,
+   "nasce": 0.06,
+   "temp": [
+    10,
+    60
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "bosco"
+   ],
+   "serve": "trappole",
+   "fine": [
+    25,
+    110
+   ],
+   "colosso": true,
+   "muta": {
+    "in": "rinoceronte",
+    "p": 0.2
+   },
+   "sesso": "m",
+   "carica": 3
+  },
+  "brachiosauro": {
+   "nome": "brachiosauro",
+   "plurale": "brachiosauri",
+   "sprite": "brachiosauro",
+   "alto": 4.4,
+   "indole": "placido",
+   "vita": 300,
+   "passo": 0.045,
+   "resa": {
+    "carne": 50,
+    "pelle": 10
+   },
+   "n": 3,
+   "tetto": 4,
+   "nasce": 0.04,
+   "temp": [
+    12,
+    60
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "secca"
+   ],
+   "serve": "trappole",
+   "fine": [
+    15,
+    80
+   ],
+   "colosso": true,
+   "sesso": "m"
+  },
+  "stegosauro": {
+   "nome": "stegosauro",
+   "plurale": "stegosauri",
+   "sprite": "stegosauro",
+   "alto": 2.2,
+   "indole": "placido",
+   "vita": 120,
+   "passo": 0.055,
+   "danno": 12,
+   "resa": {
+    "carne": 24,
+    "pelle": 5
+   },
+   "n": 4,
+   "tetto": 6,
+   "nasce": 0.05,
+   "temp": [
+    10,
+    60
+   ],
+   "dove": [
+    "erba",
+    "bosco"
+   ],
+   "serve": "trappole",
+   "fine": [
+    15,
+    90
+   ],
+   "colosso": true,
+   "muta": {
+    "in": "testuggine",
+    "p": 0.2
+   },
+   "sesso": "m"
+  },
+  "velociraptor": {
+   "nome": "velociraptor",
+   "plurale": "velociraptor",
+   "sprite": "raptor",
+   "alto": 1.1,
+   "indole": "predatore",
+   "vita": 20,
+   "passo": 0.19,
+   "danno": 8,
+   "resa": {
+    "carne": 4,
+    "pelle": 1
+   },
+   "n": 6,
+   "tetto": 10,
+   "nasce": 0.09,
+   "temp": [
+    10,
+    60
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "bosco",
+    "deserto"
+   ],
+   "serve": "lancia",
+   "fine": [
+    30,
+    120
+   ],
+   "muta": {
+    "in": "gallina",
+    "p": 0.3
+   },
+   "sesso": "m",
+   "branco": true,
+   "bestiame": true
+  },
+  "pterodattilo": {
+   "nome": "pterodattilo",
+   "plurale": "pterodattili",
+   "sprite": "pterodattilo",
+   "alto": 1.7,
+   "indole": "volante",
+   "vita": 18,
+   "passo": 0.16,
+   "resa": {
+    "carne": 3
+   },
+   "n": 5,
+   "tetto": 8,
+   "nasce": 0.08,
+   "temp": [
+    4,
+    60
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "sabbia",
+    "bosco"
+   ],
+   "fine": [
+    30,
+    130
+   ],
+   "muta": {
+    "in": "corvo",
+    "p": 0.35
+   },
+   "sesso": "m"
+  },
+  "mammut": {
+   "nome": "mammut",
+   "plurale": "mammut",
+   "sprite": "mammut",
+   "alto": 2.7,
+   "indole": "placido",
+   "vita": 170,
+   "passo": 0.06,
+   "danno": 16,
+   "resa": {
+    "carne": 40,
+    "pelle": 10
+   },
+   "n": 6,
+   "tetto": 9,
+   "nasce": 0.07,
+   "temp": [
+    -40,
+    7
+   ],
+   "dove": [
+    "tundra",
+    "erba",
+    "neve"
+   ],
+   "serve": "trappole",
+   "fine": [
+    90,
+    320
+   ],
+   "colosso": true,
+   "muta": {
+    "in": "elefante",
+    "p": 0.2
+   },
+   "sesso": "m",
+   "carica": 3
+  },
+  "smilodonte": {
+   "nome": "tigre dai denti a sciabola",
+   "plurale": "tigri dai denti a sciabola",
+   "sprite": "smilodonte",
+   "alto": 1.4,
+   "indole": "predatore",
+   "vita": 45,
+   "passo": 0.17,
+   "danno": 15,
+   "resa": {
+    "carne": 6,
+    "pelle": 4
+   },
+   "n": 4,
+   "tetto": 6,
+   "nasce": 0.06,
+   "temp": [
+    -20,
+    22
+   ],
+   "dove": [
+    "erba",
+    "tundra",
+    "bosco"
+   ],
+   "serve": "lancia",
+   "fine": [
+    80,
+    280
+   ],
+   "muta": {
+    "in": "leone",
+    "p": 0.3
+   },
+   "sesso": "f",
+   "bestiame": true
+  },
+  "megaterio": {
+   "nome": "bradipo gigante",
+   "plurale": "bradipi giganti",
+   "sprite": "megaterio",
+   "alto": 2.4,
+   "indole": "placido",
+   "vita": 110,
+   "passo": 0.035,
+   "resa": {
+    "carne": 26,
+    "pelle": 8
+   },
+   "n": 4,
+   "tetto": 6,
+   "nasce": 0.05,
+   "temp": [
+    6,
+    34
+   ],
+   "dove": [
+    "bosco",
+    "erba"
+   ],
+   "serve": "lancia",
+   "fine": [
+    70,
+    260
+   ],
+   "colosso": true,
+   "sesso": "m"
+  },
+  "dodo": {
+   "nome": "dodo",
+   "plurale": "dodo",
+   "sprite": "dodo",
+   "alto": 0.9,
+   "indole": "placido",
+   "vita": 5,
+   "passo": 0.06,
+   "resa": {
+    "carne": 4
+   },
+   "n": 9,
+   "tetto": 16,
+   "nasce": 0.14,
+   "temp": [
+    10,
+    40
+   ],
+   "dove": [
+    "erba",
+    "sabbia",
+    "bosco"
+   ],
+   "fine": [
+    120,
+    420
+   ],
+   "sesso": "m"
+  },
+  "megacero": {
+   "nome": "megacero",
+   "plurale": "megaceri",
+   "sprite": "megacero",
+   "alto": 2.2,
+   "indole": "preda",
+   "vita": 45,
+   "passo": 0.14,
+   "resa": {
+    "carne": 18,
+    "pelle": 4
+   },
+   "n": 6,
+   "tetto": 10,
+   "nasce": 0.08,
+   "temp": [
+    -14,
+    16
+   ],
+   "dove": [
+    "erba",
+    "tundra",
+    "bosco"
+   ],
+   "serve": "lancia",
+   "fine": [
+    80,
+    300
+   ],
+   "muta": {
+    "in": "cervo",
+    "p": 0.35
+   },
+   "sesso": "m"
+  },
+  "rinoceronte_lanoso": {
+   "nome": "rinoceronte lanoso",
+   "plurale": "rinoceronti lanosi",
+   "sprite": "rino_lanoso",
+   "alto": 1.9,
+   "indole": "placido",
+   "vita": 120,
+   "passo": 0.06,
+   "danno": 14,
+   "resa": {
+    "carne": 24,
+    "pelle": 8
+   },
+   "n": 4,
+   "tetto": 6,
+   "nasce": 0.05,
+   "temp": [
+    -40,
+    8
+   ],
+   "dove": [
+    "tundra",
+    "neve",
+    "erba"
+   ],
+   "serve": "trappole",
+   "fine": [
+    80,
+    300
+   ],
+   "colosso": true,
+   "muta": {
+    "in": "rinoceronte",
+    "p": 0.25
+   },
+   "sesso": "m",
+   "carica": 3.5
+  },
+  "muschiato": {
+   "nome": "colle ambulante",
+   "plurale": "colli ambulanti",
+   "sprite": "muschiato",
+   "alto": 1.6,
+   "indole": "placido",
+   "vita": 80,
+   "passo": 0.03,
+   "resa": {
+    "erbe": 6,
+    "carne": 6
+   },
+   "n": 3,
+   "tetto": 5,
+   "nasce": 0.05,
+   "temp": [
+    4,
+    26
+   ],
+   "dove": [
+    "bosco",
+    "erba"
+   ],
+   "serve": "trappole",
+   "fine": [
+    200,
+    700
+   ],
+   "sesso": "m"
+  },
+  "lucente": {
+   "nome": "cervo lucente",
+   "plurale": "cervi lucenti",
+   "sprite": "lucente",
+   "alto": 1.5,
+   "indole": "schivo",
+   "vita": 30,
+   "passo": 0.2,
+   "resa": {
+    "pelle": 3
+   },
+   "n": 3,
+   "tetto": 5,
+   "nasce": 0.05,
+   "temp": [
+    -20,
+    18
+   ],
+   "dove": [
+    "bosco",
+    "tundra"
+   ],
+   "serve": "trappole",
+   "fine": [
+    200,
+    900
+   ],
+   "brilla": true,
+   "sesso": "m"
+  },
+  "struzzo": {
+   "nome": "struzzo",
+   "plurale": "struzzi",
+   "sprite": "struzzo",
+   "alto": 1.7,
+   "indole": "preda",
+   "vita": 20,
+   "passo": 0.2,
+   "resa": {
+    "carne": 8
+   },
+   "n": 0,
+   "tetto": 12,
+   "nasce": 0.12,
+   "temp": [
+    14,
+    60
+   ],
+   "dove": [
+    "secca",
+    "deserto",
+    "erba"
+   ],
+   "serve": "lancia",
+   "sesso": "m"
+  },
+  "rinoceronte": {
+   "nome": "rinoceronte",
+   "plurale": "rinoceronti",
+   "sprite": "rinoceronte",
+   "alto": 1.8,
+   "indole": "placido",
+   "vita": 90,
+   "passo": 0.07,
+   "danno": 14,
+   "resa": {
+    "carne": 20,
+    "pelle": 5
+   },
+   "n": 0,
+   "tetto": 8,
+   "nasce": 0.08,
+   "temp": [
+    8,
+    60
+   ],
+   "dove": [
+    "secca",
+    "erba"
+   ],
+   "serve": "trappole",
+   "sesso": "m",
+   "carica": 3.5
+  },
+  "testuggine": {
+   "nome": "testuggine",
+   "plurale": "testuggini",
+   "sprite": "testuggine",
+   "alto": 0.9,
+   "indole": "placido",
+   "vita": 40,
+   "passo": 0.015,
+   "resa": {
+    "carne": 6
+   },
+   "n": 0,
+   "tetto": 10,
+   "nasce": 0.08,
+   "temp": [
+    8,
+    60
+   ],
+   "dove": [
+    "erba",
+    "sabbia",
+    "secca"
+   ],
+   "serve": "scheggiatura",
+   "sesso": "f"
+  },
+  "gallina": {
+   "nome": "gallina",
+   "plurale": "galline",
+   "sprite": "gallina",
+   "alto": 0.6,
+   "indole": "preda",
+   "vita": 3,
+   "passo": 0.1,
+   "resa": {
+    "carne": 3
+   },
+   "n": 0,
+   "tetto": 22,
+   "nasce": 0.2,
+   "temp": [
+    2,
+    40
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "bosco"
+   ],
+   "sesso": "f"
+  },
+  "corvo": {
+   "nome": "corvo",
+   "plurale": "corvi",
+   "sprite": "corvo",
+   "alto": 0.6,
+   "indole": "volante",
+   "vita": 4,
+   "passo": 0.16,
+   "resa": {
+    "carne": 1
+   },
+   "n": 0,
+   "tetto": 16,
+   "nasce": 0.14,
+   "temp": [
+    -20,
+    40
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "tundra",
+    "secca"
+   ],
+   "sesso": "m"
+  },
+  "elefante": {
+   "nome": "elefante",
+   "plurale": "elefanti",
+   "sprite": "elefante",
+   "alto": 2.5,
+   "indole": "placido",
+   "vita": 150,
+   "passo": 0.06,
+   "danno": 14,
+   "resa": {
+    "carne": 34,
+    "pelle": 6
+   },
+   "n": 0,
+   "tetto": 8,
+   "nasce": 0.07,
+   "temp": [
+    2,
+    60
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "tundra"
+   ],
+   "serve": "trappole",
+   "sesso": "m",
+   "carica": 2.5
+  },
+  "leone": {
+   "nome": "leone",
+   "plurale": "leoni",
+   "sprite": "leone",
+   "alto": 1.4,
+   "indole": "predatore",
+   "vita": 40,
+   "passo": 0.17,
+   "danno": 13,
+   "resa": {
+    "carne": 6,
+    "pelle": 4
+   },
+   "n": 0,
+   "tetto": 6,
+   "nasce": 0.07,
+   "temp": [
+    6,
+    60
+   ],
+   "dove": [
+    "secca",
+    "erba"
+   ],
+   "serve": "lancia",
+   "sesso": "m",
+   "branco": true,
+   "bestiame": true
+  },
+  "bisonte": {
+   "nome": "bisonte",
+   "plurale": "bisonti",
+   "sprite": "bisonte",
+   "alto": 1.7,
+   "indole": "preda",
+   "vita": 50,
+   "passo": 0.11,
+   "danno": 8,
+   "resa": {
+    "carne": 20,
+    "pelle": 5
+   },
+   "n": 8,
+   "tetto": 16,
+   "nasce": 0.09,
+   "temp": [
+    -10,
+    20
+   ],
+   "dove": [
+    "erba",
+    "secca"
+   ],
+   "serve": "lancia",
+   "sesso": "m",
+   "carica": 2.5
+  },
+  "cavallo": {
+   "nome": "cavallo selvatico",
+   "plurale": "cavalli selvatici",
+   "sprite": "cavallo",
+   "alto": 1.7,
+   "indole": "schivo",
+   "vita": 34,
+   "passo": 0.22,
+   "resa": {
+    "carne": 12,
+    "pelle": 2
+   },
+   "n": 7,
+   "tetto": 14,
+   "nasce": 0.09,
+   "temp": [
+    -4,
+    28
+   ],
+   "dove": [
+    "erba",
+    "secca"
+   ],
+   "serve": "lancia",
+   "sesso": "m"
+  }
+ },
+ "scoperte": {
+  "trappole": {
+   "nome": "Trappole",
+   "era": "primordi",
+   "richiede": [
+    "lancia",
+    "corda"
+   ],
+   "da": {
+    "caccia": 1,
+    "scava": 0.4
+   },
+   "costo": 60,
+   "effetti": {
+    "resa.caccia": 1.2,
+    "caccia.danno": 1.8
+   },
+   "descrizione": "Contro chi pesa dieci volte te, serve un buco.",
+   "racconto": "{chi} scava, copre di rami e aspetta. Il terreno trema, poi un tonfo: per {villaggio} è un mese di carne."
+  },
+  "cavalcare": {
+   "nome": "Cavalcare",
+   "era": "villaggi",
+   "richiede": [
+    "domesticazione",
+    "corda"
+   ],
+   "da": {
+    "esplora": 2,
+    "caccia": 0.6,
+    "alleva": 1
+   },
+   "costo": 260,
+   "effetti": {
+    "passo": 1.3,
+    "commercio": 1.3
+   },
+   "visti": [
+    "#cavallo"
+   ],
+   "descrizione": "Il mondo diventa di colpo più piccolo.",
+   "racconto": "{chi} cade sette volte. All'ottava il cavallo parte, e {villaggio} sparisce dietro la polvere."
+  }
+ },
+ "eventi": {
+  "cometa": {
+   "nome": "La grande cometa",
+   "peso": 0.5,
+   "minAnno": 25,
+   "maxAnno": 130,
+   "unico": true,
+   "stagioni": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fa": [
+    {
+     "op": "meteore",
+     "n": 5
+    },
+    {
+     "op": "estinzione",
+     "sprite_colosso": true,
+     "quota": 0.7
+    },
+    {
+     "op": "clima",
+     "gradi": -6,
+     "giorni": 12
+    }
+   ],
+   "testo": "Una luce più forte del sole attraversa il cielo. Poi il boato. Per anni la luce sarà grigia, e i giganti cominciano a cadere."
+  }
+ },
+ "tradizioni": {
+  "giganti": {
+   "nome": "Il canto dei Giganti",
+   "segno": "estinzione",
+   "soglia": 3,
+   "gruppo": "memoria",
+   "effetti": {
+    "sapere": 1.08,
+    "umore": 1.03
+   },
+   "descrizione": "Cantano i nomi delle bestie che nessuno vedrà più."
+  }
+ }
+}

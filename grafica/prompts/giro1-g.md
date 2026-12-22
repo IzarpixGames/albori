@@ -1,0 +1,10 @@
+Use your built-in image generation tool, exactly ONE generation call, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not run tests. After generation copy the PNG from ~/.codex/generated_images to grafica/originali/oggetti.png and stop.
+
+STYLE (identical for every sheet): charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, each sprite designed as if on a 48x48 pixel canvas, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one sprite centred in each cell, filling about 75% of the cell, never touching the neighbours, at least 24 px of empty space around it. The background is one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta or pink inside the sprites.
+
+24 sprites, reading order. Boats are seen from the side facing LEFT, empty (nobody aboard), without water around them.
+Row 1: one single rough floating wooden plank; primitive raft of tied logs; dugout wooden canoe with paddle; wooden rowing boat with oars; small fishing sailboat with one cream sail; modern motor boat.
+Row 2: burnt black leafless tree; ruins of a burnt hut with charred beams; animal skeleton bones on the ground; big dinosaur skull fossil half buried; nest with three big spotted dinosaur eggs; broken shipwreck piece with torn sail.
+Row 3: wooden spear with stone tip; bow with arrow; iron sword; round wooden shield; wooden palisade fence section with pointed logs; small stone tombstone with moss.
+Row 4: wooden club; red war banner on a pole; burning torch; carved wooden idol statuette; wooden rack with drying fish; scarecrow with straw hat.

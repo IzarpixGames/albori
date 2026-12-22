@@ -1,0 +1,12 @@
+Use your built-in image generation tool, exactly ONE generation call per image listed below, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the images at length, do not run tests. After each generation copy the PNG from ~/.codex/generated_images to the path given. At the end only list the files.
+The attached image shows existing sprites of the game: match exactly that pixel art style, palette, outline and chibi proportions.
+
+STYLE (identical for every sheet): charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, each sprite designed as if on a 48x48 pixel canvas, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one sprite centred in each cell, filling about 75% of the cell height, never touching the neighbours, at least 24 px of empty space around it. All people on one sheet have the same scale and stand on the same baseline. The background is one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta or pink inside the sprites.
+
+IMAGE 1 -> grafica/originali/interazioni.png  (12 ACTIONS, each as TWO animation frames A and B placed side by side: the two frames have identical characters, size and position, only the moving parts change)
+Row 1: a kneeling prehistoric man petting a happy brown dog A, B (tail and hand move); two friends in medieval village clothes hugging A, B; a medieval couple holding hands and looking at each other A, B (small heart in B).
+Row 2: a shepherd boy with a straw hat and crook walking to the right A, B; a village girl throwing grain to two hens A, B; a village woman milking a cow on a stool A, B.
+Row 3: two village children playing ring around holding hands A, B; a man in a tunic dancing with arms up A, B; a man playing a wooden flute sitting A, B.
+Row 4: a village woman stirring a big cooking pot on a fire A, B; an old man with a white beard sitting on a stool telling a story with open arms A, B; a fisherman sitting with a fishing rod facing right A, B.
+Single adults have all the same height, about 75% of the cell height.

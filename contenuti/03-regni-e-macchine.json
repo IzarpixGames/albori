@@ -1,0 +1,698 @@
+{
+ "id": "regni",
+ "nome": "Regni, macchine e cielo",
+ "descrizione": "Mulini, castelli, vapore, elettricità e infine il volo. Ci arriva solo chi dura abbastanza.",
+ "ere": [
+  {
+   "id": "regni",
+   "nome": "Età dei regni",
+   "quando": [
+    "ferro",
+    "mulino",
+    "vela"
+   ],
+   "vesti": "p4"
+  },
+  {
+   "id": "macchine",
+   "nome": "Età delle macchine",
+   "quando": [
+    "vapore",
+    "stampa"
+   ],
+   "vesti": "p5"
+  },
+  {
+   "id": "cielo",
+   "nome": "Età del cielo",
+   "quando": [
+    "elettricita",
+    "volo"
+   ],
+   "vesti": "p6"
+  }
+ ],
+ "risorse": {
+  "carbone": {
+   "nome": "Carbone",
+   "icona": "carbone",
+   "tipo": "materiale",
+   "scorta": 0.4,
+   "minimo": 6
+  },
+  "libri": {
+   "nome": "Libri",
+   "icona": "i_libro",
+   "tipo": "bene",
+   "perTesta": 0.3,
+   "usura": 0.006,
+   "effetti": {
+    "sapere": 1.4,
+    "umore": 1.04
+   }
+  },
+  "macchinari": {
+   "nome": "Macchinari",
+   "icona": "macchina",
+   "tipo": "bene",
+   "perTesta": 0.25,
+   "usura": 0.006,
+   "effetti": {
+    "velocita.artigianato": 1.5,
+    "velocita.scava": 1.5,
+    "resa.coltiva": 1.4,
+    "velocita.costruisci": 1.4
+   }
+  }
+ },
+ "nodi": {
+  "carbone": {
+   "nome": "Vena di carbone",
+   "sprite": "carbone",
+   "attivita": "scava",
+   "da": {
+    "carbone": 3
+   },
+   "qta": 400,
+   "lavoro": 85,
+   "dopo": "sparisce",
+   "serve": "carbone",
+   "genera": {
+    "dove": [
+     "erba",
+     "secca",
+     "tundra",
+     "deserto",
+     "bosco"
+    ],
+    "modo": "vena",
+    "gruppi": 10,
+    "temp": [
+     -40,
+     60
+    ]
+   }
+  }
+ },
+ "edifici": {
+  "mulino": {
+   "nome": "Mulino a vento",
+   "sprite": "mulino",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 16,
+    "fibra": 8
+   },
+   "lavoro": 460,
+   "prio": 3,
+   "serve": "mulino",
+   "da": 16,
+   "ogni": 50,
+   "raggio": 5,
+   "effetti": {
+    "velocita.cucina": 1.4,
+    "resa.coltiva": 1.12
+   }
+  },
+  "casa_borgo": {
+   "nome": "Casa del borgo",
+   "sprite": "casa_borgo",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 26
+   },
+   "lavoro": 520,
+   "letti": 11,
+   "grado": 6,
+   "prio": 5,
+   "serve": "borghi",
+   "luce": true
+  },
+  "castello": {
+   "nome": "Castello",
+   "sprite": "castello",
+   "dim": [
+    3,
+    3
+   ],
+   "costo": {
+    "pietra": 160,
+    "legno": 40,
+    "acciaio": 4
+   },
+   "lavoro": 1600,
+   "prio": 1.6,
+   "serve": "borghi",
+   "da": 34,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "difesa": 1.8
+   }
+  },
+  "porto": {
+   "nome": "Porto",
+   "sprite": "porto",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 50,
+    "fibra": 10
+   },
+   "lavoro": 460,
+   "prio": 2.6,
+   "serve": "vela",
+   "da": 14,
+   "unico": true,
+   "vicino": "acqua",
+   "raggio": 12,
+   "mezzo": "veliero",
+   "effetti": {
+    "resa.pesca": 1.3,
+    "commercio": 1.3
+   }
+  },
+  "universita": {
+   "nome": "Università",
+   "sprite": "universita",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 90,
+    "legno": 30,
+    "vasi": 4
+   },
+   "lavoro": 1100,
+   "prio": 2,
+   "serve": "scienza",
+   "da": 34,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.5
+   }
+  },
+  "stamperia": {
+   "nome": "Stamperia",
+   "sprite": "stamperia",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "acciaio": 4
+   },
+   "lavoro": 500,
+   "prio": 2.4,
+   "serve": "stampa",
+   "da": 28,
+   "unico": true,
+   "luce": true
+  },
+  "casa_mattoni": {
+   "nome": "Casa di mattoni",
+   "sprite": "casa_mattoni",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "argilla": 24,
+    "pietra": 16,
+    "legno": 14
+   },
+   "lavoro": 560,
+   "letti": 14,
+   "grado": 7,
+   "prio": 5,
+   "serve": "vapore",
+   "luce": true,
+   "fumo": true
+  },
+  "fabbrica": {
+   "nome": "Fabbrica",
+   "sprite": "fabbrica",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "argilla": 30,
+    "acciaio": 8
+   },
+   "lavoro": 1200,
+   "prio": 2.8,
+   "serve": "vapore",
+   "da": 34,
+   "ogni": 90,
+   "raggio": 7,
+   "luce": true,
+   "fumo": true,
+   "effetti": {
+    "umore": 0.97
+   }
+  },
+  "ospedale": {
+   "nome": "Ospedale",
+   "sprite": "ospedale",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 30,
+    "erbe": 8
+   },
+   "lavoro": 900,
+   "prio": 2.4,
+   "serve": "medicina",
+   "da": 34,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "cura": 2,
+    "vita": 1.1
+   }
+  },
+  "osservatorio": {
+   "nome": "Osservatorio",
+   "sprite": "osservatorio",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "acciaio": 6
+   },
+   "lavoro": 800,
+   "prio": 1.8,
+   "serve": "scienza",
+   "da": 38,
+   "unico": true,
+   "raggio": 8,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.2
+   }
+  },
+  "pallonaio": {
+   "nome": "Campo dei palloni",
+   "sprite": "mongolfiera",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "fibra": 30,
+    "legno": 14
+   },
+   "lavoro": 500,
+   "prio": 2,
+   "serve": "mongolfiera",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "mezzo": "mongolfiera"
+  },
+  "centrale": {
+   "nome": "Centrale elettrica",
+   "sprite": "centrale",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 80,
+    "rame": 16,
+    "acciaio": 10
+   },
+   "lavoro": 1300,
+   "prio": 2.6,
+   "serve": "elettricita",
+   "da": 38,
+   "unico": true,
+   "raggio": 8,
+   "luce": true,
+   "fumo": true,
+   "effetti": {
+    "velocita.artigianato": 1.3,
+    "umore": 1.08,
+    "sapere": 1.15
+   }
+  },
+  "palazzina": {
+   "nome": "Palazzina",
+   "sprite": "palazzina",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "acciaio": 5,
+    "rame": 3
+   },
+   "lavoro": 760,
+   "letti": 20,
+   "grado": 8,
+   "prio": 5,
+   "serve": "elettricita",
+   "luce": true
+  },
+  "aeroporto": {
+   "nome": "Campo di volo",
+   "sprite": "hangar",
+   "dim": [
+    3,
+    3
+   ],
+   "costo": {
+    "legno": 60,
+    "acciaio": 12,
+    "macchinari": 3
+   },
+   "lavoro": 1500,
+   "prio": 2.6,
+   "serve": "volo",
+   "da": 34,
+   "unico": true,
+   "raggio": 10,
+   "luce": true,
+   "mezzo": "aereo",
+   "effetti": {
+    "commercio": 1.6,
+    "umore": 1.08
+   }
+  }
+ },
+ "mezzi": {
+  "veliero": {
+   "nome": "veliero",
+   "sprite": "veliero",
+   "via": "acqua",
+   "passo": 0.09,
+   "alto": 2.4,
+   "sesso": "m"
+  },
+  "mongolfiera": {
+   "nome": "mongolfiera",
+   "sprite": "mongolfiera",
+   "via": "aria",
+   "passo": 0.07,
+   "alto": 2.8,
+   "quota": 2.6,
+   "sesso": "f"
+  },
+  "aereo": {
+   "nome": "aeroplano",
+   "sprite": "aereo",
+   "via": "aria",
+   "passo": 0.4,
+   "alto": 1.9,
+   "quota": 3.4,
+   "sesso": "m"
+  }
+ },
+ "ricette": {
+  "libri": {
+   "nome": "stampa libri",
+   "edificio": "stamperia",
+   "attivita": "studia",
+   "usa": {
+    "fibra": 3,
+    "legno": 1
+   },
+   "fa": {
+    "libri": 2
+   },
+   "lavoro": 120,
+   "serve": "stampa"
+  },
+  "macchinari": {
+   "nome": "monta macchinari",
+   "edificio": "fabbrica",
+   "attivita": "artigianato",
+   "usa": {
+    "ferro": 3,
+    "carbone": 3
+   },
+   "fa": {
+    "macchinari": 2
+   },
+   "lavoro": 170,
+   "serve": "vapore",
+   "posti": 5
+  },
+  "ricerca": {
+   "nome": "fa esperimenti",
+   "edificio": "universita",
+   "attivita": "studia",
+   "usa": {},
+   "fa": {},
+   "lavoro": 140,
+   "serve": "scienza",
+   "posti": 8
+  }
+ },
+ "scoperte": {
+  "mulino": {
+   "nome": "Mulino",
+   "era": "regni",
+   "richiede": [
+    "pane",
+    "ruota",
+    "carpenteria"
+   ],
+   "da": {
+    "cucina": 1,
+    "costruisci": 0.6,
+    "coltiva": 0.3
+   },
+   "costo": 620,
+   "effetti": {},
+   "descrizione": "Il vento lavora gratis.",
+   "racconto": "{chi} guarda una foglia girare su sé stessa e il giorno dopo chiede dodici teli."
+  },
+  "vela": {
+   "nome": "Vela",
+   "era": "regni",
+   "richiede": [
+    "tessitura",
+    "canoa"
+   ],
+   "da": {
+    "naviga": 1.5,
+    "pesca": 0.8,
+    "esplora": 1
+   },
+   "costo": 620,
+   "effetti": {
+    "resa.pesca": 1.2
+   },
+   "descrizione": "Oltre l'acqua c'è altra terra.",
+   "racconto": "Un telo steso ad asciugare spinge via la canoa. {chi} nuota per riprenderla, ridendo."
+  },
+  "borghi": {
+   "nome": "Borghi e mura",
+   "era": "regni",
+   "richiede": [
+    "muratura",
+    "ferro",
+    "leggi"
+   ],
+   "da": {
+    "costruisci": 1,
+    "combatti": 1.5
+   },
+   "costo": 900,
+   "minPop": 24,
+   "effetti": {
+    "difesa": 1.2
+   },
+   "descrizione": "Case vicine, mura spesse.",
+   "racconto": "{chi} traccia un cerchio attorno alle case. «Qui dentro», dice, «siamo una cosa sola»."
+  },
+  "scienza": {
+   "nome": "Metodo",
+   "era": "regni",
+   "richiede": [
+    "scrittura",
+    "calendario"
+   ],
+   "da": {
+    "studia": 1,
+    "sogna": 0.08
+   },
+   "costo": 900,
+   "minPop": 20,
+   "effetti": {
+    "sapere": 1.4
+   },
+   "descrizione": "Provare, sbagliare, scrivere, riprovare.",
+   "racconto": "{chi} ripete la stessa prova cento volte, e per la prima volta annota anche quelle fallite."
+  },
+  "carbone": {
+   "nome": "Carbone",
+   "era": "regni",
+   "richiede": [
+    "ferro"
+   ],
+   "da": {
+    "scava": 1,
+    "artigianato": 0.3
+   },
+   "costo": 800,
+   "effetti": {},
+   "visti": [
+    "carbone"
+   ],
+   "descrizione": "Pietra nera che brucia più a lungo del legno.",
+   "racconto": "{chi} butta nel fuoco una pietra nera, per dispetto. Il fuoco non si spegne fino al mattino dopo."
+  },
+  "stampa": {
+   "nome": "Stampa",
+   "era": "macchine",
+   "richiede": [
+    "scienza",
+    "ferro"
+   ],
+   "da": {
+    "studia": 1,
+    "artigianato": 0.3
+   },
+   "costo": 1300,
+   "effetti": {
+    "sapere": 1.3
+   },
+   "descrizione": "Un'idea, mille copie.",
+   "racconto": "Lettere di metallo, inchiostro, una pressa per l'uva. {chi} solleva il foglio: è uguale al precedente."
+  },
+  "medicina": {
+   "nome": "Medicina",
+   "era": "macchine",
+   "richiede": [
+    "erboristeria",
+    "scienza"
+   ],
+   "da": {
+    "studia": 0.7,
+    "cura": 3,
+    "raccogli": 0.1
+   },
+   "costo": 1200,
+   "effetti": {
+    "cura": 1.6,
+    "vita": 1.12,
+    "fertilita": 1.05
+   },
+   "descrizione": "Lavarsi le mani cambia tutto.",
+   "racconto": "{chi} guarda una goccia d'acqua attraverso un vetro curvo: è piena di vita. E allora capisce la febbre."
+  },
+  "vapore": {
+   "nome": "Vapore",
+   "era": "macchine",
+   "richiede": [
+    "scienza",
+    "carbone",
+    "mulino"
+   ],
+   "da": {
+    "studia": 0.8,
+    "artigianato": 0.6
+   },
+   "costo": 1700,
+   "effetti": {
+    "velocita.scava": 1.3
+   },
+   "descrizione": "Un coperchio che salta può muovere il mondo.",
+   "racconto": "Il coperchio della pentola balla. {chi} lo tiene giù con la mano, si scotta, e scoppia a ridere."
+  },
+  "mongolfiera": {
+   "nome": "Mongolfiera",
+   "era": "macchine",
+   "richiede": [
+    "tessitura",
+    "scienza",
+    "carbone"
+   ],
+   "da": {
+    "studia": 0.7,
+    "gioca": 0.25,
+    "esplora": 1
+   },
+   "costo": 1500,
+   "effetti": {
+    "umore": 1.05
+   },
+   "descrizione": "Il primo modo di non toccare terra.",
+   "racconto": "Un sacco di tela sopra il fuoco si gonfia e scappa verso l'alto. {chi} lo rincorre per tutta la valle."
+  },
+  "elettricita": {
+   "nome": "Elettricità",
+   "era": "cielo",
+   "richiede": [
+    "vapore",
+    "rame"
+   ],
+   "da": {
+    "studia": 1,
+    "artigianato": 0.3
+   },
+   "costo": 2600,
+   "effetti": {
+    "umore": 1.06
+   },
+   "descrizione": "Il fulmine, addomesticato.",
+   "racconto": "Un filo di rame, una ruota che gira, e {chi} tiene in mano una luce che non brucia."
+  },
+  "volo": {
+   "nome": "Volo",
+   "era": "cielo",
+   "richiede": [
+    "mongolfiera",
+    "vapore",
+    "stampa"
+   ],
+   "da": {
+    "studia": 1,
+    "esplora": 1.5,
+    "sogna": 0.06
+   },
+   "costo": 3200,
+   "effetti": {
+    "commercio": 1.3,
+    "umore": 1.08
+   },
+   "descrizione": "Quello che guardavano fare agli uccelli dal primo giorno.",
+   "racconto": "Dodici secondi. {chi} resta in aria dodici secondi, e a {villaggio} nessuno guarderà più gli uccelli allo stesso modo."
+  }
+ },
+ "tradizioni": {
+  "studiosi": {
+   "nome": "La città delle domande",
+   "segno": "fatto:studia",
+   "soglia": 1200,
+   "gruppo": "mestiere",
+   "effetti": {
+    "sapere": 1.2
+   },
+   "descrizione": "Rispondere «perché sì» è considerato maleducazione."
+  }
+ }
+}

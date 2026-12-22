@@ -1,0 +1,2962 @@
+{
+ "id": "opere",
+ "nome": "Grandi opere",
+ "descrizione": "Torri, monumenti e meraviglie. Ogni cultura ha le sue e nessun popolo copia quelle degli altri: così i villaggi cambiano faccia nei secoli.",
+ "presagio": "Qualcuno ha appoggiato una pietra sopra un'altra, senza motivo, ed è rimasto a guardarla.",
+ "edifici": {
+  "m_cerchio": {
+   "nome": "Cerchio di pietre",
+   "sesso": "m",
+   "sprite": "m_cerchio",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "fede": 1.15,
+    "sapere": 1.04
+   },
+   "racconto": "A {villaggio} trascinano pietre più alte di loro e le mettono in cerchio. All'alba il sole passa nel mezzo."
+  },
+  "m_testa": {
+   "nome": "Testa di pietra",
+   "sesso": "f",
+   "sprite": "m_testa",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "difesa": 1.06,
+    "umore": 1.03
+   },
+   "racconto": "A {villaggio} una faccia di pietra guarda lontano. Nessuno dice di chi sia."
+  },
+  "m_tumulo": {
+   "nome": "Tumulo degli antenati",
+   "sesso": "m",
+   "sprite": "m_tumulo",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "racconti",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "fede": 1.1,
+    "umore": 1.03
+   },
+   "racconto": "A {villaggio} chi non c'è più riposa sotto una collina fatta a mano."
+  },
+  "m_falo": {
+   "nome": "Grande falò",
+   "sesso": "m",
+   "sprite": "m_falo",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "fuoco",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "freddo": 0.92
+   },
+   "racconto": "Il falò di {villaggio} si vede da tre giorni di cammino."
+  },
+  "m_antenato": {
+   "nome": "Colosso di legno",
+   "sesso": "m",
+   "sprite": "m_antenato",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "carpenteria",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "fede": 1.08,
+    "umore": 1.03
+   },
+   "racconto": "A {villaggio} un albero intero diventa un vecchio che ascolta."
+  },
+  "m_arena": {
+   "nome": "Arena",
+   "sesso": "f",
+   "sprite": "m_arena",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "umore": 1.08
+   },
+   "racconto": "A {villaggio} si apre l'arena. Il primo giorno l'applauso fa scappare gli uccelli."
+  },
+  "m_acquedotto": {
+   "nome": "Acquedotto",
+   "sesso": "m",
+   "sprite": "m_acquedotto",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "cura": 1.12,
+    "resa.coltiva": 1.08
+   },
+   "racconto": "L'acqua arriva a {villaggio} camminando sugli archi."
+  },
+  "m_terme": {
+   "nome": "Terme",
+   "sesso": "f",
+   "sprite": "m_terme",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "cura": 1.1,
+    "umore": 1.05
+   },
+   "racconto": "A {villaggio} ci si lava tutti insieme, e si decide tutto lì."
+  },
+  "m_palazzo": {
+   "nome": "Palazzo d'oro",
+   "sesso": "m",
+   "sprite": "m_palazzo",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "borghi",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.08
+   },
+   "racconto": "La cupola di {villaggio} al tramonto sembra accesa."
+  },
+  "m_arco": {
+   "nome": "Arco del trionfo",
+   "sesso": "m",
+   "sprite": "m_arco",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "borghi",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "umore": 1.05,
+    "difesa": 1.05
+   },
+   "racconto": "Sotto l'arco di {villaggio} si passa solo a testa alta."
+  },
+  "m_eroe": {
+   "nome": "Fontana dell'eroe",
+   "sesso": "f",
+   "sprite": "m_eroe",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "leggi",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "umore": 1.05
+   },
+   "racconto": "A {villaggio} l'acqua scende ai piedi di qualcuno che tutti ricordano in modo diverso."
+  },
+  "m_porta": {
+   "nome": "Porta delle bandiere",
+   "sesso": "f",
+   "sprite": "m_porta",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "borghi",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "difesa": 1.12
+   },
+   "racconto": "Da oggi a {villaggio} si entra da una porta sola, e di notte si chiude."
+  },
+  "m_orologio": {
+   "nome": "Torre dell'orologio",
+   "sesso": "f",
+   "sprite": "m_orologio",
+   "dim": [
+    2,
+    3
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.5,
+   "serve": "stampa",
+   "da": 28,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "velocita.artigianato": 1.08
+   },
+   "racconto": "A {villaggio} il tempo ha una faccia, e tutti si scoprono in ritardo."
+  },
+  "m_campanile": {
+   "nome": "Campanile",
+   "sesso": "m",
+   "sprite": "m_campanile",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "templi",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "fede": 1.12
+   },
+   "racconto": "La campana di {villaggio} suona. Per la prima volta tutti si fermano nello stesso momento."
+  },
+  "m_monastero": {
+   "nome": "Monastero",
+   "sesso": "m",
+   "sprite": "m_monastero",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "scrittura",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "sapere": 1.08,
+    "fede": 1.1
+   },
+   "racconto": "A {villaggio} qualcuno sceglie il silenzio, e lo copia a mano, riga per riga."
+  },
+  "m_municipio": {
+   "nome": "Municipio",
+   "sesso": "m",
+   "sprite": "m_municipio",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.5,
+   "serve": "stampa",
+   "da": 28,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "velocita.costruisci": 1.06
+   },
+   "racconto": "A {villaggio} le decisioni hanno una casa con le finestre grandi."
+  },
+  "m_teatro": {
+   "nome": "Teatro di legno",
+   "sesso": "m",
+   "sprite": "m_teatro",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "racconti",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.08
+   },
+   "racconto": "A {villaggio} si paga per piangere, e si esce contenti."
+  },
+  "m_museo": {
+   "nome": "Museo",
+   "sesso": "m",
+   "sprite": "m_museo",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.5,
+   "serve": "stampa",
+   "da": 28,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.1
+   },
+   "racconto": "A {villaggio} le cose vecchie vanno ad abitare in una casa nuova."
+  },
+  "m_opera": {
+   "nome": "Teatro dell'opera",
+   "sesso": "m",
+   "sprite": "m_opera",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 110,
+    "acciaio": 14,
+    "rame": 8
+   },
+   "lavoro": 2400,
+   "prio": 2.5,
+   "serve": "elettricita",
+   "da": 30,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.09
+   },
+   "racconto": "A {villaggio} si accendono cento luci, poi si spengono tutte, e qualcuno canta."
+  },
+  "m_serra": {
+   "nome": "Serra di vetro",
+   "sesso": "f",
+   "sprite": "m_serra",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.5,
+   "serve": "vapore",
+   "da": 28,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "resa.coltiva": 1.08,
+    "umore": 1.03
+   },
+   "racconto": "Fuori nevica, dentro la serra di {villaggio} maturano i limoni."
+  },
+  "m_fondatore": {
+   "nome": "Colosso della lanterna",
+   "sesso": "m",
+   "sprite": "m_fondatore",
+   "dim": [
+    3,
+    3
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.5,
+   "serve": "stampa",
+   "da": 28,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.04,
+    "sapere": 1.04
+   },
+   "racconto": "A {villaggio} una figura di bronzo tiene la luce per chi arriva tardi."
+  },
+  "m_parco": {
+   "nome": "Giardino pubblico",
+   "sesso": "m",
+   "sprite": "m_parco",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.5,
+   "serve": "medicina",
+   "da": 28,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.08,
+    "cura": 1.05
+   },
+   "racconto": "A {villaggio} un pezzo di prato diventa di tutti."
+  },
+  "m_grattacielo": {
+   "nome": "Grattacielo",
+   "sesso": "m",
+   "sprite": "m_grattacielo",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 110,
+    "acciaio": 14,
+    "rame": 8
+   },
+   "lavoro": 2400,
+   "prio": 2.5,
+   "serve": "elettricita",
+   "da": 30,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "commercio": 1.12,
+    "umore": 1.03
+   },
+   "racconto": "Dal tetto del grattacielo di {villaggio} le persone sembrano formiche, e le formiche non si vedono."
+  },
+  "to_ferro": {
+   "nome": "Torre di ferro",
+   "sesso": "f",
+   "sprite": "to_ferro",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 110,
+    "acciaio": 14,
+    "rame": 8
+   },
+   "lavoro": 2400,
+   "prio": 2.5,
+   "serve": "elettricita",
+   "da": 30,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.06,
+    "umore": 1.06
+   },
+   "racconto": "La torre di {villaggio} è tutta buchi e bulloni. Metà del popolo la odia, l'altra metà ci sale."
+  },
+  "to_deco": {
+   "nome": "Torre a gradoni",
+   "sesso": "f",
+   "sprite": "to_deco",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 110,
+    "acciaio": 14,
+    "rame": 8
+   },
+   "lavoro": 2400,
+   "prio": 2.5,
+   "serve": "radio",
+   "da": 30,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "commercio": 1.12
+   },
+   "racconto": "A {villaggio} l'ultimo piano sta sopra le nuvole."
+  },
+  "to_tonda": {
+   "nome": "Torre dal tetto blu",
+   "sesso": "f",
+   "sprite": "to_tonda",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "borghi",
+   "da": 24,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "effetti": {
+    "difesa": 1.12
+   },
+   "racconto": "Dalla torre di {villaggio} si vede chi arriva un giorno prima che arrivi."
+  },
+  "to_acquedotto": {
+   "nome": "Torre dell'acqua",
+   "sesso": "f",
+   "sprite": "to_acquedotto",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.5,
+   "serve": "vapore",
+   "da": 28,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "effetti": {
+    "cura": 1.1,
+    "resa.coltiva": 1.05
+   },
+   "racconto": "A {villaggio} basta girare una chiave, e l'acqua scende."
+  },
+  "mo_colonna": {
+   "nome": "Colonna della vittoria",
+   "sesso": "f",
+   "sprite": "mo_colonna",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "borghi",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "umore": 1.05,
+    "difesa": 1.05
+   },
+   "racconto": "In cima alla colonna di {villaggio} una figura d'oro non tocca terra."
+  },
+  "mo_ruota": {
+   "nome": "Ruota panoramica",
+   "sesso": "f",
+   "sprite": "mo_ruota",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 110,
+    "acciaio": 14,
+    "rame": 8
+   },
+   "lavoro": 2400,
+   "prio": 2.5,
+   "serve": "elettricita",
+   "da": 30,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.12
+   },
+   "racconto": "A {villaggio} si fa la fila per salire, restare lassù un momento, e tornare giù."
+  },
+  "mo_ponte": {
+   "nome": "Ponte delle due torri",
+   "sesso": "m",
+   "sprite": "mo_ponte",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 24,
+   "unico": true,
+   "raggio": 10,
+   "meraviglia": true,
+   "vicino": "acqua",
+   "effetti": {
+    "commercio": 1.1,
+    "difesa": 1.05
+   },
+   "racconto": "Il ponte di {villaggio} ha due torri: una per chi entra, una per chi se ne va."
+  },
+  "m2_albero_sala": {
+   "nome": "Sala nell'albero",
+   "sesso": "f",
+   "sprite": "m2_albero_sala",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "carpenteria",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "luce": true,
+   "effetti": {
+    "umore": 1.06
+   },
+   "racconto": "A {villaggio} scavano una sala dentro un albero vivo. In primavera i muri fioriscono."
+  },
+  "m2_totem_aquila": {
+   "nome": "Totem dell'aquila",
+   "sesso": "m",
+   "sprite": "m2_totem_aquila",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "fede": 1.12,
+    "resa.caccia": 1.05
+   },
+   "racconto": "L'aquila di {villaggio} ha gli occhi rivolti alla foresta."
+  },
+  "m2_quercia_sacra": {
+   "nome": "Quercia sacra",
+   "sesso": "f",
+   "sprite": "m2_quercia_sacra",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "racconti",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "fede": 1.12,
+    "umore": 1.04
+   },
+   "racconto": "A {villaggio} una quercia non si tocca. Nessuno ricorda chi l'ha deciso."
+  },
+  "m2_ponte_palafitte": {
+   "nome": "Ponte di tronchi",
+   "sesso": "m",
+   "sprite": "m2_ponte_palafitte",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "carpenteria",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "commercio": 1.08
+   },
+   "racconto": "A {villaggio} si passa sopra le cime senza toccare terra."
+  },
+  "m2_forte_legno": {
+   "nome": "Forte di legno",
+   "sesso": "m",
+   "sprite": "m2_forte_legno",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "guardia",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "luce": true,
+   "effetti": {
+    "difesa": 1.18
+   },
+   "racconto": "Il forte di {villaggio} odora ancora di resina."
+  },
+  "m2_orso_legno": {
+   "nome": "Orso di legno",
+   "sesso": "m",
+   "sprite": "m2_orso_legno",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "carpenteria",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "umore": 1.04,
+    "caccia.danno": 1.04
+   },
+   "racconto": "A {villaggio} un orso di legno fa la guardia senza dormire mai."
+  },
+  "to_albero": {
+   "nome": "Torre dell'albero gigante",
+   "sesso": "f",
+   "sprite": "to_albero",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "carpenteria",
+   "da": 20,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "difesa": 1.08
+   },
+   "racconto": "La torre di {villaggio} cresce ogni anno, da sola."
+  },
+  "to_campanile_legno": {
+   "nome": "Campanile di legno",
+   "sesso": "m",
+   "sprite": "to_campanile_legno",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 20,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "fede": 1.12
+   },
+   "racconto": "A {villaggio} la campana ha la voce del bosco."
+  },
+  "to_druido": {
+   "nome": "Torre del druido",
+   "sesso": "f",
+   "sprite": "to_druido",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "erboristeria",
+   "da": 16,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "luce": true,
+   "effetti": {
+    "cura": 1.12,
+    "fede": 1.06
+   },
+   "racconto": "Nella torre di {villaggio} una luce verde resta accesa tutta la notte."
+  },
+  "to_falconi": {
+   "nome": "Torre dei falconi",
+   "sesso": "f",
+   "sprite": "to_falconi",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "domesticazione",
+   "da": 20,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "resa.caccia": 1.12
+   },
+   "racconto": "A {villaggio} il cielo va a caccia per loro."
+  },
+  "to_ruota": {
+   "nome": "Torre del mulino",
+   "sesso": "f",
+   "sprite": "to_ruota",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "ruota",
+   "da": 20,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "velocita.cucina": 1.15
+   },
+   "racconto": "A {villaggio} il fiume lavora giorno e notte e non chiede niente."
+  },
+  "mo_cervo": {
+   "nome": "Cervo dai rami fioriti",
+   "sesso": "m",
+   "sprite": "mo_cervo",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "carpenteria",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "fede": 1.08,
+    "umore": 1.04
+   },
+   "racconto": "Il cervo di {villaggio} mette i fiori prima dei prati."
+  },
+  "mo_sorgente": {
+   "nome": "Sorgente dei sassi",
+   "sesso": "f",
+   "sprite": "mo_sorgente",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "luce": true,
+   "effetti": {
+    "cura": 1.1,
+    "fede": 1.05
+   },
+   "racconto": "A {villaggio} l'acqua in mezzo alle pietre brilla anche senza luna."
+  },
+  "mo_anfiteatro": {
+   "nome": "Cerchio dei racconti",
+   "sesso": "m",
+   "sprite": "mo_anfiteatro",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "racconti",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "sapere": 1.05
+   },
+   "racconto": "A {villaggio} c'è un posto solo per ascoltare."
+  },
+  "mo_porta_albero": {
+   "nome": "Porta del vecchio tronco",
+   "sesso": "f",
+   "sprite": "mo_porta_albero",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "racconti",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "umore": 1.04,
+    "difesa": 1.05
+   },
+   "racconto": "Per entrare a {villaggio} si passa dentro un albero."
+  },
+  "mo_giardino_legno": {
+   "nome": "Giardino a terrazze",
+   "sesso": "m",
+   "sprite": "mo_giardino_legno",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "carpenteria",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "umore": 1.07,
+    "resa.raccogli": 1.08
+   },
+   "racconto": "A {villaggio} i fiori scendono dalle terrazze come acqua."
+  },
+  "mo_gufo": {
+   "nome": "Gufo di pietra",
+   "sesso": "m",
+   "sprite": "mo_gufo",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "effetti": {
+    "sapere": 1.08
+   },
+   "racconto": "Il gufo di {villaggio} ha visto tutto e non lo racconta."
+  },
+  "m2_palazzo_ghiaccio": {
+   "nome": "Palazzo di ghiaccio",
+   "sesso": "m",
+   "sprite": "m2_palazzo_ghiaccio",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "concia",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "umore": 1.1,
+    "fede": 1.06
+   },
+   "racconto": "A {villaggio} tagliano il lago a blocchi e ne fanno un palazzo. Di notte la luce passa dai muri."
+  },
+  "m2_sala_drago": {
+   "nome": "Sala dei draghi",
+   "sesso": "f",
+   "sprite": "m2_sala_drago",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "carpenteria",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "umore": 1.06,
+    "difesa": 1.08
+   },
+   "racconto": "Sul tetto di {villaggio} due draghi di legno mordono il vento."
+  },
+  "m2_faro_ghiacci": {
+   "nome": "Faro dei ghiacci",
+   "sesso": "m",
+   "sprite": "m2_faro_ghiacci",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "fari",
+   "da": 24,
+   "unico": true,
+   "raggio": 10,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "vicino": "acqua",
+   "luce": true,
+   "effetti": {
+    "resa.pesca": 1.1
+   },
+   "racconto": "Chi si perde nel bianco adesso guarda la luce di {villaggio}."
+  },
+  "m2_balene": {
+   "nome": "Cerchio delle balene",
+   "sesso": "m",
+   "sprite": "m2_balene",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "fede": 1.12,
+    "resa.caccia": 1.05
+   },
+   "racconto": "A {villaggio} il fuoco si accende tra le costole di un gigante."
+  },
+  "m2_torre_aurora": {
+   "nome": "Torre dell'aurora",
+   "sesso": "f",
+   "sprite": "m2_torre_aurora",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.5,
+   "serve": "scienza",
+   "da": 28,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "sapere": 1.12
+   },
+   "racconto": "Da {villaggio} qualcuno prova a contare i colori del cielo."
+  },
+  "to_ghiaccio": {
+   "nome": "Torre di cristallo",
+   "sesso": "f",
+   "sprite": "to_ghiaccio",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "concia",
+   "da": 16,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "umore": 1.05
+   },
+   "racconto": "A {villaggio} una torre di ghiaccio non si scioglie nemmeno d'estate. Quasi."
+  },
+  "to_rune": {
+   "nome": "Torre delle rune",
+   "sesso": "f",
+   "sprite": "to_rune",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "scrittura",
+   "da": 20,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "effetti": {
+    "sapere": 1.08,
+    "fede": 1.05
+   },
+   "racconto": "Sulla torre di {villaggio} ogni famiglia incide un segno."
+  },
+  "to_balena": {
+   "nome": "Torre d'ossa",
+   "sesso": "f",
+   "sprite": "to_balena",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "concia",
+   "da": 16,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "effetti": {
+    "difesa": 1.08,
+    "freddo": 0.95
+   },
+   "racconto": "La torre di {villaggio} è fatta di quello che avanzava dalla caccia più grande."
+  },
+  "to_cupola_neve": {
+   "nome": "Osservatorio delle nevi",
+   "sesso": "m",
+   "sprite": "to_cupola_neve",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "scienza",
+   "da": 24,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "sapere": 1.12
+   },
+   "racconto": "A {villaggio} si apre il tetto per far entrare le stelle."
+  },
+  "to_orologio_neve": {
+   "nome": "Orologio dei ghiaccioli",
+   "sesso": "m",
+   "sprite": "to_orologio_neve",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.5,
+   "serve": "stampa",
+   "da": 28,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "umore": 1.04,
+    "velocita.artigianato": 1.06
+   },
+   "racconto": "A {villaggio} le ore cadono piano, come la neve."
+  },
+  "mo_mammut": {
+   "nome": "Mammut di ghiaccio",
+   "sesso": "m",
+   "sprite": "mo_mammut",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "concia",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "effetti": {
+    "umore": 1.05,
+    "resa.caccia": 1.06
+   },
+   "racconto": "A {villaggio} hanno rifatto il mammut, perché i piccoli sapessero quanto era grande."
+  },
+  "mo_arco_ghiaccio": {
+   "nome": "Arco delle lanterne",
+   "sesso": "m",
+   "sprite": "mo_arco_ghiaccio",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "concia",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "umore": 1.06
+   },
+   "racconto": "A {villaggio} si entra passando sotto le lanterne, e il freddo resta fuori un momento."
+  },
+  "mo_nave_tomba": {
+   "nome": "Nave degli antenati",
+   "sesso": "f",
+   "sprite": "mo_nave_tomba",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "canoa",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "effetti": {
+    "fede": 1.12
+   },
+   "racconto": "A {villaggio} una nave aspetta sulla terra chi deve fare l'ultimo viaggio."
+  },
+  "mo_terme_neve": {
+   "nome": "Sorgenti calde",
+   "sesso": "f",
+   "sprite": "mo_terme_neve",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "scheggiatura",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "effetti": {
+    "cura": 1.14,
+    "freddo": 0.9
+   },
+   "racconto": "A {villaggio} la terra è calda in un punto solo, e lì ci stanno tutti."
+  },
+  "mo_orso_roccia": {
+   "nome": "Orso nella roccia",
+   "sesso": "m",
+   "sprite": "mo_orso_roccia",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "effetti": {
+    "difesa": 1.08,
+    "umore": 1.03
+   },
+   "racconto": "L'orso di {villaggio} esce dalla montagna fino alle spalle."
+  },
+  "m2_piramide_bianca": {
+   "nome": "Grande piramide",
+   "sesso": "f",
+   "sprite": "m2_piramide_bianca",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "fede": 1.16,
+    "sapere": 1.05
+   },
+   "racconto": "Pietra su pietra, per anni. La piramide di {villaggio} fa ombra a un villaggio intero."
+  },
+  "m2_leone_sabbia": {
+   "nome": "Leone dal volto umano",
+   "sesso": "m",
+   "sprite": "m2_leone_sabbia",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "fede": 1.08,
+    "difesa": 1.06
+   },
+   "racconto": "A {villaggio} un leone di pietra sorride a chi arriva, e nessuno sa perché."
+  },
+  "m2_ziggurat": {
+   "nome": "Ziggurat",
+   "sesso": "f",
+   "sprite": "m2_ziggurat",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "calendario",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "sapere": 1.1,
+    "fede": 1.06
+   },
+   "racconto": "A {villaggio} si sale un gradino per ogni giorno, fino a toccare il cielo."
+  },
+  "m_piramide": {
+   "nome": "Piramide a gradoni",
+   "sesso": "f",
+   "sprite": "m_piramide",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "fede": 1.12
+   },
+   "racconto": "In cima alla piramide di {villaggio} il vento non smette mai di parlare."
+  },
+  "m2_obelisco_oro": {
+   "nome": "Obelisco del sole",
+   "sesso": "m",
+   "sprite": "m2_obelisco_oro",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "calendario",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "sapere": 1.07
+   },
+   "racconto": "L'ombra dell'obelisco di {villaggio} dice a tutti che ora è."
+  },
+  "m2_mercato_carovane": {
+   "nome": "Gran bazar",
+   "sesso": "m",
+   "sprite": "m2_mercato_carovane",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "baratto",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "luce": true,
+   "effetti": {
+    "commercio": 1.25
+   },
+   "racconto": "Al bazar di {villaggio} si vende tutto, anche le storie."
+  },
+  "m2_ruota_acqua": {
+   "nome": "Grande noria",
+   "sesso": "f",
+   "sprite": "m2_ruota_acqua",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "ruota",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "resa.coltiva": 1.14
+   },
+   "racconto": "A {villaggio} una ruota alza il fiume e lo porta a spasso tra i campi."
+  },
+  "to_minareto": {
+   "nome": "Torre dalla cupola d'oro",
+   "sesso": "f",
+   "sprite": "to_minareto",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "templi",
+   "da": 24,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "fede": 1.14
+   },
+   "racconto": "Dalla torre di {villaggio} una voce chiama, e tutto il deserto ascolta."
+  },
+  "to_vento": {
+   "nome": "Torre del vento",
+   "sesso": "f",
+   "sprite": "to_vento",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "umore": 1.05,
+    "cura": 1.05
+   },
+   "racconto": "La torre di {villaggio} cattura il vento e lo mette in casa."
+  },
+  "to_spirale": {
+   "nome": "Torre a spirale",
+   "sesso": "f",
+   "sprite": "to_spirale",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "scrittura",
+   "da": 20,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "sapere": 1.09
+   },
+   "racconto": "La torre di {villaggio} doveva arrivare al cielo. Si sono fermati quando hanno smesso di capirsi."
+  },
+  "to_colombi": {
+   "nome": "Torre dei colombi",
+   "sesso": "f",
+   "sprite": "to_colombi",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "domesticazione",
+   "da": 16,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "resa.coltiva": 1.08
+   },
+   "racconto": "A {villaggio} mille colombi hanno trovato casa in una sola torre."
+  },
+  "to_astronomo": {
+   "nome": "Torre dell'astronomo",
+   "sesso": "f",
+   "sprite": "to_astronomo",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "scienza",
+   "da": 24,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "luce": true,
+   "effetti": {
+    "sapere": 1.13
+   },
+   "racconto": "A {villaggio} qualcuno disegna il cielo su una sfera d'ottone."
+  },
+  "mo_rupe": {
+   "nome": "Tempio nella rupe",
+   "sesso": "m",
+   "sprite": "mo_rupe",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "templi",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "fede": 1.14,
+    "umore": 1.03
+   },
+   "racconto": "A {villaggio} non costruiscono un tempio: lo tirano fuori dalla roccia."
+  },
+  "mo_cisterna": {
+   "nome": "Cisterna a gradini",
+   "sesso": "f",
+   "sprite": "mo_cisterna",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "pozzo",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "cura": 1.1,
+    "resa.coltiva": 1.08
+   },
+   "racconto": "A {villaggio} si scende cento gradini per bere, e in fondo fa fresco."
+  },
+  "mo_re_seduto": {
+   "nome": "Re seduto",
+   "sesso": "m",
+   "sprite": "mo_re_seduto",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "leggi",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "difesa": 1.06,
+    "umore": 1.03
+   },
+   "racconto": "Il re di pietra di {villaggio} aspetta. Ha tempo."
+  },
+  "mo_giardini": {
+   "nome": "Giardini sospesi",
+   "sesso": "m",
+   "sprite": "mo_giardini",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "ruota",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "umore": 1.12
+   },
+   "racconto": "In mezzo alla sabbia di {villaggio} pende un giardino. Chi arriva pensa di sognare."
+  },
+  "mo_disco": {
+   "nome": "Disco del sole",
+   "sesso": "m",
+   "sprite": "mo_disco",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "pittura",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "fede": 1.1
+   },
+   "racconto": "A mezzogiorno il disco di {villaggio} acceca anche gli dèi."
+  },
+  "mo_leoni_alati": {
+   "nome": "Porta dei leoni alati",
+   "sesso": "f",
+   "sprite": "mo_leoni_alati",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "difesa": 1.12
+   },
+   "racconto": "Due leoni con le ali guardano la porta di {villaggio}. Di notte, dicono, volano."
+  },
+  "m2_casa_canoe": {
+   "nome": "Casa delle canoe",
+   "sesso": "f",
+   "sprite": "m2_casa_canoe",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "canoa",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "effetti": {
+    "resa.pesca": 1.08,
+    "umore": 1.04
+   },
+   "racconto": "A {villaggio} le canoe hanno una casa più bella delle persone."
+  },
+  "m2_guardiano": {
+   "nome": "Guardiano del mare",
+   "sesso": "m",
+   "sprite": "m2_guardiano",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 14,
+   "unico": true,
+   "raggio": 10,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "vicino": "acqua",
+   "effetti": {
+    "fede": 1.1,
+    "resa.pesca": 1.04
+   },
+   "racconto": "A {villaggio} una statua di pietra parla con le onde al posto loro."
+  },
+  "m2_tempio_corallo": {
+   "nome": "Tempio di corallo",
+   "sesso": "m",
+   "sprite": "m2_tempio_corallo",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "effetti": {
+    "fede": 1.14
+   },
+   "racconto": "Il tempio di {villaggio} l'ha costruito il mare. Loro l'hanno solo messo in piedi."
+  },
+  "m2_porto_gru": {
+   "nome": "Porto delle gru",
+   "sesso": "m",
+   "sprite": "m2_porto_gru",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "vela",
+   "da": 24,
+   "unico": true,
+   "raggio": 10,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "vicino": "acqua",
+   "luce": true,
+   "effetti": {
+    "commercio": 1.2
+   },
+   "racconto": "A {villaggio} una gru di legno solleva una barca intera, e tutti trattengono il fiato."
+  },
+  "m2_mercato_galleggiante": {
+   "nome": "Mercato sull'acqua",
+   "sesso": "m",
+   "sprite": "m2_mercato_galleggiante",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "baratto",
+   "da": 20,
+   "unico": true,
+   "raggio": 10,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "vicino": "acqua",
+   "effetti": {
+    "commercio": 1.18,
+    "umore": 1.03
+   },
+   "racconto": "A {villaggio} si fa la spesa remando."
+  },
+  "m2_faro_strisce": {
+   "nome": "Faro a strisce",
+   "sesso": "m",
+   "sprite": "m2_faro_strisce",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "fari",
+   "da": 24,
+   "unico": true,
+   "raggio": 10,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "vicino": "acqua",
+   "luce": true,
+   "effetti": {
+    "resa.pesca": 1.12
+   },
+   "racconto": "Il faro di {villaggio} gira tutta la notte per chi è ancora fuori."
+  },
+  "to_corallo": {
+   "nome": "Torre di corallo",
+   "sesso": "f",
+   "sprite": "to_corallo",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "effetti": {
+    "fede": 1.08,
+    "umore": 1.04
+   },
+   "racconto": "La torre di {villaggio} ha dentro il rumore del mare."
+  },
+  "mo_polpo": {
+   "nome": "Polpo di pietra",
+   "sesso": "m",
+   "sprite": "mo_polpo",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "canoa",
+   "da": 20,
+   "unico": true,
+   "raggio": 10,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "vicino": "acqua",
+   "effetti": {
+    "fede": 1.08,
+    "resa.pesca": 1.05
+   },
+   "racconto": "A {villaggio} hanno scolpito quello che una notte ha preso tre barche."
+  },
+  "mo_colosso": {
+   "nome": "Colosso del porto",
+   "sesso": "m",
+   "sprite": "mo_colosso",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "vela",
+   "da": 24,
+   "unico": true,
+   "raggio": 10,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "vicino": "acqua",
+   "luce": true,
+   "effetti": {
+    "commercio": 1.1,
+    "umore": 1.06
+   },
+   "racconto": "Le navi di {villaggio} passano sotto lo sguardo di un gigante con la fiaccola."
+  },
+  "mo_arco_balena": {
+   "nome": "Arco della balena",
+   "sesso": "m",
+   "sprite": "mo_arco_balena",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "pesca",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "effetti": {
+    "fede": 1.06,
+    "umore": 1.04
+   },
+   "racconto": "Una balena è finita sulla spiaggia di {villaggio}. Ne hanno fatto una porta."
+  },
+  "te_muschio": {
+   "nome": "Teschio dormiente",
+   "sesso": "m",
+   "sprite": "te_muschio",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "luce": true,
+   "effetti": {
+    "fede": 1.12,
+    "umore": 1.03
+   },
+   "racconto": "A {villaggio} una testa grande come una collina dorme nel muschio. Si entra dalla bocca, in punta di piedi."
+  },
+  "te_cervo": {
+   "nome": "Teschio del cervo fiorito",
+   "sesso": "m",
+   "sprite": "te_cervo",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "carpenteria",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "bosco"
+   ],
+   "luce": true,
+   "effetti": {
+    "fede": 1.08,
+    "resa.caccia": 1.06
+   },
+   "racconto": "A {villaggio} appendono lanterne alle corna del vecchio cervo. In primavera fioriscono."
+  },
+  "te_mammut": {
+   "nome": "Porta del mammut",
+   "sesso": "f",
+   "sprite": "te_mammut",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "concia",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "effetti": {
+    "difesa": 1.1,
+    "fede": 1.06
+   },
+   "racconto": "A {villaggio} si passa tra due zanne, e nessuno passa correndo."
+  },
+  "te_ghiaccio": {
+   "nome": "Teschio di ghiaccio",
+   "sesso": "m",
+   "sprite": "te_ghiaccio",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "concia",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "fede": 1.1,
+    "umore": 1.04
+   },
+   "racconto": "Il teschio di ghiaccio di {villaggio} ha una luce azzurra dentro. Nessuno l'ha accesa."
+  },
+  "te_rupe": {
+   "nome": "Teschio nella rupe",
+   "sesso": "m",
+   "sprite": "te_rupe",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "fede": 1.12,
+    "sapere": 1.04
+   },
+   "racconto": "A {villaggio} hanno tolto alla montagna tutto quello che non era un volto."
+  },
+  "te_piramide": {
+   "nome": "Piramide del teschio d'oro",
+   "sesso": "f",
+   "sprite": "te_piramide",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "fede": 1.14
+   },
+   "racconto": "In cima ai gradini di {villaggio} un teschio d'oro guarda sorgere il sole ogni mattina."
+  },
+  "te_corallo": {
+   "nome": "Teschio di corallo",
+   "sesso": "m",
+   "sprite": "te_corallo",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "luce": true,
+   "effetti": {
+    "fede": 1.12,
+    "resa.pesca": 1.04
+   },
+   "racconto": "Il mare ha restituito a {villaggio} una faccia di corallo, con le conchiglie al posto dei pensieri."
+  },
+  "te_faro": {
+   "nome": "Faro del teschio",
+   "sesso": "m",
+   "sprite": "te_faro",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "fari",
+   "da": 24,
+   "unico": true,
+   "raggio": 10,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "vicino": "acqua",
+   "luce": true,
+   "effetti": {
+    "resa.pesca": 1.1,
+    "difesa": 1.05
+   },
+   "racconto": "Gli occhi del faro di {villaggio} bruciano tutta la notte. Le navi amiche ringraziano, le altre girano al largo."
+  },
+  "te_balena": {
+   "nome": "Loggia della balena",
+   "sesso": "f",
+   "sprite": "te_balena",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 44
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "pesca",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "cultura": [
+    "riva"
+   ],
+   "luce": true,
+   "effetti": {
+    "commercio": 1.08,
+    "umore": 1.04
+   },
+   "racconto": "A {villaggio} si fa mercato sotto il teschio di una balena, all'ombra dei denti."
+  },
+  "te_drago": {
+   "nome": "Sala del drago",
+   "sesso": "f",
+   "sprite": "te_drago",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "racconti",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.06,
+    "difesa": 1.06
+   },
+   "racconto": "A {villaggio} giurano che il drago era vero. La sala sta dentro la sua testa."
+  },
+  "te_torre": {
+   "nome": "Torre dei cento teschi",
+   "sesso": "f",
+   "sprite": "te_torre",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "guardia",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "difesa": 1.12
+   },
+   "racconto": "Le nicchie della torre di {villaggio} sono tutte piene. Chi passa abbassa la voce."
+  },
+  "te_festa": {
+   "nome": "Teschio della festa",
+   "sesso": "m",
+   "sprite": "te_festa",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "pittura",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.09,
+    "fede": 1.05
+   },
+   "racconto": "A {villaggio} dipingono la morte di fiori e candele, e per una notte non fa paura a nessuno."
+  },
+  "te_trono": {
+   "nome": "Trono d'ossa",
+   "sesso": "m",
+   "sprite": "te_trono",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.5,
+   "serve": "leggi",
+   "da": 20,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "difesa": 1.06,
+    "umore": 1.02
+   },
+   "racconto": "Il trono di {villaggio} è scomodo apposta: chi comanda non deve addormentarsi."
+  },
+  "te_cristallo": {
+   "nome": "Teschio di cristallo",
+   "sesso": "m",
+   "sprite": "te_cristallo",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "scienza",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.1
+   },
+   "racconto": "Il teschio di cristallo di {villaggio} piega la luce in modi che nessuno sa ancora spiegare."
+  },
+  "te_fontana": {
+   "nome": "Fontana del teschio",
+   "sesso": "f",
+   "sprite": "te_fontana",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.5,
+   "serve": "muratura",
+   "da": 24,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "cura": 1.08,
+    "umore": 1.03
+   },
+   "racconto": "A {villaggio} l'acqua buona esce dalla bocca di chi non ha più sete."
+  },
+  "te_altare": {
+   "nome": "Altare del toro",
+   "sesso": "m",
+   "sprite": "te_altare",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "riti",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "fede": 1.1
+   },
+   "racconto": "A {villaggio} due corna larghe come un abbraccio tengono d'occhio le candele."
+  },
+  "te_ariete": {
+   "nome": "Arco dell'ariete",
+   "sesso": "m",
+   "sprite": "te_ariete",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "corda",
+   "da": 14,
+   "unico": true,
+   "raggio": 7,
+   "meraviglia": true,
+   "effetti": {
+    "difesa": 1.05,
+    "umore": 1.02
+   },
+   "racconto": "Chi entra a {villaggio} passa sotto lo sguardo dell'ariete."
+  },
+  "te_totem": {
+   "nome": "Totem dei tre teschi",
+   "sesso": "m",
+   "sprite": "te_totem",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 22
+   },
+   "lavoro": 620,
+   "prio": 2.5,
+   "serve": "racconti",
+   "da": 14,
+   "unico": true,
+   "raggio": 5,
+   "meraviglia": true,
+   "effetti": {
+    "fede": 1.07
+   },
+   "racconto": "Tre teste una sopra l'altra: a {villaggio} ognuna ha una storia, e si contraddicono."
+  }
+ }
+}

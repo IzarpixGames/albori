@@ -1,0 +1,11 @@
+Use your built-in image generation tool, exactly ONE generation call per image listed below, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the images at length, do not run tests. After each generation copy the PNG from ~/.codex/generated_images to the path given. At the end only list the files.
+The attached image shows existing sprites of the game: match exactly that pixel art style, palette, outline and chibi proportions.
+
+STYLE (identical for every sheet): charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, each sprite designed as if on a 48x48 pixel canvas, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one sprite centred in each cell, filling about 75% of the cell height, never touching the neighbours, at least 24 px of empty space around it. All people on one sheet have the same scale and stand on the same baseline. The background is one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta or pink inside the sprites.
+
+IMAGE 1 -> grafica/originali/alberi.png  (24 DIFFERENT TREES, top-down 3/4 view, each alone, no ground tile, trunk base in the centre, each filling about 85% of the cell height)
+Row 1, temperate: broad maple; weeping willow; tall slim poplar; old gnarled chestnut; beech with pale trunk; apple tree with red apples.
+Row 2, cold: golden larch; very tall narrow spruce; wide dark fir; fir heavy with snow; bare birch with snow on the branches; crooked wind bent mountain pine.
+Row 3, dry and hot: umbrella acacia; fat baobab; olive tree with silver leaves; dark cypress; date palm with orange dates; dragon blood tree.
+Row 4, coast and wet: leaning coconut palm; mangrove with arched roots; banana plant; bamboo clump; cherry tree in white and pale peach blossom; big fig tree with hanging roots.

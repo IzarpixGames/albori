@@ -1,0 +1,16 @@
+Use your built-in image generation tool, exactly ONE generation call per image listed below, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the images at length, do not run tests. After each generation copy the PNG from ~/.codex/generated_images to the path given. At the end only list the files.
+
+STYLE (identical for every sheet): charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, each sprite designed as if on a 48x48 pixel canvas, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one sprite centred in each cell, filling about 75% of the cell, never touching the neighbours, at least 24 px of empty space around it. The background is one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta or pink inside the sprites.
+
+IMAGE 1 -> grafica/originali/edifici2.png  (24 subjects; buildings seen in 3/4 top-down view from the front, entrance at the bottom)
+Row 1: wooden windmill with cloth sails; water mill with wheel; small medieval castle keep; half-timbered medieval town house; red brick town house with chimney; modern small concrete apartment block with windows and balconies.
+Row 2: gothic cathedral; university with dome and columns; printing workshop with paper sheets; striped lighthouse; wooden harbour pier with crates and crane; brick factory with two smoking chimneys.
+Row 3: small railway station with clock tower; electric power plant with pylons; white hospital with a green leaf emblem; tall metal radio tower; aircraft hangar with open doors and a windsock; astronomical observatory with telescope dome.
+Row 4: mine entrance in a rock with wooden beams and coal cart; steam engine machine with big wheel; wooden sailing ship side view facing left on nothing; steam boat side view facing left; colourful hot-air balloon with basket; red propeller biplane side view facing left.
+
+IMAGE 2 -> grafica/originali/persone2.png  (24 full body small villagers, cute chibi proportions with big head, all standing facing the viewer, arms at their sides, legs clearly visible and slightly apart, same scale; varied skin tones and hair colours from cell to cell)
+Row 1, medieval clothes: man with cap and tunic; woman in long dress with short hem; boy; girl; old man; old woman.
+Row 2, industrial age clothes 1800s: man with flat cap and waistcoat; woman with blouse and skirt; boy with suspenders; girl; old man with top hat; old woman with shawl.
+Row 3, simple 1930s modern clothes: man in shirt and tie; woman in coloured dress; boy in shorts; girl; old man with cardigan; old woman with glasses.
+Row 4: king with crown and red cape; knight in armour; scientist in white coat with goggles; aviator with leather helmet, goggles and scarf; doctor; priest in white and gold robe.

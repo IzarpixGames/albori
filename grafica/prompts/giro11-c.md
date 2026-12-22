@@ -1,0 +1,11 @@
+Use your built-in image generation tool, exactly ONE generation call per image listed below, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the images at length, do not run tests. After each generation copy the PNG from ~/.codex/generated_images to the path given. At the end only list the files.
+The attached image shows existing sprites of the game: match exactly that pixel art style, palette, outline and chibi proportions.
+
+STYLE (identical for every sheet): charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, each sprite designed as if on a 48x48 pixel canvas, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one sprite centred in each cell, filling about 75% of the cell height, never touching the neighbours, at least 24 px of empty space around it. All people on one sheet have the same scale and stand on the same baseline. The background is one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta or pink inside the sprites.
+
+IMAGE 1 -> grafica/originali/giocatori.png  (12 SPORT ACTIONS, each as TWO animation frames A and B side by side, side view facing RIGHT unless said otherwise)
+Row 1: football player in red shirt running with the ball at his feet A, B; football player in blue shirt running A, B; goalkeeper with cap and yellow jersey, front view, arms wide then jumping A, B.
+Row 2: girl football player in red shirt kicking the ball A, B; modern skier man with knitted hat and red sweater skiing downhill A, B; modern skier woman with blue sweater skiing downhill A, B.
+Row 3: ice skater woman with scarf A, B; child on a small wooden sled A, B; archer in green hood shooting at right A, B.
+Row 4: cheering man with raised arms and scarf, front view A, B; cheering woman with a little flag, front view A, B; surfer standing on a board on a small wave A, B.

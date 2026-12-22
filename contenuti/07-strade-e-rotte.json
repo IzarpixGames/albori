@@ -1,0 +1,432 @@
+{
+ "id": "viaggi",
+ "nome": "Strade e rotte",
+ "descrizione": "Moli e barche che restano legate a riva, rotte fra una costa e l'altra, strade fra i villaggi con carri, carrozze e, un giorno, automobili.",
+ "presagio": "Sulla riva c'è un segno che ieri non c'era: qualcosa è stato trascinato in acqua, e non è tornato.",
+ "edifici": {
+  "pontile": {
+   "nome": "Pontile",
+   "sesso": "m",
+   "sprite": "cc_pontile",
+   "dim": [
+    2,
+    1
+   ],
+   "costo": {
+    "legno": 18,
+    "fibra": 4
+   },
+   "lavoro": 200,
+   "prio": 2.9,
+   "serve": "moli",
+   "da": 7,
+   "ogni": 30,
+   "raggio": 8,
+   "vicino": "acqua",
+   "mezzo": "barca",
+   "effetti": {
+    "resa.pesca": 1.05
+   }
+  },
+  "rimessa_barche": {
+   "nome": "Rimessa delle barche",
+   "sesso": "f",
+   "sprite": "cc_rimessa_barche",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "fibra": 8
+   },
+   "lavoro": 320,
+   "prio": 3.2,
+   "serve": "moli",
+   "da": 10,
+   "ogni": 22,
+   "raggio": 8,
+   "vicino": "acqua",
+   "cultura": [
+    "riva"
+   ],
+   "mezzo": "bilanciere",
+   "effetti": {
+    "commercio": 1.05
+   }
+  },
+  "oasi": {
+   "nome": "Oasi",
+   "sesso": "f",
+   "sprite": "cc_oasi",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 16,
+    "legno": 6
+   },
+   "lavoro": 300,
+   "prio": 2.4,
+   "serve": "pozzo",
+   "da": 8,
+   "unico": true,
+   "raggio": 4,
+   "cultura": [
+    "sabbia"
+   ],
+   "effetti": {
+    "cura": 1.08,
+    "resa.coltiva": 1.06,
+    "umore": 1.04
+   }
+  }
+ },
+ "mezzi": {
+  "barca": {
+   "nome": "barca da pesca",
+   "sesso": "f",
+   "sprite": "barca_remi",
+   "via": "acqua",
+   "passo": 0.1,
+   "alto": 1.4,
+   "scopo": "pesca"
+  },
+  "bilanciere": {
+   "nome": "canoa a bilanciere",
+   "sesso": "f",
+   "sprite": "ba_bilanciere",
+   "via": "acqua",
+   "passo": 0.12,
+   "alto": 2,
+   "carico": 9,
+   "posti": 2
+  },
+  "carovana": {
+   "nome": "carovana",
+   "sesso": "f",
+   "sprite": "cg_carovana_a",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.13,
+   "alto": 1.6,
+   "serve": [
+    "carovane"
+   ],
+   "sprite2": "cg_carovana_b",
+   "fino": "motori",
+   "peso": 3,
+   "carico": 9,
+   "cultura": [
+    "sabbia"
+   ]
+  },
+  "carro_bue": {
+   "nome": "carro coi buoi",
+   "sesso": "m",
+   "sprite": "v_carro_bue",
+   "fronte": "vf_bue",
+   "schiena": "vs_bue",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.11,
+   "alto": 1.6,
+   "serve": [
+    "carri"
+   ],
+   "fino": "motori",
+   "peso": 1.6,
+   "carico": 8
+  },
+  "carretto": {
+   "nome": "carretto",
+   "sesso": "m",
+   "sprite": "v2_carretto",
+   "fronte": "vf_carretto",
+   "schiena": "vs_carretto",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.16,
+   "alto": 1.6,
+   "serve": [
+    "carri",
+    "cavalcare"
+   ],
+   "fino": "motori",
+   "peso": 1.6,
+   "carico": 6
+  },
+  "fieno": {
+   "nome": "carro del fieno",
+   "sesso": "m",
+   "sprite": "v2_fieno",
+   "fronte": "vf_fieno",
+   "schiena": "vs_fieno",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.12,
+   "alto": 1.6,
+   "serve": [
+    "carri",
+    "aratro"
+   ],
+   "fino": "motori",
+   "peso": 1.2,
+   "carico": 10
+  },
+  "mercante": {
+   "nome": "carro del mercante",
+   "sesso": "m",
+   "sprite": "v2_mercante",
+   "fronte": "vf_mercante",
+   "schiena": "vs_mercante",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.14,
+   "alto": 1.6,
+   "serve": [
+    "carri",
+    "scrittura"
+   ],
+   "fino": "motori",
+   "peso": 1.6,
+   "carico": 9
+  },
+  "diligenza": {
+   "nome": "diligenza",
+   "sesso": "f",
+   "sprite": "v2_diligenza",
+   "fronte": "vf_diligenza",
+   "schiena": "vs_diligenza",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.22,
+   "alto": 1.6,
+   "serve": [
+    "carrozze"
+   ],
+   "fino": "motori",
+   "peso": 1.6,
+   "carico": 5
+  },
+  "calesse": {
+   "nome": "calesse",
+   "sesso": "m",
+   "sprite": "v2_calesse",
+   "fronte": "vf_calesse",
+   "schiena": "vs_calesse",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.2,
+   "alto": 1.6,
+   "serve": [
+    "carrozze"
+   ],
+   "fino": "asfalto",
+   "peso": 1,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "auto1900": {
+   "nome": "automobile scoperta",
+   "sesso": "f",
+   "sprite": "v2_auto1900",
+   "fronte": "vf_auto1900",
+   "schiena": "vs_auto1900",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.28,
+   "alto": 1.6,
+   "serve": [
+    "motori"
+   ],
+   "fino": "radio",
+   "peso": 1.4,
+   "carico": 3,
+   "nuovo": "Fa più rumore di un temporale, e i cani la rincorrono."
+  },
+  "berlina": {
+   "nome": "berlina verde",
+   "sesso": "f",
+   "sprite": "v2_berlina",
+   "fronte": "vf_berlina",
+   "schiena": "vs_berlina",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.32,
+   "alto": 1.6,
+   "serve": [
+    "motori"
+   ],
+   "peso": 1.4,
+   "carico": 3
+  },
+  "camion": {
+   "nome": "camion",
+   "sesso": "m",
+   "sprite": "v_camion",
+   "fronte": "vf_camion",
+   "schiena": "vs_camion",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.26,
+   "alto": 1.6,
+   "serve": [
+    "motori"
+   ],
+   "peso": 1.6,
+   "carico": 14
+  },
+  "auto_blu": {
+   "nome": "automobile blu",
+   "sesso": "f",
+   "sprite": "v2_auto_blu",
+   "fronte": "vf_auto_blu",
+   "schiena": "vs_auto_blu",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.38,
+   "alto": 1.6,
+   "serve": [
+    "asfalto"
+   ],
+   "peso": 1.6,
+   "carico": 3
+  },
+  "pickup": {
+   "nome": "furgoncino rosso",
+   "sesso": "m",
+   "sprite": "v2_pickup",
+   "fronte": "vf_pickup",
+   "schiena": "vs_pickup",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.34,
+   "alto": 1.6,
+   "serve": [
+    "asfalto"
+   ],
+   "peso": 1.4,
+   "carico": 10
+  },
+  "bus": {
+   "nome": "corriera",
+   "sesso": "f",
+   "sprite": "v2_bus",
+   "fronte": "vf_bus",
+   "schiena": "vs_bus",
+   "guarda": 1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "serve": [
+    "asfalto"
+   ],
+   "peso": 1.2,
+   "carico": 4
+  }
+ },
+ "scoperte": {
+  "moli": {
+   "nome": "Moli",
+   "era": "villaggi",
+   "costo": 120,
+   "richiede": [
+    "zattera",
+    "corda"
+   ],
+   "da": {
+    "naviga": 2,
+    "pesca": 1,
+    "costruisci": 0.5
+   },
+   "effetti": {
+    "resa.pesca": 1.06
+   },
+   "descrizione": "Le barche restano legate a riva e ognuno ritrova la sua. Si va e si torna.",
+   "racconto": "{chi} lega la barca a un palo e va a dormire. Al mattino a {villaggio} la barca è ancora lì."
+  },
+  "carri": {
+   "nome": "Carri",
+   "era": "villaggi",
+   "costo": 230,
+   "richiede": [
+    "ruota",
+    "allevamento"
+   ],
+   "da": {
+    "alleva": 1,
+    "commercia": 1.5,
+    "costruisci": 0.4,
+    "coltiva": 0.3
+   },
+   "effetti": {
+    "carico": 1.15
+   },
+   "descrizione": "Una bestia davanti, due ruote dietro. Fra i villaggi amici nascono le strade.",
+   "racconto": "{chi} mette un bue davanti alle ruote invece della propria schiena. {villaggio} si raddrizza."
+  },
+  "carovane": {
+   "nome": "Carovane",
+   "era": "villaggi",
+   "costo": 150,
+   "cultura": [
+    "sabbia"
+   ],
+   "richiede": [
+    "domesticazione",
+    "baratto"
+   ],
+   "da": {
+    "commercia": 2,
+    "esplora": 1,
+    "parla": 0.15
+   },
+   "effetti": {
+    "commercio": 1.25
+   },
+   "descrizione": "Il deserto si attraversa in fila, con l'acqua contata.",
+   "racconto": "{chi} parte da {villaggio} con tre bestie cariche e segue le stelle. Torna con cinque."
+  },
+  "carrozze": {
+   "nome": "Carrozze",
+   "era": "regni",
+   "costo": 760,
+   "richiede": [
+    "carri",
+    "lastricato"
+   ],
+   "da": {
+    "commercia": 1.5,
+    "costruisci": 0.6,
+    "artigianato": 0.3
+   },
+   "effetti": {
+    "commercio": 1.12
+   },
+   "descrizione": "Si viaggia seduti, e le lettere arrivano prima delle voci.",
+   "racconto": "{chi} appende una panca a quattro cinghie sopra le ruote. A {villaggio} si litiga per salirci."
+  },
+  "rotte": {
+   "nome": "Rotte",
+   "era": "regni",
+   "costo": 700,
+   "richiede": [
+    "vela",
+    "scrittura",
+    "moli"
+   ],
+   "da": {
+    "naviga": 1.5,
+    "commercia": 1
+   },
+   "effetti": {
+    "commercio": 1.15,
+    "resa.pesca": 1.06
+   },
+   "descrizione": "Il mare disegnato su un foglio: secche, venti, porti amici.",
+   "racconto": "{chi} disegna la costa vista dall'acqua. Da {villaggio} adesso si parte sapendo dove si arriva."
+  }
+ }
+}

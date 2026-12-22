@@ -1,0 +1,175 @@
+{
+ "id": "armi",
+ "nome": "Archi e polvere",
+ "descrizione": "Si combatte anche da lontano: archi, moschetti, fucili. E sul mare: cannoni, navi da guerra, batterie costiere e qualche bandiera nera.",
+ "presagio": "Un ramo piegato è tornato dritto da solo, con uno schiocco. Qualcuno è rimasto a guardarlo.",
+ "scoperte": {
+  "arco": {
+   "nome": "Arco",
+   "era": "villaggi",
+   "costo": 140,
+   "richiede": [
+    "lancia",
+    "corda"
+   ],
+   "da": {
+    "caccia": 2,
+    "combatti": 2,
+    "sport": 0.5
+   },
+   "effetti": {
+    "resa.caccia": 1.12,
+    "caccia.danno": 1.1,
+    "difesa": 1.08
+   },
+   "descrizione": "Un ramo, una corda e molta pazienza. Si caccia e si combatte da lontano.",
+   "racconto": "{chi} piega un ramo finché non canta. A {villaggio} una mela cade dall'albero, trapassata, e nessuno era vicino all'albero."
+  },
+  "polvere": {
+   "nome": "Polvere da sparo",
+   "era": "regni",
+   "costo": 980,
+   "richiede": [
+    "ferro",
+    "carbone",
+    "arco"
+   ],
+   "da": {
+    "combatti": 2,
+    "scava": 0.3,
+    "artigianato": 0.4,
+    "studia": 0.3
+   },
+   "effetti": {
+    "difesa": 1.1,
+    "resa.scava": 1.08
+   },
+   "descrizione": "Un tuono chiuso in un tubo. Fa fumo, fa paura, e qualche volta prende la mira.",
+   "racconto": "{chi} mescola tre polveri che da sole non fanno niente. {villaggio} cerca ancora il tetto della bottega."
+  },
+  "fucili": {
+   "nome": "Fucili",
+   "era": "macchine",
+   "costo": 1500,
+   "richiede": [
+    "polvere",
+    "vapore"
+   ],
+   "da": {
+    "combatti": 2,
+    "artigianato": 0.5
+   },
+   "effetti": {
+    "difesa": 1.12,
+    "resa.caccia": 1.08
+   },
+   "descrizione": "Precisi, veloci, uguali l'uno all'altro. Le guerre diventano più brevi e più tristi.",
+   "racconto": "{chi} incide una spirale dentro la canna e il colpo smette di sbagliare. A {villaggio} nessuno applaude."
+  }
+ },
+ "edifici": {
+  "arsenale": {
+   "nome": "Arsenale",
+   "sesso": "m",
+   "sprite": "na_arsenale",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 60,
+    "pietra": 24,
+    "ferro": 4
+   },
+   "lavoro": 700,
+   "prio": 3.2,
+   "serve": "polvere",
+   "da": 14,
+   "unico": true,
+   "raggio": 9,
+   "vicino": "acqua",
+   "mezzo": "galeone",
+   "fino": "motori",
+   "effetti": {
+    "difesa": 1.06
+   }
+  },
+  "cantiere_corazzate": {
+   "nome": "Cantiere delle corazzate",
+   "sesso": "m",
+   "sprite": "na_arsenale",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "acciaio": 10
+   },
+   "lavoro": 1100,
+   "prio": 2.8,
+   "serve": "motori",
+   "da": 20,
+   "unico": true,
+   "raggio": 9,
+   "vicino": "acqua",
+   "mezzo": "corazzata",
+   "effetti": {
+    "difesa": 1.08
+   }
+  },
+  "batteria": {
+   "nome": "Batteria costiera",
+   "sesso": "f",
+   "sprite": "na_batteria",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "legno": 12,
+    "ferro": 4
+   },
+   "lavoro": 620,
+   "prio": 2.6,
+   "serve": "polvere",
+   "da": 16,
+   "unico": true,
+   "raggio": 9,
+   "vicino": "acqua",
+   "batteria": true,
+   "effetti": {
+    "difesa": 1.1
+   }
+  }
+ },
+ "mezzi": {
+  "galeone": {
+   "nome": "galeone",
+   "sesso": "m",
+   "sprite": "na_galeone",
+   "spara": "na_galeone_fuoco",
+   "via": "acqua",
+   "passo": 0.13,
+   "alto": 2.4,
+   "scopo": "guerra",
+   "scafo": 120,
+   "carico": 10,
+   "posti": 2
+  },
+  "corazzata": {
+   "nome": "corazzata",
+   "sesso": "f",
+   "sprite": "na_corazzata",
+   "spara": "na_corazzata_fuoco",
+   "via": "acqua",
+   "passo": 0.19,
+   "alto": 2.4,
+   "scopo": "guerra",
+   "scafo": 190,
+   "carico": 10,
+   "posti": 2
+  }
+ }
+}

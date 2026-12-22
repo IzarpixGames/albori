@@ -1,0 +1,834 @@
+{
+ "id": "creature",
+ "nome": "Creature mai viste",
+ "descrizione": "Bestie che esistono solo qui. Ogni mondo ne ospita una parte diversa.",
+ "specie": {
+  "soffione": {
+   "nome": "soffione errante",
+   "plurale": "soffioni erranti",
+   "sprite": "soffione",
+   "alto": 1.4,
+   "indole": "volante",
+   "vita": 8,
+   "passo": 0.04,
+   "n": 6,
+   "tetto": 12,
+   "nasce": 0.09,
+   "temp": [
+    2,
+    30
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "secca"
+   ],
+   "resa": {
+    "fibra": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "brilla": "#6fe8d8",
+   "dono": {
+    "umore": 1.08,
+    "sapere": 1.05
+   },
+   "muta": {
+    "in": "batuffolo",
+    "p": 0.1
+   },
+   "sesso": "m"
+  },
+  "lumacolle": {
+   "nome": "lumacolle",
+   "plurale": "lumacolli",
+   "sprite": "lumacolle",
+   "alto": 2,
+   "indole": "placido",
+   "vita": 90,
+   "passo": 0.014,
+   "n": 3,
+   "tetto": 6,
+   "nasce": 0.09,
+   "temp": [
+    4,
+    30
+   ],
+   "dove": [
+    "erba",
+    "bosco"
+   ],
+   "resa": {
+    "erbe": 5,
+    "carne": 8
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "resa.raccogli": 1.15
+   },
+   "sesso": "m"
+  },
+  "orsofungo": {
+   "nome": "orsofungo",
+   "plurale": "orsifungo",
+   "sprite": "orsofungo",
+   "alto": 1.8,
+   "indole": "predatore",
+   "vita": 70,
+   "passo": 0.12,
+   "n": 3,
+   "tetto": 5,
+   "nasce": 0.09,
+   "temp": [
+    0,
+    22
+   ],
+   "dove": [
+    "bosco"
+   ],
+   "resa": {
+    "carne": 10,
+    "funghi": 8,
+    "pelle": 3
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "danno": 15,
+   "muta": {
+    "in": "lumacolle",
+    "p": 0.08
+   },
+   "sesso": "m",
+   "carica": 3.5
+  },
+  "cervofiore": {
+   "nome": "cervo in fiore",
+   "plurale": "cervi in fiore",
+   "sprite": "cervofiore",
+   "alto": 1.7,
+   "indole": "schivo",
+   "vita": 20,
+   "passo": 0.2,
+   "n": 5,
+   "tetto": 9,
+   "nasce": 0.09,
+   "temp": [
+    4,
+    24
+   ],
+   "dove": [
+    "bosco",
+    "erba"
+   ],
+   "resa": {
+    "carne": 7,
+    "pelle": 2
+   },
+   "serve": "lancia",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "umore": 1.1
+   },
+   "sesso": "m"
+  },
+  "tartaroccia": {
+   "nome": "tartaroccia",
+   "plurale": "tartarocce",
+   "sprite": "tartaroccia",
+   "alto": 1.6,
+   "indole": "placido",
+   "vita": 160,
+   "passo": 0.012,
+   "n": 4,
+   "tetto": 7,
+   "nasce": 0.09,
+   "temp": [
+    -20,
+    45
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "tundra",
+    "deserto"
+   ],
+   "resa": {
+    "pietra": 12
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "brilla": "#ff9a4a",
+   "dono": {
+    "velocita.scava": 1.2,
+    "difesa": 1.1
+   },
+   "sesso": "f"
+  },
+  "balena": {
+   "nome": "balena di nuvole",
+   "plurale": "balene di nuvole",
+   "sprite": "balena",
+   "alto": 3,
+   "indole": "volante",
+   "vita": 240,
+   "passo": 0.05,
+   "n": 2,
+   "tetto": 4,
+   "nasce": 0.09,
+   "temp": [
+    -30,
+    40
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "secca",
+    "tundra",
+    "sabbia"
+   ],
+   "resa": {
+    "carne": 30
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "brilla": "#bfe6ff",
+   "colosso": true,
+   "dono": {
+    "umore": 1.12,
+    "fede": 1.2
+   },
+   "sesso": "f"
+  },
+  "gattofalena": {
+   "nome": "gattofalena",
+   "plurale": "gattifalena",
+   "sprite": "gattofalena",
+   "alto": 1.1,
+   "indole": "schivo",
+   "vita": 10,
+   "passo": 0.18,
+   "n": 5,
+   "tetto": 10,
+   "nasce": 0.09,
+   "temp": [
+    4,
+    30
+   ],
+   "dove": [
+    "erba",
+    "bosco"
+   ],
+   "resa": {
+    "pelle": 1
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "umore": 1.08,
+    "spreco": 0.8
+   },
+   "sesso": "m"
+  },
+  "serpiuma": {
+   "nome": "serpiuma",
+   "plurale": "serpiuma",
+   "sprite": "serpiuma",
+   "alto": 1.5,
+   "indole": "predatore",
+   "vita": 30,
+   "passo": 0.16,
+   "n": 3,
+   "tetto": 6,
+   "nasce": 0.09,
+   "temp": [
+    12,
+    45
+   ],
+   "dove": [
+    "bosco",
+    "secca",
+    "erba"
+   ],
+   "resa": {
+    "carne": 5,
+    "pelle": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "danno": 11,
+   "muta": {
+    "in": "draghetto",
+    "p": 0.15
+   },
+   "sesso": "m"
+  },
+  "talpalume": {
+   "nome": "talpa lanterna",
+   "plurale": "talpe lanterna",
+   "sprite": "talpalume",
+   "alto": 0.9,
+   "indole": "placido",
+   "vita": 10,
+   "passo": 0.05,
+   "n": 5,
+   "tetto": 10,
+   "nasce": 0.09,
+   "temp": [
+    -4,
+    26
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "tundra"
+   ],
+   "resa": {
+    "carne": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "brilla": "#ffd27a",
+   "dono": {
+    "velocita.scava": 1.25
+   },
+   "sesso": "f"
+  },
+  "volpebrace": {
+   "nome": "volpe di brace",
+   "plurale": "volpi di brace",
+   "sprite": "volpebrace",
+   "alto": 1.2,
+   "indole": "schivo",
+   "vita": 14,
+   "passo": 0.21,
+   "n": 4,
+   "tetto": 8,
+   "nasce": 0.09,
+   "temp": [
+    -25,
+    18
+   ],
+   "dove": [
+    "tundra",
+    "erba",
+    "bosco",
+    "neve"
+   ],
+   "resa": {
+    "carne": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "brilla": "#ff8a3c",
+   "dono": {
+    "freddo": 0.6
+   },
+   "sesso": "f"
+  },
+  "teierone": {
+   "nome": "teierone",
+   "plurale": "teieroni",
+   "sprite": "teierone",
+   "alto": 1.9,
+   "indole": "schivo",
+   "vita": 12,
+   "passo": 0.15,
+   "n": 4,
+   "tetto": 8,
+   "nasce": 0.09,
+   "temp": [
+    8,
+    40
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "sabbia"
+   ],
+   "resa": {
+    "carne": 4,
+    "erbe": 2
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "cura": 1.15
+   },
+   "sesso": "m"
+  },
+  "polpofoglia": {
+   "nome": "polpo di foglie",
+   "plurale": "polpi di foglie",
+   "sprite": "polpofoglia",
+   "alto": 1.3,
+   "indole": "placido",
+   "vita": 24,
+   "passo": 0.05,
+   "n": 4,
+   "tetto": 8,
+   "nasce": 0.09,
+   "temp": [
+    10,
+    40
+   ],
+   "dove": [
+    "bosco",
+    "sabbia",
+    "erba"
+   ],
+   "resa": {
+    "carne": 6
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "resa.pesca": 1.2
+   },
+   "sesso": "m"
+  },
+  "istrice": {
+   "nome": "istrice di cristallo",
+   "plurale": "istrici di cristallo",
+   "sprite": "istrice",
+   "alto": 1,
+   "indole": "placido",
+   "vita": 18,
+   "passo": 0.05,
+   "n": 5,
+   "tetto": 9,
+   "nasce": 0.09,
+   "temp": [
+    -10,
+    26
+   ],
+   "dove": [
+    "erba",
+    "tundra",
+    "secca"
+   ],
+   "resa": {
+    "pietra": 5
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "brilla": "#8fdcff",
+   "dono": {
+    "difesa": 1.15
+   },
+   "sesso": "m"
+  },
+  "tendone": {
+   "nome": "scarabeo tendone",
+   "plurale": "scarabei tendone",
+   "sprite": "tendone",
+   "alto": 1.7,
+   "indole": "placido",
+   "vita": 70,
+   "passo": 0.05,
+   "n": 3,
+   "tetto": 6,
+   "nasce": 0.09,
+   "temp": [
+    10,
+    45
+   ],
+   "dove": [
+    "secca",
+    "deserto",
+    "erba"
+   ],
+   "resa": {
+    "fibra": 8,
+    "carne": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "commercio": 1.25,
+    "carico": 1.1
+   },
+   "sesso": "m"
+  },
+  "bicefalo": {
+   "nome": "lama a due teste",
+   "plurale": "lama a due teste",
+   "sprite": "bicefalo",
+   "alto": 1.8,
+   "indole": "preda",
+   "vita": 24,
+   "passo": 0.15,
+   "n": 5,
+   "tetto": 10,
+   "nasce": 0.09,
+   "temp": [
+    -6,
+    26
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "tundra"
+   ],
+   "resa": {
+    "carne": 8,
+    "fibra": 6
+   },
+   "serve": "lancia",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "carico": 1.2
+   },
+   "sesso": "m"
+  },
+  "rospostagno": {
+   "nome": "rospostagno",
+   "plurale": "rospistagno",
+   "sprite": "rospostagno",
+   "alto": 1.6,
+   "indole": "placido",
+   "vita": 80,
+   "passo": 0.03,
+   "n": 3,
+   "tetto": 6,
+   "nasce": 0.09,
+   "temp": [
+    6,
+    34
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "sabbia"
+   ],
+   "resa": {
+    "carne": 12
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "resa.coltiva": 1.15
+   },
+   "sesso": "m"
+  },
+  "stellata": {
+   "nome": "pantera di stelle",
+   "plurale": "pantere di stelle",
+   "sprite": "stellata",
+   "alto": 1.4,
+   "indole": "predatore",
+   "vita": 36,
+   "passo": 0.2,
+   "n": 2,
+   "tetto": 5,
+   "nasce": 0.09,
+   "temp": [
+    0,
+    40
+   ],
+   "dove": [
+    "bosco",
+    "erba",
+    "secca"
+   ],
+   "resa": {
+    "pelle": 5,
+    "carne": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "danno": 14,
+   "brilla": "#8a9bff",
+   "sesso": "f"
+  },
+  "arieteghiaccio": {
+   "nome": "ariete di ghiaccio",
+   "plurale": "arieti di ghiaccio",
+   "sprite": "arieteghiaccio",
+   "alto": 1.6,
+   "indole": "preda",
+   "vita": 30,
+   "passo": 0.13,
+   "n": 5,
+   "tetto": 10,
+   "nasce": 0.09,
+   "temp": [
+    -40,
+    2
+   ],
+   "dove": [
+    "tundra",
+    "neve"
+   ],
+   "resa": {
+    "carne": 9,
+    "pelle": 4
+   },
+   "serve": "lancia",
+   "strano": true,
+   "raro": 0.5,
+   "danno": 6,
+   "dono": {
+    "freddo": 0.6,
+    "spreco": 0.7
+   },
+   "sesso": "m"
+  },
+  "airone": {
+   "nome": "airone dei lumi",
+   "plurale": "aironi dei lumi",
+   "sprite": "airone",
+   "alto": 2.1,
+   "indole": "schivo",
+   "vita": 12,
+   "passo": 0.12,
+   "n": 4,
+   "tetto": 8,
+   "nasce": 0.09,
+   "temp": [
+    2,
+    32
+   ],
+   "dove": [
+    "sabbia",
+    "erba"
+   ],
+   "resa": {
+    "carne": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "brilla": "#ffd27a",
+   "dono": {
+    "sapere": 1.1
+   },
+   "sesso": "m"
+  },
+  "batuffolo": {
+   "nome": "batuffolo",
+   "plurale": "batuffoli",
+   "sprite": "batuffolo",
+   "alto": 0.8,
+   "indole": "preda",
+   "vita": 3,
+   "passo": 0.12,
+   "n": 8,
+   "tetto": 20,
+   "nasce": 0.2,
+   "temp": [
+    -8,
+    28
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "tundra"
+   ],
+   "resa": {
+    "fibra": 3
+   },
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "umore": 1.12
+   },
+   "sesso": "m"
+  },
+  "manta": {
+   "nome": "manta del tramonto",
+   "plurale": "mante del tramonto",
+   "sprite": "manta",
+   "alto": 1.8,
+   "indole": "volante",
+   "vita": 20,
+   "passo": 0.11,
+   "n": 4,
+   "tetto": 8,
+   "nasce": 0.09,
+   "temp": [
+    6,
+    45
+   ],
+   "dove": [
+    "sabbia",
+    "erba",
+    "secca",
+    "deserto"
+   ],
+   "resa": {
+    "carne": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "brilla": "#ff9e7a",
+   "dono": {
+    "fede": 1.15,
+    "umore": 1.05
+   },
+   "sesso": "f"
+  },
+  "mielarmo": {
+   "nome": "armadillo di miele",
+   "plurale": "armadilli di miele",
+   "sprite": "mielarmo",
+   "alto": 1.1,
+   "indole": "placido",
+   "vita": 26,
+   "passo": 0.05,
+   "n": 4,
+   "tetto": 9,
+   "nasce": 0.09,
+   "temp": [
+    6,
+    34
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "secca"
+   ],
+   "resa": {
+    "carne": 5,
+    "bacche": 10
+   },
+   "serve": "lancia",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "cibo": 1.1
+   },
+   "sesso": "m"
+  },
+  "ippomare": {
+   "nome": "ippomare",
+   "plurale": "ippomari",
+   "sprite": "ippomare",
+   "alto": 1.9,
+   "indole": "schivo",
+   "vita": 30,
+   "passo": 0.22,
+   "n": 4,
+   "tetto": 8,
+   "nasce": 0.09,
+   "temp": [
+    4,
+    34
+   ],
+   "dove": [
+    "sabbia",
+    "erba"
+   ],
+   "resa": {
+    "carne": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.5,
+   "dono": {
+    "passo": 1.12,
+    "resa.pesca": 1.1
+   },
+   "sesso": "m"
+  },
+  "draghetto": {
+   "nome": "draghetto di foglie",
+   "plurale": "draghetti di foglie",
+   "sprite": "draghetto",
+   "alto": 1.6,
+   "indole": "schivo",
+   "vita": 40,
+   "passo": 0.17,
+   "n": 2,
+   "tetto": 6,
+   "nasce": 0.09,
+   "temp": [
+    4,
+    34
+   ],
+   "dove": [
+    "bosco"
+   ],
+   "resa": {
+    "carne": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0.3,
+   "brilla": "#a6ff9a",
+   "dono": {
+    "difesa": 1.25,
+    "umore": 1.06
+   },
+   "sesso": "m"
+  }
+ },
+ "scoperte": {
+  "patto": {
+   "nome": "Il patto",
+   "era": "villaggi",
+   "richiede": [
+    "domesticazione",
+    "racconti"
+   ],
+   "da": {
+    "esplora": 2,
+    "caccia": 0.4,
+    "gioca": 0.3,
+    "prega": 0.5
+   },
+   "costo": 120,
+   "visti": [
+    "#soffione",
+    "#lumacolle",
+    "#cervofiore",
+    "#tartaroccia",
+    "#balena",
+    "#gattofalena",
+    "#talpalume",
+    "#volpebrace",
+    "#teierone",
+    "#polpofoglia",
+    "#istrice",
+    "#tendone",
+    "#bicefalo",
+    "#rospostagno",
+    "#arieteghiaccio",
+    "#airone",
+    "#batuffolo",
+    "#manta",
+    "#mielarmo",
+    "#ippomare",
+    "#draghetto"
+   ],
+   "effetti": {
+    "umore": 1.03
+   },
+   "descrizione": "Una creatura strana sceglie di restare. Porta un dono diverso a seconda di che bestia è.",
+   "racconto": "{chi} si siede nell'erba e aspetta tre giorni, senza parlare. Il quarto giorno qualcosa di mai visto si siede lì vicino.",
+   "alla_scoperta": [
+    {
+     "op": "patto"
+    }
+   ]
+  }
+ }
+}

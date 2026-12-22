@@ -1,0 +1,311 @@
+{
+ "id": "voci",
+ "nome": "Strade e voci",
+ "descrizione": "Rotaie, fari, motori e voci che attraversano il mare. La vita dopo il volo.",
+ "presagio": "Di notte qualcuno sente un ronzio regolare, lontano, dove non c'è niente.",
+ "scoperte": {
+  "fari": {
+   "nome": "Il faro",
+   "era": "regni",
+   "richiede": [
+    "vela",
+    "muratura"
+   ],
+   "da": {
+    "naviga": 1.5,
+    "pesca": 0.5,
+    "costruisci": 0.6
+   },
+   "costo": 760,
+   "effetti": {
+    "resa.pesca": 1.12
+   },
+   "descrizione": "Un fuoco che non scalda nessuno e salva tutti.",
+   "racconto": "Per tre notti {chi} tiene acceso un fuoco sulla punta, aspettando una barca. Alla terza la barca torna, e {villaggio} decide che quel fuoco non si spegne più."
+  },
+  "cattedrali": {
+   "nome": "Cattedrali",
+   "era": "regni",
+   "richiede": [
+    "templi",
+    "borghi"
+   ],
+   "da": {
+    "prega": 1,
+    "costruisci": 0.8
+   },
+   "costo": 950,
+   "minPop": 28,
+   "effetti": {
+    "fede": 1.2
+   },
+   "descrizione": "Chi la comincia sa che non la vedrà finita.",
+   "racconto": "{chi} disegna nella polvere una casa così alta che a {villaggio} ridono tutti. Poi smettono di ridere e vanno a prendere le pietre."
+  },
+  "vaporetti": {
+   "nome": "Navi a vapore",
+   "era": "macchine",
+   "richiede": [
+    "vapore",
+    "vela"
+   ],
+   "da": {
+    "naviga": 1.5,
+    "pesca": 0.6,
+    "studia": 0.5
+   },
+   "costo": 1700,
+   "effetti": {
+    "commercio": 1.25,
+    "resa.pesca": 1.2
+   },
+   "descrizione": "Il mare smette di chiedere permesso al vento.",
+   "racconto": "Non c'è vento da giorni. {chi} attraversa la baia lo stesso, lasciando a {villaggio} una riga nera nel cielo."
+  },
+  "ferrovia": {
+   "nome": "Ferrovia",
+   "era": "macchine",
+   "richiede": [
+    "vapore",
+    "borghi"
+   ],
+   "da": {
+    "scava": 0.7,
+    "commercia": 1.5,
+    "studia": 0.6
+   },
+   "costo": 1900,
+   "minPop": 26,
+   "effetti": {
+    "commercio": 1.4,
+    "velocita.costruisci": 1.15
+   },
+   "descrizione": "Due righe parallele che accorciano il mondo.",
+   "racconto": "{chi} posa due sbarre di ferro e ci spinge sopra un carro con un dito. A {villaggio} le colline sembrano di colpo più vicine."
+  },
+  "motori": {
+   "nome": "Il motore",
+   "era": "cielo",
+   "richiede": [
+    "elettricita",
+    "carbone"
+   ],
+   "da": {
+    "artigianato": 1,
+    "studia": 0.7
+   },
+   "costo": 2700,
+   "effetti": {
+    "velocita.coltiva": 1.25,
+    "velocita.scava": 1.2
+   },
+   "descrizione": "Un cavallo che beve olio e non si stanca.",
+   "racconto": "Fa tre scoppi, un colpo di tosse, poi parte. {chi} corre dietro alla macchina per tutta {villaggio}, gridandole di fermarsi."
+  },
+  "radio": {
+   "nome": "La radio",
+   "era": "cielo",
+   "richiede": [
+    "elettricita",
+    "scienza"
+   ],
+   "da": {
+    "studia": 1,
+    "parla": 0.25,
+    "sogna": 0.05
+   },
+   "costo": 3000,
+   "effetti": {
+    "sapere": 1.25,
+    "umore": 1.05
+   },
+   "descrizione": "Le voci imparano a viaggiare senza le persone.",
+   "racconto": "{chi} dice il proprio nome a una scatola. Dall'altra parte di {villaggio}, un'altra scatola lo ripete."
+  },
+  "lastricato": {
+   "nome": "Strade lastricate",
+   "era": "metalli",
+   "richiede": [
+    "ruota",
+    "muratura"
+   ],
+   "da": {
+    "costruisci": 1,
+    "commercia": 1.2,
+    "scava": 0.5
+   },
+   "costo": 700,
+   "minPop": 14,
+   "effetti": {
+    "passo": 1.08,
+    "commercio": 1.15
+   },
+   "descrizione": "Pietre piatte una accanto all'altra, così il carro non affonda.",
+   "racconto": "Dopo un'altra primavera di fango {chi} copre di sassi piatti il sentiero per il pozzo. A {villaggio} tutti cominciano a passare di lì."
+  },
+  "asfalto": {
+   "nome": "Asfalto",
+   "era": "cielo",
+   "richiede": [
+    "motori",
+    "lastricato"
+   ],
+   "da": {
+    "costruisci": 1,
+    "commercia": 1,
+    "artigianato": 0.6
+   },
+   "costo": 2400,
+   "effetti": {
+    "passo": 1.1,
+    "commercio": 1.2
+   },
+   "descrizione": "Una pelle nera e liscia per le strade.",
+   "racconto": "Puzza e fuma, ma quando si raffredda {chi} ci fa correre sopra la macchina senza un sobbalzo. {villaggio} ne vuole ovunque."
+  }
+ },
+ "edifici": {
+  "faro": {
+   "nome": "Faro",
+   "sprite": "faro",
+   "dim": [
+    1,
+    2
+   ],
+   "costo": {
+    "pietra": 36,
+    "legno": 10
+   },
+   "lavoro": 520,
+   "prio": 2.2,
+   "serve": "fari",
+   "da": 16,
+   "unico": true,
+   "raggio": 7,
+   "vicino": "acqua",
+   "luce": true,
+   "effetti": {
+    "resa.pesca": 1.08
+   }
+  },
+  "cattedrale": {
+   "nome": "Cattedrale",
+   "sprite": "cattedrale",
+   "dim": [
+    3,
+    3
+   ],
+   "costo": {
+    "pietra": 150,
+    "legno": 40
+   },
+   "lavoro": 1900,
+   "prio": 2,
+   "serve": "cattedrali",
+   "da": 28,
+   "unico": true,
+   "raggio": 6,
+   "luce": true,
+   "effetti": {
+    "umore": 1.08,
+    "fede": 1.2
+   }
+  },
+  "molo_vapore": {
+   "nome": "Molo dei vapori",
+   "sprite": "vaporetto",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "acciaio": 8
+   },
+   "lavoro": 800,
+   "prio": 2.2,
+   "serve": "vaporetti",
+   "da": 22,
+   "unico": true,
+   "raggio": 7,
+   "vicino": "acqua",
+   "mezzo": "vaporetto"
+  },
+  "stazione": {
+   "nome": "Stazione",
+   "sprite": "stazione",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 40,
+    "acciaio": 8
+   },
+   "lavoro": 1000,
+   "prio": 2.5,
+   "serve": "ferrovia",
+   "da": 26,
+   "unico": true,
+   "raggio": 7,
+   "luce": true,
+   "effetti": {
+    "commercio": 1.4
+   }
+  },
+  "rimessa": {
+   "nome": "Rimessa",
+   "sprite": "macchina",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 24,
+    "acciaio": 6,
+    "rame": 2
+   },
+   "lavoro": 600,
+   "prio": 1.8,
+   "serve": "motori",
+   "da": 24,
+   "ogni": 60,
+   "raggio": 5
+  },
+  "trasmettitore": {
+   "nome": "Trasmettitore",
+   "sprite": "radio",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "acciaio": 10,
+    "rame": 8,
+    "pietra": 20
+   },
+   "lavoro": 900,
+   "prio": 2.6,
+   "serve": "radio",
+   "da": 24,
+   "unico": true,
+   "raggio": 6,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.2,
+    "umore": 1.06
+   }
+  }
+ },
+ "mezzi": {
+  "vaporetto": {
+   "nome": "vaporetto",
+   "sesso": "m",
+   "sprite": "vaporetto",
+   "via": "acqua",
+   "passo": 0.16,
+   "alto": 2.4
+  }
+ }
+}

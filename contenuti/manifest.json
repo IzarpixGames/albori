@@ -1,0 +1,61 @@
+{
+ "versione": 2,
+ "pacchetti": [
+  {
+   "file": "01-albori.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "02-preistoria.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "03-regni-e-macchine.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "04-creature.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "05-strade-e-voci.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "06-grandi-opere.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "07-strade-e-rotte.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "08-giochi-e-stadi.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "09-archi-e-polvere.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "10-api-e-miele.json",
+   "ingresso": "a-mano"
+  },
+  {
+   "file": "11-cristalli-del-cielo.json",
+   "ingresso": "a-mano"
+  },
+  {
+   "file": "12-secoli.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "13-figure.json",
+   "ingresso": "subito"
+  },
+  {
+   "file": "14-duemila.json",
+   "ingresso": "subito"
+  }
+ ]
+}

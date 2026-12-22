@@ -1,0 +1,2609 @@
+{
+ "id": "albori",
+ "nome": "Gli albori",
+ "descrizione": "Alberi, bacche, pietre e tutto quello che serve a una coppia per diventare un popolo.",
+ "ere": [
+  {
+   "id": "primordi",
+   "nome": "Primordi",
+   "quando": [],
+   "vesti": "p1"
+  },
+  {
+   "id": "villaggi",
+   "nome": "Età dei villaggi",
+   "quando": [
+    "semina",
+    "capanna"
+   ],
+   "vesti": "p2"
+  },
+  {
+   "id": "metalli",
+   "nome": "Età dei metalli",
+   "quando": [
+    "bronzo",
+    "scrittura"
+   ],
+   "vesti": "p3"
+  }
+ ],
+ "risorse": {
+  "legno": {
+   "nome": "Legno",
+   "icona": "i_legno",
+   "tipo": "materiale",
+   "scorta": 2.5,
+   "minimo": 10
+  },
+  "pietra": {
+   "nome": "Pietra",
+   "icona": "i_pietra",
+   "tipo": "materiale",
+   "scorta": 0.8,
+   "minimo": 4
+  },
+  "fibra": {
+   "nome": "Fibre",
+   "icona": "i_corda",
+   "tipo": "materiale",
+   "scorta": 0.5,
+   "minimo": 3
+  },
+  "pelle": {
+   "nome": "Pelli",
+   "icona": "i_vesti",
+   "tipo": "materiale",
+   "scorta": 0.2,
+   "minimo": 2
+  },
+  "argilla": {
+   "nome": "Argilla",
+   "icona": "i_vaso",
+   "tipo": "materiale",
+   "scorta": 0.4,
+   "minimo": 3
+  },
+  "rame": {
+   "nome": "Rame",
+   "icona": "rame_min",
+   "tipo": "materiale",
+   "scorta": 0.25,
+   "minimo": 3
+  },
+  "stagno": {
+   "nome": "Stagno",
+   "icona": "stagno_min",
+   "tipo": "materiale",
+   "scorta": 0.15,
+   "minimo": 2
+  },
+  "ferro": {
+   "nome": "Ferro",
+   "icona": "ferro_min",
+   "tipo": "materiale",
+   "scorta": 0.3,
+   "minimo": 4
+  },
+  "erbe": {
+   "nome": "Erbe curative",
+   "icona": "erbe",
+   "tipo": "materiale",
+   "scorta": 0.2,
+   "minimo": 2
+  },
+  "bacche": {
+   "nome": "Bacche",
+   "icona": "i_bacche",
+   "tipo": "cibo",
+   "cibo": 1,
+   "marcisce": 0.12
+  },
+  "funghi": {
+   "nome": "Funghi",
+   "icona": "funghi",
+   "tipo": "cibo",
+   "cibo": 1,
+   "marcisce": 0.12
+  },
+  "carne": {
+   "nome": "Carne",
+   "icona": "i_carne",
+   "tipo": "cibo",
+   "cibo": 1.6,
+   "marcisce": 0.15
+  },
+  "pesce": {
+   "nome": "Pesce",
+   "icona": "i_pesce",
+   "tipo": "cibo",
+   "cibo": 1.4,
+   "marcisce": 0.18
+  },
+  "grano": {
+   "nome": "Grano",
+   "icona": "i_grano",
+   "tipo": "cibo",
+   "cibo": 0.8,
+   "marcisce": 0.02
+  },
+  "pane": {
+   "nome": "Pane",
+   "icona": "i_pane",
+   "tipo": "cibo",
+   "cibo": 2.2,
+   "marcisce": 0.08
+  },
+  "utensili": {
+   "nome": "Utensili di pietra",
+   "icona": "i_ascia",
+   "tipo": "bene",
+   "perTesta": 0.5,
+   "usura": 0.03,
+   "effetti": {
+    "velocita.taglia": 1.35,
+    "velocita.scava": 1.3,
+    "velocita.costruisci": 1.2,
+    "caccia.danno": 1.25
+   }
+  },
+  "vesti": {
+   "nome": "Vesti",
+   "icona": "i_vesti",
+   "tipo": "bene",
+   "perTesta": 0.8,
+   "usura": 0.02,
+   "effetti": {
+    "freddo": 0.35,
+    "umore": 1.05
+   }
+  },
+  "vasi": {
+   "nome": "Vasi",
+   "icona": "i_vaso",
+   "tipo": "bene",
+   "perTesta": 0.4,
+   "usura": 0.015,
+   "effetti": {
+    "spreco": 0.55,
+    "umore": 1.03
+   }
+  },
+  "attrezzi": {
+   "nome": "Attrezzi di bronzo",
+   "icona": "i_metallo",
+   "tipo": "bene",
+   "perTesta": 0.4,
+   "usura": 0.01,
+   "effetti": {
+    "velocita.taglia": 1.4,
+    "velocita.scava": 1.5,
+    "velocita.coltiva": 1.3,
+    "velocita.costruisci": 1.3,
+    "caccia.danno": 1.4,
+    "difesa": 1.4
+   }
+  },
+  "acciaio": {
+   "nome": "Attrezzi di ferro",
+   "icona": "i_metallo",
+   "tipo": "bene",
+   "perTesta": 0.4,
+   "usura": 0.006,
+   "effetti": {
+    "velocita.taglia": 1.5,
+    "velocita.scava": 1.6,
+    "velocita.coltiva": 1.4,
+    "velocita.costruisci": 1.4,
+    "difesa": 1.6
+   }
+  }
+ },
+ "nodi": {
+  "quercia": {
+   "nome": "Quercia",
+   "sprite": "quercia",
+   "attivita": "taglia",
+   "da": {
+    "legno": 3
+   },
+   "qta": 12,
+   "lavoro": 46,
+   "dopo": "ceppo",
+   "albero": true,
+   "genera": {
+    "dove": [
+     "erba",
+     "bosco"
+    ],
+    "modo": "bosco",
+    "freq": 0.2,
+    "temp": [
+     6,
+     24
+    ]
+   }
+  },
+  "pino": {
+   "nome": "Pino",
+   "sprite": "pino",
+   "attivita": "taglia",
+   "da": {
+    "legno": 3
+   },
+   "qta": 12,
+   "lavoro": 46,
+   "dopo": "ceppo",
+   "albero": true,
+   "genera": {
+    "dove": [
+     "erba",
+     "bosco",
+     "tundra"
+    ],
+    "modo": "bosco",
+    "freq": 0.24,
+    "temp": [
+     -20,
+     11
+    ]
+   }
+  },
+  "betulla": {
+   "nome": "Betulla",
+   "sprite": "betulla",
+   "attivita": "taglia",
+   "da": {
+    "legno": 3
+   },
+   "qta": 9,
+   "lavoro": 40,
+   "dopo": "ceppo",
+   "albero": true,
+   "genera": {
+    "dove": [
+     "erba",
+     "bosco"
+    ],
+    "modo": "bosco",
+    "freq": 0.07,
+    "temp": [
+     2,
+     17
+    ]
+   }
+  },
+  "palma": {
+   "nome": "Palma",
+   "sprite": "palma",
+   "attivita": "taglia",
+   "da": {
+    "legno": 2
+   },
+   "qta": 8,
+   "lavoro": 42,
+   "dopo": "ceppo",
+   "albero": true,
+   "genera": {
+    "dove": [
+     "sabbia",
+     "deserto",
+     "secca"
+    ],
+    "modo": "sparso",
+    "freq": 0.035,
+    "temp": [
+     18,
+     60
+    ]
+   }
+  },
+  "cactus": {
+   "nome": "Cactus",
+   "sprite": "cactus",
+   "attivita": "raccogli",
+   "da": {
+    "bacche": 2
+   },
+   "qta": 4,
+   "lavoro": 50,
+   "dopo": "vuoto",
+   "rigenera": 0.5,
+   "genera": {
+    "dove": [
+     "deserto"
+    ],
+    "modo": "sparso",
+    "freq": 0.03,
+    "temp": [
+     16,
+     60
+    ]
+   }
+  },
+  "cespuglio": {
+   "nome": "Cespuglio di bacche",
+   "sprite": "cespuglio_bacche",
+   "vuoto": "cespuglio",
+   "attivita": "raccogli",
+   "da": {
+    "bacche": 4
+   },
+   "qta": 12,
+   "lavoro": 30,
+   "dopo": "vuoto",
+   "rigenera": 4,
+   "genera": {
+    "dove": [
+     "erba",
+     "bosco",
+     "secca"
+    ],
+    "modo": "sparso",
+    "freq": 0.022,
+    "temp": [
+     0,
+     30
+    ]
+   }
+  },
+  "funghi": {
+   "nome": "Funghi",
+   "sprite": "funghi",
+   "attivita": "raccogli",
+   "da": {
+    "funghi": 3
+   },
+   "qta": 3,
+   "lavoro": 26,
+   "dopo": "vuoto",
+   "rigenera": 1.2,
+   "genera": {
+    "dove": [
+     "bosco"
+    ],
+    "modo": "sparso",
+    "freq": 0.02,
+    "temp": [
+     -4,
+     22
+    ]
+   }
+  },
+  "roccia": {
+   "nome": "Roccia",
+   "sprite": "roccia",
+   "attivita": "scava",
+   "da": {
+    "pietra": 3
+   },
+   "qta": 60,
+   "lavoro": 60,
+   "dopo": "sparisce",
+   "genera": {
+    "dove": [
+     "erba",
+     "secca",
+     "tundra",
+     "deserto",
+     "bosco"
+    ],
+    "modo": "sparso",
+    "freq": 0.008,
+    "monti": 0.08,
+    "temp": [
+     -40,
+     60
+    ]
+   }
+  },
+  "canne": {
+   "nome": "Canne di palude",
+   "sprite": "canne",
+   "attivita": "raccogli",
+   "da": {
+    "fibra": 4
+   },
+   "qta": 8,
+   "lavoro": 28,
+   "dopo": "vuoto",
+   "rigenera": 2,
+   "genera": {
+    "dove": [
+     "erba",
+     "sabbia",
+     "secca",
+     "bosco"
+    ],
+    "modo": "riva",
+    "freq": 0.1,
+    "temp": [
+     0,
+     40
+    ]
+   }
+  },
+  "argilla": {
+   "nome": "Cava d'argilla",
+   "sprite": "argilla",
+   "attivita": "scava",
+   "da": {
+    "argilla": 4
+   },
+   "qta": 90,
+   "lavoro": 48,
+   "dopo": "sparisce",
+   "serve": "ceramica",
+   "genera": {
+    "dove": [
+     "erba",
+     "sabbia",
+     "secca",
+     "bosco"
+    ],
+    "modo": "riva",
+    "freq": 0.014,
+    "temp": [
+     -5,
+     50
+    ]
+   }
+  },
+  "pesci": {
+   "nome": "Banco di pesci",
+   "sprite": "pesci",
+   "attivita": "pesca",
+   "da": {
+    "pesce": 4
+   },
+   "qta": 12,
+   "lavoro": 52,
+   "dopo": "vuoto",
+   "rigenera": 5,
+   "serve": "pesca",
+   "genera": {
+    "dove": [
+     "acqua"
+    ],
+    "modo": "acqua",
+    "freq": 0.07,
+    "temp": [
+     -10,
+     60
+    ]
+   }
+  },
+  "grano_selvatico": {
+   "nome": "Grano selvatico",
+   "sprite": "grano_selv",
+   "attivita": "raccogli",
+   "da": {
+    "grano": 3
+   },
+   "qta": 6,
+   "lavoro": 34,
+   "dopo": "vuoto",
+   "rigenera": 1.5,
+   "genera": {
+    "dove": [
+     "erba",
+     "secca"
+    ],
+    "modo": "chiazze",
+    "freq": 0.012,
+    "temp": [
+     7,
+     28
+    ]
+   }
+  },
+  "erbe": {
+   "nome": "Erbe curative",
+   "sprite": "erbe",
+   "attivita": "raccogli",
+   "da": {
+    "erbe": 2
+   },
+   "qta": 4,
+   "lavoro": 30,
+   "dopo": "vuoto",
+   "rigenera": 1,
+   "serve": "erboristeria",
+   "genera": {
+    "dove": [
+     "erba",
+     "bosco",
+     "tundra"
+    ],
+    "modo": "sparso",
+    "freq": 0.006,
+    "temp": [
+     -6,
+     24
+    ]
+   }
+  },
+  "fiori": {
+   "nome": "Fiori",
+   "sprite": "fiori",
+   "decoro": true,
+   "genera": {
+    "dove": [
+     "erba"
+    ],
+    "modo": "sparso",
+    "freq": 0.02,
+    "temp": [
+     5,
+     24
+    ]
+   }
+  },
+  "erba_secca": {
+   "nome": "Erba secca",
+   "sprite": "erba_secca",
+   "decoro": true,
+   "genera": {
+    "dove": [
+     "secca",
+     "deserto",
+     "tundra"
+    ],
+    "modo": "sparso",
+    "freq": 0.03,
+    "temp": [
+     -20,
+     60
+    ]
+   }
+  },
+  "rame": {
+   "nome": "Vena di rame",
+   "sprite": "rame_min",
+   "attivita": "scava",
+   "da": {
+    "rame": 2
+   },
+   "qta": 160,
+   "lavoro": 80,
+   "dopo": "sparisce",
+   "serve": "rame",
+   "genera": {
+    "dove": [
+     "erba",
+     "secca",
+     "tundra",
+     "deserto",
+     "bosco"
+    ],
+    "modo": "vena",
+    "gruppi": 9,
+    "temp": [
+     -40,
+     60
+    ]
+   }
+  },
+  "stagno": {
+   "nome": "Vena di stagno",
+   "sprite": "stagno_min",
+   "attivita": "scava",
+   "da": {
+    "stagno": 2
+   },
+   "qta": 140,
+   "lavoro": 80,
+   "dopo": "sparisce",
+   "serve": "bronzo",
+   "genera": {
+    "dove": [
+     "erba",
+     "secca",
+     "tundra",
+     "deserto",
+     "bosco"
+    ],
+    "modo": "vena",
+    "gruppi": 7,
+    "temp": [
+     -40,
+     60
+    ]
+   }
+  },
+  "ferro": {
+   "nome": "Vena di ferro",
+   "sprite": "ferro_min",
+   "attivita": "scava",
+   "da": {
+    "ferro": 2
+   },
+   "qta": 260,
+   "lavoro": 95,
+   "dopo": "sparisce",
+   "serve": "ferro",
+   "genera": {
+    "dove": [
+     "erba",
+     "secca",
+     "tundra",
+     "deserto",
+     "bosco"
+    ],
+    "modo": "vena",
+    "gruppi": 10,
+    "temp": [
+     -40,
+     60
+    ]
+   }
+  }
+ },
+ "edifici": {
+  "cerchio": {
+   "nome": "Cerchio del ritrovo",
+   "sprite": "totem_cerchio",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {},
+   "lavoro": 0,
+   "centro": true,
+   "descrizione": "Dove tutto comincia."
+  },
+  "riparo": {
+   "nome": "Riparo di frasche",
+   "sprite": "riparo",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 6
+   },
+   "lavoro": 90,
+   "letti": 2,
+   "grado": 1,
+   "prio": 5
+  },
+  "tenda": {
+   "nome": "Tenda di pelli",
+   "sprite": "tenda",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 6,
+    "pelle": 3
+   },
+   "lavoro": 110,
+   "letti": 4,
+   "grado": 2,
+   "prio": 5,
+   "serve": "concia"
+  },
+  "capanna": {
+   "nome": "Capanna",
+   "sprite": "capanna",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 14,
+    "fibra": 4
+   },
+   "lavoro": 200,
+   "letti": 5,
+   "grado": 3,
+   "prio": 5,
+   "serve": "capanna",
+   "luce": true
+  },
+  "casa_legno": {
+   "nome": "Casa di tronchi",
+   "sprite": "casa_legno",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "pietra": 4
+   },
+   "lavoro": 300,
+   "letti": 7,
+   "grado": 4,
+   "prio": 5,
+   "serve": "carpenteria",
+   "luce": true
+  },
+  "casa_pietra": {
+   "nome": "Casa di pietra",
+   "sprite": "casa_pietra",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 14,
+    "pietra": 24
+   },
+   "lavoro": 420,
+   "letti": 9,
+   "grado": 5,
+   "prio": 5,
+   "serve": "muratura",
+   "luce": true
+  },
+  "deposito": {
+   "nome": "Magazzino",
+   "sprite": "magazzino",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 18
+   },
+   "lavoro": 200,
+   "prio": 4,
+   "serve": "canestri",
+   "da": 5,
+   "ogni": 22,
+   "deposito": 90,
+   "effetti": {
+    "spreco": 0.9
+   }
+  },
+  "officina": {
+   "nome": "Officina",
+   "sprite": "officina",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 14,
+    "pietra": 5
+   },
+   "lavoro": 180,
+   "prio": 3.4,
+   "serve": "scheggiatura",
+   "da": 4,
+   "ogni": 40
+  },
+  "campo": {
+   "nome": "Campo",
+   "sprite": "campo",
+   "dim": [
+    3,
+    3
+   ],
+   "costo": {
+    "legno": 2
+   },
+   "lavoro": 120,
+   "prio": 4.2,
+   "serve": "semina",
+   "da": 4,
+   "ogni": 7,
+   "piano": true,
+   "raggio": 6
+  },
+  "recinto": {
+   "nome": "Recinto",
+   "sprite": "recinto",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 16,
+    "fibra": 3
+   },
+   "lavoro": 200,
+   "prio": 3,
+   "serve": "allevamento",
+   "da": 10,
+   "ogni": 24,
+   "raggio": 6
+  },
+  "fornace": {
+   "nome": "Fornace d'argilla",
+   "sprite": "fornace_arg",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "argilla": 10,
+    "pietra": 5
+   },
+   "lavoro": 180,
+   "prio": 2.8,
+   "serve": "ceramica",
+   "da": 6,
+   "ogni": 60,
+   "luce": true,
+   "fumo": true
+  },
+  "forno": {
+   "nome": "Forno del pane",
+   "sprite": "forno",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "argilla": 8,
+    "pietra": 6,
+    "legno": 6
+   },
+   "lavoro": 200,
+   "prio": 3,
+   "serve": "pane",
+   "da": 8,
+   "ogni": 40,
+   "luce": true,
+   "fumo": true
+  },
+  "pozzo": {
+   "nome": "Pozzo",
+   "sprite": "pozzo",
+   "dim": [
+    1,
+    1
+   ],
+   "costo": {
+    "pietra": 14,
+    "legno": 4
+   },
+   "lavoro": 220,
+   "prio": 2.4,
+   "serve": "pozzo",
+   "da": 10,
+   "ogni": 60,
+   "effetti": {
+    "cura": 1.15,
+    "resa.coltiva": 1.1
+   }
+  },
+  "erborista": {
+   "nome": "Casa della cura",
+   "sprite": "erborista",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 18,
+    "fibra": 6
+   },
+   "lavoro": 220,
+   "prio": 2.4,
+   "serve": "erboristeria",
+   "da": 10,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "cura": 1.25
+   }
+  },
+  "totem": {
+   "nome": "Totem",
+   "sprite": "totem",
+   "dim": [
+    1,
+    1
+   ],
+   "costo": {
+    "legno": 10
+   },
+   "lavoro": 160,
+   "prio": 1.8,
+   "serve": "riti",
+   "da": 5,
+   "unico": true,
+   "effetti": {
+    "umore": 1.06,
+    "fede": 1.2
+   }
+  },
+  "consiglio": {
+   "nome": "Casa del consiglio",
+   "sprite": "consiglio",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 50,
+    "pietra": 12
+   },
+   "lavoro": 480,
+   "prio": 2,
+   "serve": "leggi",
+   "da": 18,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.08,
+    "velocita.costruisci": 1.1
+   }
+  },
+  "fonderia": {
+   "nome": "Fonderia",
+   "sprite": "fonderia",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 18,
+    "argilla": 8
+   },
+   "lavoro": 320,
+   "prio": 3,
+   "serve": "bronzo",
+   "da": 12,
+   "ogni": 60,
+   "luce": true,
+   "fumo": true
+  },
+  "forgia": {
+   "nome": "Forgia",
+   "sprite": "forgia",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 26,
+    "legno": 10
+   },
+   "lavoro": 360,
+   "prio": 3,
+   "serve": "ferro",
+   "da": 14,
+   "ogni": 60,
+   "luce": true,
+   "fumo": true
+  },
+  "tempio": {
+   "nome": "Tempio",
+   "sprite": "tempio",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "legno": 10
+   },
+   "lavoro": 800,
+   "prio": 1.6,
+   "serve": "templi",
+   "da": 25,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.12,
+    "fede": 1.4
+   }
+  },
+  "mercato": {
+   "nome": "Mercato",
+   "sprite": "mercato",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "legno": 26,
+    "fibra": 8
+   },
+   "lavoro": 260,
+   "prio": 2,
+   "serve": "baratto",
+   "da": 16,
+   "unico": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.5
+   }
+  },
+  "biblioteca": {
+   "nome": "Biblioteca",
+   "sprite": "biblioteca",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 40,
+    "legno": 20
+   },
+   "lavoro": 600,
+   "prio": 2,
+   "serve": "scrittura",
+   "da": 22,
+   "unico": true,
+   "luce": true,
+   "effetti": {
+    "sapere": 1.35
+   }
+  },
+  "torre": {
+   "nome": "Torre di guardia",
+   "sprite": "torre",
+   "dim": [
+    1,
+    1
+   ],
+   "costo": {
+    "legno": 24,
+    "pietra": 6
+   },
+   "lavoro": 260,
+   "prio": 1.5,
+   "serve": "guardia",
+   "da": 14,
+   "ogni": 40,
+   "luce": true,
+   "raggio": 7,
+   "effetti": {
+    "difesa": 1.3
+   }
+  }
+ },
+ "ricette": {
+  "utensili": {
+   "nome": "scheggia la pietra",
+   "edificio": "officina",
+   "attivita": "artigianato",
+   "usa": {
+    "pietra": 2,
+    "legno": 1
+   },
+   "fa": {
+    "utensili": 2
+   },
+   "lavoro": 90,
+   "serve": "scheggiatura"
+  },
+  "vesti": {
+   "nome": "cuce le pelli",
+   "edificio": "officina",
+   "attivita": "artigianato",
+   "usa": {
+    "pelle": 2
+   },
+   "fa": {
+    "vesti": 2
+   },
+   "lavoro": 90,
+   "serve": "concia"
+  },
+  "vesti_tela": {
+   "nome": "tesse la tela",
+   "edificio": "officina",
+   "attivita": "artigianato",
+   "usa": {
+    "fibra": 4
+   },
+   "fa": {
+    "vesti": 2
+   },
+   "lavoro": 100,
+   "serve": "tessitura"
+  },
+  "grano": {
+   "nome": "cura il campo",
+   "edificio": "campo",
+   "attivita": "coltiva",
+   "usa": {},
+   "fa": {
+    "grano": 9
+   },
+   "lavoro": 70,
+   "stagioni": [
+    0,
+    1,
+    2
+   ],
+   "serve": "semina"
+  },
+  "bestiame": {
+   "nome": "bada agli animali",
+   "edificio": "recinto",
+   "attivita": "alleva",
+   "usa": {},
+   "fa": {
+    "carne": 4,
+    "pelle": 0.6
+   },
+   "lavoro": 80,
+   "serve": "allevamento"
+  },
+  "vasi": {
+   "nome": "modella vasi",
+   "edificio": "fornace",
+   "attivita": "artigianato",
+   "usa": {
+    "argilla": 3,
+    "legno": 1
+   },
+   "fa": {
+    "vasi": 2
+   },
+   "lavoro": 100,
+   "serve": "ceramica"
+  },
+  "pane": {
+   "nome": "impasta il pane",
+   "edificio": "forno",
+   "attivita": "cucina",
+   "usa": {
+    "grano": 6,
+    "legno": 1
+   },
+   "fa": {
+    "pane": 5
+   },
+   "lavoro": 60,
+   "serve": "pane"
+  },
+  "bronzo": {
+   "nome": "fonde il bronzo",
+   "edificio": "fonderia",
+   "attivita": "artigianato",
+   "usa": {
+    "rame": 2,
+    "stagno": 1,
+    "legno": 3
+   },
+   "fa": {
+    "attrezzi": 2
+   },
+   "lavoro": 140,
+   "serve": "bronzo"
+  },
+  "ferro": {
+   "nome": "batte il ferro",
+   "edificio": "forgia",
+   "attivita": "artigianato",
+   "usa": {
+    "ferro": 2,
+    "legno": 4
+   },
+   "fa": {
+    "acciaio": 2
+   },
+   "lavoro": 160,
+   "serve": "ferro"
+  },
+  "studio": {
+   "nome": "studia",
+   "edificio": "biblioteca",
+   "attivita": "studia",
+   "usa": {},
+   "fa": {},
+   "lavoro": 160,
+   "serve": "scrittura",
+   "posti": 5
+  }
+ },
+ "scoperte": {
+  "fuoco": {
+   "nome": "Il fuoco",
+   "era": "primordi",
+   "richiede": [],
+   "da": {
+    "taglia": 1,
+    "scava": 1,
+    "parla": 0.2
+   },
+   "costo": 8,
+   "effetti": {
+    "freddo": 0.5,
+    "cibo": 1.2,
+    "umore": 1.06
+   },
+   "descrizione": "Luce, calore e carne cotta. Le bestie stanno alla larga.",
+   "racconto": "{chi} sfrega due legni finché una scintilla non resta viva. Quella notte, a {villaggio}, nessuno ha paura del buio."
+  },
+  "scheggiatura": {
+   "nome": "Pietra scheggiata",
+   "era": "primordi",
+   "richiede": [],
+   "da": {
+    "scava": 1,
+    "taglia": 0.6
+   },
+   "costo": 14,
+   "effetti": {
+    "velocita.taglia": 1.2,
+    "caccia.danno": 1.2
+   },
+   "descrizione": "Una pietra rotta bene taglia meglio delle mani.",
+   "racconto": "Una pietra cade, si spezza e il bordo taglia. {chi} la guarda a lungo, poi ne rompe un'altra apposta."
+  },
+  "canestri": {
+   "nome": "Canestri intrecciati",
+   "era": "primordi",
+   "richiede": [],
+   "da": {
+    "raccogli": 1
+   },
+   "costo": 26,
+   "effetti": {
+    "carico": 1.35
+   },
+   "descrizione": "Si porta di più, si torna meno volte.",
+   "racconto": "{chi} intreccia canne per gioco e si accorge che il gioco regge il peso delle bacche."
+  },
+  "lancia": {
+   "nome": "Lancia",
+   "era": "primordi",
+   "richiede": [
+    "scheggiatura"
+   ],
+   "da": {
+    "caccia": 1.5,
+    "taglia": 0.6,
+    "scava": 0.4
+   },
+   "costo": 24,
+   "effetti": {
+    "caccia.danno": 1.8,
+    "difesa": 1.2
+   },
+   "descrizione": "La prima volta che la distanza protegge.",
+   "racconto": "Legata una scheggia a un bastone, {chi} scopre che non serve più avvicinarsi così tanto ai denti."
+  },
+  "pesca": {
+   "nome": "Pesca",
+   "era": "primordi",
+   "richiede": [],
+   "da": {
+    "raccogli": 0.7,
+    "esplora": 2,
+    "caccia": 0.6
+   },
+   "costo": 30,
+   "effetti": {},
+   "visti": [
+    "pesci"
+   ],
+   "descrizione": "L'acqua non serve solo per bere.",
+   "racconto": "{chi} resta immobile nell'acqua fino al tramonto. Torna con un pesce e una pazienza nuova."
+  },
+  "corda": {
+   "nome": "Corda",
+   "era": "primordi",
+   "richiede": [],
+   "da": {
+    "raccogli": 1,
+    "costruisci": 1
+   },
+   "costo": 34,
+   "effetti": {
+    "velocita.costruisci": 1.2
+   },
+   "descrizione": "Tiene insieme le cose. Anche le persone.",
+   "racconto": "Tre fibre attorcigliate valgono più di trenta: {chi} lega due tronchi e questa volta non cadono."
+  },
+  "capanna": {
+   "nome": "Capanna",
+   "era": "primordi",
+   "richiede": [
+    "corda"
+   ],
+   "da": {
+    "costruisci": 2,
+    "taglia": 0.5,
+    "sogna": 0.1
+   },
+   "costo": 40,
+   "effetti": {},
+   "descrizione": "Un tetto che resta in piedi anche col vento.",
+   "racconto": "{chi} alza un tetto di paglia abbastanza alto da starci in piedi. {villaggio} comincia a somigliare a un luogo."
+  },
+  "concia": {
+   "nome": "Concia delle pelli",
+   "era": "primordi",
+   "richiede": [
+    "scheggiatura"
+   ],
+   "da": {
+    "caccia": 1.5,
+    "artigianato": 0.6
+   },
+   "costo": 24,
+   "effetti": {},
+   "descrizione": "Vesti e tende contro il freddo.",
+   "racconto": "Raschiata, affumicata, battuta: la pelle diventa morbida. {chi} se la mette sulle spalle e l'inverno arretra."
+  },
+  "racconti": {
+   "nome": "Racconti attorno al fuoco",
+   "era": "primordi",
+   "richiede": [
+    "fuoco"
+   ],
+   "da": {
+    "parla": 1
+   },
+   "costo": 40,
+   "effetti": {
+    "sapere": 1.2,
+    "umore": 1.06
+   },
+   "descrizione": "Chi muore lascia qualcosa: una storia.",
+   "racconto": "{chi} comincia una frase con «C'era una volta» e tutti smettono di masticare."
+  },
+  "pittura": {
+   "nome": "Pittura",
+   "era": "primordi",
+   "richiede": [
+    "fuoco"
+   ],
+   "da": {
+    "sogna": 0.6,
+    "gioca": 0.5,
+    "parla": 0.2
+   },
+   "costo": 50,
+   "effetti": {
+    "umore": 1.06,
+    "sapere": 1.05
+   },
+   "descrizione": "Mani, animali e stelle sulla roccia.",
+   "racconto": "{chi} soffia ocra su una mano appoggiata alla roccia. La mano se ne va, il segno resta."
+  },
+  "riti": {
+   "nome": "Riti",
+   "era": "primordi",
+   "richiede": [
+    "racconti"
+   ],
+   "da": {
+    "prega": 2,
+    "parla": 0.4,
+    "sogna": 0.3
+   },
+   "costo": 60,
+   "effetti": {
+    "umore": 1.05,
+    "fede": 1.3
+   },
+   "descrizione": "Qualcuno, lassù, forse ascolta.",
+   "racconto": "{chi} parla al cielo ad alta voce. Il cielo non risponde, ma da quella sera a {villaggio} si dorme meglio."
+  },
+  "domesticazione": {
+   "nome": "Il primo cane",
+   "era": "primordi",
+   "richiede": [
+    "fuoco"
+   ],
+   "da": {
+    "caccia": 1,
+    "parla": 0.15,
+    "esplora": 1
+   },
+   "costo": 70,
+   "effetti": {
+    "resa.caccia": 1.2,
+    "difesa": 1.15
+   },
+   "visti": [
+    "#lupo"
+   ],
+   "descrizione": "Un lupo che resta vicino al fuoco.",
+   "racconto": "Un lupo magro torna ogni sera a prendersi gli avanzi di {chi}. Una sera non riparte.",
+   "alla_scoperta": [
+    {
+     "op": "animali",
+     "specie": "cane",
+     "n": 2,
+     "domestici": true
+    }
+   ]
+  },
+  "semina": {
+   "nome": "Semina",
+   "era": "villaggi",
+   "richiede": [
+    "canestri"
+   ],
+   "da": {
+    "raccogli": 1
+   },
+   "costo": 130,
+   "effetti": {},
+   "visti": [
+    "grano_selvatico"
+   ],
+   "descrizione": "Aspettare che il cibo torni nello stesso punto.",
+   "racconto": "Dove un anno prima {chi} ha rovesciato un cesto, ora cresce grano. Non è un caso, e {chi} lo capisce."
+  },
+  "ceramica": {
+   "nome": "Ceramica",
+   "era": "villaggi",
+   "richiede": [
+    "fuoco"
+   ],
+   "da": {
+    "cucina": 1,
+    "artigianato": 1,
+    "raccogli": 0.2
+   },
+   "costo": 90,
+   "effetti": {},
+   "visti": [
+    "argilla"
+   ],
+   "descrizione": "Fango che ricorda la forma che gli dai.",
+   "racconto": "Un impasto d'argilla dimenticato tra le braci diventa duro come pietra. {chi} ci versa dell'acqua: tiene."
+  },
+  "erboristeria": {
+   "nome": "Erbe curative",
+   "era": "villaggi",
+   "richiede": [
+    "racconti"
+   ],
+   "da": {
+    "raccogli": 0.7,
+    "cura": 3
+   },
+   "costo": 120,
+   "effetti": {
+    "cura": 1.6,
+    "vita": 1.05
+   },
+   "visti": [
+    "erbe"
+   ],
+   "descrizione": "Alcune foglie amare fanno passare la febbre.",
+   "racconto": "{chi} assaggia ogni foglia della valle. Quasi tutte sono inutili, due fanno stare malissimo, una guarisce."
+  },
+  "allevamento": {
+   "nome": "Allevamento",
+   "era": "villaggi",
+   "richiede": [
+    "domesticazione",
+    "corda"
+   ],
+   "da": {
+    "caccia": 1,
+    "coltiva": 0.4
+   },
+   "costo": 130,
+   "effetti": {},
+   "descrizione": "Non tutte le bestie vanno inseguite.",
+   "racconto": "{chi} chiude due pecore dietro uno steccato storto. A primavera sono in tre.",
+   "alla_scoperta": [
+    {
+     "op": "animali",
+     "specie": "pecora",
+     "n": 3,
+     "domestici": true
+    },
+    {
+     "op": "animali",
+     "specie": "mucca",
+     "n": 2,
+     "domestici": true
+    }
+   ]
+  },
+  "tessitura": {
+   "nome": "Tessitura",
+   "era": "villaggi",
+   "richiede": [
+    "corda",
+    "canestri"
+   ],
+   "da": {
+    "artigianato": 1.2,
+    "raccogli": 0.25
+   },
+   "costo": 130,
+   "effetti": {
+    "umore": 1.03
+   },
+   "descrizione": "Fili incrociati al posto delle pelli.",
+   "racconto": "Sopra, sotto, sopra, sotto. {chi} si ferma solo quando ha tra le mani qualcosa che prima non esisteva."
+  },
+  "pane": {
+   "nome": "Pane",
+   "era": "villaggi",
+   "richiede": [
+    "semina",
+    "fuoco"
+   ],
+   "da": {
+    "coltiva": 1,
+    "cucina": 1
+   },
+   "costo": 110,
+   "effetti": {},
+   "descrizione": "Il profumo che sveglia un villaggio.",
+   "racconto": "Farina, acqua e una pietra rovente. {chi} ne stacca un pezzo e lo passa in giro senza dire niente."
+  },
+  "carpenteria": {
+   "nome": "Carpenteria",
+   "era": "villaggi",
+   "richiede": [
+    "capanna",
+    "scheggiatura"
+   ],
+   "da": {
+    "costruisci": 1.6,
+    "taglia": 0.4
+   },
+   "costo": 170,
+   "effetti": {
+    "velocita.costruisci": 1.2
+   },
+   "descrizione": "Tronchi incastrati, case più calde.",
+   "racconto": "Un incastro, e il tronco non si muove più. {chi} smonta tutto e lo rifà, solo per vederlo di nuovo."
+  },
+  "ruota": {
+   "nome": "Ruota",
+   "era": "villaggi",
+   "richiede": [
+    "scheggiatura",
+    "corda"
+   ],
+   "da": {
+    "costruisci": 1,
+    "taglia": 0.35,
+    "gioca": 0.4
+   },
+   "costo": 220,
+   "effetti": {
+    "carico": 1.35,
+    "passo": 1.05
+   },
+   "descrizione": "Il peso smette di essere un problema di schiena.",
+   "racconto": "I bambini fanno rotolare un tronco tagliato. {chi} non ride: pensa ai carichi di legna."
+  },
+  "pozzo": {
+   "nome": "Pozzo",
+   "era": "villaggi",
+   "richiede": [
+    "scheggiatura",
+    "corda"
+   ],
+   "da": {
+    "scava": 1,
+    "coltiva": 0.5
+   },
+   "costo": 180,
+   "effetti": {},
+   "descrizione": "L'acqua, senza andare al fiume.",
+   "racconto": "A sette braccia di profondità la terra diventa scura, poi bagnata. {chi} grida da sotto e tutti corrono."
+  },
+  "guardia": {
+   "nome": "Turni di guardia",
+   "era": "villaggi",
+   "richiede": [
+    "lancia",
+    "carpenteria"
+   ],
+   "da": {
+    "combatti": 4,
+    "caccia": 0.6
+   },
+   "costo": 160,
+   "effetti": {
+    "difesa": 1.3
+   },
+   "descrizione": "Qualcuno resta sveglio per tutti.",
+   "racconto": "Dopo l'ultimo ululato, {chi} propone di dormire a turno. Da lassù si vede arrivare tutto."
+  },
+  "calendario": {
+   "nome": "Calendario",
+   "era": "villaggi",
+   "richiede": [
+    "semina",
+    "pittura"
+   ],
+   "da": {
+    "sogna": 0.5,
+    "coltiva": 0.6,
+    "prega": 1
+   },
+   "costo": 220,
+   "effetti": {
+    "resa.coltiva": 1.3,
+    "sapere": 1.05
+   },
+   "descrizione": "Le stagioni tornano sempre, e si possono contare.",
+   "racconto": "Una tacca per ogni luna. Quando {chi} finisce il bastone, sa già quando tornerà la neve."
+  },
+  "baratto": {
+   "nome": "Baratto",
+   "era": "villaggi",
+   "richiede": [
+    "canestri",
+    "racconti"
+   ],
+   "da": {
+    "parla": 0.5,
+    "commercia": 3,
+    "artigianato": 0.4
+   },
+   "costo": 220,
+   "effetti": {
+    "commercio": 1.5
+   },
+   "descrizione": "Io ho troppo di questo, tu di quello.",
+   "racconto": "Due vasi per una pelle. {chi} ci pensa, sorride e allunga la mano."
+  },
+  "leggi": {
+   "nome": "Leggi",
+   "era": "metalli",
+   "richiede": [
+    "racconti",
+    "carpenteria"
+   ],
+   "da": {
+    "parla": 1,
+    "combatti": 2
+   },
+   "costo": 520,
+   "minPop": 18,
+   "effetti": {
+    "umore": 1.06
+   },
+   "descrizione": "Le regole valgono anche quando nessuno guarda.",
+   "racconto": "Dopo l'ennesima lite, {chi} propone tre regole. Alla terza sono tutti d'accordo, alla prima quasi."
+  },
+  "rame": {
+   "nome": "Lavorare il rame",
+   "era": "metalli",
+   "richiede": [
+    "ceramica",
+    "scheggiatura"
+   ],
+   "da": {
+    "artigianato": 1,
+    "scava": 0.8
+   },
+   "costo": 260,
+   "effetti": {
+    "velocita.scava": 1.15
+   },
+   "visti": [
+    "rame"
+   ],
+   "descrizione": "Una pietra che si scioglie e poi ubbidisce.",
+   "racconto": "Nella fornace una pietra verde piange gocce rosse. {chi} aspetta che si raffreddino e le batte: si piegano."
+  },
+  "bronzo": {
+   "nome": "Bronzo",
+   "era": "metalli",
+   "richiede": [
+    "rame"
+   ],
+   "da": {
+    "artigianato": 1,
+    "scava": 0.4
+   },
+   "costo": 330,
+   "effetti": {},
+   "visti": [
+    "stagno"
+   ],
+   "descrizione": "Due metalli teneri ne fanno uno duro.",
+   "racconto": "Per sbaglio lo stagno finisce col rame. Lo sbaglio di {chi} taglia meglio di qualsiasi cosa vista prima."
+  },
+  "aratro": {
+   "nome": "Aratro",
+   "era": "metalli",
+   "richiede": [
+    "semina",
+    "allevamento",
+    "ruota"
+   ],
+   "da": {
+    "coltiva": 1
+   },
+   "costo": 420,
+   "effetti": {
+    "resa.coltiva": 1.5
+   },
+   "descrizione": "La terra si apre, il raccolto raddoppia.",
+   "racconto": "{chi} attacca una punta a una bestia testarda. Il primo solco è storto, il secondo un po' meno."
+  },
+  "scrittura": {
+   "nome": "Scrittura",
+   "era": "metalli",
+   "richiede": [
+    "pittura",
+    "baratto"
+   ],
+   "da": {
+    "commercia": 2,
+    "parla": 0.4,
+    "studia": 1
+   },
+   "costo": 620,
+   "effetti": {
+    "sapere": 1.35
+   },
+   "descrizione": "Le parole restano anche quando chi le dice se ne va.",
+   "racconto": "Per non scordare chi deve cosa a chi, {chi} incide dei segni. Poi, di nascosto, ci scrive il proprio nome."
+  },
+  "muratura": {
+   "nome": "Muratura",
+   "era": "metalli",
+   "richiede": [
+    "carpenteria",
+    "pozzo"
+   ],
+   "da": {
+    "costruisci": 1,
+    "scava": 0.6
+   },
+   "costo": 460,
+   "effetti": {
+    "difesa": 1.1
+   },
+   "descrizione": "Case che durano più di chi le costruisce.",
+   "racconto": "Pietra su pietra, con qualcosa di appiccicoso in mezzo. {chi} ci sale sopra e salta. Regge."
+  },
+  "ferro": {
+   "nome": "Ferro",
+   "era": "metalli",
+   "richiede": [
+    "bronzo"
+   ],
+   "da": {
+    "artigianato": 1,
+    "scava": 0.4
+   },
+   "costo": 640,
+   "effetti": {},
+   "visti": [
+    "ferro"
+   ],
+   "descrizione": "Più difficile da domare, più difficile da spezzare.",
+   "racconto": "Serve un fuoco che nessuno ha mai osato accendere. {chi} aggiunge aria, ancora aria, e la pietra rossa cede."
+  },
+  "templi": {
+   "nome": "Templi",
+   "era": "metalli",
+   "richiede": [
+    "riti",
+    "muratura"
+   ],
+   "da": {
+    "prega": 1,
+    "costruisci": 0.6
+   },
+   "costo": 460,
+   "minPop": 20,
+   "effetti": {
+    "fede": 1.3
+   },
+   "descrizione": "Una casa per chi ascolta le preghiere.",
+   "racconto": "{chi} disegna colonne nella polvere. «Deve essere più grande di noi», dice, e nessuno chiede perché."
+  },
+  "tavola": {
+   "nome": "La tavola",
+   "era": "primordi",
+   "richiede": [],
+   "da": {
+    "raccogli": 0.5,
+    "pesca": 2,
+    "gioca": 0.6,
+    "esplora": 0.8
+   },
+   "costo": 40,
+   "effetti": {},
+   "visti": [
+    "pesci",
+    "canne"
+   ],
+   "descrizione": "Un pezzo di legno su cui restare a galla. Quasi sempre.",
+   "racconto": "{chi} si siede su una tavola e l'acqua la porta via. Torna a riva con i capelli pieni di mare, ridendo, e dice: «Ancora»."
+  },
+  "zattera": {
+   "nome": "Zattera",
+   "era": "primordi",
+   "richiede": [
+    "tavola",
+    "corda"
+   ],
+   "da": {
+    "naviga": 3,
+    "pesca": 1,
+    "costruisci": 0.5
+   },
+   "costo": 90,
+   "effetti": {
+    "resa.pesca": 1.1
+   },
+   "descrizione": "Tante tavole legate cadono meno di una sola.",
+   "racconto": "Dopo l'ennesimo bagno, {chi} lega cinque tronchi insieme. Questa volta a cadere in acqua è solo il pranzo."
+  },
+  "canoa": {
+   "nome": "Canoa",
+   "era": "villaggi",
+   "richiede": [
+    "zattera",
+    "scheggiatura"
+   ],
+   "da": {
+    "naviga": 2,
+    "pesca": 0.8,
+    "taglia": 0.3
+   },
+   "costo": 170,
+   "effetti": {
+    "resa.pesca": 1.15
+   },
+   "descrizione": "Un tronco svuotato che va dove vuoi tu.",
+   "racconto": "{chi} scava un tronco per tre stagioni. Quando lo spinge in acqua, scivola via come se non pesasse niente."
+  }
+ },
+ "specie": {
+  "coniglio": {
+   "nome": "coniglio",
+   "plurale": "conigli",
+   "sprite": "coniglio",
+   "alto": 0.7,
+   "indole": "preda",
+   "vita": 6,
+   "passo": 0.17,
+   "resa": {
+    "carne": 3,
+    "pelle": 0.5
+   },
+   "n": 14,
+   "tetto": 26,
+   "nasce": 0.22,
+   "temp": [
+    -6,
+    28
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "secca"
+   ],
+   "sesso": "m"
+  },
+  "cervo": {
+   "nome": "cervo",
+   "plurale": "cervi",
+   "sprite": "cervo",
+   "alto": 1.5,
+   "indole": "preda",
+   "vita": 22,
+   "passo": 0.16,
+   "resa": {
+    "carne": 10,
+    "pelle": 2
+   },
+   "n": 14,
+   "tetto": 24,
+   "nasce": 0.12,
+   "temp": [
+    -8,
+    24
+   ],
+   "dove": [
+    "erba",
+    "bosco"
+   ],
+   "serve": "scheggiatura",
+   "sesso": "m"
+  },
+  "cinghiale": {
+   "nome": "cinghiale",
+   "plurale": "cinghiali",
+   "sprite": "cinghiale",
+   "alto": 1,
+   "indole": "preda",
+   "vita": 26,
+   "passo": 0.13,
+   "danno": 6,
+   "resa": {
+    "carne": 9,
+    "pelle": 1
+   },
+   "n": 8,
+   "tetto": 14,
+   "nasce": 0.12,
+   "temp": [
+    0,
+    30
+   ],
+   "dove": [
+    "bosco",
+    "erba",
+    "secca"
+   ],
+   "serve": "lancia",
+   "sesso": "m",
+   "carica": 3.5
+  },
+  "capra": {
+   "nome": "capra",
+   "plurale": "capre",
+   "sprite": "capra",
+   "alto": 1,
+   "indole": "preda",
+   "vita": 16,
+   "passo": 0.14,
+   "resa": {
+    "carne": 6,
+    "pelle": 1.5
+   },
+   "n": 8,
+   "tetto": 14,
+   "nasce": 0.12,
+   "temp": [
+    -10,
+    34
+   ],
+   "dove": [
+    "secca",
+    "erba",
+    "tundra",
+    "deserto"
+   ],
+   "serve": "scheggiatura",
+   "sesso": "f"
+  },
+  "lupo": {
+   "nome": "lupo",
+   "plurale": "lupi",
+   "sprite": "lupo",
+   "alto": 1,
+   "indole": "predatore",
+   "vita": 24,
+   "passo": 0.17,
+   "danno": 9,
+   "resa": {
+    "carne": 3,
+    "pelle": 2
+   },
+   "n": 6,
+   "tetto": 10,
+   "nasce": 0.07,
+   "temp": [
+    -30,
+    20
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "tundra"
+   ],
+   "serve": "lancia",
+   "sesso": "m",
+   "branco": true,
+   "ulula": true,
+   "bestiame": true
+  },
+  "orso": {
+   "nome": "orso",
+   "plurale": "orsi",
+   "sprite": "orso",
+   "alto": 1.6,
+   "indole": "predatore",
+   "vita": 60,
+   "passo": 0.13,
+   "danno": 14,
+   "resa": {
+    "carne": 14,
+    "pelle": 4
+   },
+   "n": 3,
+   "tetto": 4,
+   "nasce": 0.05,
+   "temp": [
+    -30,
+    16
+   ],
+   "dove": [
+    "bosco",
+    "tundra"
+   ],
+   "serve": "lancia",
+   "sesso": "m",
+   "carica": 4,
+   "bestiame": true
+  },
+  "volpe": {
+   "nome": "volpe",
+   "plurale": "volpi",
+   "sprite": "volpe",
+   "alto": 0.8,
+   "indole": "schivo",
+   "vita": 10,
+   "passo": 0.17,
+   "resa": {
+    "pelle": 2
+   },
+   "n": 5,
+   "tetto": 8,
+   "nasce": 0.08,
+   "temp": [
+    -20,
+    24
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "tundra"
+   ],
+   "serve": "lancia",
+   "sesso": "f"
+  },
+  "cane": {
+   "nome": "cane",
+   "plurale": "cani",
+   "sprite": "cane",
+   "alto": 0.85,
+   "indole": "domestico",
+   "vita": 24,
+   "passo": 0.18,
+   "resa": {},
+   "n": 0,
+   "tetto": 14,
+   "nasce": 0.06,
+   "temp": [
+    -40,
+    60
+   ],
+   "dove": [
+    "erba"
+   ],
+   "sesso": "m",
+   "danno": 5
+  },
+  "pecora": {
+   "nome": "pecora",
+   "plurale": "pecore",
+   "sprite": "pecora",
+   "alto": 0.8,
+   "indole": "domestico",
+   "vita": 18,
+   "passo": 0.07,
+   "resa": {
+    "carne": 5,
+    "pelle": 1
+   },
+   "n": 0,
+   "tetto": 40,
+   "nasce": 0.1,
+   "temp": [
+    -30,
+    40
+   ],
+   "dove": [
+    "erba",
+    "secca",
+    "tundra"
+   ],
+   "sesso": "f",
+   "gregge": true
+  },
+  "mucca": {
+   "nome": "mucca",
+   "plurale": "mucche",
+   "sprite": "mucca",
+   "alto": 1.05,
+   "indole": "domestico",
+   "vita": 34,
+   "passo": 0.05,
+   "resa": {
+    "carne": 10,
+    "pelle": 2
+   },
+   "n": 0,
+   "tetto": 24,
+   "nasce": 0.07,
+   "temp": [
+    -20,
+    38
+   ],
+   "dove": [
+    "erba",
+    "secca"
+   ],
+   "sesso": "f",
+   "gregge": true
+  }
+ },
+ "eventi": {
+  "inverno_duro": {
+   "nome": "Inverno durissimo",
+   "peso": 1,
+   "minAnno": 4,
+   "stagioni": [
+    3
+   ],
+   "fa": [
+    {
+     "op": "clima",
+     "gradi": -9,
+     "giorni": 1
+    }
+   ],
+   "testo": "L'inverno arriva con i denti: il freddo spacca anche le pietre.",
+   "testi": [
+    "Arriva un inverno che nessuno a {villaggio} aveva mai visto.",
+    "La neve copre le porte. A {villaggio} si dorme tutti vicini."
+   ]
+  },
+  "siccita": {
+   "nome": "Siccità",
+   "peso": 1,
+   "minAnno": 5,
+   "stagioni": [
+    0,
+    1
+   ],
+   "fa": [
+    {
+     "op": "siccita",
+     "giorni": 3
+    }
+   ],
+   "testo": "Il cielo resta vuoto. La terra si crepa e i campi ingialliscono.",
+   "testi": [
+    "Non piove da settimane. A {villaggio} si guarda il cielo ogni mattina.",
+    "Il torrente diventa un filo, poi un sentiero di sassi."
+   ]
+  },
+  "estate_ricca": {
+   "nome": "Annata generosa",
+   "peso": 1.2,
+   "minAnno": 1,
+   "stagioni": [
+    0,
+    1
+   ],
+   "fa": [
+    {
+     "op": "effetto",
+     "effetti": {
+      "resa.raccogli": 1.6,
+      "resa.coltiva": 1.4,
+      "umore": 1.05
+     },
+     "giorni": 3
+    }
+   ],
+   "testo": "I rami si piegano sotto il peso dei frutti. Nessuno ricorda un'annata così.",
+   "testi": [
+    "Quest'anno la terra regala più di quanto si riesca a portare.",
+    "A {villaggio} le ceste non bastano più: si raccoglie con le mani e con i grembiuli."
+   ]
+  },
+  "febbre": {
+   "nome": "Epidemia",
+   "peso": 0.6,
+   "minAnno": 8,
+   "minPop": 12,
+   "stagioni": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fa": [
+    {
+     "op": "malattia",
+     "quota": 0.3
+    }
+   ],
+   "testo": "A {villaggio} qualcuno si sveglia che scotta. Il giorno dopo sono in tre.",
+   "testi": [
+    "A {villaggio} una tosse passa di casa in casa.",
+    "A {villaggio} i bambini smettono di giocare: qualcosa gira nell'aria."
+   ]
+  },
+  "viandanti": {
+   "nome": "Viandanti",
+   "peso": 1.6,
+   "minAnno": 2,
+   "maxPop": 70,
+   "stagioni": [
+    0,
+    1,
+    2
+   ],
+   "fa": [
+    {
+     "op": "arrivi",
+     "n": [
+      1,
+      3
+     ]
+    }
+   ],
+   "testo": "All'orizzonte compaiono delle figure: hanno seguito il fumo fino a {villaggio}.",
+   "testi": [
+    "Due figure stanche si fermano al limite di {villaggio}. Chiedono acqua, poi restano.",
+    "Qualcuno arriva da lontano con i piedi feriti. {villaggio} gli fa posto vicino al fuoco.",
+    "Dal bosco escono degli sconosciuti con le mani aperte. A {villaggio} si decide di fidarsi."
+   ]
+  },
+  "migrazione": {
+   "nome": "Grande migrazione",
+   "peso": 1.2,
+   "minAnno": 2,
+   "stagioni": [
+    0,
+    2
+   ],
+   "fa": [
+    {
+     "op": "animali",
+     "specie": "cervo",
+     "n": 7
+    }
+   ],
+   "testo": "Una lunga fila di cervi attraversa la valle.",
+   "testi": [
+    "La terra trema piano: passa una mandria di cervi, e per un giorno nessuno lavora.",
+    "I cervi tornano, come ogni anno. Qualcuno a {villaggio} prende la lancia."
+   ]
+  },
+  "branco": {
+   "nome": "Lupi affamati",
+   "peso": 0.9,
+   "minAnno": 6,
+   "stagioni": [
+    3
+   ],
+   "fa": [
+    {
+     "op": "animali",
+     "specie": "lupo",
+     "n": 3,
+     "vicino": true
+    }
+   ],
+   "testo": "Ululati vicino a {villaggio}. Questa notte la fame ha gli occhi gialli."
+  },
+  "eclissi": {
+   "nome": "Eclissi",
+   "peso": 0.25,
+   "minAnno": 3,
+   "stagioni": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fa": [
+    {
+     "op": "eclissi"
+    },
+    {
+     "op": "effetto",
+     "effetti": {
+      "fede": 1.5,
+      "sapere": 1.15
+     },
+     "giorni": 4
+    }
+   ],
+   "testo": "A metà giornata il sole si spegne. Tutti guardano in alto, in silenzio.",
+   "riposo": 35
+  },
+  "stella_cadente": {
+   "nome": "Pioggia di stelle",
+   "peso": 0.8,
+   "minAnno": 1,
+   "stagioni": [
+    1
+   ],
+   "fa": [
+    {
+     "op": "effetto",
+     "effetti": {
+      "umore": 1.08,
+      "sapere": 1.1
+     },
+     "giorni": 3
+    }
+   ],
+   "testo": "Per tutta la notte cadono stelle. A {villaggio} ognuno ne sceglie una.",
+   "riposo": 12
+  },
+  "terremoto": {
+   "nome": "Terremoto",
+   "peso": 0.3,
+   "minAnno": 8,
+   "riposo": 30,
+   "stagioni": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "fa": [
+    {
+     "op": "terremoto",
+     "forza": [
+      0.55,
+      1
+     ]
+    }
+   ],
+   "testo": "Un boato sotto i piedi. Poi la terra comincia a ondeggiare.",
+   "testi": [
+    "A {villaggio} i vasi cadono dalle mensole, poi crollano i muri.",
+    "Il terreno si muove come acqua. A {villaggio} nessuno riesce a stare in piedi."
+   ]
+  },
+  "alluvione": {
+   "nome": "Alluvione",
+   "peso": 0.55,
+   "minAnno": 5,
+   "riposo": 10,
+   "stagioni": [
+    0,
+    2
+   ],
+   "fa": [
+    {
+     "op": "alluvione",
+     "giorni": 0.6
+    }
+   ],
+   "testo": "Piove per giorni e il fiume esce dagli argini.",
+   "testi": [
+    "L'acqua sale nella notte. A {villaggio} si salvano i bambini e il grano, in quest'ordine.",
+    "Il fiume diventa marrone e largo come un lago. {villaggio} guarda i campi sparire."
+   ]
+  },
+  "tempesta": {
+   "nome": "Grande temporale",
+   "peso": 0.8,
+   "minAnno": 3,
+   "riposo": 4,
+   "stagioni": [
+    1,
+    2
+   ],
+   "fa": [
+    {
+     "op": "tempesta",
+     "giorni": 0.4
+    }
+   ],
+   "testo": "Il cielo diventa viola e nero. I fulmini cadono uno dopo l'altro.",
+   "testi": [
+    "Su {villaggio} si apre un temporale che sembra non finire mai.",
+    "Tuoni così forti che a {villaggio} tremano le pentole."
+   ]
+  },
+  "tornado": {
+   "nome": "Tromba d'aria",
+   "peso": 0.3,
+   "minAnno": 6,
+   "riposo": 18,
+   "stagioni": [
+    1
+   ],
+   "fa": [
+    {
+     "op": "tornado"
+    }
+   ],
+   "testo": "All'orizzonte una colonna di vento gira su se stessa e avanza.",
+   "testi": [
+    "Da {villaggio} si vede un imbuto scuro scendere dalle nuvole.",
+    "Una tromba d'aria attraversa la campagna vicino a {villaggio}, strappando alberi come erba."
+   ]
+  }
+ },
+ "tradizioni": {
+  "tuono": {
+   "nome": "Il popolo del Tuono",
+   "segno": "potere:fulmine",
+   "soglia": 3,
+   "gruppo": "fede",
+   "effetti": {
+    "difesa": 1.25,
+    "umore": 0.97
+   },
+   "descrizione": "Temono e venerano chi scaglia i fulmini."
+  },
+  "pioggia": {
+   "nome": "I figli della Pioggia",
+   "segno": "potere:pioggia",
+   "soglia": 4,
+   "gruppo": "fede",
+   "effetti": {
+    "resa.coltiva": 1.15,
+    "umore": 1.05
+   },
+   "descrizione": "Quando piove smettono di lavorare e ringraziano."
+  },
+  "luce": {
+   "nome": "I cercatori della Luce",
+   "segno": "potere:ispirazione",
+   "soglia": 4,
+   "gruppo": "fede",
+   "effetti": {
+    "sapere": 1.15
+   },
+   "descrizione": "Credono che le idee cadano dal cielo. Hanno ragione."
+  },
+  "mano": {
+   "nome": "La Mano che cura",
+   "segno": "potere:guarigione",
+   "soglia": 3,
+   "gruppo": "fede",
+   "effetti": {
+    "cura": 1.2,
+    "umore": 1.06
+   },
+   "descrizione": "Per loro ogni guarigione è una carezza dall'alto."
+  },
+  "ira": {
+   "nome": "Il culto dell'Ira",
+   "segno": "potere:meteora",
+   "soglia": 2,
+   "gruppo": "fede",
+   "effetti": {
+    "umore": 0.92,
+    "velocita.costruisci": 1.15
+   },
+   "descrizione": "Ricostruiscono in fretta, perché sanno che ricapiterà."
+  },
+  "senza_dei": {
+   "nome": "Il cielo vuoto",
+   "segno": "preghiera_ignorata",
+   "soglia": 26,
+   "gruppo": "fede",
+   "effetti": {
+    "sapere": 1.12,
+    "fede": 0.5
+   },
+   "descrizione": "Hanno smesso di pregare. Ora fanno domande."
+  },
+  "cacciatori": {
+   "nome": "Gente della caccia",
+   "segno": "fatto:caccia",
+   "soglia": 350,
+   "gruppo": "mestiere",
+   "effetti": {
+    "resa.caccia": 1.2,
+    "caccia.danno": 1.15
+   },
+   "descrizione": "Da piccoli imparano a camminare senza far rumore."
+  },
+  "boscaioli": {
+   "nome": "Gente del bosco",
+   "segno": "fatto:taglia",
+   "soglia": 900,
+   "gruppo": "mestiere",
+   "effetti": {
+    "velocita.taglia": 1.2,
+    "velocita.costruisci": 1.1
+   },
+   "descrizione": "Chiedono permesso a ogni albero prima di abbatterlo."
+  },
+  "pescatori": {
+   "nome": "Gente dell'acqua",
+   "segno": "fatto:pesca",
+   "soglia": 450,
+   "gruppo": "mestiere",
+   "effetti": {
+    "resa.pesca": 1.25,
+    "umore": 1.03
+   },
+   "descrizione": "Misurano il tempo in maree."
+  },
+  "contadini": {
+   "nome": "Gente della terra",
+   "segno": "fatto:coltiva",
+   "soglia": 1200,
+   "gruppo": "mestiere",
+   "effetti": {
+    "resa.coltiva": 1.15
+   },
+   "descrizione": "La festa più grande è il primo germoglio."
+  },
+  "artigiani": {
+   "nome": "Gente dalle mani d'oro",
+   "segno": "fatto:artigianato",
+   "soglia": 900,
+   "gruppo": "mestiere",
+   "effetti": {
+    "velocita.artigianato": 1.25
+   },
+   "descrizione": "Un oggetto fatto male è un'offesa."
+  },
+  "lupo": {
+   "nome": "La Notte dei Lupi",
+   "segno": "assalto",
+   "soglia": 8,
+   "gruppo": "memoria",
+   "effetti": {
+    "difesa": 1.2
+   },
+   "descrizione": "Una volta l'anno restano svegli tutti insieme, per ricordare."
+  },
+  "fame": {
+   "nome": "Il digiuno del ricordo",
+   "segno": "fame",
+   "soglia": 6,
+   "gruppo": "memoria",
+   "effetti": {
+    "spreco": 0.7
+   },
+   "descrizione": "Chi ha conosciuto la fame non butta niente."
+  },
+  "ospiti": {
+   "nome": "La porta aperta",
+   "segno": "arrivi",
+   "soglia": 6,
+   "gruppo": "memoria",
+   "effetti": {
+    "umore": 1.06,
+    "commercio": 1.3
+   },
+   "descrizione": "Il posto migliore vicino al fuoco è sempre per chi arriva."
+  },
+  "cavalieri": {
+   "nome": "Il popolo dei cavalli",
+   "segno": "fatto:cavalca",
+   "soglia": 120,
+   "gruppo": "mestiere",
+   "effetti": {
+    "passo": 1.12,
+    "difesa": 1.2
+   },
+   "descrizione": "Imparano prima a cavalcare e poi a camminare."
+  },
+  "naviganti": {
+   "nome": "La gente delle onde",
+   "segno": "fatto:naviga",
+   "soglia": 220,
+   "gruppo": "mestiere",
+   "effetti": {
+    "resa.pesca": 1.2,
+    "commercio": 1.25
+   },
+   "descrizione": "Chi muore viene affidato al mare."
+  },
+  "guerra": {
+   "nome": "La via della lancia",
+   "segno": "fatto:combatti",
+   "soglia": 90,
+   "gruppo": "memoria",
+   "effetti": {
+    "difesa": 1.3,
+    "umore": 0.96
+   },
+   "descrizione": "Si diventa adulti solo dopo la prima battaglia."
+  },
+  "quarantena": {
+   "nome": "La porta chiusa",
+   "segno": "epidemia",
+   "soglia": 4,
+   "gruppo": "memoria",
+   "effetti": {
+    "cura": 1.35,
+    "commercio": 0.8
+   },
+   "descrizione": "Chi arriva da lontano aspetta tre notti fuori dal cerchio."
+  }
+ }
+}

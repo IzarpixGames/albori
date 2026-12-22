@@ -1,0 +1,12 @@
+Use your built-in image generation tool, exactly ONE generation call, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the image at length, do not run tests. After the generation copy the PNG from ~/.codex/generated_images to grafica/originali/be_giardini.png (other sheets are being generated at the same time by other processes: copy the file YOUR call produced). At the end only write the file name.
+The attached image shows existing sprites of the game: match exactly that pixel art style, pixel size, outline and chibi proportions, but NOT its subjects.
+
+STYLE: charming, high quality 16-bit era pixel art for a top-down 3/4 view world simulation game. Chunky clearly visible square pixels, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light coming from top-left, earthy warm natural palette with a few saturated accents. No drop shadows on the ground. ABSOLUTELY NO text, letters, numbers, labels, grid lines or frames.
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF everywhere (also in holes inside the sprites); never use magenta, pink or purple inside the sprites.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one sprite centred in each cell, filling about 75% of the cell, never touching the neighbours, at least 24 px of empty space around it.
+
+SUBJECT: 24 decorations that make a town beautiful, each one seen from the front at 3/4 view, small to medium, no people, no letters.
+Row 1 (ancient village): ring of stones with wild flowers; wooden arch covered with ivy; small pond with water lilies and stones; carved wooden bench under a flowering bush; clay pots with red flowers; stone path lantern with moss.
+Row 2 (kingdoms): marble fountain with two basins; hedge cut in the shape of a peacock; rose garden with white fence; marble statue of a dancer; stone well with flowers; long flower bed in yellow, red and blue.
+Row 3 (industrial and modern): cast iron bandstand; big fountain with high water jets; row of trimmed round trees in planters; glass greenhouse; modern abstract bronze sculpture; coloured mosaic bench long and wavy.
+Row 4 (future): tree of light with glowing cyan leaves; fountain of floating water spheres; floating flower island; crystal lamp post with golden light; hologram of a whale over a pedestal; arch of living plants with glowing lights.

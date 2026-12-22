@@ -1,0 +1,2 @@
+{ "name": "albori", "version": "0.1.0", "private": true, "type": "module", "scripts": { "start": "node strumenti/serve.mjs --apri", "test": "node strumenti/prova.mjs", "pubblica": "node strumenti/pubblica.mjs", "web": "node strumenti/web.mjs",
+    "valida": "node strumenti/valida.mjs" } }

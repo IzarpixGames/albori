@@ -1,0 +1,1719 @@
+{
+ "id": "secoli",
+ "nome": "I secoli nuovi",
+ "descrizione": "Cinque epoche dopo il volo, con case, vestiti, mezzi, armi e grandi opere. Un salto grande ogni cento anni, uno più piccolo ogni cinquanta.",
+ "presagio": "Di notte, sopra le case, passa una luce che non è una stella. Nessuno sa ancora darle un nome.",
+ "ere": [
+  {
+   "id": "citta",
+   "nome": "Età delle città",
+   "quando": [
+    "cemento",
+    "televisione"
+   ],
+   "vesti": "p6",
+   "abito": "citta",
+   "salto": 1
+  },
+  {
+   "id": "rete",
+   "nome": "Età della Rete",
+   "quando": [
+    "calcolatore",
+    "rete"
+   ],
+   "vesti": "p6",
+   "abito": "rete"
+  },
+  {
+   "id": "domani",
+   "nome": "Età dei robot",
+   "quando": [
+    "robotica",
+    "fusione"
+   ],
+   "vesti": "p6",
+   "abito": "domani",
+   "salto": 1
+  },
+  {
+   "id": "orbita",
+   "nome": "Età delle orbite",
+   "quando": [
+    "cupole",
+    "ascensore"
+   ],
+   "vesti": "p6",
+   "abito": "orbita"
+  },
+  {
+   "id": "stelle",
+   "nome": "Età delle stelle",
+   "quando": [
+    "luce_solida",
+    "portale"
+   ],
+   "vesti": "p6",
+   "abito": "stelle",
+   "salto": 1
+  }
+ ],
+ "scoperte": {
+  "cinema": {
+   "nome": "Cinema",
+   "era": "cielo",
+   "richiede": [
+    "elettricita",
+    "racconti"
+   ],
+   "da": {
+    "parla": 0.5,
+    "artigianato": 0.6,
+    "sogna": 0.06
+   },
+   "costo": 2200,
+   "effetti": {
+    "umore": 1.08
+   },
+   "descrizione": "Storie di luce su un lenzuolo.",
+   "racconto": "{chi} fa correre delle ombre su un lenzuolo bianco. A {villaggio} qualcuno prova a guardarci dietro."
+  },
+  "cemento": {
+   "nome": "Cemento armato",
+   "era": "citta",
+   "richiede": [
+    "elettricita",
+    "motori"
+   ],
+   "da": {
+    "costruisci": 1.2,
+    "artigianato": 0.8,
+    "studia": 0.6
+   },
+   "costo": 3000,
+   "effetti": {
+    "velocita.costruisci": 1.3
+   },
+   "descrizione": "Pietra liquida con dentro ossa di ferro.",
+   "racconto": "{chi} versa la pietra come fosse minestra, e la mattina dopo è un muro. A {villaggio} si comincia a costruire verso l'alto."
+  },
+  "televisione": {
+   "nome": "Televisione",
+   "era": "citta",
+   "richiede": [
+    "radio",
+    "cinema"
+   ],
+   "da": {
+    "artigianato": 0.8,
+    "studia": 1,
+    "parla": 0.3
+   },
+   "costo": 3200,
+   "effetti": {
+    "umore": 1.06,
+    "sapere": 1.1
+   },
+   "descrizione": "Una finestra che dà su un altro posto.",
+   "racconto": "{chi} accende una scatola e dentro c'è una faccia. A {villaggio} le piazze, la sera, si svuotano."
+  },
+  "antibiotici": {
+   "nome": "Antibiotici",
+   "era": "citta",
+   "richiede": [
+    "medicina",
+    "elettricita"
+   ],
+   "da": {
+    "cura": 1.4,
+    "studia": 1
+   },
+   "costo": 3000,
+   "effetti": {
+    "cura": 1.6,
+    "vita": 1.08
+   },
+   "descrizione": "Una muffa che salva la vita.",
+   "racconto": "{chi} dimentica un piattino sul davanzale. La muffa che ci cresce salva mezza {villaggio}."
+  },
+  "aviogetti": {
+   "nome": "Aviogetti",
+   "era": "citta",
+   "richiede": [
+    "volo",
+    "motori"
+   ],
+   "da": {
+    "studia": 1,
+    "esplora": 1.4
+   },
+   "costo": 3300,
+   "effetti": {
+    "commercio": 1.2
+   },
+   "descrizione": "Più veloci del proprio rumore.",
+   "racconto": "Prima passa la cosa, poi arriva il rumore. {chi} atterra a {villaggio} con i capelli dritti."
+  },
+  "trattori": {
+   "nome": "Trattori",
+   "era": "citta",
+   "richiede": [
+    "motori",
+    "aratro"
+   ],
+   "da": {
+    "coltiva": 1.6,
+    "artigianato": 0.4
+   },
+   "costo": 2600,
+   "effetti": {
+    "resa.coltiva": 1.45
+   },
+   "descrizione": "Un bue di ferro che non si stanca.",
+   "racconto": "Il bue di ferro di {chi} ara in una mattina il campo di un mese. A {villaggio} i buoi veri guardano dal recinto."
+  },
+  "calcolatore": {
+   "nome": "Calcolatore",
+   "era": "rete",
+   "richiede": [
+    "televisione",
+    "scienza"
+   ],
+   "da": {
+    "studia": 1.4,
+    "prova": 0.8
+   },
+   "costo": 3600,
+   "effetti": {
+    "sapere": 1.25
+   },
+   "descrizione": "Una stanza che sa contare.",
+   "racconto": "La stanza di {chi} fa in un respiro i conti di un anno. A {villaggio} le chiedono che tempo farà, e risponde."
+  },
+  "razzi": {
+   "nome": "Razzi",
+   "era": "rete",
+   "richiede": [
+    "aviogetti",
+    "calcolatore"
+   ],
+   "da": {
+    "studia": 1,
+    "sogna": 0.08,
+    "esplora": 1
+   },
+   "costo": 3900,
+   "effetti": {
+    "umore": 1.06
+   },
+   "descrizione": "Una colonna di fuoco che spinge verso l'alto.",
+   "racconto": "{chi} conta all'indietro, poi {villaggio} trema. Quando il fumo si apre, in cielo c'è una stella che si muove."
+  },
+  "rete": {
+   "nome": "La Rete",
+   "era": "rete",
+   "richiede": [
+    "calcolatore",
+    "radio"
+   ],
+   "da": {
+    "parla": 0.7,
+    "studia": 1,
+    "commercia": 1
+   },
+   "costo": 3700,
+   "effetti": {
+    "sapere": 1.25,
+    "commercio": 1.3
+   },
+   "descrizione": "Tutti possono parlare con tutti, sempre.",
+   "racconto": "{chi} manda un saluto, e la risposta arriva da un posto dove è già notte. Da allora a {villaggio} nessuno è più del tutto solo, né del tutto in pace."
+  },
+  "sole_vento": {
+   "nome": "Energia pulita",
+   "era": "rete",
+   "richiede": [
+    "elettricita",
+    "cemento"
+   ],
+   "da": {
+    "artigianato": 1,
+    "studia": 0.8,
+    "coltiva": 0.4
+   },
+   "costo": 3400,
+   "effetti": {
+    "cura": 1.1,
+    "umore": 1.05
+   },
+   "descrizione": "La luce fatta con la luce.",
+   "racconto": "{chi} mette uno specchio nero sul tetto e la lampada si accende da sola. A {villaggio} spengono l'ultima ciminiera."
+  },
+  "robotica": {
+   "nome": "Robot",
+   "era": "domani",
+   "richiede": [
+    "rete",
+    "trattori"
+   ],
+   "da": {
+    "artigianato": 1.4,
+    "studia": 1,
+    "prova": 0.6
+   },
+   "costo": 4000,
+   "effetti": {
+    "velocita.costruisci": 1.4,
+    "velocita.artigianato": 1.4,
+    "carico": 1.3
+   },
+   "descrizione": "Mani che non hanno sonno.",
+   "racconto": "Il primo robot di {villaggio} porta una cassa per la strada, si ferma, e saluta. {chi} giura di non averglielo insegnato."
+  },
+  "fusione": {
+   "nome": "Fusione",
+   "era": "domani",
+   "richiede": [
+    "sole_vento",
+    "calcolatore"
+   ],
+   "da": {
+    "studia": 1.5,
+    "sogna": 0.06
+   },
+   "costo": 4300,
+   "effetti": {
+    "velocita.artigianato": 1.2,
+    "umore": 1.06
+   },
+   "descrizione": "Un pezzetto di sole chiuso in una bottiglia.",
+   "racconto": "Per un istante, sotto {villaggio}, {chi} accende una stella grande come un pugno. E la stella resta accesa."
+  },
+  "levitazione": {
+   "nome": "Levitazione",
+   "era": "domani",
+   "richiede": [
+    "robotica",
+    "razzi"
+   ],
+   "da": {
+    "esplora": 1.4,
+    "studia": 1
+   },
+   "costo": 4200,
+   "effetti": {
+    "passo": 1.15,
+    "commercio": 1.2
+   },
+   "descrizione": "La strada diventa un'opinione.",
+   "racconto": "La macchina di {chi} non tocca terra. A {villaggio} i bambini si sdraiano sotto per controllare."
+  },
+  "orti_verticali": {
+   "nome": "Orti verticali",
+   "era": "domani",
+   "richiede": [
+    "sole_vento",
+    "trattori"
+   ],
+   "da": {
+    "coltiva": 1.6,
+    "raccogli": 0.6
+   },
+   "costo": 3900,
+   "effetti": {
+    "resa.coltiva": 1.5,
+    "cibo": 1.15
+   },
+   "descrizione": "Un campo messo in piedi.",
+   "racconto": "{chi} mette il campo in piedi, un piano sopra l'altro. A {villaggio} si raccolgono fragole con la neve."
+  },
+  "cupole": {
+   "nome": "Città in orbita",
+   "era": "orbita",
+   "richiede": [
+    "razzi",
+    "fusione"
+   ],
+   "da": {
+    "studia": 1.2,
+    "costruisci": 1,
+    "sogna": 0.06
+   },
+   "costo": 4600,
+   "effetti": {
+    "sapere": 1.15,
+    "umore": 1.06
+   },
+   "descrizione": "Case dove il cielo è sotto.",
+   "racconto": "{chi} dorme per la prima volta con {villaggio} fuori dalla finestra, piccola come un sasso."
+  },
+  "ascensore": {
+   "nome": "Ascensore spaziale",
+   "era": "orbita",
+   "richiede": [
+    "levitazione",
+    "fusione"
+   ],
+   "da": {
+    "costruisci": 1.4,
+    "studia": 1
+   },
+   "costo": 4700,
+   "effetti": {
+    "commercio": 1.3,
+    "carico": 1.3
+   },
+   "descrizione": "Un filo teso fra la terra e il cielo.",
+   "racconto": "A {villaggio} un filo sale e non finisce. {chi} preme il bottone, e per tre giorni guarda allontanarsi casa."
+  },
+  "giardini_lune": {
+   "nome": "Giardini sulle lune",
+   "era": "orbita",
+   "richiede": [
+    "orti_verticali",
+    "razzi"
+   ],
+   "da": {
+    "coltiva": 1.4,
+    "esplora": 1
+   },
+   "costo": 4500,
+   "effetti": {
+    "resa.coltiva": 1.25,
+    "umore": 1.08
+   },
+   "descrizione": "Il primo fiore dove non c'è vento.",
+   "racconto": "{chi} pianta un seme preso a {villaggio} in una terra che non aveva mai visto un'ombra. Spunta."
+  },
+  "luce_solida": {
+   "nome": "Luce solida",
+   "era": "stelle",
+   "richiede": [
+    "cupole",
+    "levitazione"
+   ],
+   "da": {
+    "studia": 1.3,
+    "artigianato": 1.2,
+    "sogna": 0.08
+   },
+   "costo": 5000,
+   "effetti": {
+    "velocita.costruisci": 1.4,
+    "umore": 1.1
+   },
+   "descrizione": "Muri fatti di mattino.",
+   "racconto": "{chi} si appoggia a un raggio di luce, e il raggio tiene. A {villaggio} si smette di chiudere le porte."
+  },
+  "portale": {
+   "nome": "Il Portale",
+   "era": "stelle",
+   "richiede": [
+    "ascensore",
+    "luce_solida"
+   ],
+   "da": {
+    "studia": 1.3,
+    "esplora": 1.4,
+    "sogna": 0.08
+   },
+   "costo": 5400,
+   "effetti": {
+    "commercio": 1.4,
+    "sapere": 1.2
+   },
+   "descrizione": "Una porta con un altro cielo dietro.",
+   "racconto": "Dall'altra parte del cerchio c'è un altro cielo. {chi} si volta verso {villaggio}, saluta, e fa un passo."
+  },
+  "canto_stelle": {
+   "nome": "Il canto delle stelle",
+   "era": "stelle",
+   "richiede": [
+    "cupole",
+    "racconti"
+   ],
+   "da": {
+    "parla": 0.6,
+    "sogna": 0.1,
+    "prega": 0.8
+   },
+   "costo": 4800,
+   "effetti": {
+    "umore": 1.12,
+    "fede": 1.1
+   },
+   "descrizione": "Qualcuno, molto lontano, risponde.",
+   "racconto": "Una notte, a {villaggio}, il cielo canta. {chi} riconosce la melodia: è quella che i primi due fischiavano accanto al fuoco."
+  }
+ },
+ "edifici": {
+  "palazzo": {
+   "nome": "Condominio",
+   "sprite": "em_citta_n_6",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 56,
+    "acciaio": 5
+   },
+   "lavoro": 720,
+   "letti": 24,
+   "grado": 9,
+   "prio": 5,
+   "serve": "cemento",
+   "luce": true
+  },
+  "casa_rete": {
+   "nome": "Casa di vetro",
+   "sprite": "em_rete_n_7",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 56,
+    "acciaio": 5
+   },
+   "lavoro": 720,
+   "letti": 26,
+   "grado": 10,
+   "prio": 5,
+   "serve": "rete",
+   "luce": true
+  },
+  "casa_viva": {
+   "nome": "Casa viva",
+   "sprite": "em_domani_n_8",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 56,
+    "acciaio": 5
+   },
+   "lavoro": 720,
+   "letti": 28,
+   "grado": 11,
+   "prio": 5,
+   "serve": "robotica",
+   "luce": true
+  },
+  "modulo": {
+   "nome": "Casa orbitale",
+   "sprite": "em_orbita_n_6",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 56,
+    "acciaio": 5
+   },
+   "lavoro": 720,
+   "letti": 30,
+   "grado": 12,
+   "prio": 5,
+   "serve": "cupole",
+   "luce": true
+  },
+  "casa_luce": {
+   "nome": "Casa di luce",
+   "sprite": "em_stelle_n_7",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 56,
+    "acciaio": 5
+   },
+   "lavoro": 720,
+   "letti": 32,
+   "grado": 13,
+   "prio": 5,
+   "serve": "luce_solida",
+   "luce": true
+  },
+  "aerostazione": {
+   "nome": "Aerostazione",
+   "sprite": "op_terminal",
+   "dim": [
+    6,
+    4
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 14,
+    "macchinari": 3
+   },
+   "lavoro": 1700,
+   "prio": 2.6,
+   "serve": "aviogetti",
+   "da": 26,
+   "unico": true,
+   "raggio": 12,
+   "luce": true,
+   "mezzo": "jet",
+   "effetti": {
+    "commercio": 1.3
+   }
+  },
+  "eliporto": {
+   "nome": "Eliporto",
+   "sprite": "em_citta_n_18",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 60,
+    "acciaio": 8
+   },
+   "lavoro": 800,
+   "prio": 1.8,
+   "serve": "cemento",
+   "da": 24,
+   "unico": true,
+   "raggio": 9,
+   "luce": true,
+   "mezzo": "elicottero",
+   "fino": "levitazione"
+  },
+  "scalo_aereo": {
+   "nome": "Scalo delle auto volanti",
+   "sprite": "em_domani_n_15",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 10
+   },
+   "lavoro": 900,
+   "prio": 2.2,
+   "serve": "levitazione",
+   "da": 22,
+   "unico": true,
+   "raggio": 9,
+   "luce": true,
+   "mezzo": "disco"
+  },
+  "astroporto": {
+   "nome": "Astroporto",
+   "sprite": "em_orbita_n_19",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 90,
+    "acciaio": 14
+   },
+   "lavoro": 1200,
+   "prio": 2.4,
+   "serve": "cupole",
+   "da": 24,
+   "unico": true,
+   "raggio": 10,
+   "luce": true,
+   "mezzo": "astronave",
+   "effetti": {
+    "commercio": 1.3
+   }
+  },
+  "op_traliccio": {
+   "nome": "Torre di ferro",
+   "sesso": "f",
+   "sprite": "op_traliccio",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "vapore",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "A {villaggio} una torre di ferro sale oltre le nuvole basse. Dicono che è brutta, e ci salgono tutti."
+  },
+  "op_cristallo": {
+   "nome": "Palazzo di cristallo",
+   "sesso": "m",
+   "sprite": "op_cristallo",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "vapore",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Dentro il palazzo di cristallo di {villaggio} crescono le palme, e fuori nevica."
+  },
+  "op_ruota": {
+   "nome": "Ruota panoramica",
+   "sesso": "f",
+   "sprite": "op_ruota",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "elettricita",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Dalla ruota di {villaggio} si vede casa propria, e sembra di qualcun altro."
+  },
+  "op_ponte": {
+   "nome": "Ponte sospeso",
+   "sesso": "m",
+   "sprite": "op_ponte",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "ferrovia",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Il ponte di {villaggio} canta quando tira vento."
+  },
+  "op_orologio": {
+   "nome": "Torre dell'orologio a vapore",
+   "sesso": "f",
+   "sprite": "op_orologio",
+   "dim": [
+    3,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "vapore",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "A {villaggio} l'ora esatta fischia. Nessuno ha più scuse."
+  },
+  "op_stazione": {
+   "nome": "Grande stazione",
+   "sesso": "f",
+   "sprite": "op_stazione",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "ferrovia",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Nella grande stazione di {villaggio} ci si saluta sotto un cielo di vetro."
+  },
+  "op_deco": {
+   "nome": "Grattacielo con la guglia",
+   "sesso": "m",
+   "sprite": "op_deco",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "cemento",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Il tetto del grattacielo di {villaggio} buca la nebbia. Le aquile si offendono."
+  },
+  "op_cinema": {
+   "nome": "Palazzo del cinema",
+   "sesso": "m",
+   "sprite": "op_cinema",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "cinema",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Al palazzo del cinema di {villaggio} si piange tutti insieme, al buio."
+  },
+  "op_diga": {
+   "nome": "Diga",
+   "sesso": "f",
+   "sprite": "op_diga",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "cemento",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "La diga di {villaggio} tiene fermo un lago intero con la schiena."
+  },
+  "op_telescopio": {
+   "nome": "Radiotelescopio",
+   "sesso": "m",
+   "sprite": "op_telescopio",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "rete",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "L'orecchio di {villaggio} è puntato in alto. Per ora sente solo vento."
+  },
+  "op_parco": {
+   "nome": "Parco dei divertimenti",
+   "sesso": "m",
+   "sprite": "op_parco",
+   "dim": [
+    5,
+    4
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "televisione",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "A {villaggio} si paga per avere paura, e si ride."
+  },
+  "op_gemelle": {
+   "nome": "Torri gemelle di vetro",
+   "sesso": "f",
+   "sprite": "op_gemelle",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "rete",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Le due torri di {villaggio} si guardano allo specchio."
+  },
+  "op_opera": {
+   "nome": "Teatro delle vele",
+   "sesso": "m",
+   "sprite": "op_opera",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "cemento",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Le vele del teatro di {villaggio} non vanno da nessuna parte, ma portano lontano."
+  },
+  "op_arena": {
+   "nome": "Arena di luce",
+   "sesso": "f",
+   "sprite": "op_arena",
+   "dim": [
+    6,
+    4
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "rete",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "L'arena di {villaggio} di notte si vede dalle montagne."
+  },
+  "op_foresta": {
+   "nome": "Bosco verticale",
+   "sesso": "m",
+   "sprite": "op_foresta",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "sole_vento",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "A {villaggio} il bosco è salito sui balconi."
+  },
+  "op_solare": {
+   "nome": "Torre solare",
+   "sesso": "f",
+   "sprite": "op_solare",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "sole_vento",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Mille specchi guardano la torre di {villaggio}, e la torre brucia senza fumo."
+  },
+  "op_acquario": {
+   "nome": "Grande acquario",
+   "sesso": "m",
+   "sprite": "op_acquario",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "rete",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Nell'acquario di {villaggio} i pesci guardano passare la gente."
+  },
+  "op_ascensore": {
+   "nome": "Ascensore per il cielo",
+   "sesso": "m",
+   "sprite": "op_ascensore",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "ascensore",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Il filo di {villaggio} sale, sale, e la testa non basta a seguirlo."
+  },
+  "op_rampa": {
+   "nome": "Rampa di lancio",
+   "sesso": "f",
+   "sprite": "op_rampa",
+   "dim": [
+    5,
+    4
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "razzi",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Alla rampa di {villaggio} si conta sempre all'indietro."
+  },
+  "op_robot": {
+   "nome": "Colosso di metallo",
+   "sesso": "m",
+   "sprite": "op_robot",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "robotica",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Il colosso di {villaggio} non fa niente. Sta lì, e tutti si sentono più tranquilli."
+  },
+  "op_isola": {
+   "nome": "Giardino sospeso nel vuoto",
+   "sesso": "m",
+   "sprite": "op_isola",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "levitazione",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Un pezzo di prato si è staccato da {villaggio} e galleggia. Ci fanno i picnic."
+  },
+  "op_osservatorio": {
+   "nome": "Osservatorio di cristallo",
+   "sesso": "m",
+   "sprite": "op_osservatorio",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "canto_stelle",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "Dall'osservatorio di {villaggio} parte un raggio. Aspettano che torni."
+  },
+  "op_portale": {
+   "nome": "Porta delle stelle",
+   "sesso": "f",
+   "sprite": "op_portale",
+   "dim": [
+    5,
+    3
+   ],
+   "costo": {
+    "pietra": 120,
+    "acciaio": 12
+   },
+   "lavoro": 2200,
+   "prio": 2.6,
+   "serve": "portale",
+   "da": 26,
+   "unico": true,
+   "raggio": 8,
+   "meraviglia": true,
+   "luce": true,
+   "effetti": {
+    "umore": 1.05,
+    "commercio": 1.05
+   },
+   "racconto": "La porta di {villaggio} è accesa giorno e notte. Ogni tanto ne esce qualcuno con la neve sulle spalle."
+  }
+ },
+ "mezzi": {
+  "jet": {
+   "nome": "aereo di linea",
+   "sesso": "m",
+   "sprite": "vo_jet",
+   "via": "aria",
+   "quota": 4.6,
+   "passo": 0.62,
+   "alto": 2
+  },
+  "elicottero": {
+   "nome": "elicottero",
+   "sesso": "m",
+   "sprite": "vo_elicottero",
+   "via": "aria",
+   "quota": 3,
+   "passo": 0.34,
+   "alto": 2
+  },
+  "disco": {
+   "nome": "disco volante",
+   "sesso": "m",
+   "sprite": "vo_disco",
+   "via": "aria",
+   "quota": 2.8,
+   "passo": 0.5,
+   "alto": 2
+  },
+  "astronave": {
+   "nome": "astronave",
+   "sesso": "f",
+   "sprite": "vo_astronave",
+   "via": "aria",
+   "quota": 5.4,
+   "passo": 0.56,
+   "alto": 3
+  },
+  "m_utilitaria": {
+   "nome": "utilitaria rossa",
+   "sesso": "f",
+   "sprite": "v3_utilitaria",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.38,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 2,
+   "carico": 4,
+   "fino": "levitazione"
+  },
+  "m_suv": {
+   "nome": "fuoristrada",
+   "sesso": "m",
+   "sprite": "v3_suv",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.38,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 1.4,
+   "carico": 4,
+   "fino": "levitazione"
+  },
+  "m_taxi": {
+   "nome": "taxi giallo",
+   "sesso": "m",
+   "sprite": "v3_taxi",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.38,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 1.6,
+   "carico": 4,
+   "fino": "levitazione"
+  },
+  "m_furgone": {
+   "nome": "furgone",
+   "sesso": "m",
+   "sprite": "v3_furgone",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.38,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 1.4,
+   "carico": 4,
+   "fino": "levitazione"
+  },
+  "m_bus": {
+   "nome": "autobus lungo",
+   "sesso": "m",
+   "sprite": "v3_bus",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.38,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 1,
+   "carico": 4,
+   "fino": "levitazione"
+  },
+  "m_polizia": {
+   "nome": "macchina della ronda",
+   "sesso": "f",
+   "sprite": "v3_polizia",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.38,
+   "alto": 1.6,
+   "serve": [
+    "cemento"
+   ],
+   "peso": 0.7,
+   "carico": 4,
+   "fino": "levitazione"
+  },
+  "m_elettrica": {
+   "nome": "auto elettrica",
+   "sesso": "f",
+   "sprite": "v3_elettrica",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "rete"
+   ],
+   "peso": 2,
+   "carico": 4,
+   "fino": "cupole"
+  },
+  "m_busverde": {
+   "nome": "autobus con il giardino",
+   "sesso": "m",
+   "sprite": "v3_busverde",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "rete"
+   ],
+   "peso": 1,
+   "carico": 4,
+   "fino": "cupole"
+  },
+  "m_cargobici": {
+   "nome": "bici da carico",
+   "sesso": "f",
+   "sprite": "v3_cargobici",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "rete"
+   ],
+   "peso": 1,
+   "carico": 4,
+   "fino": "cupole"
+  },
+  "m_capsula": {
+   "nome": "capsula che si guida da sola",
+   "sesso": "f",
+   "sprite": "v3_capsula",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "rete"
+   ],
+   "peso": 1.4,
+   "carico": 4,
+   "fino": "cupole"
+  },
+  "m_camione": {
+   "nome": "camion elettrico",
+   "sesso": "m",
+   "sprite": "v3_camione",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "rete"
+   ],
+   "peso": 1,
+   "carico": 4,
+   "fino": "cupole"
+  },
+  "m_scooter": {
+   "nome": "monopattino",
+   "sesso": "m",
+   "sprite": "v3_scooter",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "serve": [
+    "rete"
+   ],
+   "peso": 1,
+   "carico": 4,
+   "fino": "cupole"
+  },
+  "m_hover": {
+   "nome": "auto che galleggia",
+   "sesso": "f",
+   "sprite": "v3_hover",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.46,
+   "alto": 1.6,
+   "serve": [
+    "levitazione"
+   ],
+   "peso": 2,
+   "carico": 4,
+   "fino": "portale",
+   "librato": 1
+  },
+  "m_hoversport": {
+   "nome": "auto che galleggia arancione",
+   "sesso": "f",
+   "sprite": "v3_hoversport",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.46,
+   "alto": 1.6,
+   "serve": [
+    "levitazione"
+   ],
+   "peso": 1.4,
+   "carico": 4,
+   "fino": "portale",
+   "librato": 1
+  },
+  "m_hoverbus": {
+   "nome": "autobus che galleggia",
+   "sesso": "m",
+   "sprite": "v3_hoverbus",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.46,
+   "alto": 1.6,
+   "serve": [
+    "levitazione"
+   ],
+   "peso": 1,
+   "carico": 4,
+   "fino": "portale",
+   "librato": 1
+  },
+  "m_piattaforma": {
+   "nome": "piattaforma volante",
+   "sesso": "f",
+   "sprite": "v3_piattaforma",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.46,
+   "alto": 1.6,
+   "serve": [
+    "levitazione"
+   ],
+   "peso": 1,
+   "carico": 4,
+   "fino": "portale",
+   "librato": 1
+  },
+  "m_aerotaxi": {
+   "nome": "aerotaxi",
+   "sesso": "m",
+   "sprite": "v3_aerotaxi",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.46,
+   "alto": 1.6,
+   "serve": [
+    "levitazione"
+   ],
+   "peso": 1.2,
+   "carico": 4,
+   "fino": "portale",
+   "librato": 1
+  },
+  "m_rover": {
+   "nome": "rover a sei ruote",
+   "sesso": "m",
+   "sprite": "v3_rover",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.34,
+   "alto": 1.6,
+   "serve": [
+    "cupole"
+   ],
+   "peso": 1.2,
+   "carico": 4
+  },
+  "m_robot": {
+   "nome": "robot facchino",
+   "sesso": "m",
+   "sprite": "v3_robot",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "serve": [
+    "cupole"
+   ],
+   "peso": 1.4,
+   "carico": 4
+  },
+  "m_pulitore": {
+   "nome": "robot spazzino",
+   "sesso": "m",
+   "sprite": "v3_pulitore",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "serve": [
+    "cupole"
+   ],
+   "peso": 1,
+   "carico": 4
+  },
+  "m_aliante": {
+   "nome": "aliante di cristallo",
+   "sesso": "m",
+   "sprite": "v3_aliante",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.52,
+   "alto": 1.6,
+   "serve": [
+    "portale"
+   ],
+   "peso": 1.6,
+   "carico": 4,
+   "librato": 1
+  },
+  "m_carrozza": {
+   "nome": "carrozza d'oro che galleggia",
+   "sesso": "f",
+   "sprite": "v3_carrozza",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.52,
+   "alto": 1.6,
+   "serve": [
+    "portale"
+   ],
+   "peso": 1,
+   "carico": 4,
+   "librato": 1
+  },
+  "m_navetta": {
+   "nome": "navetta personale",
+   "sesso": "f",
+   "sprite": "v3_navetta",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.52,
+   "alto": 1.6,
+   "serve": [
+    "portale"
+   ],
+   "peso": 1.6,
+   "carico": 4,
+   "librato": 1
+  }
+ },
+ "eventi": {
+  "blackout": {
+   "nome": "Il grande buio",
+   "peso": 1,
+   "stagioni": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minAnno": 170,
+   "testo": "A {villaggio} si spengono tutte le luci insieme. Dopo un po' qualcuno porta una candela, e si torna a raccontare.",
+   "fa": [
+    {
+     "op": "effetto",
+     "giorni": 1,
+     "effetti": {
+      "umore": 1.08
+     },
+     "locale": true
+    }
+   ]
+  },
+  "festival": {
+   "nome": "Il festival",
+   "peso": 1.2,
+   "stagioni": [
+    1
+   ],
+   "minAnno": 190,
+   "testo": "A {villaggio} si suona per tre notti di fila. La quarta mattina nessuno sente la sveglia.",
+   "fa": [
+    {
+     "op": "effetto",
+     "giorni": 2,
+     "effetti": {
+      "umore": 1.15
+     },
+     "locale": true
+    }
+   ]
+  },
+  "stelle_cadute": {
+   "nome": "Ferro dal cielo",
+   "peso": 0.5,
+   "stagioni": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minAnno": 260,
+   "testo": "Un vecchio satellite rientra e si spegne sopra {villaggio}. Tutti esprimono un desiderio, per sicurezza.",
+   "fa": [
+    {
+     "op": "effetto",
+     "giorni": 1,
+     "effetti": {
+      "sapere": 1.2
+     },
+     "locale": true
+    }
+   ]
+  },
+  "visita": {
+   "nome": "La visita",
+   "peso": 0.6,
+   "stagioni": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "minAnno": 400,
+   "testo": "Qualcosa di silenzioso si ferma sopra {villaggio}, guarda per un'ora, e se ne va. Sul prato resta un cerchio, e un fiore che nessuno conosce.",
+   "fa": [
+    {
+     "op": "effetto",
+     "giorni": 3,
+     "effetti": {
+      "sapere": 1.3,
+      "umore": 1.1
+     },
+     "locale": true
+    }
+   ]
+  }
+ },
+ "ritocchi": {
+  "mezzi": {
+   "berlina": {
+    "fino": "televisione"
+   },
+   "camion": {
+    "fino": "rete"
+   },
+   "auto_blu": {
+    "fino": "rete"
+   },
+   "pickup": {
+    "fino": "rete"
+   },
+   "bus": {
+    "fino": "rete"
+   }
+  }
+ }
+}

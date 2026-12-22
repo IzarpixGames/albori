@@ -1,0 +1,1005 @@
+{
+ "id": "giochi",
+ "nome": "Giochi e stadi",
+ "descrizione": "Palla, neve, corse, lotta, vela: ogni terra ha i suoi giochi, e un giorno arrivano gli stadi.",
+ "presagio": "I bambini hanno tracciato una riga nella polvere, e da allora nessuno è d'accordo su chi l'abbia passata per primo.",
+ "edifici": {
+  "sp_campetto": {
+   "nome": "Campetto",
+   "sesso": "m",
+   "sprite": "sp_campetto",
+   "dim": [
+    9,
+    6
+   ],
+   "costo": {
+    "legno": 24,
+    "pietra": 0
+   },
+   "lavoro": 360,
+   "prio": 2.3,
+   "serve": "giochi",
+   "da": 12,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "calcio",
+    "campo": [
+     1.35,
+     2.16,
+     8.1,
+     4.95
+    ],
+    "posti": 6,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_campo_tribuna": {
+   "nome": "Campo con la tribuna",
+   "sesso": "m",
+   "sprite": "sp_campo_tribuna",
+   "dim": [
+    9,
+    6
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.3,
+   "serve": "gare",
+   "da": 20,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "calcio",
+    "campo": [
+     1.08,
+     2.28,
+     7.92,
+     5.2
+    ],
+    "posti": 8,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_stadio": {
+   "nome": "Stadio",
+   "sesso": "m",
+   "sprite": "sp_stadio",
+   "dim": [
+    11,
+    7
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 30,
+   "unico": true,
+   "raggio": 11,
+   "um": 1.08,
+   "luce": true,
+   "svago": {
+    "g": "calcio",
+    "campo": [
+     1.65,
+     2.93,
+     9.35,
+     5.78
+    ],
+    "posti": 10,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.08
+   }
+  },
+  "sp_stadio_grande": {
+   "nome": "Grande stadio",
+   "sesso": "m",
+   "sprite": "sp_stadio_grande",
+   "dim": [
+    12,
+    8
+   ],
+   "costo": {
+    "pietra": 110,
+    "acciaio": 14,
+    "rame": 8
+   },
+   "lavoro": 2400,
+   "prio": 2.3,
+   "serve": "elettricita",
+   "da": 34,
+   "unico": true,
+   "raggio": 11,
+   "um": 1.1,
+   "luce": true,
+   "svago": {
+    "g": "calcio",
+    "campo": [
+     2.16,
+     3.49,
+     9.84,
+     6.44
+    ],
+    "posti": 10,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.1
+   }
+  },
+  "sp_pista": {
+   "nome": "Pista di atletica",
+   "sesso": "f",
+   "sprite": "sp_pista",
+   "dim": [
+    10,
+    6
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 28,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "corsa",
+    "campo": [
+     0.9,
+     2.11,
+     9.1,
+     5.31
+    ],
+    "posti": 6,
+    "giro": 1,
+    "duro": 1,
+    "gara": "Corse"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_velodromo": {
+   "nome": "Velodromo",
+   "sesso": "m",
+   "sprite": "sp_velodromo",
+   "dim": [
+    10,
+    6
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 28,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "corsa",
+    "campo": [
+     0.9,
+     1.88,
+     9.1,
+     5.03
+    ],
+    "posti": 6,
+    "giro": 1,
+    "duro": 1,
+    "gara": "Corse in tondo"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_pista_sci": {
+   "nome": "Pista da sci",
+   "sesso": "f",
+   "sprite": "sp_pista_sci",
+   "dim": [
+    9,
+    6
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 12
+   },
+   "lavoro": 660,
+   "prio": 2.3,
+   "serve": "sci",
+   "da": 12,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "gelo"
+   ],
+   "um": 1.07,
+   "svago": {
+    "g": "scia",
+    "campo": [
+     1.62,
+     1.51,
+     6.84,
+     5.6
+    ],
+    "posti": 6,
+    "giu": [
+     0.35,
+     0.6
+    ],
+    "giri": 5,
+    "duro": 1,
+    "gara": "Discesa sulla neve"
+   },
+   "effetti": {
+    "umore": 1.07
+   }
+  },
+  "sp_seggiovia": {
+   "nome": "Seggiovia",
+   "sesso": "f",
+   "sprite": "sp_seggiovia",
+   "dim": [
+    9,
+    6
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.3,
+   "serve": "vapore",
+   "da": 28,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "gelo"
+   ],
+   "um": 1.08,
+   "svago": {
+    "g": "scia",
+    "campo": [
+     1.8,
+     1.64,
+     6.48,
+     5.55
+    ],
+    "posti": 8,
+    "giu": [
+     0.95,
+     0.15
+    ],
+    "giri": 5,
+    "duro": 1,
+    "gara": "Slalom"
+   },
+   "effetti": {
+    "umore": 1.08
+   }
+  },
+  "sp_pattini": {
+   "nome": "Pista di pattinaggio",
+   "sesso": "f",
+   "sprite": "sp_pattini",
+   "dim": [
+    8,
+    5
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 12
+   },
+   "lavoro": 660,
+   "prio": 2.3,
+   "serve": "sci",
+   "da": 16,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "um": 1.05,
+   "svago": {
+    "g": "pattina",
+    "campo": [
+     1.28,
+     1.52,
+     7.04,
+     4.21
+    ],
+    "posti": 7,
+    "stagioni": [
+     0,
+     2,
+     3
+    ]
+   },
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "sp_slittino": {
+   "nome": "Pista degli slittini",
+   "sesso": "f",
+   "sprite": "sp_slittino",
+   "dim": [
+    8,
+    6
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.3,
+   "serve": "sci",
+   "da": 20,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "gelo"
+   ],
+   "svago": {
+    "g": "slittino",
+    "campo": [
+     1.6,
+     0.92,
+     6.4,
+     5.53
+    ],
+    "posti": 4,
+    "giu": [
+     0.85,
+     0.3
+    ],
+    "giri": 4,
+    "gara": "Gara di slittini"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_hockey": {
+   "nome": "Palazzo del ghiaccio",
+   "sesso": "m",
+   "sprite": "sp_hockey",
+   "dim": [
+    9,
+    6
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 28,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "um": 1.08,
+   "svago": {
+    "g": "pattina",
+    "campo": [
+     1.08,
+     1.84,
+     7.92,
+     5.23
+    ],
+    "posti": 8,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.08
+   }
+  },
+  "sp_lotta": {
+   "nome": "Cerchio della lotta",
+   "sesso": "m",
+   "sprite": "sp_lotta",
+   "dim": [
+    6,
+    4
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 12
+   },
+   "lavoro": 660,
+   "prio": 2.3,
+   "serve": "giochi",
+   "da": 16,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "sabbia"
+   ],
+   "svago": {
+    "g": "lotta",
+    "campo": [
+     1.2,
+     1.34,
+     4.8,
+     3.19
+    ],
+    "posti": 4,
+    "duro": 1,
+    "fermi": 1,
+    "gara": "Lotta"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_cammelli": {
+   "nome": "Pista dei cammelli",
+   "sesso": "f",
+   "sprite": "sp_cammelli",
+   "dim": [
+    10,
+    6
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.3,
+   "serve": "carovane",
+   "da": 20,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "sabbia"
+   ],
+   "um": 1.06,
+   "svago": {
+    "g": "cavalli",
+    "campo": [
+     0.8,
+     2.12,
+     9.2,
+     5.39
+    ],
+    "posti": 4,
+    "giro": 1,
+    "duro": 1,
+    "gara": "Corsa"
+   },
+   "effetti": {
+    "umore": 1.06
+   }
+  },
+  "sp_sferisterio": {
+   "nome": "Muro della palla",
+   "sesso": "m",
+   "sprite": "sp_sferisterio",
+   "dim": [
+    8,
+    5
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.3,
+   "serve": "giochi",
+   "da": 20,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "sabbia"
+   ],
+   "svago": {
+    "g": "volley",
+    "campo": [
+     1.92,
+     1.27,
+     6.08,
+     4.17
+    ],
+    "posti": 6,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_piscina": {
+   "nome": "Piscina",
+   "sesso": "f",
+   "sprite": "sp_piscina",
+   "dim": [
+    8,
+    5
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.3,
+   "serve": "muratura",
+   "da": 24,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "sabbia"
+   ],
+   "um": 1.07,
+   "svago": {
+    "g": "nuota",
+    "campo": [
+     1.36,
+     2.22,
+     6.64,
+     4.07
+    ],
+    "posti": 5,
+    "stagioni": [
+     0,
+     1,
+     2
+    ]
+   },
+   "effetti": {
+    "umore": 1.07
+   }
+  },
+  "sp_volley": {
+   "nome": "Campo sulla spiaggia",
+   "sesso": "m",
+   "sprite": "sp_volley",
+   "dim": [
+    7,
+    5
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 12
+   },
+   "lavoro": 660,
+   "prio": 2.3,
+   "serve": "giochi",
+   "da": 16,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "riva"
+   ],
+   "svago": {
+    "g": "volley",
+    "campo": [
+     1.54,
+     1.76,
+     5.6,
+     4.31
+    ],
+    "posti": 6,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "gol",
+    "stagioni": [
+     0,
+     1,
+     2
+    ]
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_regata": {
+   "nome": "Tribuna della regata",
+   "sesso": "f",
+   "sprite": "sp_regata",
+   "dim": [
+    9,
+    6
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.3,
+   "serve": "canoa",
+   "da": 20,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "riva"
+   ],
+   "vicino": "acqua",
+   "um": 1.07,
+   "svago": {
+    "g": "rema",
+    "campo": [
+     1.08,
+     3.07,
+     7.92,
+     5.21
+    ],
+    "posti": 4,
+    "duro": 1,
+    "gara": "Regata",
+    "stagioni": [
+     0,
+     1,
+     2
+    ]
+   },
+   "effetti": {
+    "umore": 1.07
+   }
+  },
+  "sp_arcieri": {
+   "nome": "Campo degli arcieri",
+   "sesso": "m",
+   "sprite": "sp_arcieri",
+   "dim": [
+    8,
+    4
+   ],
+   "costo": {
+    "legno": 40,
+    "pietra": 12
+   },
+   "lavoro": 660,
+   "prio": 2.3,
+   "serve": "lancia",
+   "da": 16,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "bosco"
+   ],
+   "svago": {
+    "g": "arco",
+    "campo": [
+     2.16,
+     1.32,
+     6.4,
+     3.5
+    ],
+    "posti": 4,
+    "fermi": 1,
+    "duro": 1,
+    "gara": "Tiro con l'arco"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_percorso": {
+   "nome": "Percorso sugli alberi",
+   "sesso": "m",
+   "sprite": "sp_percorso",
+   "dim": [
+    8,
+    5
+   ],
+   "costo": {
+    "pietra": 100,
+    "legno": 26
+   },
+   "lavoro": 1500,
+   "prio": 2.3,
+   "serve": "corda",
+   "da": 20,
+   "unico": true,
+   "raggio": 11,
+   "cultura": [
+    "bosco"
+   ],
+   "svago": {
+    "g": "corsa",
+    "campo": [
+     1.44,
+     1.93,
+     6.56,
+     4.18
+    ],
+    "posti": 5,
+    "duro": 1
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_ippodromo": {
+   "nome": "Ippodromo",
+   "sesso": "m",
+   "sprite": "sp_ippodromo",
+   "dim": [
+    11,
+    7
+   ],
+   "costo": {
+    "pietra": 130,
+    "legno": 44,
+    "acciaio": 3
+   },
+   "lavoro": 2000,
+   "prio": 2.3,
+   "serve": "cavalcare",
+   "da": 24,
+   "unico": true,
+   "raggio": 11,
+   "um": 1.06,
+   "svago": {
+    "g": "cavalli",
+    "campo": [
+     0.77,
+     2.52,
+     10.23,
+     6.34
+    ],
+    "posti": 4,
+    "giro": 1,
+    "duro": 1,
+    "gara": "Corsa di cavalli"
+   },
+   "effetti": {
+    "umore": 1.06
+   }
+  },
+  "sp_tennis": {
+   "nome": "Campo da tennis",
+   "sesso": "m",
+   "sprite": "sp_tennis",
+   "dim": [
+    7,
+    4
+   ],
+   "costo": {
+    "pietra": 110,
+    "acciaio": 14,
+    "rame": 8
+   },
+   "lavoro": 2400,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 30,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "tennis",
+    "campo": [
+     1.12,
+     1.64,
+     5.88,
+     3.51
+    ],
+    "posti": 2,
+    "squadre": 1,
+    "duro": 1,
+    "gara": "Tennis"
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_bocce": {
+   "nome": "Campo da bocce",
+   "sesso": "m",
+   "sprite": "sp_bocce",
+   "dim": [
+    6,
+    4
+   ],
+   "costo": {
+    "pietra": 110,
+    "argilla": 36,
+    "acciaio": 9
+   },
+   "lavoro": 2200,
+   "prio": 2.3,
+   "serve": "giochi",
+   "da": 28,
+   "unico": true,
+   "raggio": 11,
+   "svago": {
+    "g": "bocce",
+    "campo": [
+     1.2,
+     1.64,
+     4.92,
+     3.37
+    ],
+    "posti": 5,
+    "fermi": 1
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sp_giochi": {
+   "nome": "Parco giochi",
+   "sesso": "m",
+   "sprite": "sp_giochi",
+   "dim": [
+    6,
+    4
+   ],
+   "costo": {
+    "pietra": 110,
+    "acciaio": 14,
+    "rame": 8
+   },
+   "lavoro": 2400,
+   "prio": 2.3,
+   "serve": "sport",
+   "da": 30,
+   "unico": true,
+   "raggio": 11,
+   "luce": true,
+   "svago": {
+    "g": "corsa",
+    "campo": [
+     0.96,
+     2.02,
+     4.56,
+     3.39
+    ],
+    "posti": 8
+   },
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sauna": {
+   "nome": "Sauna",
+   "sesso": "f",
+   "sprite": "sp_sauna",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 30,
+    "pietra": 10
+   },
+   "lavoro": 420,
+   "prio": 2.2,
+   "serve": "carpenteria",
+   "da": 12,
+   "unico": true,
+   "raggio": 6,
+   "cultura": [
+    "gelo"
+   ],
+   "luce": true,
+   "effetti": {
+    "cura": 1.1,
+    "umore": 1.04,
+    "freddo": 0.95
+   }
+  }
+ },
+ "scoperte": {
+  "giochi": {
+   "nome": "Il gioco della palla",
+   "era": "villaggi",
+   "costo": 130,
+   "richiede": [
+    "corda"
+   ],
+   "da": {
+    "gioca": 1,
+    "parla": 0.08
+   },
+   "effetti": {
+    "umore": 1.04
+   },
+   "descrizione": "Una vescica gonfia, due pietre per porta e regole che cambiano ogni giorno.",
+   "racconto": "{chi} calcia una palla di stracci fra due sassi. A {villaggio} qualcuno grida, e nessuno ricorda più che ore sono."
+  },
+  "sci": {
+   "nome": "Sci",
+   "era": "villaggi",
+   "costo": 120,
+   "cultura": [
+    "gelo"
+   ],
+   "richiede": [
+    "concia",
+    "corda"
+   ],
+   "da": {
+    "esplora": 1.5,
+    "gioca": 0.7,
+    "taglia": 0.3,
+    "caccia": 0.4
+   },
+   "effetti": {
+    "passo": 1.06,
+    "umore": 1.04
+   },
+   "descrizione": "Due assi sotto i piedi: la neve smette di essere un muro e diventa una strada.",
+   "racconto": "{chi} lega due assi ai piedi e cade undici volte. La dodicesima, {villaggio} resta a guardare in silenzio."
+  },
+  "gare": {
+   "nome": "Gare e tornei",
+   "era": "regni",
+   "costo": 640,
+   "richiede": [
+    "giochi",
+    "leggi"
+   ],
+   "da": {
+    "sport": 2,
+    "gioca": 0.8,
+    "combatti": 0.5
+   },
+   "effetti": {
+    "umore": 1.04
+   },
+   "descrizione": "Si gioca contro i vicini invece di farsi la guerra. Quasi sempre.",
+   "racconto": "{chi} scrive le regole su una tavola e la inchioda a un palo. Da oggi a {villaggio} si può anche perdere bene."
+  },
+  "sport": {
+   "nome": "Stadi",
+   "era": "macchine",
+   "costo": 1200,
+   "richiede": [
+    "gare",
+    "muratura"
+   ],
+   "da": {
+    "sport": 2,
+    "gioca": 0.8,
+    "costruisci": 0.3
+   },
+   "effetti": {
+    "umore": 1.05
+   },
+   "descrizione": "Un posto grande, solo per guardare altri che corrono.",
+   "racconto": "{chi} conta quanti restano in piedi dietro la corda, e disegna dei gradini. {villaggio} avrà uno stadio."
+  }
+ }
+}

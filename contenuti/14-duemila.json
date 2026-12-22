@@ -1,0 +1,4679 @@
+{
+ "id": "duemila",
+ "nome": "Duemila anni",
+ "descrizione": "Un calendario lungo: ogni secolo ha le sue scoperte, le sue case e i suoi vestiti. Il cielo si riempie solo alla fine.",
+ "presagio": "Qualcuno ha contato i secoli sulle dita, e ha finito le dita.",
+ "scoperte": {
+  "formaggio": {
+   "nome": "Formaggio",
+   "era": "villaggi",
+   "richiede": [
+    "allevamento"
+   ],
+   "da": {
+    "cucina": 1,
+    "raccogli": 0.4
+   },
+   "costo": 150,
+   "anno": 270,
+   "descrizione": "Latte che ha avuto pazienza.",
+   "racconto": "{chi} dimentica il latte in un sacco. Tre giorni dopo {villaggio} litiga per l'ultima fetta.",
+   "effetti": {
+    "cibo": 1.05
+   }
+  },
+  "vino": {
+   "nome": "Vino",
+   "era": "villaggi",
+   "richiede": [
+    "ceramica",
+    "semina"
+   ],
+   "da": {
+    "raccogli": 1,
+    "cucina": 0.6
+   },
+   "costo": 200,
+   "anno": 355,
+   "descrizione": "Uva che racconta storie.",
+   "racconto": "{chi} assaggia l'uva dimenticata nella giara. A {villaggio} quella sera cantano anche i sassi.",
+   "effetti": {
+    "umore": 1.05
+   }
+  },
+  "mercati_notte": {
+   "nome": "Fiere",
+   "era": "villaggi",
+   "richiede": [
+    "baratto"
+   ],
+   "da": {
+    "commercia": 1
+   },
+   "costo": 260,
+   "anno": 485,
+   "descrizione": "Tutto quello che non serve, in un posto solo.",
+   "racconto": "{chi} chiama i vicini con un tamburo. A {villaggio} si vende, si compra e ci si perde.",
+   "effetti": {
+    "commercio": 1.08
+   }
+  },
+  "gioielli": {
+   "nome": "Gioielli",
+   "era": "metalli",
+   "richiede": [
+    "rame"
+   ],
+   "da": {
+    "artigianato": 1
+   },
+   "costo": 280,
+   "anno": 515,
+   "descrizione": "Piccole cose che brillano.",
+   "racconto": "{chi} piega un filo di rame attorno a una pietra. A {villaggio} nessuno guarda più altro.",
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "sapone": {
+   "nome": "Sapone",
+   "era": "metalli",
+   "richiede": [
+    "erboristeria",
+    "fuoco"
+   ],
+   "da": {
+    "cucina": 1,
+    "cura": 1
+   },
+   "costo": 300,
+   "anno": 585,
+   "descrizione": "Cenere e grasso, e profumo.",
+   "racconto": "{chi} si lava le mani con uno strano sasso morbido. A {villaggio} si respira meglio.",
+   "effetti": {
+    "cura": 1.08
+   }
+  },
+  "acquedotti": {
+   "nome": "Acquedotti",
+   "era": "metalli",
+   "richiede": [
+    "muratura"
+   ],
+   "da": {
+    "costruisci": 1
+   },
+   "costo": 480,
+   "anno": 645,
+   "descrizione": "L'acqua viene a piedi.",
+   "racconto": "{chi} convince il fiume a passare sopra la strada. {villaggio} apre la bocca e beve.",
+   "effetti": {
+    "fertilita": 1.05,
+    "cura": 1.04
+   }
+  },
+  "monete": {
+   "nome": "Monete",
+   "era": "metalli",
+   "richiede": [
+    "bronzo",
+    "baratto"
+   ],
+   "da": {
+    "commercia": 1,
+    "artigianato": 0.5
+   },
+   "costo": 460,
+   "anno": 685,
+   "descrizione": "Un disco piccolo che vale una capra.",
+   "racconto": "{chi} stampa una faccia su un pezzo di bronzo. {villaggio} scopre il resto sbagliato.",
+   "effetti": {
+    "commercio": 1.12
+   }
+  },
+  "teatro": {
+   "nome": "Teatro",
+   "era": "metalli",
+   "richiede": [
+    "racconti",
+    "muratura"
+   ],
+   "da": {
+    "gioca": 0.5,
+    "sogna": 1
+   },
+   "costo": 460,
+   "anno": 715,
+   "descrizione": "Fingere tutti insieme.",
+   "racconto": "{chi} si mette una maschera e muore tre volte. {villaggio} vuole il bis.",
+   "effetti": {
+    "umore": 1.06
+   }
+  },
+  "terme": {
+   "nome": "Terme",
+   "era": "metalli",
+   "richiede": [
+    "acquedotti"
+   ],
+   "da": {
+    "costruisci": 1,
+    "cura": 1
+   },
+   "costo": 560,
+   "anno": 750,
+   "descrizione": "Acqua calda e pettegolezzi.",
+   "racconto": "{chi} scalda una vasca grande come una casa. A {villaggio} le decisioni importanti ora si prendono a mollo.",
+   "effetti": {
+    "umore": 1.05,
+    "cura": 1.05
+   }
+  },
+  "mantici": {
+   "nome": "Acciaio",
+   "era": "regni",
+   "richiede": [
+    "ferro"
+   ],
+   "da": {
+    "artigianato": 1,
+    "scava": 0.6
+   },
+   "costo": 640,
+   "anno": 850,
+   "descrizione": "Ferro che ha preso fiato.",
+   "racconto": "{chi} soffia sul fuoco più forte di tutti. A {villaggio} le lame non si piegano più.",
+   "effetti": {
+    "caccia.danno": 1.1
+   }
+  },
+  "tre_campi": {
+   "nome": "Rotazione dei campi",
+   "era": "regni",
+   "richiede": [
+    "aratro",
+    "calendario"
+   ],
+   "da": {
+    "coltiva": 1
+   },
+   "costo": 620,
+   "anno": 890,
+   "descrizione": "Un campo dorme, due lavorano.",
+   "racconto": "{chi} lascia riposare un campo e tutti ridono. L'anno dopo {villaggio} chiede scusa.",
+   "effetti": {
+    "resa.coltiva": 1.12
+   }
+  },
+  "vetro": {
+   "nome": "Vetro",
+   "era": "regni",
+   "richiede": [
+    "ceramica",
+    "carbone"
+   ],
+   "da": {
+    "artigianato": 1
+   },
+   "costo": 900,
+   "anno": 1020,
+   "descrizione": "Sabbia che si lascia attraversare.",
+   "racconto": "{chi} soffia dentro una goccia di fuoco. {villaggio} ha la sua prima finestra.",
+   "effetti": {
+    "umore": 1.03
+   }
+  },
+  "scacchi": {
+   "nome": "Scacchi",
+   "era": "regni",
+   "richiede": [
+    "giochi",
+    "leggi"
+   ],
+   "da": {
+    "gioca": 1,
+    "studia": 0.4
+   },
+   "costo": 800,
+   "anno": 1060,
+   "descrizione": "Una guerra che finisce in tempo per cena.",
+   "racconto": "{chi} intaglia un piccolo re. A {villaggio} due vecchi non si parlano da una settimana, e sono felici.",
+   "effetti": {
+    "sapere": 1.03
+   }
+  },
+  "occhiali": {
+   "nome": "Occhiali",
+   "era": "regni",
+   "richiede": [
+    "vetro",
+    "scienza"
+   ],
+   "da": {
+    "studia": 1,
+    "artigianato": 0.6
+   },
+   "costo": 950,
+   "anno": 1105,
+   "descrizione": "Il mondo aveva i bordi.",
+   "racconto": "{chi} si mette due vetri sul naso e legge fino a notte. A {villaggio} scoprono di essere pieni di rughe.",
+   "effetti": {
+    "sapere": 1.06
+   }
+  },
+  "armature": {
+   "nome": "Armature",
+   "era": "regni",
+   "richiede": [
+    "mantici",
+    "borghi"
+   ],
+   "da": {
+    "artigianato": 1,
+    "combatti": 1
+   },
+   "costo": 950,
+   "anno": 1155,
+   "descrizione": "Un vestito che fa rumore.",
+   "racconto": "{chi} esce di casa vestito di ferro. A {villaggio} lo sentono arrivare dal giorno prima.",
+   "effetti": {
+    "difesa": 1.1
+   }
+  },
+  "orologi": {
+   "nome": "Orologi",
+   "era": "regni",
+   "richiede": [
+    "ferro",
+    "scienza"
+   ],
+   "da": {
+    "studia": 1,
+    "artigianato": 1
+   },
+   "costo": 1000,
+   "anno": 1200,
+   "descrizione": "Adesso si può arrivare in ritardo.",
+   "racconto": "{chi} mette dodici segni su una torre. Da quel giorno a {villaggio} hanno tutti fretta.",
+   "effetti": {
+    "velocita.artigianato": 1.06
+   }
+  },
+  "banche": {
+   "nome": "Banche",
+   "era": "regni",
+   "richiede": [
+    "monete",
+    "scrittura"
+   ],
+   "da": {
+    "commercia": 1,
+    "studia": 0.5
+   },
+   "costo": 1000,
+   "anno": 1215,
+   "descrizione": "Una casa dove i soldi dormono.",
+   "racconto": "{chi} promette di ridare tutto, e qualcosa in più. {villaggio} ci pensa, poi firma.",
+   "effetti": {
+    "commercio": 1.1
+   }
+  },
+  "pittura_olio": {
+   "nome": "Arte",
+   "era": "regni",
+   "richiede": [
+    "pittura",
+    "borghi"
+   ],
+   "da": {
+    "artigianato": 0.7,
+    "sogna": 1
+   },
+   "costo": 1000,
+   "anno": 1260,
+   "descrizione": "Persone ferme, ma vive.",
+   "racconto": "{chi} dipinge un sorriso che a {villaggio} nessuno sa spiegare.",
+   "effetti": {
+    "umore": 1.07
+   }
+  },
+  "bussola": {
+   "nome": "Bussola",
+   "era": "macchine",
+   "richiede": [
+    "rotte",
+    "ferro"
+   ],
+   "da": {
+    "naviga": 1,
+    "esplora": 1
+   },
+   "costo": 1200,
+   "anno": 1300,
+   "descrizione": "Un ago testardo.",
+   "racconto": "{chi} si accorge che l'ago guarda sempre a nord. Da {villaggio} si parte senza salutare per sempre.",
+   "effetti": {
+    "commercio": 1.08
+   }
+  },
+  "cannocchiale": {
+   "nome": "Cannocchiale",
+   "era": "macchine",
+   "richiede": [
+    "occhiali"
+   ],
+   "da": {
+    "studia": 1,
+    "esplora": 1
+   },
+   "costo": 1250,
+   "anno": 1330,
+   "descrizione": "La luna ha i buchi.",
+   "racconto": "{chi} guarda la luna da vicino e resta in silenzio. {villaggio} fa la fila per vedere.",
+   "effetti": {
+    "sapere": 1.05
+   }
+  },
+  "caffe": {
+   "nome": "Caffè",
+   "era": "macchine",
+   "richiede": [
+    "carovane",
+    "fuoco"
+   ],
+   "da": {
+    "commercia": 1,
+    "cucina": 1
+   },
+   "costo": 1200,
+   "anno": 1350,
+   "descrizione": "Il sonno, ma al contrario.",
+   "racconto": "{chi} beve una cosa nera e amara, poi riordina tutta {villaggio} in una notte.",
+   "effetti": {
+    "velocita.studia": 1.08,
+    "umore": 1.03
+   }
+  },
+  "serre": {
+   "nome": "Serre",
+   "era": "macchine",
+   "richiede": [
+    "vetro",
+    "aratro"
+   ],
+   "da": {
+    "coltiva": 1
+   },
+   "costo": 1300,
+   "anno": 1390,
+   "descrizione": "Un'estate in scatola.",
+   "racconto": "{chi} coltiva limoni sotto la neve. A {villaggio} qualcuno grida alla magia.",
+   "effetti": {
+    "resa.coltiva": 1.08
+   }
+  },
+  "telai": {
+   "nome": "Telai a vapore",
+   "era": "macchine",
+   "richiede": [
+    "vapore",
+    "tessitura"
+   ],
+   "da": {
+    "artigianato": 1
+   },
+   "costo": 1700,
+   "anno": 1445,
+   "descrizione": "Mille mani che non si stancano.",
+   "racconto": "{chi} attacca il vapore al telaio. {villaggio} si sveglia coperta di stoffa.",
+   "effetti": {
+    "resa.artigianato": 1.1
+   }
+  },
+  "telegrafo": {
+   "nome": "Telegrafo",
+   "era": "macchine",
+   "richiede": [
+    "ferrovia",
+    "scienza"
+   ],
+   "da": {
+    "studia": 1
+   },
+   "costo": 1900,
+   "anno": 1525,
+   "descrizione": "Punto. Linea. Punto.",
+   "racconto": "{chi} batte tre colpi su un filo, e lontano qualcuno risponde. {villaggio} non è più sola.",
+   "effetti": {
+    "commercio": 1.06
+   }
+  },
+  "fotografia": {
+   "nome": "Fotografia",
+   "era": "macchine",
+   "richiede": [
+    "vetro",
+    "scienza"
+   ],
+   "da": {
+    "artigianato": 1,
+    "studia": 1
+   },
+   "costo": 1900,
+   "anno": 1550,
+   "descrizione": "Fermi così. Fermi. Ho detto fermi.",
+   "racconto": "{chi} chiede a {villaggio} di non muoversi. Nella prima foto sono tutti mossi.",
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "bicicletta": {
+   "nome": "Bicicletta",
+   "era": "macchine",
+   "richiede": [
+    "ferro",
+    "ruota",
+    "gare"
+   ],
+   "da": {
+    "gioca": 1,
+    "artigianato": 1
+   },
+   "costo": 1800,
+   "anno": 1580,
+   "descrizione": "Sta in piedi solo se scappa.",
+   "racconto": "{chi} attraversa {villaggio} su due ruote, e si ferma contro il fornaio.",
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "telefono": {
+   "nome": "Telefono",
+   "era": "cielo",
+   "richiede": [
+    "elettricita",
+    "telegrafo"
+   ],
+   "da": {
+    "studia": 1
+   },
+   "costo": 2500,
+   "anno": 1620,
+   "descrizione": "Pronto? Pronto?",
+   "racconto": "{chi} parla dentro una scatola e la scatola risponde. A {villaggio} non si dorme più.",
+   "effetti": {
+    "commercio": 1.06
+   }
+  },
+  "tram": {
+   "nome": "Tram",
+   "era": "cielo",
+   "richiede": [
+    "elettricita",
+    "ferrovia"
+   ],
+   "da": {
+    "costruisci": 1,
+    "artigianato": 0.5
+   },
+   "costo": 2400,
+   "anno": 1670,
+   "descrizione": "Ultima corsa a mezzanotte.",
+   "racconto": "{chi} stende un filo sopra la strada. {villaggio} impara a stare in piedi tenendosi per la mano.",
+   "effetti": {
+    "commercio": 1.05
+   }
+  },
+  "frigo": {
+   "nome": "Frigorifero",
+   "era": "cielo",
+   "richiede": [
+    "elettricita"
+   ],
+   "da": {
+    "cucina": 1,
+    "artigianato": 1
+   },
+   "costo": 2500,
+   "anno": 1735,
+   "descrizione": "L'inverno in cucina.",
+   "racconto": "{chi} chiude il freddo in un armadio. A {villaggio} si mangia gelato a colazione.",
+   "effetti": {
+    "spreco": 0.7
+   }
+  },
+  "plastica": {
+   "nome": "Plastica",
+   "era": "citta",
+   "richiede": [
+    "carbone",
+    "scienza",
+    "elettricita"
+   ],
+   "da": {
+    "artigianato": 1,
+    "studia": 0.5
+   },
+   "costo": 2600,
+   "anno": 1780,
+   "descrizione": "Dura più di chi la butta.",
+   "racconto": "{chi} versa una goccia scura in uno stampo. A {villaggio} tutto diventa leggero, e colorato.",
+   "effetti": {
+    "resa.artigianato": 1.08
+   }
+  },
+  "grattacieli": {
+   "nome": "Grattacieli",
+   "era": "citta",
+   "richiede": [
+    "cemento"
+   ],
+   "da": {
+    "costruisci": 1
+   },
+   "costo": 2900,
+   "anno": 1835,
+   "descrizione": "Una strada messa in piedi.",
+   "racconto": "{chi} mette un piano sopra l'altro e non si ferma più. Da {villaggio} si vede il mare.",
+   "effetti": {
+    "umore": 1.03
+   }
+  },
+  "autostrade": {
+   "nome": "Autostrade",
+   "era": "citta",
+   "richiede": [
+    "asfalto",
+    "cemento"
+   ],
+   "da": {
+    "costruisci": 1,
+    "commercia": 0.6
+   },
+   "costo": 2900,
+   "anno": 1870,
+   "descrizione": "Dritto fino a dopo.",
+   "racconto": "{chi} disegna una riga da {villaggio} all'orizzonte. Il giorno dopo c'è già la coda.",
+   "effetti": {
+    "commercio": 1.1
+   }
+  },
+  "metropolitana": {
+   "nome": "Metropolitana",
+   "era": "citta",
+   "richiede": [
+    "tram",
+    "cemento"
+   ],
+   "da": {
+    "scava": 1,
+    "costruisci": 1
+   },
+   "costo": 3000,
+   "anno": 1915,
+   "descrizione": "La città di sotto.",
+   "racconto": "{chi} scava una galleria sotto {villaggio}. Ora anche sotto terra c'è chi spinge.",
+   "effetti": {
+    "commercio": 1.06
+   }
+  },
+  "telefonini": {
+   "nome": "Telefonini",
+   "era": "rete",
+   "richiede": [
+    "telefono",
+    "calcolatore"
+   ],
+   "da": {
+    "studia": 1,
+    "commercia": 0.5
+   },
+   "costo": 3300,
+   "anno": 1970,
+   "descrizione": "Tutti insieme, ognuno per conto suo.",
+   "racconto": "{chi} telefona camminando e finisce nella fontana di {villaggio}.",
+   "effetti": {
+    "commercio": 1.06
+   }
+  },
+  "elicotteri": {
+   "nome": "Elicotteri",
+   "era": "rete",
+   "richiede": [
+    "volo",
+    "motori"
+   ],
+   "da": {
+    "studia": 1,
+    "artigianato": 1
+   },
+   "costo": 3300,
+   "anno": 2000,
+   "descrizione": "Sale dritto, come un'idea.",
+   "racconto": "{chi} si alza in volo senza rincorsa. A {villaggio} volano via tutti i cappelli.",
+   "effetti": {
+    "cura": 1.08
+   }
+  },
+  "satelliti": {
+   "nome": "Satelliti",
+   "era": "rete",
+   "richiede": [
+    "razzi"
+   ],
+   "da": {
+    "studia": 1
+   },
+   "costo": 3700,
+   "anno": 2000,
+   "descrizione": "Una luna piccola, fatta in casa.",
+   "racconto": "{chi} manda in cielo una sfera che fa bip. {villaggio} resta fuori tutta la notte ad ascoltare.",
+   "effetti": {
+    "sapere": 1.1,
+    "commercio": 1.08
+   }
+  },
+  "treni_lampo": {
+   "nome": "Treni lampo",
+   "era": "rete",
+   "richiede": [
+    "ferrovia",
+    "calcolatore"
+   ],
+   "da": {
+    "costruisci": 1,
+    "studia": 1
+   },
+   "costo": 3400,
+   "anno": 2000,
+   "descrizione": "Arriva prima del caffè.",
+   "racconto": "{chi} chiude gli occhi a {villaggio} e li riapre due città più in là.",
+   "effetti": {
+    "commercio": 1.1
+   }
+  },
+  "droni": {
+   "nome": "Droni",
+   "era": "rete",
+   "richiede": [
+    "telefonini",
+    "volo"
+   ],
+   "da": {
+    "studia": 1,
+    "artigianato": 1
+   },
+   "costo": 3400,
+   "anno": 2000,
+   "descrizione": "Il pacco è sul tetto.",
+   "racconto": "{chi} fa volare una scatola con quattro eliche. A {villaggio} i piccioni sporgono reclamo.",
+   "effetti": {
+    "commercio": 1.05
+   }
+  },
+  "stazione_spaziale": {
+   "nome": "Stazione spaziale",
+   "era": "rete",
+   "richiede": [
+    "satelliti",
+    "aviogetti"
+   ],
+   "da": {
+    "studia": 1
+   },
+   "costo": 3900,
+   "anno": 2000,
+   "descrizione": "La casa più lontana da casa.",
+   "racconto": "{chi} saluta {villaggio} da un oblò. Sotto, qualcuno accende e spegne la luce in cucina.",
+   "effetti": {
+    "sapere": 1.12
+   }
+  }
+ },
+ "edifici": {
+  "ap_aeroporto": {
+   "nome": "Aeroporto",
+   "sprite": "ap_0",
+   "dim": [
+    6,
+    4
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 4,
+   "serve": "aviogetti",
+   "da": 12,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "commercio": 1.3
+   },
+   "mezzo": "jet",
+   "mezzi": [
+    "jet",
+    "ae_1",
+    "ae_2",
+    "ae_4"
+   ],
+   "raggio": 11
+  },
+  "ap_torre": {
+   "nome": "Torre di controllo",
+   "sprite": "ap_1",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 3.4,
+   "serve": "aviogetti",
+   "da": 14,
+   "luce": true,
+   "unico": true,
+   "mezzo": "ae_3",
+   "mezzi": [
+    "ae_3"
+   ],
+   "raggio": 10
+  },
+  "ap_hangar": {
+   "nome": "Hangar",
+   "sprite": "ap_2",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 3.2,
+   "serve": "volo",
+   "da": 14,
+   "luce": true,
+   "ogni": 30,
+   "mezzo": "ae_7",
+   "mezzi": [
+    "ae_7",
+    "ae_8"
+   ],
+   "raggio": 11
+  },
+  "ap_eliporto": {
+   "nome": "Eliporto",
+   "sprite": "ap_6",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 3.2,
+   "serve": "elicotteri",
+   "da": 12,
+   "luce": true,
+   "ogni": 30,
+   "effetti": {
+    "cura": 1.05
+   },
+   "mezzo": "ae_12",
+   "mezzi": [
+    "ae_12",
+    "ae_13"
+   ],
+   "raggio": 8
+  },
+  "ap_radar": {
+   "nome": "Radar",
+   "sprite": "ap_7",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2,
+   "serve": "volo",
+   "da": 16,
+   "luce": true,
+   "unico": true,
+   "raggio": 10
+  },
+  "ap_merci": {
+   "nome": "Aeroporto merci",
+   "sprite": "ap_8",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2.6,
+   "serve": "aviogetti",
+   "da": 24,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "commercio": 1.1
+   },
+   "mezzo": "ae_3",
+   "mezzi": [
+    "ae_3",
+    "ae_5"
+   ],
+   "raggio": 12
+  },
+  "ap_rampa": {
+   "nome": "Base spaziale",
+   "sprite": "ap_12",
+   "dim": [
+    4,
+    4
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 3,
+   "serve": "razzi",
+   "da": 18,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "sapere": 1.1
+   },
+   "mezzo": "ae_23",
+   "mezzi": [
+    "ae_23"
+   ],
+   "raggio": 12
+  },
+  "ap_controllo": {
+   "nome": "Centro di controllo",
+   "sprite": "ap_14",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2.4,
+   "serve": "satelliti",
+   "da": 20,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "sapere": 1.08
+   },
+   "raggio": 8
+  },
+  "ci_fabbrica": {
+   "nome": "Fabbrica",
+   "sprite": "ci_0",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.6,
+   "serve": "telai",
+   "da": 10,
+   "luce": true,
+   "ogni": 14
+  },
+  "ci_auto": {
+   "nome": "Fabbrica di automobili",
+   "sprite": "ci_1",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.8,
+   "serve": "motori",
+   "da": 18,
+   "luce": true,
+   "unico": true
+  },
+  "ci_raffineria": {
+   "nome": "Raffineria",
+   "sprite": "ci_2",
+   "dim": [
+    4,
+    3
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.7,
+   "serve": "plastica",
+   "da": 18,
+   "luce": true,
+   "unico": true
+  },
+  "ci_torre_vapore": {
+   "nome": "Torre di raffreddamento",
+   "sprite": "ci_3",
+   "dim": [
+    3,
+    3
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.5,
+   "serve": "cemento",
+   "da": 20,
+   "luce": true,
+   "unico": true
+  },
+  "ci_acciaieria": {
+   "nome": "Acciaieria",
+   "sprite": "ci_4",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.6,
+   "serve": "ferrovia",
+   "da": 16,
+   "luce": true,
+   "unico": true
+  },
+  "ci_chimica": {
+   "nome": "Impianto chimico",
+   "sprite": "ci_5",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.4,
+   "serve": "plastica",
+   "da": 20,
+   "luce": true,
+   "unico": true
+  },
+  "ci_gratt1": {
+   "nome": "Grattacielo di vetro",
+   "sprite": "ci_6",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2.4,
+   "serve": "grattacieli",
+   "da": 14,
+   "luce": true,
+   "ogni": 16
+  },
+  "ci_gratt2": {
+   "nome": "Torri gemelle",
+   "sprite": "ci_7",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.9,
+   "serve": "grattacieli",
+   "da": 22,
+   "luce": true,
+   "unico": true
+  },
+  "ci_gratt3": {
+   "nome": "Grattacielo di mattoni",
+   "sprite": "ci_8",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2.2,
+   "serve": "cemento",
+   "da": 14,
+   "luce": true,
+   "ogni": 18
+  },
+  "ci_gratt4": {
+   "nome": "Torre rotonda",
+   "sprite": "ci_9",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2.1,
+   "serve": "grattacieli",
+   "da": 18,
+   "luce": true,
+   "ogni": 26
+  },
+  "ci_casermone": {
+   "nome": "Palazzone",
+   "sprite": "ci_10",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 2,
+   "serve": "cemento",
+   "da": 12,
+   "luce": true,
+   "ogni": 16
+  },
+  "ci_cantiere": {
+   "nome": "Cantiere",
+   "sprite": "ci_11",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.2,
+   "serve": "grattacieli",
+   "da": 22,
+   "luce": true,
+   "unico": true
+  },
+  "ci_container": {
+   "nome": "Deposito di container",
+   "sprite": "ci_12",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.5,
+   "serve": "autostrade",
+   "da": 16,
+   "luce": true,
+   "ogni": 30
+  },
+  "ci_gru": {
+   "nome": "Gru del porto",
+   "sprite": "ci_13",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.2,
+   "serve": "autostrade",
+   "da": 22,
+   "luce": true,
+   "unico": true
+  },
+  "ci_parcheggio": {
+   "nome": "Parcheggio a piani",
+   "sprite": "ci_14",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.5,
+   "serve": "autostrade",
+   "da": 16,
+   "luce": true,
+   "ogni": 30
+  },
+  "ci_benzina": {
+   "nome": "Stazione di servizio",
+   "sprite": "ci_15",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.6,
+   "serve": "motori",
+   "da": 12,
+   "luce": true,
+   "ogni": 30
+  },
+  "ci_logistica": {
+   "nome": "Magazzino della logistica",
+   "sprite": "ci_16",
+   "dim": [
+    4,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.4,
+   "serve": "autostrade",
+   "da": 18,
+   "luce": true,
+   "ogni": 30
+  },
+  "ci_sottostazione": {
+   "nome": "Sottostazione elettrica",
+   "sprite": "ci_17",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.3,
+   "serve": "elettricita",
+   "da": 14,
+   "luce": true,
+   "unico": true
+  },
+  "ci_discarica": {
+   "nome": "Discarica",
+   "sprite": "ci_20",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1,
+   "serve": "plastica",
+   "da": 20,
+   "luce": true,
+   "unico": true
+  },
+  "ci_depuratore": {
+   "nome": "Depuratore",
+   "sprite": "ci_21",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.2,
+   "serve": "antibiotici",
+   "da": 18,
+   "luce": true,
+   "unico": true
+  },
+  "ci_antenna": {
+   "nome": "Torre delle telecomunicazioni",
+   "sprite": "ci_22",
+   "dim": [
+    2,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.5,
+   "serve": "telefonini",
+   "da": 18,
+   "luce": true,
+   "unico": true
+  },
+  "ci_auto_park": {
+   "nome": "Parcheggio",
+   "sprite": "ci_23",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 70,
+    "acciaio": 8
+   },
+   "lavoro": 900,
+   "prio": 1.3,
+   "serve": "autostrade",
+   "da": 12,
+   "luce": true,
+   "ogni": 20
+  },
+  "pz_sala": {
+   "nome": "Grande sala",
+   "sprite": "pz_0",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "carpenteria",
+   "da": 12,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_fiori": {
+   "nome": "Casa dei fiori",
+   "sprite": "pz_1",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "apicoltura",
+   "da": 14,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_argilla": {
+   "nome": "Palazzo d'argilla",
+   "sprite": "pz_2",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "rame",
+   "da": 16,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_bagni": {
+   "nome": "Bagni di pietra",
+   "sprite": "pz_3",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "terme",
+   "da": 16,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_coperto": {
+   "nome": "Mercato coperto",
+   "sprite": "pz_4",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "mercati_notte",
+   "da": 14,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_rotoli": {
+   "nome": "Casa dei rotoli",
+   "sprite": "pz_5",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "scrittura",
+   "da": 16,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_municipio": {
+   "nome": "Municipio",
+   "sprite": "pz_6",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "borghi",
+   "da": 16,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_duomo": {
+   "nome": "Duomo",
+   "sprite": "pz_7",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "cattedrali",
+   "da": 20,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_reggia": {
+   "nome": "Reggia",
+   "sprite": "pz_8",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "armature",
+   "da": 24,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_mercanti": {
+   "nome": "Palazzo dei mercanti",
+   "sprite": "pz_9",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "banche",
+   "da": 18,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_galleria": {
+   "nome": "Galleria d'arte",
+   "sprite": "pz_10",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "pittura_olio",
+   "da": 18,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_teatro": {
+   "nome": "Teatro dell'opera",
+   "sprite": "pz_11",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "caffe",
+   "da": 22,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_inverno": {
+   "nome": "Giardino d'inverno",
+   "sprite": "pz_12",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "serre",
+   "da": 20,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_liberty": {
+   "nome": "Casa liberty",
+   "sprite": "pz_13",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "telefono",
+   "da": 14,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_magazzini": {
+   "nome": "Grandi magazzini",
+   "sprite": "pz_14",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "tram",
+   "da": 18,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_deco": {
+   "nome": "Grattacielo decò",
+   "sprite": "pz_15",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "frigo",
+   "da": 18,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_museo": {
+   "nome": "Museo moderno",
+   "sprite": "pz_16",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "televisione",
+   "da": 20,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "pz_bosco": {
+   "nome": "Torre verde",
+   "sprite": "pz_17",
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "pietra": 50,
+    "legno": 20
+   },
+   "lavoro": 700,
+   "prio": 1.6,
+   "serve": "sole_vento",
+   "da": 18,
+   "luce": true,
+   "unico": true,
+   "effetti": {
+    "umore": 1.04
+   }
+  },
+  "lu_0": {
+   "nome": "Luogo",
+   "sprite": "se_10_6",
+   "luogo": 0,
+   "nomi": [
+    "Il fuoco grande",
+    "Forno di argilla",
+    "Capanna del telaio",
+    "Cantiere dei carpentieri",
+    "Loggia del mercato",
+    "Fonderia del rame",
+    "Casa degli scribi",
+    "Tempio con le colonne",
+    "Mulino a vento",
+    "Locanda",
+    "Cappella",
+    "Tribuna del torneo",
+    "Stamperia",
+    "Ospedale con giardino",
+    "Casa della pompa",
+    "Stazioncina",
+    "Centrale elettrica",
+    "Cinema decò",
+    "Supermercato",
+    "Centro commerciale"
+   ],
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 22,
+    "pietra": 8
+   },
+   "lavoro": 420,
+   "prio": 2.3,
+   "da": 7,
+   "ogni": 34,
+   "luce": true,
+   "effetti": {
+    "umore": 1.01
+   }
+  },
+  "lu_1": {
+   "nome": "Luogo",
+   "sprite": "se_10_7",
+   "luogo": 1,
+   "nomi": [
+    "Essiccatoio",
+    "Capanno dei vasi",
+    "Forno del pane",
+    "Bottega delle ruote",
+    "Tempio della meridiana",
+    "Sala delle leggi",
+    "Fonderia del bronzo",
+    "Forgia",
+    "Bottega delle vele",
+    "Fabbro",
+    "Torre del castello",
+    "Mulino delle polveri",
+    "Torre dell'orologio",
+    "Bottega dei palloni",
+    "Fonderia",
+    "Serra di ferro",
+    "Rimessa dei tram",
+    "Stazione radio",
+    "Raffineria",
+    "Centro dati"
+   ],
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 22,
+    "pietra": 8
+   },
+   "lavoro": 420,
+   "prio": 2.1799999999999997,
+   "da": 10,
+   "ogni": 34,
+   "luce": true,
+   "effetti": {
+    "umore": 1.01
+   }
+  },
+  "lu_2": {
+   "nome": "Luogo",
+   "sprite": "se_10_8",
+   "luogo": 2,
+   "nomi": [
+    "Riparo delle schegge",
+    "Granaio su pali",
+    "Ovile",
+    "Pozzo coperto",
+    "Caravanserraglio",
+    "Bottega degli aratri",
+    "Torre di mattoni",
+    "Teatro",
+    "Cantiere navale",
+    "Porta delle mura",
+    "Sala delle gilde",
+    "Armeria",
+    "Banca",
+    "Bottega delle mappe",
+    "Fabbrica d'armi",
+    "Telegrafo",
+    "Fabbrica di lampadine",
+    "Fabbrica grande",
+    "Casello",
+    "Metropolitana"
+   ],
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 22,
+    "pietra": 8
+   },
+   "lavoro": 420,
+   "prio": 2.0599999999999996,
+   "da": 13,
+   "ogni": 34,
+   "luce": true,
+   "effetti": {
+    "umore": 1.01
+   }
+  },
+  "lu_3": {
+   "nome": "Luogo",
+   "sprite": "se_10_9",
+   "luogo": 3,
+   "nomi": [
+    "Roccia dipinta",
+    "Capanna dei pescatori",
+    "Arnie",
+    "Torre di legno",
+    "Scuderia",
+    "Bottega dei gioielli",
+    "Archivio",
+    "Casa della fontana",
+    "Mercato del pesce",
+    "Panificio",
+    "Casa dell'astronomo",
+    "Vetreria",
+    "Bottega del pittore",
+    "Casa del tè",
+    "Magazzino",
+    "Officina del gas",
+    "Autorimessa",
+    "Fabbrica dell'asfalto",
+    "Ospedale moderno",
+    "Impianto solare"
+   ],
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 22,
+    "pietra": 8
+   },
+   "lavoro": 420,
+   "prio": 1.94,
+   "da": 16,
+   "ogni": 34,
+   "luce": true,
+   "effetti": {
+    "umore": 1.01
+   }
+  },
+  "lu_4": {
+   "nome": "Luogo",
+   "sprite": "se_10_10",
+   "luogo": 4,
+   "nomi": [
+    "Tana",
+    "Capanna delle erbe",
+    "Conceria",
+    "Stalla",
+    "Bottega delle spezie",
+    "Granaio grande",
+    "Arena",
+    "Frantoio",
+    "Mulino ad acqua",
+    "Cantina del carbone",
+    "Bottega delle vetrate",
+    "Falconeria",
+    "Chiesa con la cupola",
+    "Orto botanico",
+    "Ufficio dei battelli",
+    "Grandi magazzini",
+    "Primo cinema",
+    "Locale di musica",
+    "Fabbrica di trattori",
+    "Torre della tivù"
+   ],
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 22,
+    "pietra": 8
+   },
+   "lavoro": 420,
+   "prio": 1.8199999999999998,
+   "da": 19,
+   "ogni": 34,
+   "luce": true,
+   "effetti": {
+    "umore": 1.01
+   }
+  },
+  "lu_5": {
+   "nome": "Luogo",
+   "sprite": "se_10_11",
+   "luogo": 5,
+   "nomi": [
+    "Cerchio degli spiriti",
+    "Capanna degli arcieri",
+    "Capanna degli sci",
+    "Rimessa dei carri",
+    "Fienile",
+    "Bagno",
+    "Acquedotto",
+    "Porta della città",
+    "Sala dell'idromele",
+    "Faro",
+    "Chiostro",
+    "Torre del ponte",
+    "Campo da palla",
+    "Teatro grande",
+    "Torre dell'acqua",
+    "Tessitura",
+    "Caffè elegante",
+    "Torre antincendio",
+    "Bowling",
+    "Uffici di vetro"
+   ],
+   "dim": [
+    3,
+    2
+   ],
+   "costo": {
+    "legno": 22,
+    "pietra": 8
+   },
+   "lavoro": 420,
+   "prio": 1.6999999999999997,
+   "da": 22,
+   "ogni": 34,
+   "luce": true,
+   "effetti": {
+    "umore": 1.01
+   }
+  }
+ },
+ "mezzi": {
+  "ae_1": {
+   "nome": "aereo arancione",
+   "sesso": "m",
+   "sprite": "ae_1",
+   "via": "aria",
+   "quota": 4.4,
+   "passo": 0.55,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ae_2": {
+   "nome": "aereo verde",
+   "sesso": "m",
+   "sprite": "ae_2",
+   "via": "aria",
+   "quota": 4.8,
+   "passo": 0.55,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ae_3": {
+   "nome": "aereo da carico",
+   "sesso": "m",
+   "sprite": "ae_3",
+   "via": "aria",
+   "quota": 4,
+   "passo": 0.45,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ae_4": {
+   "nome": "jet privato",
+   "sesso": "m",
+   "sprite": "ae_4",
+   "via": "aria",
+   "quota": 5,
+   "passo": 0.7,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ae_5": {
+   "nome": "gigante dei cieli",
+   "sesso": "m",
+   "sprite": "ae_5",
+   "via": "aria",
+   "quota": 5.2,
+   "passo": 0.5,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ae_7": {
+   "nome": "aereo sportivo",
+   "sesso": "m",
+   "sprite": "ae_7",
+   "via": "aria",
+   "quota": 3.2,
+   "passo": 0.36,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ae_8": {
+   "nome": "bimotore",
+   "sesso": "m",
+   "sprite": "ae_8",
+   "via": "aria",
+   "quota": 3.6,
+   "passo": 0.42,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ae_12": {
+   "nome": "elicottero di soccorso",
+   "sesso": "m",
+   "sprite": "ae_12",
+   "via": "aria",
+   "quota": 2.8,
+   "passo": 0.32,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ae_13": {
+   "nome": "elicottero della polizia",
+   "sesso": "m",
+   "sprite": "ae_13",
+   "via": "aria",
+   "quota": 2.8,
+   "passo": 0.34,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ae_23": {
+   "nome": "navetta spaziale",
+   "sesso": "f",
+   "sprite": "ae_23",
+   "via": "aria",
+   "quota": 6,
+   "passo": 0.8,
+   "alto": 2,
+   "guarda": -1
+  },
+  "ap_bagagli": {
+   "nome": "trattore dei bagagli",
+   "sesso": "m",
+   "sprite": "ap_18",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.24,
+   "alto": 1.6,
+   "serve": [
+    "aviogetti"
+   ],
+   "peso": 0.6,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "ap_bus": {
+   "nome": "autobus dell'aeroporto",
+   "sesso": "m",
+   "sprite": "ap_19",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.34,
+   "alto": 1.6,
+   "serve": [
+    "aviogetti"
+   ],
+   "peso": 0.6,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_01_0": {
+   "nome": "slitta di pelli",
+   "sesso": "f",
+   "sprite": "se_01_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.1,
+   "alto": 1.6,
+   "secolo": 0,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_01_1": {
+   "nome": "travois",
+   "sesso": "m",
+   "sprite": "se_01_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.1,
+   "alto": 1.6,
+   "secolo": 0,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_02_0": {
+   "nome": "canoa in spalla",
+   "sesso": "f",
+   "sprite": "se_02_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.12,
+   "alto": 1.6,
+   "secolo": 1,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_02_1": {
+   "nome": "slitta di ceste",
+   "sesso": "f",
+   "sprite": "se_02_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.12,
+   "alto": 1.6,
+   "secolo": 1,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_03_0": {
+   "nome": "asino da soma",
+   "sesso": "m",
+   "sprite": "se_03_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.12,
+   "alto": 1.6,
+   "secolo": 2,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_03_1": {
+   "nome": "zattera sui rulli",
+   "sesso": "f",
+   "sprite": "se_03_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.12,
+   "alto": 1.6,
+   "secolo": 2,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_04_0": {
+   "nome": "carro dei buoi",
+   "sesso": "m",
+   "sprite": "se_04_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.13,
+   "alto": 1.6,
+   "secolo": 3,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_04_1": {
+   "nome": "carretto a mano",
+   "sesso": "m",
+   "sprite": "se_04_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.13,
+   "alto": 1.6,
+   "secolo": 3,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_05_0": {
+   "nome": "cavallo da soma",
+   "sesso": "m",
+   "sprite": "se_05_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.15,
+   "alto": 1.6,
+   "secolo": 4,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_05_1": {
+   "nome": "carro della carovana",
+   "sesso": "m",
+   "sprite": "se_05_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.15,
+   "alto": 1.6,
+   "secolo": 4,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_06_0": {
+   "nome": "bue con l'aratro",
+   "sesso": "m",
+   "sprite": "se_06_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.15,
+   "alto": 1.6,
+   "secolo": 5,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_06_1": {
+   "nome": "carretto di rame",
+   "sesso": "m",
+   "sprite": "se_06_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.15,
+   "alto": 1.6,
+   "secolo": 5,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_07_0": {
+   "nome": "carro di bronzo",
+   "sesso": "m",
+   "sprite": "se_07_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.17,
+   "alto": 1.6,
+   "secolo": 6,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_07_1": {
+   "nome": "portantina",
+   "sesso": "f",
+   "sprite": "se_07_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.17,
+   "alto": 1.6,
+   "secolo": 6,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_08_0": {
+   "nome": "carro delle anfore",
+   "sesso": "m",
+   "sprite": "se_08_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.19,
+   "alto": 1.6,
+   "secolo": 7,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_08_1": {
+   "nome": "biga",
+   "sesso": "f",
+   "sprite": "se_08_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.19,
+   "alto": 1.6,
+   "secolo": 7,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_09_0": {
+   "nome": "carro del fieno",
+   "sesso": "m",
+   "sprite": "se_09_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.19,
+   "alto": 1.6,
+   "secolo": 8,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_09_1": {
+   "nome": "carro delle botti",
+   "sesso": "m",
+   "sprite": "se_09_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.19,
+   "alto": 1.6,
+   "secolo": 8,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_10_0": {
+   "nome": "carrozza semplice",
+   "sesso": "f",
+   "sprite": "se_10_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.2,
+   "alto": 1.6,
+   "secolo": 9,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_10_1": {
+   "nome": "carro del mercante",
+   "sesso": "m",
+   "sprite": "se_10_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.2,
+   "alto": 1.6,
+   "secolo": 9,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_11_0": {
+   "nome": "carro del cavaliere",
+   "sesso": "m",
+   "sprite": "se_11_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.21,
+   "alto": 1.6,
+   "secolo": 10,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_11_1": {
+   "nome": "carrozza reale",
+   "sesso": "f",
+   "sprite": "se_11_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.21,
+   "alto": 1.6,
+   "secolo": 10,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_12_0": {
+   "nome": "carro da guerra",
+   "sesso": "m",
+   "sprite": "se_12_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.21,
+   "alto": 1.6,
+   "secolo": 11,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_12_1": {
+   "nome": "carrozza da viaggio",
+   "sesso": "f",
+   "sprite": "se_12_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.21,
+   "alto": 1.6,
+   "secolo": 11,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_13_0": {
+   "nome": "carrozza di vetro",
+   "sesso": "f",
+   "sprite": "se_13_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.23,
+   "alto": 1.6,
+   "secolo": 12,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_13_1": {
+   "nome": "corriera",
+   "sesso": "f",
+   "sprite": "se_13_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.23,
+   "alto": 1.6,
+   "secolo": 12,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_14_0": {
+   "nome": "carro del pallone",
+   "sesso": "m",
+   "sprite": "se_14_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.24,
+   "alto": 1.6,
+   "secolo": 13,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_14_1": {
+   "nome": "carrozza elegante",
+   "sesso": "f",
+   "sprite": "se_14_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.24,
+   "alto": 1.6,
+   "secolo": 13,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_15_0": {
+   "nome": "trattore a vapore",
+   "sesso": "m",
+   "sprite": "se_15_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.24,
+   "alto": 1.6,
+   "secolo": 14,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_15_1": {
+   "nome": "omnibus a cavalli",
+   "sesso": "m",
+   "sprite": "se_15_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.24,
+   "alto": 1.6,
+   "secolo": 14,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_16_0": {
+   "nome": "locomotiva da strada",
+   "sesso": "f",
+   "sprite": "se_16_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.28,
+   "alto": 1.6,
+   "secolo": 15,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_16_1": {
+   "nome": "calesse",
+   "sesso": "m",
+   "sprite": "se_16_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.28,
+   "alto": 1.6,
+   "secolo": 15,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_17_0": {
+   "nome": "prima automobile",
+   "sesso": "f",
+   "sprite": "se_17_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "secolo": 16,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_17_1": {
+   "nome": "tram",
+   "sesso": "m",
+   "sprite": "se_17_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.3,
+   "alto": 1.6,
+   "secolo": 16,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_18_0": {
+   "nome": "automobile tondeggiante",
+   "sesso": "f",
+   "sprite": "se_18_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.32,
+   "alto": 1.6,
+   "secolo": 17,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_18_1": {
+   "nome": "autobus a due piani",
+   "sesso": "m",
+   "sprite": "se_18_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.32,
+   "alto": 1.6,
+   "secolo": 17,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_19_0": {
+   "nome": "automobile cromata",
+   "sesso": "f",
+   "sprite": "se_19_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "secolo": 18,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_19_1": {
+   "nome": "camion lungo",
+   "sesso": "m",
+   "sprite": "se_19_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.36,
+   "alto": 1.6,
+   "secolo": 18,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_20_0": {
+   "nome": "automobile di città",
+   "sesso": "f",
+   "sprite": "se_20_16",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.4,
+   "alto": 1.6,
+   "secolo": 19,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  },
+  "se_20_1": {
+   "nome": "treno lampo",
+   "sesso": "m",
+   "sprite": "se_20_17",
+   "guarda": -1,
+   "via": "terra",
+   "passo": 0.4,
+   "alto": 1.6,
+   "secolo": 19,
+   "peso": 4,
+   "carico": 2,
+   "usi": "paese"
+  }
+ },
+ "ritocchi": {
+  "scoperte": {
+   "fuoco": {
+    "anno": 1
+   },
+   "scheggiatura": {
+    "anno": 1
+   },
+   "canestri": {
+    "anno": 1
+   },
+   "lancia": {
+    "anno": 1
+   },
+   "pesca": {
+    "anno": 1
+   },
+   "corda": {
+    "anno": 8
+   },
+   "tavola": {
+    "anno": 5
+   },
+   "miele": {
+    "anno": 12
+   },
+   "concia": {
+    "anno": 22
+   },
+   "racconti": {
+    "anno": 20
+   },
+   "pittura": {
+    "anno": 40
+   },
+   "trappole": {
+    "anno": 48
+   },
+   "capanna": {
+    "anno": 55
+   },
+   "riti": {
+    "anno": 66
+   },
+   "zattera": {
+    "anno": 75
+   },
+   "domesticazione": {
+    "anno": 85
+   },
+   "semina": {
+    "anno": 100
+   },
+   "ceramica": {
+    "anno": 115
+   },
+   "erboristeria": {
+    "anno": 130
+   },
+   "arco": {
+    "anno": 145
+   },
+   "patto": {
+    "anno": 155
+   },
+   "giochi": {
+    "anno": 165
+   },
+   "moli": {
+    "anno": 178
+   },
+   "cristalli": {
+    "anno": 188
+   },
+   "allevamento": {
+    "anno": 200
+   },
+   "tessitura": {
+    "anno": 215
+   },
+   "pane": {
+    "anno": 230
+   },
+   "sci": {
+    "anno": 245
+   },
+   "canoa": {
+    "anno": 260
+   },
+   "apicoltura": {
+    "anno": 280
+   },
+   "carpenteria": {
+    "anno": 300
+   },
+   "ruota": {
+    "anno": 320
+   },
+   "pozzo": {
+    "anno": 340
+   },
+   "guardia": {
+    "anno": 360
+   },
+   "carri": {
+    "anno": 380
+   },
+   "calendario": {
+    "anno": 400
+   },
+   "baratto": {
+    "anno": 415
+   },
+   "cavalcare": {
+    "anno": 440
+   },
+   "carovane": {
+    "anno": 465
+   },
+   "rame": {
+    "anno": 500
+   },
+   "leggi": {
+    "anno": 530
+   },
+   "aratro": {
+    "anno": 560
+   },
+   "bronzo": {
+    "anno": 600
+   },
+   "muratura": {
+    "anno": 630
+   },
+   "scrittura": {
+    "anno": 660
+   },
+   "templi": {
+    "anno": 700
+   },
+   "ferro": {
+    "anno": 730
+   },
+   "lastricato": {
+    "anno": 770
+   },
+   "mulino": {
+    "anno": 800
+   },
+   "vela": {
+    "anno": 830
+   },
+   "rotte": {
+    "anno": 870
+   },
+   "borghi": {
+    "anno": 900
+   },
+   "fari": {
+    "anno": 925
+   },
+   "carbone": {
+    "anno": 950
+   },
+   "carrozze": {
+    "anno": 980
+   },
+   "cattedrali": {
+    "anno": 1000
+   },
+   "scienza": {
+    "anno": 1040
+   },
+   "gare": {
+    "anno": 1080
+   },
+   "polvere": {
+    "anno": 1130
+   },
+   "stampa": {
+    "anno": 1230
+   },
+   "sport": {
+    "anno": 1290
+   },
+   "medicina": {
+    "anno": 1310
+   },
+   "mongolfiera": {
+    "anno": 1370
+   },
+   "vapore": {
+    "anno": 1400
+   },
+   "fucili": {
+    "anno": 1430
+   },
+   "vaporetti": {
+    "anno": 1470
+   },
+   "ferrovia": {
+    "anno": 1500
+   },
+   "elettricita": {
+    "anno": 1600
+   },
+   "motori": {
+    "anno": 1640
+   },
+   "asfalto": {
+    "anno": 1700
+   },
+   "radio": {
+    "anno": 1720
+   },
+   "cinema": {
+    "anno": 1750
+   },
+   "cemento": {
+    "anno": 1800
+   },
+   "antibiotici": {
+    "anno": 1820
+   },
+   "trattori": {
+    "anno": 1850
+   },
+   "televisione": {
+    "anno": 1900
+   },
+   "sole_vento": {
+    "anno": 1930
+   },
+   "calcolatore": {
+    "anno": 1950
+   },
+   "volo": {
+    "anno": 2000
+   },
+   "aviogetti": {
+    "anno": 2000
+   },
+   "razzi": {
+    "anno": 2000
+   },
+   "rete": {
+    "anno": 2000
+   },
+   "robotica": {
+    "anno": 999999
+   },
+   "fusione": {
+    "anno": 999999
+   },
+   "levitazione": {
+    "anno": 999999
+   },
+   "orti_verticali": {
+    "anno": 999999
+   },
+   "cupole": {
+    "anno": 999999
+   },
+   "ascensore": {
+    "anno": 999999
+   },
+   "giardini_lune": {
+    "anno": 999999
+   },
+   "luce_solida": {
+    "anno": 999999
+   },
+   "portale": {
+    "anno": 999999
+   },
+   "canto_stelle": {
+    "anno": 999999
+   }
+  },
+  "ere": {
+   "cielo": {
+    "quando2": [
+     "elettricita",
+     "motori"
+    ]
+   }
+  },
+  "figure": {
+   "astronauta": {
+    "serve": "razzi"
+   },
+   "illusionista": {
+    "serve": "telefonini",
+    "ere": [
+     6,
+     10
+    ]
+   }
+  },
+  "edifici": {
+   "riparo": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "tenda": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "capanna": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "casa_legno": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "casa_pietra": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "deposito": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "officina": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "fornace": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "forno": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "erborista": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "fonderia": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "forgia": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "mercato": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "biblioteca": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.1
+   },
+   "mulino": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.1
+   },
+   "casa_borgo": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "stamperia": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "casa_mattoni": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "osservatorio": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.15
+   },
+   "palazzina": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4,
+    "scala": 1.25
+   },
+   "rimessa": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "trasmettitore": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.35
+   },
+   "to_tonda": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_acquedotto": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_albero": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_campanile_legno": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_druido": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_falconi": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_ruota": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_ghiaccio": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_rune": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_balena": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_cupola_neve": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_orologio_neve": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_minareto": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_vento": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_spirale": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_colombi": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_astronomo": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "to_corallo": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "te_totem": {
+    "dim": [
+     3,
+     2
+    ],
+    "scala": 1.25
+   },
+   "oasi": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "sp_campetto": {
+    "dim": [
+     15,
+     10
+    ],
+    "svago": {
+     "g": "calcio",
+     "campo": [
+      2.25,
+      3.6,
+      13.5,
+      8.25
+     ],
+     "posti": 6,
+     "squadre": 1,
+     "duro": 1,
+     "gara": "gol"
+    },
+    "raggio": 17
+   },
+   "sp_campo_tribuna": {
+    "dim": [
+     15,
+     10
+    ],
+    "svago": {
+     "g": "calcio",
+     "campo": [
+      1.8,
+      3.8,
+      13.2,
+      8.67
+     ],
+     "posti": 8,
+     "squadre": 1,
+     "duro": 1,
+     "gara": "gol"
+    },
+    "raggio": 17
+   },
+   "sp_stadio": {
+    "dim": [
+     19,
+     12
+    ],
+    "svago": {
+     "g": "calcio",
+     "campo": [
+      2.85,
+      5.02,
+      16.15,
+      9.91
+     ],
+     "posti": 10,
+     "squadre": 1,
+     "duro": 1,
+     "gara": "gol"
+    },
+    "raggio": 17
+   },
+   "sp_stadio_grande": {
+    "dim": [
+     20,
+     14
+    ],
+    "svago": {
+     "g": "calcio",
+     "campo": [
+      3.6,
+      6.11,
+      16.4,
+      11.27
+     ],
+     "posti": 10,
+     "squadre": 1,
+     "duro": 1,
+     "gara": "gol"
+    },
+    "raggio": 17
+   },
+   "sp_pista": {
+    "dim": [
+     17,
+     10
+    ],
+    "svago": {
+     "g": "corsa",
+     "campo": [
+      1.53,
+      3.52,
+      15.47,
+      8.85
+     ],
+     "posti": 6,
+     "giro": 1,
+     "duro": 1,
+     "gara": "Corse"
+    },
+    "raggio": 17
+   },
+   "sp_velodromo": {
+    "dim": [
+     17,
+     10
+    ],
+    "svago": {
+     "g": "corsa",
+     "campo": [
+      1.53,
+      3.13,
+      15.47,
+      8.38
+     ],
+     "posti": 6,
+     "giro": 1,
+     "duro": 1,
+     "gara": "Corse in tondo"
+    },
+    "raggio": 17
+   },
+   "sp_pista_sci": {
+    "dim": [
+     15,
+     10
+    ],
+    "svago": {
+     "g": "scia",
+     "campo": [
+      2.7,
+      2.52,
+      11.4,
+      9.33
+     ],
+     "posti": 6,
+     "giu": [
+      0.35,
+      0.6
+     ],
+     "giri": 5,
+     "duro": 1,
+     "gara": "Discesa sulla neve"
+    },
+    "raggio": 17
+   },
+   "sp_seggiovia": {
+    "dim": [
+     15,
+     10
+    ],
+    "svago": {
+     "g": "scia",
+     "campo": [
+      3.0,
+      2.73,
+      10.8,
+      9.25
+     ],
+     "posti": 8,
+     "giu": [
+      0.95,
+      0.15
+     ],
+     "giri": 5,
+     "duro": 1,
+     "gara": "Slalom"
+    },
+    "raggio": 17
+   },
+   "sp_pattini": {
+    "dim": [
+     14,
+     8
+    ],
+    "svago": {
+     "g": "pattina",
+     "campo": [
+      2.24,
+      2.43,
+      12.32,
+      6.74
+     ],
+     "posti": 7,
+     "stagioni": [
+      0,
+      2,
+      3
+     ]
+    },
+    "raggio": 17
+   },
+   "sp_slittino": {
+    "dim": [
+     14,
+     10
+    ],
+    "svago": {
+     "g": "slittino",
+     "campo": [
+      2.8,
+      1.53,
+      11.2,
+      9.22
+     ],
+     "posti": 4,
+     "giu": [
+      0.85,
+      0.3
+     ],
+     "giri": 4,
+     "gara": "Gara di slittini"
+    },
+    "raggio": 17
+   },
+   "sp_hockey": {
+    "dim": [
+     15,
+     10
+    ],
+    "svago": {
+     "g": "pattina",
+     "campo": [
+      1.8,
+      3.07,
+      13.2,
+      8.72
+     ],
+     "posti": 8,
+     "squadre": 1,
+     "duro": 1,
+     "gara": "gol"
+    },
+    "raggio": 17
+   },
+   "sp_lotta": {
+    "dim": [
+     10,
+     7
+    ],
+    "svago": {
+     "g": "lotta",
+     "campo": [
+      2.0,
+      2.35,
+      8.0,
+      5.58
+     ],
+     "posti": 4,
+     "duro": 1,
+     "fermi": 1,
+     "gara": "Lotta"
+    },
+    "raggio": 17
+   },
+   "sp_cammelli": {
+    "dim": [
+     17,
+     10
+    ],
+    "svago": {
+     "g": "cavalli",
+     "campo": [
+      1.36,
+      3.53,
+      15.64,
+      8.98
+     ],
+     "posti": 4,
+     "giro": 1,
+     "duro": 1,
+     "gara": "Corsa"
+    },
+    "raggio": 17
+   },
+   "sp_sferisterio": {
+    "dim": [
+     14,
+     8
+    ],
+    "svago": {
+     "g": "volley",
+     "campo": [
+      3.36,
+      2.03,
+      10.64,
+      6.67
+     ],
+     "posti": 6,
+     "squadre": 1,
+     "duro": 1,
+     "gara": "gol"
+    },
+    "raggio": 17
+   },
+   "sp_piscina": {
+    "dim": [
+     14,
+     8
+    ],
+    "svago": {
+     "g": "nuota",
+     "campo": [
+      2.38,
+      3.55,
+      11.62,
+      6.51
+     ],
+     "posti": 5,
+     "stagioni": [
+      0,
+      1,
+      2
+     ]
+    },
+    "raggio": 17
+   },
+   "sp_volley": {
+    "dim": [
+     12,
+     8
+    ],
+    "svago": {
+     "g": "volley",
+     "campo": [
+      2.64,
+      2.82,
+      9.6,
+      6.9
+     ],
+     "posti": 6,
+     "squadre": 1,
+     "duro": 1,
+     "gara": "gol",
+     "stagioni": [
+      0,
+      1,
+      2
+     ]
+    },
+    "raggio": 17
+   },
+   "sp_regata": {
+    "dim": [
+     15,
+     10
+    ],
+    "svago": {
+     "g": "rema",
+     "campo": [
+      1.8,
+      5.12,
+      13.2,
+      8.68
+     ],
+     "posti": 4,
+     "duro": 1,
+     "gara": "Regata",
+     "stagioni": [
+      0,
+      1,
+      2
+     ]
+    },
+    "raggio": 17
+   },
+   "sp_arcieri": {
+    "dim": [
+     14,
+     7
+    ],
+    "svago": {
+     "g": "arco",
+     "campo": [
+      3.78,
+      2.31,
+      11.2,
+      6.12
+     ],
+     "posti": 4,
+     "fermi": 1,
+     "duro": 1,
+     "gara": "Tiro con l'arco"
+    },
+    "raggio": 17
+   },
+   "sp_percorso": {
+    "dim": [
+     14,
+     8
+    ],
+    "svago": {
+     "g": "corsa",
+     "campo": [
+      2.52,
+      3.09,
+      11.48,
+      6.69
+     ],
+     "posti": 5,
+     "duro": 1
+    },
+    "raggio": 17
+   },
+   "sp_ippodromo": {
+    "dim": [
+     19,
+     12
+    ],
+    "svago": {
+     "g": "cavalli",
+     "campo": [
+      1.33,
+      4.32,
+      17.67,
+      10.87
+     ],
+     "posti": 4,
+     "giro": 1,
+     "duro": 1,
+     "gara": "Corsa di cavalli"
+    },
+    "raggio": 17
+   },
+   "sp_tennis": {
+    "dim": [
+     12,
+     7
+    ],
+    "svago": {
+     "g": "tennis",
+     "campo": [
+      1.92,
+      2.87,
+      10.08,
+      6.14
+     ],
+     "posti": 2,
+     "squadre": 1,
+     "duro": 1,
+     "gara": "Tennis"
+    },
+    "raggio": 17
+   },
+   "sp_bocce": {
+    "dim": [
+     10,
+     7
+    ],
+    "svago": {
+     "g": "bocce",
+     "campo": [
+      2.0,
+      2.87,
+      8.2,
+      5.9
+     ],
+     "posti": 5,
+     "fermi": 1
+    },
+    "raggio": 17
+   },
+   "sp_giochi": {
+    "dim": [
+     10,
+     7
+    ],
+    "svago": {
+     "g": "corsa",
+     "campo": [
+      1.6,
+      3.54,
+      7.6,
+      5.93
+     ],
+     "posti": 8
+    },
+    "raggio": 17
+   },
+   "palazzo": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4,
+    "scala": 1.25
+   },
+   "casa_rete": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4,
+    "scala": 1.2
+   },
+   "casa_viva": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "modulo": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "casa_luce": {
+    "dim": [
+     3,
+     2
+    ],
+    "raggio": 4
+   },
+   "cp_sciamano": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "cp_torre_mago": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "cp_strega": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "cp_fontana": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "cp_teatrino": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "cp_cerchio": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "cp_statua_mago": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "cp_monumento": {
+    "dim": [
+     3,
+     2
+    ]
+   },
+   "castello": {
+    "scala": 1.45
+   },
+   "cattedrale": {
+    "scala": 1.45
+   },
+   "faro": {
+    "scala": 1.5
+   },
+   "ospedale": {
+    "scala": 1.35
+   },
+   "universita": {
+    "scala": 1.3
+   },
+   "aeroporto": {
+    "scala": 1.35
+   },
+   "fabbrica": {
+    "scala": 1.2
+   },
+   "stazione": {
+    "scala": 1.25
+   },
+   "centrale": {
+    "scala": 1.2
+   },
+   "torre": {
+    "scala": 1.25
+   },
+   "tempio": {
+    "scala": 1.15
+   },
+   "cp_monastero": {
+    "scala": 1.25
+   },
+   "cp_chiesetta": {
+    "scala": 1.1
+   },
+   "cp_guardia": {
+    "scala": 1.2
+   },
+   "cp_prigione": {
+    "scala": 1.15
+   },
+   "cp_base": {
+    "scala": 1.3
+   },
+   "cp_hotel": {
+    "scala": 1.3
+   },
+   "cp_circo": {
+    "scala": 1.3
+   },
+   "cp_tribunale": {
+    "scala": 1.2
+   },
+   "cp_scuola_m": {
+    "scala": 1.3
+   },
+   "cp_supermercato": {
+    "scala": 1.2
+   },
+   "cp_fortezza": {
+    "scala": 1.3
+   },
+   "scalo_aereo": {
+    "scala": 1.3
+   },
+   "eliporto": {
+    "scala": 1.2
+   },
+   "porto": {
+    "scala": 1.25
+   },
+   "molo_vapore": {
+    "scala": 1.3
+   },
+   "m_cerchio": {
+    "scala": 1.25
+   },
+   "m_testa": {
+    "scala": 1.25
+   },
+   "m_tumulo": {
+    "scala": 1.25
+   },
+   "m_falo": {
+    "scala": 1.25
+   },
+   "m_antenato": {
+    "scala": 1.25
+   },
+   "m_arena": {
+    "scala": 1.25
+   },
+   "m_acquedotto": {
+    "scala": 1.25
+   },
+   "m_terme": {
+    "scala": 1.25
+   },
+   "m_palazzo": {
+    "scala": 1.25
+   },
+   "m_arco": {
+    "scala": 1.25
+   },
+   "m_eroe": {
+    "scala": 1.25
+   },
+   "m_porta": {
+    "scala": 1.25
+   },
+   "m_orologio": {
+    "scala": 1.25
+   },
+   "m_campanile": {
+    "scala": 1.25
+   },
+   "m_monastero": {
+    "scala": 1.25
+   },
+   "m_municipio": {
+    "scala": 1.25
+   },
+   "m_teatro": {
+    "scala": 1.25
+   },
+   "m_museo": {
+    "scala": 1.25
+   },
+   "m_opera": {
+    "scala": 1.25
+   },
+   "m_serra": {
+    "scala": 1.25
+   },
+   "m_fondatore": {
+    "scala": 1.25
+   },
+   "m_parco": {
+    "scala": 1.25
+   },
+   "m_grattacielo": {
+    "scala": 1.25
+   },
+   "to_ferro": {
+    "scala": 1.25
+   },
+   "to_deco": {
+    "scala": 1.25
+   },
+   "mo_colonna": {
+    "scala": 1.25
+   },
+   "mo_ruota": {
+    "scala": 1.25
+   },
+   "mo_ponte": {
+    "scala": 1.25
+   },
+   "m2_albero_sala": {
+    "scala": 1.25
+   },
+   "m2_totem_aquila": {
+    "scala": 1.25
+   },
+   "m2_quercia_sacra": {
+    "scala": 1.25
+   },
+   "m2_ponte_palafitte": {
+    "scala": 1.25
+   },
+   "m2_forte_legno": {
+    "scala": 1.25
+   },
+   "m2_orso_legno": {
+    "scala": 1.25
+   },
+   "mo_cervo": {
+    "scala": 1.25
+   },
+   "mo_sorgente": {
+    "scala": 1.25
+   },
+   "mo_anfiteatro": {
+    "scala": 1.25
+   },
+   "mo_porta_albero": {
+    "scala": 1.25
+   },
+   "mo_giardino_legno": {
+    "scala": 1.25
+   },
+   "mo_gufo": {
+    "scala": 1.25
+   },
+   "m2_palazzo_ghiaccio": {
+    "scala": 1.25
+   },
+   "m2_sala_drago": {
+    "scala": 1.25
+   },
+   "m2_faro_ghiacci": {
+    "scala": 1.25
+   },
+   "m2_balene": {
+    "scala": 1.25
+   },
+   "m2_torre_aurora": {
+    "scala": 1.25
+   },
+   "mo_mammut": {
+    "scala": 1.25
+   },
+   "mo_arco_ghiaccio": {
+    "scala": 1.25
+   },
+   "mo_nave_tomba": {
+    "scala": 1.25
+   },
+   "mo_terme_neve": {
+    "scala": 1.25
+   },
+   "mo_orso_roccia": {
+    "scala": 1.25
+   },
+   "m2_piramide_bianca": {
+    "scala": 1.25
+   },
+   "m2_leone_sabbia": {
+    "scala": 1.25
+   },
+   "m2_ziggurat": {
+    "scala": 1.25
+   },
+   "m_piramide": {
+    "scala": 1.25
+   },
+   "m2_obelisco_oro": {
+    "scala": 1.25
+   },
+   "m2_mercato_carovane": {
+    "scala": 1.25
+   },
+   "m2_ruota_acqua": {
+    "scala": 1.25
+   },
+   "mo_rupe": {
+    "scala": 1.25
+   },
+   "mo_cisterna": {
+    "scala": 1.25
+   },
+   "mo_re_seduto": {
+    "scala": 1.25
+   },
+   "mo_giardini": {
+    "scala": 1.25
+   },
+   "mo_disco": {
+    "scala": 1.25
+   },
+   "mo_leoni_alati": {
+    "scala": 1.25
+   },
+   "m2_casa_canoe": {
+    "scala": 1.25
+   },
+   "m2_guardiano": {
+    "scala": 1.25
+   },
+   "m2_tempio_corallo": {
+    "scala": 1.25
+   },
+   "m2_porto_gru": {
+    "scala": 1.25
+   },
+   "m2_mercato_galleggiante": {
+    "scala": 1.25
+   },
+   "m2_faro_strisce": {
+    "scala": 1.25
+   },
+   "mo_polpo": {
+    "scala": 1.25
+   },
+   "mo_colosso": {
+    "scala": 1.25
+   },
+   "mo_arco_balena": {
+    "scala": 1.25
+   },
+   "te_muschio": {
+    "scala": 1.25
+   },
+   "te_cervo": {
+    "scala": 1.25
+   },
+   "te_mammut": {
+    "scala": 1.25
+   },
+   "te_ghiaccio": {
+    "scala": 1.25
+   },
+   "te_rupe": {
+    "scala": 1.25
+   },
+   "te_piramide": {
+    "scala": 1.25
+   },
+   "te_corallo": {
+    "scala": 1.25
+   },
+   "te_faro": {
+    "scala": 1.25
+   },
+   "te_balena": {
+    "scala": 1.25
+   },
+   "te_drago": {
+    "scala": 1.25
+   },
+   "te_torre": {
+    "scala": 1.25
+   },
+   "te_festa": {
+    "scala": 1.25
+   },
+   "te_trono": {
+    "scala": 1.25
+   },
+   "te_cristallo": {
+    "scala": 1.25
+   },
+   "te_fontana": {
+    "scala": 1.25
+   },
+   "te_altare": {
+    "scala": 1.25
+   },
+   "te_ariete": {
+    "scala": 1.25
+   },
+   "op_traliccio": {
+    "scala": 1.25
+   },
+   "op_cristallo": {
+    "scala": 1.25
+   },
+   "op_ruota": {
+    "scala": 1.25
+   },
+   "op_ponte": {
+    "scala": 1.25
+   },
+   "op_orologio": {
+    "scala": 1.25
+   },
+   "op_stazione": {
+    "scala": 1.25
+   },
+   "op_deco": {
+    "scala": 1.25
+   },
+   "op_cinema": {
+    "scala": 1.25
+   },
+   "op_diga": {
+    "scala": 1.25
+   },
+   "op_telescopio": {
+    "scala": 1.25
+   },
+   "op_parco": {
+    "scala": 1.25
+   },
+   "op_gemelle": {
+    "scala": 1.25
+   },
+   "op_opera": {
+    "scala": 1.25
+   },
+   "op_arena": {
+    "scala": 1.25
+   },
+   "op_foresta": {
+    "scala": 1.25
+   },
+   "op_solare": {
+    "scala": 1.25
+   },
+   "op_acquario": {
+    "scala": 1.25
+   },
+   "op_ascensore": {
+    "scala": 1.25
+   },
+   "op_rampa": {
+    "scala": 1.25
+   },
+   "op_robot": {
+    "scala": 1.25
+   },
+   "op_isola": {
+    "scala": 1.25
+   },
+   "op_osservatorio": {
+    "scala": 1.25
+   },
+   "op_portale": {
+    "scala": 1.25
+   }
+  },
+  "mezzi": {
+   "jet": {
+    "scala": 1.7
+   },
+   "aereo": {
+    "scala": 1.3
+   },
+   "elicottero": {
+    "scala": 1.35
+   },
+   "mongolfiera": {
+    "scala": 1.3
+   },
+   "veliero": {
+    "scala": 1.35
+   },
+   "vaporetto": {
+    "scala": 1.5
+   },
+   "galeone": {
+    "scala": 1.25
+   },
+   "corazzata": {
+    "scala": 1.5
+   },
+   "bilanciere": {
+    "scala": 1.1
+   },
+   "astronave": {
+    "scala": 1.3
+   },
+   "m_bus": {
+    "scala": 1.08
+   }
+  },
+  "nodi": {
+   "pesci": {
+    "scala": 0.55
+   },
+   "funghi": {
+    "scala": 0.65
+   },
+   "fiori": {
+    "scala": 0.75
+   },
+   "erbe": {
+    "scala": 0.75
+   },
+   "erba_secca": {
+    "scala": 0.8
+   },
+   "quercia": {
+    "scala": 1.14
+   },
+   "pino": {
+    "scala": 1.2
+   },
+   "betulla": {
+    "scala": 1.12
+   },
+   "palma": {
+    "scala": 1.14
+   }
+  }
+ },
+ "specie": {
+  "pappagallone": {
+   "nome": "pappagallone",
+   "plurale": "pappagalloni",
+   "alto": 1.8,
+   "indole": "schivo",
+   "vita": 60,
+   "passo": 0.09,
+   "n": 3,
+   "tetto": 7,
+   "nasce": 0.08,
+   "temp": [
+    -20,
+    60
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "secca",
+    "deserto",
+    "sabbia",
+    "tundra",
+    "neve"
+   ],
+   "resa": {
+    "carne": 8,
+    "fibra": 3
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0,
+   "sesso": "m",
+   "dono": {
+    "umore": 1.05
+   },
+   "sprite": "pappagallone"
+  },
+  "granchione": {
+   "nome": "granchio forziere",
+   "plurale": "granchi forziere",
+   "alto": 1.6,
+   "indole": "placido",
+   "vita": 120,
+   "passo": 0.03,
+   "n": 3,
+   "tetto": 7,
+   "nasce": 0.08,
+   "temp": [
+    -20,
+    60
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "secca",
+    "deserto",
+    "sabbia",
+    "tundra",
+    "neve"
+   ],
+   "resa": {
+    "carne": 12
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0,
+   "sesso": "m",
+   "dono": {
+    "commercio": 1.06
+   },
+   "sprite": "granchione"
+  },
+  "scimmia_ladra": {
+   "nome": "scimmia ladra",
+   "plurale": "scimmie ladre",
+   "alto": 1.2,
+   "indole": "preda",
+   "vita": 30,
+   "passo": 0.14,
+   "n": 3,
+   "tetto": 7,
+   "nasce": 0.08,
+   "temp": [
+    -20,
+    60
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "secca",
+    "deserto",
+    "sabbia",
+    "tundra",
+    "neve"
+   ],
+   "resa": {
+    "carne": 4
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0,
+   "sesso": "f",
+   "sprite": "scimmia_ladra"
+  },
+  "camaleonte": {
+   "nome": "camaleone a strisce",
+   "plurale": "camaleoni a strisce",
+   "alto": 1.2,
+   "indole": "placido",
+   "vita": 50,
+   "passo": 0.03,
+   "n": 3,
+   "tetto": 7,
+   "nasce": 0.08,
+   "temp": [
+    -20,
+    60
+   ],
+   "dove": [
+    "erba",
+    "bosco",
+    "secca",
+    "deserto",
+    "sabbia",
+    "tundra",
+    "neve"
+   ],
+   "resa": {
+    "carne": 6
+   },
+   "serve": "trappole",
+   "strano": true,
+   "raro": 0,
+   "sesso": "m",
+   "dono": {
+    "sapere": 1.03
+   },
+   "sprite": "camaleonte"
+  }
+ },
+ "figure": {
+  "pittore": {
+   "nome": [
+    "pittore",
+    "pittrice"
+   ],
+   "ere": [
+    3,
+    10
+   ],
+   "compiti": [
+    "spettacolo",
+    "giro"
+   ],
+   "da": 14,
+   "ogni": 45,
+   "peso": 1.3,
+   "tratto": "cur",
+   "pensiero": "Quel blu non esiste. Devo farlo io.",
+   "anima": 1,
+   "serve": "scrittura",
+   "casa": [
+    "pz_museo",
+    "pz_galleria"
+   ],
+   "racconto": "{chi} pianta tre gambe di legno in piazza e dipinge {villaggio}. Tutti si cercano nel quadro."
+  },
+  "fioraio": {
+   "nome": [
+    "fioraio",
+    "fioraia"
+   ],
+   "ere": [
+    3,
+    10
+   ],
+   "compiti": [
+    "bottega",
+    "giro"
+   ],
+   "da": 14,
+   "ogni": 45,
+   "peso": 1.2,
+   "tratto": "soc",
+   "pensiero": "I gialli vicino ai blu. Sempre.",
+   "anima": 1,
+   "serve": "medicina",
+   "casa": [
+    "pz_fiori"
+   ]
+  },
+  "sarto": {
+   "nome": [
+    "sarto",
+    "sarta"
+   ],
+   "ere": [
+    2,
+    8
+   ],
+   "compiti": [
+    "bottega"
+   ],
+   "da": 14,
+   "ogni": 40,
+   "peso": 1.3,
+   "tratto": "lab",
+   "pensiero": "Un punto dritto, uno storto. No, due dritti.",
+   "anima": 1,
+   "serve": "tessitura",
+   "casa": [
+    "pz_magazzini",
+    "mercato"
+   ],
+   "racconto": "{chi} taglia una stoffa come nessuno a {villaggio}. Il giorno dopo la vogliono tutti così."
+  },
+  "farmacista": {
+   "nome": [
+    "farmacista",
+    "farmacista"
+   ],
+   "ere": [
+    4,
+    10
+   ],
+   "compiti": [
+    "bottega",
+    "cura"
+   ],
+   "da": 16,
+   "ogni": 45,
+   "peso": 1.3,
+   "tratto": "cur",
+   "pensiero": "Tre gocce. Non quattro.",
+   "anima": 1,
+   "serve": "medicina",
+   "casa": [
+    "erborista",
+    "ospedale"
+   ]
+  },
+  "architetto": {
+   "nome": [
+    "architetto",
+    "architetta"
+   ],
+   "ere": [
+    4,
+    10
+   ],
+   "compiti": [
+    "bottega",
+    "giro"
+   ],
+   "da": 18,
+   "ogni": 50,
+   "peso": 1.3,
+   "tratto": "cur",
+   "pensiero": "Qui ci starebbe bene un arco.",
+   "anima": 1,
+   "serve": "muratura",
+   "casa": [
+    "pz_municipio",
+    "cp_tribunale"
+   ],
+   "racconto": "{chi} srotola un foglio grande come un letto: dentro c'è {villaggio}, ma più bella."
+  },
+  "pilota": {
+   "nome": [
+    "pilota",
+    "pilota"
+   ],
+   "ere": [
+    7,
+    10
+   ],
+   "compiti": [
+    "giro",
+    "spettacolo"
+   ],
+   "da": 18,
+   "ogni": 30,
+   "peso": 1.8,
+   "tratto": "cor",
+   "pensiero": "Da lassù le case sembrano briciole.",
+   "anima": 1,
+   "serve": "volo",
+   "casa": [
+    "ap_aeroporto",
+    "ap_torre"
+   ],
+   "racconto": "{chi} si allaccia il casco e guarda in su. A {villaggio} il cielo adesso è un mestiere."
+  },
+  "programmatore": {
+   "nome": [
+    "programmatore",
+    "programmatrice"
+   ],
+   "ere": [
+    7,
+    10
+   ],
+   "compiti": [
+    "bottega"
+   ],
+   "da": 18,
+   "ogni": 35,
+   "peso": 1.6,
+   "tratto": "cur",
+   "pensiero": "Manca una virgola. Da tre giorni.",
+   "anima": 1,
+   "serve": "calcolatore",
+   "casa": [
+    "pz_magazzini",
+    "cp_laboratorio"
+   ],
+   "racconto": "{chi} parla a una scatola accesa, e la scatola risponde. A {villaggio} nessuno chiede che cosa."
+  },
+  "creatore": {
+   "nome": [
+    "creatore di video",
+    "creatrice di video"
+   ],
+   "ere": [
+    7,
+    10
+   ],
+   "compiti": [
+    "spettacolo",
+    "giro"
+   ],
+   "da": 20,
+   "ogni": 40,
+   "peso": 1.5,
+   "tratto": "soc",
+   "pensiero": "Rifacciamola. Con più luce.",
+   "anima": 1,
+   "serve": "rete"
+  },
+  "ingegnere": {
+   "nome": [
+    "ingegnere",
+    "ingegnera"
+   ],
+   "ere": [
+    5,
+    10
+   ],
+   "compiti": [
+    "bottega",
+    "giro"
+   ],
+   "da": 16,
+   "ogni": 40,
+   "peso": 1.4,
+   "tratto": "lab",
+   "pensiero": "Regge. Quasi sicuramente.",
+   "anima": 1,
+   "serve": "vapore",
+   "casa": [
+    "fabbrica",
+    "ci_fabbrica",
+    "ci_cantiere"
+   ]
+  },
+  "tessiluce": {
+   "nome": [
+    "tessiluce",
+    "tessiluce"
+   ],
+   "ere": [
+    8,
+    10
+   ],
+   "compiti": [
+    "magia",
+    "spettacolo"
+   ],
+   "da": 16,
+   "ogni": 40,
+   "peso": 1.4,
+   "tratto": "cur",
+   "pensiero": "Un filo di luce, poi un altro.",
+   "anima": 1
+  },
+  "giardiniere": {
+   "nome": [
+    "giardiniere",
+    "giardiniera"
+   ],
+   "ere": [
+    7,
+    10
+   ],
+   "compiti": [
+    "bottega",
+    "giro"
+   ],
+   "da": 14,
+   "ogni": 40,
+   "peso": 1.3,
+   "tratto": "lab",
+   "pensiero": "Piano, che sta crescendo.",
+   "anima": 1,
+   "serve": "medicina",
+   "casa": [
+    "m_parco",
+    "m_serra",
+    "pz_fiori"
+   ]
+  },
+  "ambasciatore": {
+   "nome": [
+    "ambasciatore",
+    "ambasciatrice"
+   ],
+   "ere": [
+    7,
+    10
+   ],
+   "compiti": [
+    "giro",
+    "spettacolo"
+   ],
+   "da": 18,
+   "ogni": 60,
+   "peso": 1.1,
+   "tratto": "soc",
+   "pensiero": "Con un inchino si evita mezza guerra.",
+   "anima": 1,
+   "serve": "leggi",
+   "casa": [
+    "consiglio",
+    "pz_municipio"
+   ]
+  }
+ }
+}

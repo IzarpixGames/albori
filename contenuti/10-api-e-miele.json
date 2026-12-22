@@ -1,0 +1,24 @@
+{
+  "id": "api",
+  "nome": "Api e miele",
+  "descrizione": "Alveari selvatici compaiono nei boschi e nei prati. Starà a loro capire che non pungono soltanto.",
+  "presagio": "Un ronzio nuovo attraversa i prati. Nessuno sa ancora che cosa sia.",
+  "risorse": {
+    "miele": { "nome": "Miele", "icona": "alveare", "tipo": "cibo", "cibo": 2.4, "marcisce": 0 },
+    "candele": { "nome": "Candele", "icona": "i_fiamma", "tipo": "bene", "perTesta": 0.3, "usura": 0.03, "effetti": { "sapere": 1.12, "umore": 1.05 } }
+  },
+  "nodi": {
+    "alveare": { "nome": "Alveare selvatico", "sprite": "alveare", "attivita": "raccogli", "da": { "miele": 3 }, "qta": 6, "lavoro": 44, "dopo": "vuoto", "rigenera": 1.5, "serve": "miele", "genera": { "dove": ["erba", "bosco"], "modo": "sparso", "freq": 0.007, "temp": [4, 28] } }
+  },
+  "edifici": {
+    "arnie": { "nome": "Arnie", "sprite": "alveare", "dim": [1, 1], "costo": { "legno": 10, "fibra": 3 }, "lavoro": 140, "prio": 2.6, "serve": "apicoltura", "da": 8, "ogni": 25, "raggio": 6, "effetti": { "resa.coltiva": 1.08 } }
+  },
+  "ricette": {
+    "miele": { "nome": "raccoglie il miele", "edificio": "arnie", "attivita": "alleva", "usa": {}, "fa": { "miele": 3 }, "lavoro": 70, "stagioni": [0, 1, 2], "serve": "apicoltura" },
+    "candele": { "nome": "cola le candele", "edificio": "officina", "attivita": "artigianato", "usa": { "miele": 1, "fibra": 1 }, "fa": { "candele": 2 }, "lavoro": 80, "serve": "apicoltura" }
+  },
+  "scoperte": {
+    "miele": { "nome": "Miele", "era": "primordi", "richiede": [], "da": { "raccogli": 1, "esplora": 1, "gioca": 0.3 }, "costo": 30, "effetti": { "umore": 1.04 }, "visti": ["alveare"], "descrizione": "Dolce, se sopravvivi alle punture.", "racconto": "{chi} torna di corsa con il viso gonfio e le dita dorate. «Assaggiate», dice." },
+    "apicoltura": { "nome": "Apicoltura", "era": "villaggi", "richiede": ["miele", "corda"], "da": { "raccogli": 0.6, "alleva": 1, "coltiva": 0.6 }, "costo": 110, "effetti": {}, "descrizione": "Offri una casa alle api, loro pagano l'affitto.", "racconto": "{chi} svuota un tronco, lo appoggia vicino al campo e aspetta. Al terzo giorno il tronco ronza." }
+  }
+}
