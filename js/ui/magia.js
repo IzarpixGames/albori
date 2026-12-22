@@ -9,7 +9,7 @@ function scia(D, k, x, y, h, dir, forte = 1) { const c = TINTE[k] || TINTE['']; 
 // ---- in pace. Ritorna true se il mago l'ha disegnato lui ----
 export function mago(D, w, p, v, q, X, Y, s, t, dt, vel) {
   const e = eta(w, p), k = scuola(p), strega = MAGICI.includes(p.fi); if (!strega || e < 15 || s < 0.22 || p.st === 'dorme' || p.st === 'annega' || p.car || p.tra) return false;
-  const g = D.g, mare = w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA, mv = q.m > 0.3, lontano = p.via && p.via.length - (p.vi || 0) > 6, vuole = mv && (v?.mag || k || p.fi === 'volatore') && (lontano || (q.alt || 0) > 4 || mare) ? 1 : 0, su = vuole ? 34 + (p.id % 5) * 5 : 0; q.alt = (q.alt || 0) + (su - (q.alt || 0)) * M.min(1, dt * (vuole ? 2.6 : 3.4)); if (q.alt < 0.6 && !vuole) q.alt = 0;
+  const g = D.g, mare = w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA, mv = q.m > 0.3, lontano = p.via && p.via.length - (p.vi || 0) > 6, scopa = p.f?.g === 'sport' && p.f.s === 'scope' && p.f.in, vuole = scopa || mv && (v?.mag || k || p.fi === 'volatore') && (lontano || (q.alt || 0) > 4 || mare) ? 1 : 0, su = vuole ? 34 + (p.id % 5) * 5 : 0; q.alt = (q.alt || 0) + (su - (q.alt || 0)) * M.min(1, dt * (vuole ? 2.6 : 3.4)); if (q.alt < 0.6 && !vuole) q.alt = 0;
   const x = X(q.x), y = Y(q.y), dir = mv && M.abs(q.vx) > 0.02 ? (q.vx < 0 ? -1 : 1) : p.dir || 1, col = TINTE[k] || TINTE[''];
   if (q.alt > 2.5) { // in volo
     const veloce = mv && q.alt > su * 0.55, on = M.sin(t * 2.3 + p.id) * 2.2, h = (q.alt + on) * s; let n; if (HA(D, k)) n = `mq_${k}_${veloce ? 1 : 0}`; else if (p.fi === 'volatore' && D.a.fi_volatore_m_1) n = `fi_volatore_m_${veloce ? 1 : 0}`; else n = `mw_${(p.s === 'f' ? 1 : 0) + (p.id % 3) * 2 + (veloce ? 6 : 0)}`; if (!D.a[n]) return false;

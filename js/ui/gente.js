@@ -1,7 +1,10 @@
 // Le pose delle persone: quale disegno usare quando camminano, lavorano, giocano, si abbracciano, scendono sugli sci.
 // Una posa è { n: [fotogrammi], gd: verso in cui guarda il disegno (1 destra, -1 sinistra), v: velocità, salto, palla, taglio, centro }.
 import { armaDi } from '../sim/favilli.js'; import { guardiaDi } from '../sim/battaglie.js';
-import { neveQui } from './terreno.js'; import { figura, abitoSec } from './stili.js';
+import { neveQui } from './terreno.js'; import { figura, abitoSec } from './stili.js'; import { scheggia } from './meteore.js';
+const M = Math, H = (n) => { n = Math.imul(n ^ (n >>> 15), 0x2c1b3c6d); n = Math.imul(n ^ (n >>> 12), 0x297a2d39); return ((n ^ (n >>> 15)) >>> 0) / 4294967296; };
+// scintille da una bacchetta all'altra
+const duello = (d, p) => { for (let i = 0; i < 2; i++) scheggia(d, { x: p.x + p.dir * 0.6, y: p.y, h: 0.9 + M.random() * 0.2, vx: p.dir * (6 + M.random() * 2), vh: 0.4, g: 0.8, z: 3, d: 0.45, col: ['#ffd36b', '#8fdcff', '#ff8a6b', '#c9b4f5'][M.random() * 4 | 0], cala: 1 }); };
 
 // attrezzo -> disegno, per abito e sesso
 const LAV = {
@@ -85,11 +88,19 @@ function svago(d, w, R, p, v, e, mov, ve, f, bimbo, vecchio, neve, moda) {
 }
 function sport(d, w, R, p, v, mov, ve, f, neve, G, moda) {
   const g = p.f; if (!g.in && g.s !== 'tifa') return null; const passo = `w_p${ve}_${f ? 'donna' : 'uomo'}`, corre = (x) => ({ n: due(passo), gd: 1, v: mov ? 13 : 0, ...x });
+  const T = performance.now() / 1000, jn = (n, x) => (d.a[n[0]] ? { n, gd: 1, v: 0, ...x } : null), palla = () => { const e = w._.ed.get(g.b), q = e?.pal; if (!q || w.t - q.t < q.d) return 0; const D = R.edifici[e.k], c = D.svago.campo, x = e.x + (c[0] + (c[2] - c[0]) * q.x) * e.w / D.dim[0], y = e.y + (c[1] + (c[3] - c[1]) * q.y) * e.h / D.dim[1]; return M.abs(p.x - x) < 0.9 && M.abs(p.y - y) < 0.8; };
   switch (g.s) {
+    case 'basket': { const b = f ? 'jn_basket_f_' : g.sq ? 'jn_basket_t_' : 'jn_basket_m_'; if (g.tira && w.t - g.tira < 7) return jn([b + 2], { salto: 9 }); return palla() ? jn([b + 0, b + 1], { v: 11 }) : corre(); }
+    case 'rugby': return palla() || p.id % 4 === 0 && !mov ? jn(['jn_rugby_0', 'jn_rugby_1'], { v: mov ? 11 : 0 }) : corre();
+    case 'boxe': case 'sumo': { if (mov) return corre(); const k = M.floor(T * 1.6) + (g.lato > 0 ? 0 : 1), b = g.s === 'sumo' ? 'jn_sumo_' : f ? 'jn_boxe_f_' : 'jn_boxe_m_', c = k % 4; p.dir = g.lato || p.dir; return jn([b + (c === 0 ? 1 : c === 1 && H(p.id + k) > 0.4 ? 2 : g.s === 'sumo' && c === 2 ? 1 : 0)], { salto: 0 }); }
+    case 'skate': { const k = (T * 0.7 + p.id * 0.37) % 1; return jn([k > 0.7 ? 'jn_skate_1' : 'jn_skate_0'], { alza: k > 0.7 ? M.sin((k - 0.7) / 0.3 * M.PI) * 20 : 0 }); }
+    case 'roccia': return mov ? jn(['jn_roccia_0', 'jn_roccia_1'], { v: 6 }) : corre();
+    case 'duello': { const b = p.fi && d.a[`fi_${p.fi}_m_4`] ? `fi_${p.fi}_m_` : null; if (!b || mov) return corre(); p.dir = g.lato || p.dir; const k = (T * 0.55 + (g.lato > 0 ? 0 : 0.5)) % 1; if (k > 0.42 && k < 0.5 && M.random() < 0.6) duello(d, p); return jn([b + (k < 0.25 ? 5 : k < 0.5 ? 4 : 2)]); }
+    case 'scacchi': return mov ? corre() : G('parla');
     case 'tifa': return mov ? null : ve >= 5 ? anim(f ? 'j_tifosa' : 'j_tifoso', 3, 1, { salto: 2 }) : G('saluta', { salto: 3 });
     case 'calcio': { const t = performance.now() / 1000, mia = (Math.floor(t / 2.5) + p.id) % 5 < 1; if (ve < 4) return mov ? corre() : null; if (!f && g.po) return anim('j_portiere', mov ? 5 : 1.5); return { n: due(f ? 'j_rossa' : g.sq ? 'j_blu' : 'j_rosso'), gd: 1, v: mov ? 10 : 0, senza: true }; }
     case 'scia': return ve <= 3 ? anim('cg_sci', 6) : sci(f); case 'slittino': return anim('j_slittino', 5); case 'pattina': return f ? anim('j_pattina', 3) : corre();
-    case 'lotta': return moda ? { n: LATO, gd: 1, v: 0, fermo: 1, piega: 'balla', salto: 3 } : { n: [gesto(ve, f, 'saluta'), gesto(ve, f, 'parla')], gd: 1, v: 5, salto: 3 }; case 'arco': return anim(ve <= 3 ? 'cg_arco' : 'j_arciere', 1.4); case 'nuota': return anim('cg_nuoto', 3); case 'rema': return anim('cg_pagaia', 4);
+    case 'scherma': case 'lotta': if (g.lato) p.dir = g.lato; return moda ? { n: LATO, gd: 1, v: 0, fermo: 1, piega: 'balla', salto: 3 } : { n: [gesto(ve, f, 'saluta'), gesto(ve, f, 'parla')], gd: 1, v: 5, salto: 3 }; case 'arco': return anim(ve <= 3 ? 'cg_arco' : 'j_arciere', 1.4); case 'nuota': return anim('cg_nuoto', 3); case 'rema': return anim('cg_pagaia', 4);
     case 'cavalli': return { cavallo: v.cul === 'sabbia' ? 'cc_cammello' : 'cavallo', n: due(passo), gd: 1, v: 0 }; case 'bocce': return G(p.id % 2 ? 'saluta' : 'parla', { palla: p.id % 3 === 0 });
     case 'volley': case 'tennis': return mov ? corre() : G('saluta', { salto: 5, palla: (p.id + Math.floor(performance.now() / 900)) % 4 === 0, alta: 1 });
     default: return corre();

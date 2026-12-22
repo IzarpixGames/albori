@@ -74,7 +74,8 @@ export function abito(D, w, p) {
   if (era < 1) return null; const s = stileDi(w, v); return s && D.a[`ga_${s}_2`] ? [`ga_${s}_`, `gb_${s}_`, k % 2 ? 'w' + k : ''] : null;
 }
 // chi è una figura (mago, guardia, medico...) ha i suoi disegni: due passi, fronte, schiena, due gesti
-export const figura = (D, p, e) => (p.fi && e > 15 && D.a[`fi_${p.fi}_${p.s}_2`] ? `fi_${p.fi}_${p.s}_` : null);
+export const peste = { su: 0 }; // la mette il pittore: durante la peste chi cura gira in nero, col becco
+export const figura = (D, p, e) => (peste.su && p.me === 'cura' && e > 15 && D.a[`pn_${p.s}_2`] ? `pn_${p.s}_` : p.fi && e > 15 && D.a[`fi_${p.fi}_${p.s}_2`] ? `fi_${p.fi}_${p.s}_` : null);
 // i grandi vestono quasi tutti alla moda del loro secolo: due passi e il fronte (schiena e gesti usano gli stessi)
 const SEC_ERA = ['01', '04', '07', '10', '15', '17', '18', '19']; // i mondi vecchi non hanno il secolo: si guarda l'epoca
 export function abitoSec(D, w, p, e = eta(w, p)) { const v = w._.vil.get(p.v), S = foglioSec(w, v, p.id, 8) || (v && v.era > 0 && v.era < 8 ? [`se_${SEC_ERA[v.era]}_`] : null); if (!S || H(p.id * 3 + 11) > 0.84) return null;
