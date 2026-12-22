@@ -4,7 +4,7 @@ import { racconta } from './cronaca.js';
 import { nuovoFronte, incendia, pioggiaIn } from './cielo.js';
 import { liberaSpecie, mortaBestia, nuovaBestia } from './bestie.js';
 import { abitanti, centro, deposita, aggiornaMod, aggiornaEra, nuovoVillaggio, finito, inGuerra, dichiara } from './villaggi.js';
-import { emo, muore, sangue, nuovoFavillo, sposa, ammala, nuovoMorbo } from './favilli.js';
+import { vai, emo, muore, sangue, nuovoFavillo, sposa, ammala, nuovoMorbo } from './favilli.js';
 import { arrivi, eseguiOp } from './eventi.js'; import { schiera } from './battaglie.js'; import { STRANI, BOMBE, nascono, innesca } from './strani.js';
 
 // blocco: dio (quello che fa paura), aiuta (quello che serve a loro). Quello che si posa sulla mappa sta in posabili()
@@ -79,7 +79,7 @@ export function usaPotere(w, R, id, x, y, primo) {
   switch (id) {
     case 'pioggia': { const f = nuovoFronte(w, x, y, 15, 'pioggia', 260); f.vx *= 0.3; f.vy *= 0.3; w.siccita = 0; break; }
     case 'sereno': w.fronti = []; w.gelo = 0; w.siccita = 0; break;
-    case 'meteore': for (let i = 0; i < 9; i++) w.meteore.push({ x: lim(x + rf(w, -13, 13), 3, L - 4), y: lim(y + rf(w, -9, 9), 3, L - 4), t: w.t + 14 + i * 9 }); break;
+    case 'meteore': for (let i = 0; i < 9; i++) w.meteore.push({ x: lim(x + rf(w, -13, 13), 3, L - 4), y: lim(y + rf(w, -9, 9), 3, L - 4), t: w.t + 24 + i * 9, d: 24 }); break;
     case 'terremoto': case 'alluvione': case 'tempesta': { const q = { x: Math.round(x) - 1, y: Math.round(y) - 1, id: vicino(w, x, y)?.id || 0 }; eseguiOp(w, R, { op: id, giorni: id === 'tempesta' ? 0.3 : 0.5, forza: [0.75, 1] }, q); break; }
     case 'rogo': for (let k = 0; k < 9; k++) incendia(w, (x + rf(w, -2.2, 2.2)) | 0, (y + rf(w, -1.8, 1.8)) | 0, 1); break;
     case 'siccita': w.siccita = w.t + 3 * GIORNO; w.fronti = []; break;
@@ -100,7 +100,7 @@ export function usaPotere(w, R, id, x, y, primo) {
     case 'fulmine': w.lampi.push({ x, y, t: w.t }); incendia(w, x | 0, y | 0); for (const p of gente(1.3)) { p.hp -= 85; p.male = 'fulmine'; } for (const b of w.bestie) if (dist(b.x, b.y, x, y) < 1.4) { b.hp -= 60; if (b.hp <= 0) mortaBestia(w, R, b); } for (const e of w.edifici) if (x >= e.x && x <= e.x + e.w && y >= e.y - 1 && y <= e.y + e.h && !R.edifici[e.k].centro) e.hp -= 35; break;
     case 'lupi': for (let i = 0; i < 4; i++) { const b = nuovaBestia(w, 'lupo', x + rf(w, -1, 1), y + rf(w, -1, 1)); b.hp = R.specie.lupo.vita; w.specie.lupo ||= { da: w.t }; } break;
     case 'tornado': w.tornado.push({ x, y, a: rnd(w) * 6.28, fine: w.t + 320 }); break;
-    case 'meteora': w.meteore.push({ x, y, t: w.t + 14, mia: 1 }); break;
+    case 'meteora': w.meteore.push({ x, y, t: w.t + 28, d: 28, mia: 1 }); break;
   }
   for (const v of w.villaggi) {
     if (!abitanti(w, v).length || dist(v.x, v.y, x, y) > 24) continue; v.segni['potere:' + id] = (v.segni['potere:' + id] || 0) + 1; v.paura = lim(v.paura + (P.paura || -2), 0, 100);
@@ -112,6 +112,8 @@ export function usaPotere(w, R, id, x, y, primo) {
 }
 function pianta(w, R, k, x, y) { x |= 0; y |= 0; if (!dentro(x, y) || !R.nodi[k]) return 0; const i = idx(x, y); if (w._.bl[i] || w._.nodoA.has(i)) return 0; for (const e of w.edifici) if (x >= e.x - 1 && x <= e.x + e.w && y >= e.y - 1 && y <= e.y + e.h) return 0; const n = { i: w.prossimo++, k, x, y, a: R.nodi[k].qta, r: 0 }; w.nodi.push(n); w._.nodo.set(n.i, n); w._.nodoA.set(i, n); return 1; }
 
+// chi vede il cielo accendersi scappa, se fa in tempo
+export function allarmeCielo(w, m) { for (const p of w.gente) { const d = dist(p.x, p.y, m.x, m.y); if (d > 7 || p.dentro || p.morto || p.nave || p.barca || p.st === 'dorme' || p.f?.k === 'guerra' || p.f?.k === 'fuggi') continue; const a = Math.atan2(p.y - m.y, p.x - m.x) + rf(w, -0.5, 0.5), x = lim(m.x + Math.cos(a) * 9, 2, L - 3), y = lim(m.y + Math.sin(a) * 8, 2, L - 3); p.st = 'fermo'; p.via = null; p.car = null; p.att = 0; p.f = { k: 'fuggi' }; if (vai(w, p, x, y)) emo(w, p, 'u_meteora', 40); else p.f = null; } }
 export function impatto(w, R, m) {
   const { x, y } = m, r = m.mia ? 4 : 3.2; w.crateri.push({ x, y, t: w.t }); if (w.crateri.length > 12) w.crateri.shift(); w.botti.push({ x, y, t: w.t });
   for (const p of w.gente) if (dist(p.x, p.y, x, y) < r) { p.hp = -1; p.male = 'meteora'; muore(w, R, p, 'meteora'); } for (const b of w.bestie) if (dist(b.x, b.y, x, y) < r) mortaBestia(w, R, b);

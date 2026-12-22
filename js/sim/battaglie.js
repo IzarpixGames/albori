@@ -107,7 +107,8 @@ function macchina(w, b, m, l) {
   if (b.f < 2 || m.k === 'ariete') return; if (m.att-- > 0) return; const q = nem.filter((p) => !p.f?.giu); if (!q.length) return; const p = uno(w, q); m.att = ri(w, 38, 66); m.sp = w.t; m.d = p.x < m.x ? -1 : 1; const d = Math.max(6, Math.round(dist(p.x, p.y, m.x, m.y) * 1.1)), x = +(p.x + rf(w, -1.4, 1.4)).toFixed(2), y = +(p.y + rf(w, -0.9, 0.9)).toFixed(2);
   w.colpi = (w.colpi || []).filter((c) => w.t - c.t < 60); const arco = m.k === 'catapulta' || m.k === 'trabucco'; w.colpi.push({ x0: +(m.x + m.d * 1.1).toFixed(2), y0: +(m.y - 0.7).toFixed(2), x, y, t: w.t, p: arco ? 0 : 1, d: arco ? d + 8 : d, h: arco ? 110 : m.k === 'balista' ? 14 : 34, e: 1, b: m.k }); b.sc.push({ t: w.t + (arco ? d + 8 : d), x, y, l: m.l ? 0 : 1 }); b.sc.sort((a, c) => a.t - c.t);
 }
-function colpo(w, R, b, p, danno, chi) {
+function colpo(w, R, b, p, danno, chi) { if (b.f === 3) danno *= 1 + lim((w.t - b.t - 240) / 150, 0, 4); // più dura, più i colpi pesano: a un certo punto qualcuno cede
+
   p.nem = chi.id; const v = w._.vil.get(p.v); ferisci(w, R, p, danno / Math.sqrt(mod(v, 'difesa')), 'guerra'); p.colpito = w.t; if (p.hp > 0) return false;
   const f = p.f; if (prob(w, 0.42)) { resto(w, `tr_${f.tp}_5`, p.x, p.y, v.colore, p.dir); b.m[f.l]++; if (prob(w, 0.5)) resto(w, uno(w, ['re_armi', 're_scudo', 're_elmo', 're_frecce']), p.x + rf(w, -0.6, 0.6), p.y + rf(w, -0.3, 0.3)); muore(w, R, p, 'guerra'); } else { p.hp = 14; f.giu = w.t; p.via = null; p.st = 'caduto'; } return true;
 }

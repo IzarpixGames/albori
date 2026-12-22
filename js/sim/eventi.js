@@ -38,7 +38,7 @@ export function eseguiOp(w, R, op, v) {
     case 'tempesta': { const f = nuovoFronte(w, v.x + 1 + rf(w, -12, 12), v.y + 1 + rf(w, -12, 12), rf(w, 22, 32), 'temporale', (op.giorni || 0.4) * STAGIONE); f.forte = 1; break; }
     // una tromba d'aria nasce in pianura e attraversa la campagna
     case 'tornado': { const a = rnd(w) * 6.28, d = rf(w, 12, 18), x = lim(v.x + 1 + Math.cos(a) * d, 4, L - 5), y = lim(v.y + 1 + Math.sin(a) * d, 4, L - 5); w.tornado.push({ x, y, a: a + Math.PI + rf(w, -0.5, 0.5), fine: w.t + ri(w, 150, 260), nat: 1 }); break; }
-    case 'meteore': for (let i = 0; i < op.n; i++) w.meteore.push({ x: rf(w, 8, L - 9), y: rf(w, 8, L - 9), t: w.t + 20 + i * 34 }); break;
+    case 'meteore': for (let i = 0; i < op.n; i++) w.meteore.push({ x: rf(w, 8, L - 9), y: rf(w, 8, L - 9), t: w.t + 24 + i * 34, d: 24 }); break;
     case 'estinzione': for (const b of w.bestie) if ((!op.sprite_colosso || R.specie[b.k]?.colosso) && prob(w, op.quota)) mortaBestia(w, R, b); break;
   }
 }

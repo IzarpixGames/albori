@@ -72,7 +72,13 @@ Il gioco si apre su `http://127.0.0.1:4827`. I mondi restano sul tuo computer.
 
 ![Albori sull'iPad](grafica/vetrina/ipad.jpg)
 
-`npm run web` prepara la cartella `web/`, da mettere su un qualunque sito statico. Una volta aperto in Safari, con *Condividi → Aggiungi alla schermata Home* diventa un'app a tutto schermo che funziona anche senza rete. I mondi si salvano nel dispositivo.
+`npm run web` prepara la cartella `web/`, da mettere su un qualunque sito statico. Una volta aperto in Safari, con *Condividi → Aggiungi alla schermata Home* diventa un'app a tutto schermo che funziona anche senza rete. I mondi si salvano nel dispositivo e gli aggiornamenti entrano da soli.
+
+**Si gioca subito qui: [albori.nicoferretti-2.workers.dev](https://albori.nicoferretti-2.workers.dev)**
+
+### Portare un mondo altrove
+
+La freccia sulla scheda di un mondo lo salva in un file `.albori`. Con *Importa* si riapre su un altro dispositivo. Se il mondo c'è già, quello nuovo entra accanto e non sostituisce niente.
 
 ## Com'è fatto
 

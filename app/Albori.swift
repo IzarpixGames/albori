@@ -41,6 +41,7 @@ final class App: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigationDele
   func webView(_ w: WKWebView, decidePolicyFor a: WKNavigationAction, decisionHandler h: @escaping (WKNavigationActionPolicy) -> Void) { if a.shouldPerformDownload { return h(.download) }; let u = a.request.url; if u?.host == "127.0.0.1" || u?.scheme == "about" || u?.scheme == "blob" { h(.allow) } else { if let u = u, u.scheme == "https" { NSWorkspace.shared.open(u) }; h(.cancel) } }
   func webView(_ w: WKWebView, navigationAction a: WKNavigationAction, didBecome d: WKDownload) { d.delegate = self }
   func download(_ d: WKDownload, decideDestinationUsing r: URLResponse, suggestedFilename s: String, completionHandler h: @escaping (URL?) -> Void) { let dir = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]; var u = dir.appendingPathComponent(s), i = 2; while FileManager.default.fileExists(atPath: u.path) { u = dir.appendingPathComponent("\(i)-\(s)"); i += 1 }; h(u); DispatchQueue.main.asyncAfter(deadline: .now() + 1) { NSWorkspace.shared.activateFileViewerSelecting([u]) } }
+  func webView(_ w: WKWebView, runOpenPanelWith p: WKOpenPanelParameters, initiatedByFrame f: WKFrameInfo, completionHandler h: @escaping ([URL]?) -> Void) { let o = NSOpenPanel(); o.allowsMultipleSelection = false; o.canChooseDirectories = false; o.beginSheetModal(for: finestra) { r in h(r == .OK ? o.urls : nil) } }
   func webViewWebContentProcessDidTerminate(_ w: WKWebView) { w.reload() }
 
   func menu() {

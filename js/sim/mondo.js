@@ -10,7 +10,7 @@ import { tickFavillo, giornoFavilli, inAcqua, emo } from './favilli.js';
 import { tickBattaglie, giornoBattaglie } from './battaglie.js';
 import { recinti, liberaSpecie, tickBestia, giornoBestie } from './bestie.js';
 import { giornoEventi, coppia } from './eventi.js';
-import { impatto } from './poteri.js'; import { stagioneStati, tickEredi } from './stati.js'; import { tickFigure } from './figure.js'; import { stagioneCitta, mappaCitta } from './urbano.js'; import { partite } from './svago.js';
+import { impatto, allarmeCielo } from './poteri.js'; import { stagioneStati, tickEredi } from './stati.js'; import { tickFigure } from './figure.js'; import { stagioneCitta, mappaCitta } from './urbano.js'; import { partite } from './svago.js';
 import { tickStrani } from './strani.js';
 import { tickMare, stagioneMare } from './marina.js'; import { daAllargare, allargaMondo, popolaIsole, arricchisci, abitaIsole } from './isole.js';
 import { tickNave, tickCarro, giornoBarche, giornoVie, stagioneVie } from './viaggi.js';
@@ -62,7 +62,7 @@ function primoGiorno(w, R) {
 export function tick(w, R) {
   w.t++; const m = w._; if (m.sporcoGente) indiciGente(w); if (m.sporco) indiciMappa(w, R);
   tickCielo(w, R); if (w.t < 2000) primoGiorno(w, R);
-  if (w.meteore.length) for (const q of w.meteore) if (w.t >= q.t && !q.f) { q.f = 1; impatto(w, R, q); } if (w.meteore.length && w.t % 60 === 0) w.meteore = w.meteore.filter((q) => !q.f); if (w.botti.length && w.t - w.botti[0].t > 60) w.botti.shift();
+  if (w.meteore.length) for (const q of w.meteore) if (q.d && !q.av && w.t >= q.t - q.d + 3) { q.av = 1; allarmeCielo(w, q); } else if (w.t >= q.t && !q.f) { q.f = 1; impatto(w, R, q); } if (w.meteore.length && w.t % 60 === 0) w.meteore = w.meteore.filter((q) => !q.f); if (w.botti.length && w.t - w.botti[0].t > 60) w.botti.shift();
   const g = w.gente; for (let i = 0; i < g.length; i++) if (!g[i].morto) tickFavillo(w, R, g[i]);
   const b = w.bestie; for (let i = 0; i < b.length; i++) if (!b[i].morta) tickBestia(w, R, b[i]);
   if (m.sporcoBe) { w.bestie = w.bestie.filter((q) => !q.morta); m.be = new Map(w.bestie.map((q) => [q.id, q])); m.sporcoBe = false; }
