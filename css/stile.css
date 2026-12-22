@@ -100,3 +100,4 @@ html,body{overscroll-behavior:none}body{-webkit-user-select:none;user-select:non
 .scelte.due{display:grid;grid-template-columns:1fr 1fr;margin:8px 0}.scelte.due button{padding:8px 4px;font-size:15px}.chiede{background:var(--prugna);padding:10px 12px;margin:8px 0}.chiede .scelte{margin-top:8px}.chiede .scelte button{background:var(--viola);padding:7px 12px;font-size:16px}.chiede .scelte button:hover{background:var(--brace);color:#2a1020}
 .azioni3{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;margin:8px 0}.azioni3 .piccolo,[data-banca]{display:flex;align-items:center;gap:8px}
 #gioco.conscheda #scheda.banca{max-height:calc(100vh - 230px)}#gioco.conscheda:has(#scheda.banca) .avviso:nth-last-child(n+2){display:none}
+.avvio button:disabled{opacity:.45;cursor:default}

@@ -9,7 +9,7 @@ import { avvista } from './isole.js';
 import { stati } from './stati.js';
 import { stagioneFigure } from './figure.js';
 import { stagioneVie } from './viaggi.js'; import { stagioneCitta } from './urbano.js'; import { stradeCitta } from './vie.js';
-import { rinfresca } from './mondo.js';
+import { rinfresca } from './mondo.js'; import { nasce, stagioneMoneta, cercaSede, DOPO } from './moneta.js';
 
 export const DA_VIVERE = 45; // sotto quest'anno conviene viverlo davvero dal principio
 const lontano = (w, s) => w.villaggi.reduce((m, v) => Math.min(m, dist(v.x, v.y, s.x, s.y)), 999);
@@ -30,6 +30,7 @@ export function* mondoAdulto(R, o, anni) {
     for (const v of w.villaggi) { w._.pop.set(v.id, finti(popDi(v, y))); const r = ritardo(v); if (y % 10 < passo) for (const n of w.nodi) if (Math.abs(n.x - v.x) < 26 && Math.abs(n.y - v.y) < 26) v.visti[n.k] = 1;
       for (let giro = 0; giro < 3; giro++) for (const s of R.elScoperte) { if (v.sa[s.id] || (s.cultura && !s.cultura.includes(v.cul)) || (s.richiede || []).some((q) => !v.sa[q])) continue; const quando = w.cal ? quandoViene(s) + (quandoViene(s) >= 2000 ? 0 : r + destino(w, v.id + s.id) * 26) : (SECOLI[s.era] ?? 0) * 0.92 + r + destino(w, v.id + s.id) * 22; if (y >= quando) scopri(w, R, v, s.id, { nome: nomePersona(w, prob(w, 0.5) ? 'f' : 'm'), bio: [], fama: 0, id: 0, x: v.x, y: v.y }); }
       aggiornaEra(w, R, v); (v.anni ||= []).push([Math.floor(y), abitanti(w, v).length, 0, 0, 0, 0]); if (v.anni.length > 240) v.anni.shift(); if (y - (ultCase.get(v.id) || 0) > Math.max(14, anni * 0.16)) { ultCase.set(v.id, y); costruisci(w, R, v, 9); } }
+    if (!w.mon && y > DOPO) { const v = w.villaggi.find((v) => v.sa.monete); if (v) nasce(w, v); }
     if (w.isole && y > 72 && prob(w, (w.cal ? 0.05 : 0.09) * passo)) { const s = w.isole.filter((s) => !s.vista), v = w.villaggi.filter((v) => v.sa.vela); if (s.length && v.length) { const q = uno(w, s); avvista(w, q, uno(w, v), q.x, q.y); } }
     if (w.villaggi.length > 3 && prob(w, (w.cal ? 0.02 : 0.05) * passo)) { const a = uno(w, w.villaggi), b = w.villaggi.filter((b) => b !== a).sort((p, q) => dist(p.x, p.y, a.x, a.y) - dist(q.x, q.y, a.x, a.y))[0]; a.rel[b.id] = b.rel[a.id] = rf(w, -40, 10); racconta(w, 'guerra', 3, uno(w, [`${a.nome} e ${b.nome} si combattono per ${ri(w, 2, 6)} stagioni. Vince ${a.nome}, che poi divide il pane.`, `Una guerra fra ${a.nome} e ${b.nome} finisce quando nessuno ricorda più com'era cominciata.`, `${b.nome} respinge ${a.nome} davanti alle sue case. Per anni se ne canta.`]), centro(b)); }
     yield { fatto: 0.55 * y / anni, anno: Math.floor(y), gente: w.villaggi.reduce((n, v) => n + abitanti(w, v).length, 0) };
@@ -38,6 +39,8 @@ export function* mondoAdulto(R, o, anni) {
   w.t = fine; const fr = Math.min(1, POP_MAX * 0.84 / V.reduce((n, v) => n + popDi(v, anni), 0)); let i = 0;
   for (const v of V) { w._.pop.set(v.id, finti(Math.round(popDi(v, anni) * fr))); rinfresca(w, R); costruisci(w, R, v, 90); popolo(w, R, v, Math.max(6, Math.round(popDi(v, anni) * fr))); yield { fatto: 0.62 + 0.1 * ++i / V.length, anno: anni, gente: w.gente.length }; }
   w._.sporcoGente = true; rinfresca(w, R); if (anni > (w.cal ? 300 : 90)) w.bestie = w.bestie.filter((b) => !R.specie[b.k]?.colosso || w.isole?.some((s) => dist(s.x, s.y, b.x, b.y) < s.r + 3) || prob(w, 0.15));
+  // la moneta ha già la sua storia: la banca è in piedi e gli ultimi sessant'anni di prezzi sono veri
+  if (w.mon) { const n = Math.floor(Math.min(60, Math.max(0, (fine - w.mon.da) / ANNO))) * 4; w.t = fine - n * STAGIONE; stagioneMoneta(w, R); cercaSede(w, R); const b = w._.vil.get(w.mon.sede); if (b) { costruisci(w, R, b, 30); cercaSede(w, R); } for (const v of V) { scorte(w, R, v); delete v._gc; } for (let k = n - 1; k > 0; k--) { w.t = fine - k * STAGIONE; stagioneMoneta(w, R); } w.t = fine; }
   for (const v of V) { for (let k = 0; k < 9; k++) stagioneFigure(w, R, v); scorte(w, R, v); }
   for (let k = 60; k > 0; k--) { w.t = fine - k * ANNO * 1.5; stati(w, R, V.filter((v) => abitanti(w, v).length)); } w.t = fine; for (const g of Object.values(w.guerre || {})) g.fine ||= w.t; w.coda = []; w.anime = []; w.lampi = []; for (const m of w.mezzi) if (R.mezzi[m.k]?.via === 'acqua') m.att = 0; prepara(w, R); for (let k = 0; k < 12; k++) stagioneCitta(w, R); for (let k = 0; k < 16; k++) { let n = 0; for (const v of V) if (riordina(w, R, v)) n++; if (!n) break; rinfresca(w, R); } for (const v of V) stradeCitta(w, R, v, 90); rinfresca(w, R); return w;
 }

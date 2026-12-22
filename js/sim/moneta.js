@@ -19,7 +19,7 @@ export const nomeMoneta = (w) => { const [s, , g] = NOMI[w.mon.nome], k = w.mon.
 // quanto costa un pane, in moneta di oggi
 export const pane = (w, px = w.mon.px) => px * 2;
 
-function nasce(w, v) {
+export function nasce(w, v) {
   w.mon = { da: w.t, nome: Math.floor(rnd(w) * NOMI.length), nuova: 0, px: 1, inf: 0, att: 0, fid: 0.9, pan: 0, cred: 0, morta: 0, massa: 0, storia: [], sede: 0, tasso: NATURALE, stampa: 0, cresce: 0, oro: 0, conv: true, mano: 0, chiuso: 0, chiede: null, chiesto: 0 };
   racconta(w, 'moneta', 3, `Prima per una capra servivano tre vasi, e qualcuno che volesse proprio tre vasi. Ora a ${v.nome} basta una manciata di ${valuta(w, 2)}.`, centro(v), 0, { tit: 'Un prezzo per ogni cosa' });
 }
