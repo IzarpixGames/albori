@@ -1,9 +1,9 @@
 // I popoli fra loro: scambi di gente e di merci, stati che uniscono più villaggi e a volte si spezzano, colonie sulle isole, villaggi vuoti da ereditare.
-import { stagioneMoneta, cercaSede, incasso } from './moneta.js'; import { stagioneIndole } from './braciere.js';
+import { stagioneMoneta, cercaSede, incasso } from './moneta.js'; import { stagioneIndole } from './braciere.js'; import { stagioneGoverni } from './governi.js'; import { GOVERNI } from './forme.js';
 import { L, GIORNO, STAGIONE, ANNO, VIL_MAX, POP_MAX, rnd, rf, ri, prob, uno, lim, idx, dist, eta } from './base.js';
 import { racconta } from './cronaca.js';
 import { nomeLuogo } from './nomi.js';
-import { abitanti, centro, letti, giorniCibo, metaPop, statoDi, lasciaStato, dichiara, inGuerra, insegna, aggiornaMod, aggiornaEra, scissione, cercaTerra, trapela, tettoVillaggi } from './villaggi.js';
+import { assegnaRami, cambiaRamo } from './rami.js'; import { stagioneMestieri } from './mestieri.js'; import { stagionePeste } from './peste.js'; import { stagioneSvolte } from './svolte.js'; import { abitanti, centro, letti, giorniCibo, metaPop, statoDi, lasciaStato, dichiara, inGuerra, insegna, aggiornaMod, aggiornaEra, scissione, cercaTerra, trapela, tettoVillaggi } from './villaggi.js';
 import { vai } from './favilli.js';
 import { carico, inLotta } from './viaggi.js';
 import { deposita } from './villaggi.js';
@@ -18,11 +18,11 @@ function trasloca(w, f, da, a, frase) { for (const p of f) { p.v = a.id; p.casa 
 
 // una città presa con le armi entra nello stato di chi l'ha presa; se lo stato non c'è, nasce lì
 export function annetti(w, A, B) {
-  lasciaStato(w, B); w.stati ||= []; let s = statoDi(w, A.id); if (!s) { const usati = new Set(w.stati.map((s) => s.colore)); s = { id: w.prossimo++, nome: A.nome, tipo: FORMA(A.era), m: [], cap: A.id, colore: usati.has(A.colore) ? [0, 1, 2, 3, 4, 5, 6, 7].find((c) => !usati.has(c)) ?? A.colore : A.colore, da: w.t, cambio: w.t }; w.stati.push(s); entra(w, s, A); }
+  lasciaStato(w, B); w.stati ||= []; let s = statoDi(w, A.id); if (!s) { const usati = new Set(w.stati.map((s) => s.colore)); s = { id: w.prossimo++, nome: A.nome, tipo: tipoDi(A), m: [], cap: A.id, colore: usati.has(A.colore) ? [0, 1, 2, 3, 4, 5, 6, 7].find((c) => !usati.has(c)) ?? A.colore : A.colore, da: w.t, cambio: w.t }; w.stati.push(s); entra(w, s, A); }
   entra(w, s, B); return s;
 }
 export function stagioneStati(w, R) {
-  stagioneMoneta(w, R); cercaSede(w, R); stagioneIndole(w, R); const l = vivi(w); for (const v of l) stagioneFigure(w, R, v); if (l.length < 2) return; scambi(w, R, l); stati(w, R, l); richiamo(w, R, l); colonie(w, R, l); vuoti(w, R);
+  stagioneMoneta(w, R); cercaSede(w, R); stagioneIndole(w, R); const l = vivi(w); assegnaRami(w); for (const v of l) { stagioneFigure(w, R, v); stagioneMestieri(w, R, v); } stagioneSvolte(w, R, l); if (l.length) stagionePeste(w, R, l); stagioneGoverni(w, R, l); if (l.length < 2) return; scambi(w, R, l); stati(w, R, l); richiamo(w, R, l); colonie(w, R, l); vuoti(w, R);
 }
 // ---- scambi: chi si vuole bene si manda gente, merci, mestieri ----
 function scambi(w, R, l) {
@@ -35,16 +35,17 @@ function scambi(w, R, l) {
 }
 // ---- gli stati ----
 const FORMA = (e) => (e < 3 ? 'Lega' : e < 5 ? 'Regno' : e < 7 ? 'Repubblica' : e < 9 ? 'Unione' : 'Federazione');
+const tipoDi = (v) => (v.gov > 2 && GOVERNI[v.gov].stato) || FORMA(v.era || 0); // uno stato si chiama come il modo in cui è guidato
 export const nomeStato = (s) => `${s.tipo} di ${s.nome}`;
 function entra(w, s, v) { if (s.m.includes(v.id)) return; lasciaStato(w, v); s.m.push(v.id); v.col0 ??= v.colore; v.colore = s.colore; }
 export function stati(w, R, l) {
   const S = (w.stati ||= []); for (const s of S) { s.m = s.m.filter((id) => abitanti(w, { id }).length); if (s.m.length && !s.m.includes(s.cap)) s.cap = s.m.slice().sort((a, b) => abitanti(w, { id: b }).length - abitanti(w, { id: a }).length)[0]; } sciogli(w);
-  for (const s of S) { const m = s.m.map((id) => w._.vil.get(id)), C = w._.vil.get(s.cap); if (!C) continue; const f = FORMA(C.era); if (f !== s.tipo && w.t - s.cambio > ANNO * 6) { const prima = nomeStato(s); s.tipo = f; s.cambio = w.t; racconta(w, 'governo', 3, `${prima} cambia bandiera e parole: ora si chiama ${nomeStato(s)}.`, centro(C), 0, { tit: nomeStato(s) }); }
+  for (const s of S) { const m = s.m.map((id) => w._.vil.get(id)), C = w._.vil.get(s.cap); if (!C) continue; const f = tipoDi(C); if (f !== s.tipo && w.t - s.cambio > ANNO * 6) { const prima = nomeStato(s); s.tipo = f; s.cambio = w.t; racconta(w, 'governo', 3, `${prima} cambia bandiera e parole: ora si chiama ${nomeStato(s)}.`, centro(C), 0, { tit: nomeStato(s) }); }
     // dentro lo stesso stato non ci si combatte, si insegna quel che si sa, chi ha pane ne dà
     for (const a of m) for (const b of m) { if (a.id >= b.id) continue; a.rel[b.id] = b.rel[a.id] = Math.max(58, a.rel[b.id] ?? 58); const g = Object.values(w.guerre || {}).find((g) => !g.fine && (g.a === a.id && g.b === b.id || g.a === b.id && g.b === a.id)); if (g) g.fine = w.t; }
     for (const a of m) { const b = uno(w, m); if (a === b) continue; if (prob(w, 0.12)) insegna(w, R, b, a); if (giorniCibo(w, R, a) < 0.8 && giorniCibo(w, R, b) > 1.6) for (const r of R.elRisorse) if (r.tipo === 'cibo' && b.m[r.id] > 4) { const q = b.m[r.id] * 0.25; b.m[r.id] -= q; a.m[r.id] = (a.m[r.id] || 0) + q; } a.umore = Math.min(100, a.umore + 0.4); }
     // chi tocca uno tocca tutti
-    for (const a of m) for (const [k, g] of inGuerra(w, a)) { const n = w._.vil.get(g.a === a.id ? g.b : g.a); if (!n || !abitanti(w, n).length || w.t - g.da < STAGIONE || !prob(w, 0.2)) continue; const amico = m.find((q) => q !== a && abitanti(w, q).length > 11 && !inGuerra(w, q).length && raggiunge(w, q, n)); if (amico) { dichiara(w, R, amico, n); racconta(w, 'alleanza', 2, `${amico.nome} non lascia sola ${a.nome}: chi tocca una bandiera ${s.tipo === 'Regno' ? 'del' : 'della'} ${nomeStato(s)} le tocca tutte.`, centro(amico)); } }
+    for (const a of m) for (const [k, g] of inGuerra(w, a)) { const n = w._.vil.get(g.a === a.id ? g.b : g.a); if (!n || !abitanti(w, n).length || w.t - g.da < STAGIONE || !prob(w, 0.2)) continue; const amico = m.find((q) => q !== a && abitanti(w, q).length > 11 && !inGuerra(w, q).length && raggiunge(w, q, n)); if (amico) { dichiara(w, R, amico, n); racconta(w, 'alleanza', 2, `${amico.nome} non lascia sola ${a.nome}: chi tocca una bandiera di ${s.nome} le tocca tutte.`, centro(amico)); } }
     // chi sta male dentro se ne va
     for (const v of m) if (v.id !== s.cap && s.m.length > 1 && w.t - s.da > ANNO * 5 && prob(w, v.umore < 40 ? 0.05 : 0.0035)) { lasciaStato(w, v); v.rel[C.id] = C.rel[v.id] = -22; const lotta = prob(w, 0.4) && abitanti(w, v).length > 9 && abitanti(w, C).length > 9; racconta(w, 'governo', 3, `${v.nome} ammaina la bandiera di ${s.nome} e alza la sua. ${lotta ? `A ${C.nome} non la prendono bene.` : 'Nessuno prova a fermarla.'}`, centro(v), 0, { tit: `${v.nome} se ne va` }); if (lotta) dichiara(w, R, C, v); break; } }
   sciogli(w);
@@ -53,7 +54,7 @@ export function stati(w, R, l) {
   if (!best) return; w.ultStato = w.t; const [a, b, x, y] = best;
   if (x && y) { const [g, p] = x.m.length >= y.m.length ? [x, y] : [y, x], n = nomeStato(p), t = nomeStato(g); for (const id of [...p.m]) entra(w, g, w._.vil.get(id)); racconta(w, 'governo', 3, `Due stati diventano uno: ${n} entra in ${t}. Adesso sono ${g.m.length} città sotto lo stesso colore.`, centro(w._.vil.get(g.cap)), 0, { tit: t }); }
   else if (x || y) { const s = x || y, n = x ? b : a; entra(w, s, n); racconta(w, 'governo', 3, uno(w, [`${n.nome} entra in ${nomeStato(s)}. In piazza si cambia bandiera, e nessuno ha dovuto sparare.`, `${nomeStato(s)} si allarga: da oggi c'è anche ${n.nome}.`]), centro(n), 0, { tit: nomeStato(s) }); }
-  else { const cap = abitanti(w, a).length >= abitanti(w, b).length ? a : b, usati = new Set(S.map((s) => s.colore)), s = { id: w.prossimo++, nome: nomeLuogo(w), tipo: FORMA(cap.era), m: [], cap: cap.id, colore: usati.has(cap.colore) ? [0, 1, 2, 3, 4, 5, 6, 7].find((c) => !usati.has(c)) ?? cap.colore : cap.colore, da: w.t, cambio: w.t }; w.stati.push(s); entra(w, s, a); entra(w, s, b); racconta(w, 'governo', 3, uno(w, [`${a.nome} e ${b.nome} mettono insieme le bandiere, i granai e i litigi. Nasce ${nomeStato(s)}, con capitale ${cap.nome}.`, `Un tavolo lungo, due capi, una firma: ${a.nome} e ${b.nome} sono un solo stato. Lo chiamano ${nomeStato(s)}.`]), centro(cap), 0, { tit: `Nasce ${nomeStato(s)}` }); }
+  else { const cap = abitanti(w, a).length >= abitanti(w, b).length ? a : b, usati = new Set(S.map((s) => s.colore)), s = { id: w.prossimo++, nome: nomeLuogo(w), tipo: tipoDi(cap), m: [], cap: cap.id, colore: usati.has(cap.colore) ? [0, 1, 2, 3, 4, 5, 6, 7].find((c) => !usati.has(c)) ?? cap.colore : cap.colore, da: w.t, cambio: w.t }; w.stati.push(s); entra(w, s, a); entra(w, s, b); racconta(w, 'governo', 3, uno(w, [`${a.nome} e ${b.nome} mettono insieme le bandiere, i granai e i litigi. Nasce ${nomeStato(s)}, con capitale ${cap.nome}.`, `Un tavolo lungo, due capi, una firma: ${a.nome} e ${b.nome} sono un solo stato. Lo chiamano ${nomeStato(s)}.`]), centro(cap), 0, { tit: `Nasce ${nomeStato(s)}` }); }
 }
 function sciogli(w) { for (const s of w.stati) if (s.m.length < 2) { for (const id of [...s.m]) { const v = w._.vil.get(id); if (v?.col0 !== undefined) { v.colore = v.col0; delete v.col0; } } s.m = []; s.fine = w.t; } w.stati = w.stati.filter((s) => !s.fine); }
 
@@ -71,14 +72,14 @@ function colonie(w, R, l) {
 }
 // ---- villaggi rimasti senza nessuno: i vicini più vicini ci provano, e se arrivano in due si combatte ----
 function vuoti(w, R) {
-  for (const v of w.villaggi) { if (abitanti(w, v).length) { v.vuotoT = 0; continue; } v.vuotoT ||= w.t; if (v.eredi || w.t - v.vuotoT < STAGIONE * 0.5) continue; let n = 0; for (const e of w.edifici) if (e.v === v.id && e.fatto) n++; if (n < 3) continue;
+  for (const v of w.villaggi) { if (abitanti(w, v).length) { v.vuotoT = 0; continue; } v.vuotoT ||= w.t; if (v.al || v.eredi || w.t - v.vuotoT < STAGIONE * 0.5) continue; let n = 0; for (const e of w.edifici) if (e.v === v.id && e.fatto) n++; if (n < 3) continue;
     const c = vivi(w).filter((o) => o.era >= 1 && abitanti(w, o).length > 11 && raggiunge(w, o, v) && dist(o.x, o.y, v.x, v.y) < 170 && !w.villaggi.some((q) => q.eredi?.l.some((z) => z.v === o.id))).sort((a, b) => dist(a.x, a.y, v.x, v.y) - dist(b.x, b.y, v.x, v.y)).slice(0, 4); if (!c.length || !prob(w, 0.55)) continue;
     const chi = [c[0]], altro = c.slice(1).find((o) => statoDi(w, o.id) !== (statoDi(w, c[0].id) || 0) && (o.rel[c[0].id] ?? 0) < 55); if (altro && prob(w, 0.6)) chi.push(altro); const l = [];
     for (const o of chi) { const g = abitanti(w, o).filter((p) => { const e = eta(w, p); return e > 16 && e < 46 && p.id !== o.capo && !p.morto && !p.nave && !p.barca && !p.malato && p.hp > 55 && p.f?.k !== 'guerra' && p.f?.k !== 'razzia'; }), m = g.filter((p) => p.s === 'm').slice(0, 5), f = g.filter((p) => p.s === 'f').slice(0, 5), s = [...m, ...f].slice(0, Math.max(5, Math.min(10, Math.round(abitanti(w, o).length * 0.3)))); if (s.length < 4 || !m.length || !f.length) continue; for (const p of s) { p.f = { k: 'eredi', o: v.id }; p.via = null; p.car = null; p.dentro = 0; p.st = 'fermo'; p.att = ri(w, 1, 30); } l.push({ v: o.id, ids: s.map((p) => p.id) }); }
     if (!l.length) continue; v.eredi = { t: w.t, l }; const N = l.map((q) => w._.vil.get(q.v).nome); racconta(w, 'fondazione', 2, N.length > 1 ? `${v.nome} è vuota, e la voce corre. Da ${N[0]} e da ${N[1]} partono in due direzioni diverse per arrivare allo stesso posto.` : `A ${v.nome} non abita più nessuno. Da ${N[0]} parte chi vuole riaccendere i fuochi.`, centro(v)); }
 }
 export function tickEredi(w, R) {
-  for (const v of w.villaggi) { const E = v.eredi; if (!E || w.battaglie?.some((b) => b.per === v.id)) continue; if (abitanti(w, v).length) { rimanda(w, v); continue; }
+  for (const v of w.villaggi) { const E = v.eredi; if (!E || w.battaglie?.some((b) => b.per === v.id)) continue; if (v.al || abitanti(w, v).length) { rimanda(w, v); continue; }
     for (const q of E.l) { q.g = q.ids.map((id) => w._.id.get(id)).filter((p) => p && !p.morto && p.v === q.v && p.f?.k === 'eredi' && p.f.o === v.id); q.qui = q.g.filter((p) => dist(p.x, p.y, v.x + 1, v.y + 2) < 8).length; }
     E.l = E.l.filter((q) => q.g.length >= 2); if (!E.l.length || w.t - E.t > ANNO * 1.5) { rimanda(w, v); continue; } const p = E.l.filter((q) => q.qui >= q.g.length * 0.6); if (!p.length) { pulisci(E); continue; } E.primo ||= w.t;
     const altro = E.l.length > 1; if (p.length > 1) { const [a, b] = p, A = w._.vil.get(a.v), B = w._.vil.get(b.v); if (contesa(w, R, A, B, a.g, b.g, v)) { if (!inLotta(w, A, B)) dichiara(w, R, A, B); racconta(w, 'guerra', 3, `Arrivano a ${v.nome} lo stesso giorno, da due strade diverse: ${A.nome} e ${B.nome}. Le case sono vuote, ma nessuno vuole dividerle.`, centro(v), 0, { tit: `Tutti vogliono ${v.nome}` }); } }
@@ -90,7 +91,7 @@ function rimanda(w, v) { for (const q of v.eredi?.l || []) for (const id of q.id
 export function occupa(w, R, A, v, g) {
   const ids = new Set(g.map((p) => p.id)); if (v.eredi) { for (const q of v.eredi.l) q.ids = q.ids.filter((id) => !ids.has(id)); rimanda(w, v); } let capo = null;
   for (const p of g) { if (p.morto) continue; p.v = v.id; p.casa = 0; p.f = { k: 'migra' }; p.via = null; p.car = null; p.att = ri(w, 1, 40); p.bio.push({ t: w.t, s: `riapre le porte di ${v.nome}` }); if (!capo || p.cor + p.soc > capo.cor + capo.soc) capo = p; } if (!capo) return;
-  lasciaStato(w, v); for (const q in A.sa) if (!v.sa[q]) v.sa[q] = { t: w.t, chi: A.sa[q].chi, prove: 0, da: A.nome }; delete v.col0; v.colore = A.colore; v.stile = A.stile ?? A.id; v.trad = [...A.trad]; v.umore = 66; v.idea = null; v.piano = null; v.prega = null; v.capo = v.stirpe = capo.id; v.vuotoT = 0; v.presa = w.t; v.epi = 0; for (const o of w.villaggi) if (o !== v && o !== A) { delete v.rel[o.id]; if (A.rel[o.id] !== undefined) v.rel[o.id] = o.rel[v.id] = A.rel[o.id] * 0.6; else delete o.rel[v.id]; } A.rel[v.id] = v.rel[A.id] = 60;
+  lasciaStato(w, v); for (const q in A.sa) if (!v.sa[q]) v.sa[q] = { t: w.t, chi: A.sa[q].chi, prove: 0, da: A.nome }; delete v.col0; v.colore = A.colore; v.stile = A.stile ?? A.id; cambiaRamo(w, v, A.ra); v.trad = [...A.trad]; v.umore = 66; v.idea = null; v.piano = null; v.prega = null; v.capo = v.stirpe = capo.id; v.vuotoT = 0; v.presa = w.t; v.epi = 0; for (const o of w.villaggi) if (o !== v && o !== A) { delete v.rel[o.id]; if (A.rel[o.id] !== undefined) v.rel[o.id] = o.rel[v.id] = A.rel[o.id] * 0.6; else delete o.rel[v.id]; } A.rel[v.id] = v.rel[A.id] = 60;
   for (const r in A.m) { const q = A.m[r] * 0.18; A.m[r] -= q; v.m[r] = (v.m[r] || 0) + q; } const s = statoDi(w, A.id); if (s) entra(w, s, v); aggiornaMod(w, R, v); aggiornaEra(w, R, v); w._.sporcoGente = true; w._.sporco = true; w._.lav.delete(v.id);
   racconta(w, 'fondazione', 3, uno(w, [`A ${v.nome} torna il fumo dai camini. Sono in ${g.length}, vengono da ${A.nome}, e hanno trovato i piatti ancora sui tavoli.`, `${A.nome} prende ${v.nome}, rimasta vuota. ${capo.nome} apre la prima porta e chiede permesso, anche se non c'è nessuno.`]), centro(v), capo.id, { tit: `${v.nome} torna a vivere` });
 }

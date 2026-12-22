@@ -22,7 +22,7 @@ export const uno = (w, arr) => arr[Math.floor(rnd(w) * arr.length)];
 export const lim = (v, a, b) => (v < a ? a : v > b ? b : v);
 export const semeNuovo = () => (globalThis.crypto?.getRandomValues ? crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 4294967296)) | 0;
 
-export const anno = (w, t = w.t) => Math.floor(t / ANNO) + 1;
+export const anno = (w, t = w.t) => Math.floor(t / ANNO); // si parte dall'anno 0
 export const giornoAnno = (t) => Math.floor((t % ANNO) / STAGIONE);
 export const stagione = (w, t = w.t) => giornoAnno(t);
 export const ora = (w, t = w.t) => ((t % LUCE) / LUCE * 24 + 6) % 24; // il giorno comincia alle 6

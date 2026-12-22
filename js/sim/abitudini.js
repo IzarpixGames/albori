@@ -1,7 +1,7 @@
 // Le abitudini: la giornata ha un senso. Con la pioggia si rientra, da malati si va da chi cura, i bambini vanno a scuola,
 // gli operai entrano in fabbrica, al mercato si compra, chi ha perso qualcuno torna alla sua tomba, chi vede il fuoco scappa.
 import { L, T, GIORNO, rf, ri, prob, uno, lim, idx, dist, eta } from './base.js';
-import { abitanti } from './villaggi.js';
+import { abitanti } from './villaggi.js'; import { postoDi } from './mestieri.js';
 import { vai, emo } from './favilli.js';
 import { pioggiaIn } from './cielo.js';
 
@@ -9,7 +9,7 @@ const CURA = ['ospedale', 'cp_soccorso_f', 'erborista', 'cp_strega', 'cp_druidi'
 const LAVORO = /^(ci_|ap_|pz_municipio|fabbrica|centrale|fonderia|officina|stamperia|cp_giornale|cp_tv|cp_laboratorio)/;
 const davanti = (w, e) => [e.x + e.w / 2 + rf(w, -0.5, 0.5), e.y + e.h + 0.5];
 // l'elenco dei luoghi di ogni paese si rifà una volta al giorno
-function luoghi(w, v) {
+export function luoghi(w, v) {
   const M = (w._.luo ||= new Map()); let q = M.get(v.id); if (q && w.t - q.t < GIORNO) return q; q = { t: w.t, cura: [], scuola: [], spesa: [], tavola: [], preghiera: [], lavoro: [], belli: [] };
   for (const e of w.edifici) { if (e.v !== v.id || !e.fatto) continue; if (CURA.includes(e.k)) q.cura.push(e); if (SCUOLA.includes(e.k)) q.scuola.push(e); if (SPESA.includes(e.k)) q.spesa.push(e); if (TAVOLA.includes(e.k)) q.tavola.push(e); if (PREGHIERA.includes(e.k)) q.preghiera.push(e); if (LAVORO.test(e.k)) q.lavoro.push(e); if (/^(lu_|m_|mo_|cp_fontana|cp_statua)/.test(e.k)) q.belli.push(e); }
   for (const k of ['cura', 'scuola']) { const o = k === 'cura' ? CURA : SCUOLA; q[k].sort((a, b) => o.indexOf(a.k) - o.indexOf(b.k)); } M.set(v.id, q); return q;
@@ -37,7 +37,10 @@ export function abitudine(w, R, p, v, e, h) {
   if (e < 5) { const m = w._.id.get(p.ma) || w._.id.get(p.pd); if (m && !m.morto && !m.nave && !m.barca && !m.dentro && e > 2 && m.v === p.v && dist(m.x, m.y, v.x, v.y) < 12 && prob(w, 0.45)) { p.f = { k: 'abit', g: 'segue', q: m.id }; if (vai(w, p, m.x + rf(w, -0.8, 0.8), m.y + 0.5)) return true; p.f = null; } return false; }
   if (e > 63) { if (!prob(w, 0.4)) return false; if (l.preghiera.length && prob(w, 0.3)) return verso(w, p, 'devoto', uno(w, l.preghiera)); if (l.belli.length) return verso(w, p, 'guarda', uno(w, l.belli)); return false; }
   if (gc < 0.9) return false; // se manca da mangiare si pensa solo a quello
-  if (l.lavoro.length && v.era >= 6 && !p.fi && h > 7 && h < 16 && prob(w, 0.22)) return verso(w, p, 'turno', l.lavoro[p.id % l.lavoro.length]);
+  if (p.me && !p.fi && h > 7 && h < 17.5) { // ognuno al suo posto: i soldati si allenano e girano il paese, gli altri vanno dove si fa il loro mestiere
+    if (p.me === 'combatti') { if (prob(w, 0.62)) { const q = postoDi(w, R, v, 'combatti'), e = q.length && prob(w, 0.6) ? q[p.id % q.length] : null; if (e) return verso(w, p, 'addestra', e); const m = w.edifici.length ? uno(w, l.belli.length ? l.belli : l.spesa.length ? l.spesa : l.lavoro.length ? l.lavoro : [null]) : null; if (m) return verso(w, p, 'pattuglia', m); } }
+    else if (prob(w, v.era >= 6 ? 0.3 : 0.14)) { const q = postoDi(w, R, v, p.me); if (q.length) return verso(w, p, 'mestiere', q[p.id % q.length]); } }
+  if (l.lavoro.length && v.era >= 6 && !p.fi && (!p.me || p.me === 'artigianato') && h > 7 && h < 16 && prob(w, 0.22)) return verso(w, p, 'turno', l.lavoro[p.id % l.lavoro.length]);
   if (l.spesa.length && h > 8 && prob(w, 0.05)) return verso(w, p, 'spesa', uno(w, l.spesa));
   if (l.preghiera.length && h > 7 && h < 9.5 && p.id % 4 === 0 && prob(w, 0.12)) return verso(w, p, 'devoto', uno(w, l.preghiera));
   if (l.belli.length && prob(w, 0.02)) return verso(w, p, 'guarda', uno(w, l.belli));
@@ -49,6 +52,9 @@ export function arrivoAbitudine(w, R, p, v) {
     case 'casa': p.st = 'dentro'; p.dentro = 1; p.att = ri(w, 40, 80); return;
     case 'scuola': p.st = 'dentro'; p.dentro = 1; p.att = ri(w, 70, 120); return;
     case 'curato': p.st = 'dentro'; p.dentro = 1; p.att = 90; emo(w, p, 'u_cura', 60); return;
+    case 'addestra': p.st = 'combatte'; p.dir = p.id % 2 ? 1 : -1; p.att = ri(w, 90, 170); return;
+    case 'pattuglia': p.st = 'guarda'; p.att = ri(w, 30, 70); return;
+    case 'mestiere': if (/^(coltiva|alleva|taglia|scava|costruisci|pesca)$/.test(p.me)) { p.st = 'lavora'; p.f.a = p.me; p.att = ri(w, 70, 140); } else { p.st = 'dentro'; p.dentro = 1; p.att = ri(w, 60, 130); } return;
     case 'turno': p.st = 'dentro'; p.dentro = 1; p.att = ri(w, 60, 120); return;
     case 'spesa': p.st = 'dentro'; p.dentro = 1; p.att = ri(w, 20, 44); return;
     case 'devoto': p.st = 'prega'; p.att = ri(w, 50, 90); return;

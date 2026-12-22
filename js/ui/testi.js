@@ -1,6 +1,6 @@
 // Parole: pensieri, mestieri, descrizioni.
 import { eta, ora, ANNO, GIORNO, NOMI_STAGIONI, stagione, anno } from '../sim/base.js'; import { nomeMestiere, mestiere, gen } from '../sim/favilli.js'; import { titolo } from '../sim/villaggi.js'; import { un } from '../sim/parole.js';
-export const annoDi = (t) => Math.floor(t / ANNO) + 1; export const dataDi = (w) => `Anno ${anno(w)} · ${NOMI_STAGIONI[stagione(w)]}`;
+export const annoDi = (t) => Math.floor(t / ANNO); export const dataDi = (w) => `Anno ${anno(w)} · ${NOMI_STAGIONI[stagione(w)]}`;
 export const escape = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export function ruolo(w, p) { const v = w._.vil.get(p.v), e = eta(w, p); if (e < 12) return gen(p, 'bambino', 'bambina'); if (v?.capo === p.id && v.gov) return titolo(v, p); const F = w._.R?.figure?.[p.fi]; if (F && e > 15) return F.nome[p.s === 'f' ? 1 : 0]; const m = mestiere(p); return m ? nomeMestiere(p, m, v?.era || 0) : e > 63 ? gen(p, 'anziano', 'anziana') : 'senza mestiere'; }
 export function pensiero(w, R, p) {

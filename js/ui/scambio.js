@@ -13,7 +13,7 @@ export async function importa(f) {
   const m = o?.mondo, q = o?.meta, num = (v) => (Number.isFinite(+v) ? +v : 0); if (o?.albori !== 1 || !m || !q || !Array.isArray(m.gente) || !Array.isArray(m.villaggi) || !Number.isFinite(m.t) || typeof m.terra !== 'string') throw no();
   // se quel mondo c'è già, quello di prima resta com'è e questo entra accanto
   const qui = await Ar.elenco(), id = /^[a-z0-9]{3,40}$/.test(m.id) && !qui.some((x) => x.id === m.id) ? m.id : 'm' + Date.now().toString(36); let nome = String(m.nome || 'Mondo').slice(0, 40); if (qui.some((x) => x.nome === nome)) nome += ' (copia)';
-  if (!['reale', 'sussurri', 'divino'].includes(m.modo)) m.modo = 'reale'; m.id = id; m.nome = nome; m.visto = Date.now(); // il tempo riparte da adesso
+  if (m.modo === 'sussurri') m.modo = 'divino'; if (!['reale', 'divino'].includes(m.modo)) m.modo = 'reale'; m.id = id; m.nome = nome; m.visto = Date.now(); // il tempo riparte da adesso
   await Ar.salvaStato(m, { id, nome, modo: m.modo, continua: !!m.continua, visto: m.visto, anno: num(q.anno), gente: num(q.gente), popoli: num(q.popoli), scoperte: num(q.scoperte), era: String(q.era || '').slice(0, 60), creato: num(m.creato), terra: String(q.terra || '').slice(0, 60), clima: String(q.clima || '').slice(0, 60), lato: num(q.lato) });
 }
 // un mondo in una stringa corta, per la sincronia

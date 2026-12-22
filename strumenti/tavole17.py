@@ -122,5 +122,55 @@ _T['mo_valute'] = mezzi([(f'mv_{i}', Q(48)) for i in range(12)] + [('mv_' + n, Q
 _T['mo_ev1'] = mezzi([(f'mo_s_{i}', Q(92 + i * 2)) for i in range(24)])
 _T['mo_ev2'] = mezzi([(f'mo_s_{i + 24}', Q(140 + i)) for i in range(24)])
 _T['mo_comuni'] = mezzi([(f'mo_c_{i}', Q(96 + min(i, 19) * 1.5)) for i in range(24)])
+# ---- giro 24: città aliene, dei morti e dei demoni, comandanti, lanciatori e cavalieri che combattono, icone dei governi ----
+_AL = [92, 86, 88, 92, 80, 92, 104, 88, 60, 92, 98, 92, 112, 104, 62, 72, 88, 86, 100, 62, 34, 62, 76, 86]
+_T['al_citta'] = mezzi([(f'al_{i}', W(m)) for i, m in enumerate(_AL)])
+_T['mz_citta'] = mezzi([(f'mz_{i}', W(m)) for i, m in enumerate([88, 86, 92, 92, 88, 86, 88, 108, 72, 76, 86, 62, 92, 92, 80, 92, 90, 92, 78, 112, 76, 52, 92, 66])])
+_T['sx_truppa'] = (6, 4, [([f'sx_{n}_{i}' for i in range(6)], ('secondo', m), 'cella') for n, m in [('capoalieno', 64), ('corazzato', 58), ('remorti', 70), ('redemoni', 70)]])
+_T['fb_lancio'] = (6, 4, [([f'fb_{n}_{i}' for i in range(6)], ('terzo', 38), 'cella') for n in ['fionda', 'giavellotto', 'arco', 'balestra']])
+_T['fb_popoli'] = (6, 4, [([f'fb_{n}_{i}' for i in range(6)], ('terzo', 42), 'cella') for n in ['bambu', 'savana', 'laguna', 'razzo']])
+_T['fb_cavalli'] = (6, 4, [([f'fc_{n}_{i}' for i in range(6)], ('terzo', 86), 'cella') for n in ['lanciere', 'paladino', 'ussaro', 'cammelliere']])
+_T['go_icone'] = mezzi([(f'go_{i}', Q(48)) for i in range(24)])
+# ---- giri 25 e 26: stili lontani, governi, città strane, scuole di magia, specie aliene, chi se ne va, la peste, sport nuovi ----
+import json as _j
+BM_L = {"coniglio": 15, "cervo": 49, "cinghiale": 40, "capra": 26, "lupo": 39, "orso": 65, "volpe": 28, "cane": 28, "pecora": 27, "mucca": 46, "tirannosauro": 235, "triceratopo": 138, "brachiosauro": 240, "stegosauro": 140, "velociraptor": 65, "pterodattilo": 93, "mammut": 139, "smilodonte": 60, "megaterio": 113, "dodo": 24, "megacero": 77, "rinoceronte_lanoso": 98, "muschiato": 71, "lucente": 62, "struzzo": 57, "rinoceronte": 99, "testuggine": 28, "gallina": 14, "corvo": 18, "elefante": 147, "leone": 56, "bisonte": 74, "cavallo": 49, "soffione": 62, "lumacolle": 75, "orsofungo": 71, "cervofiore": 64, "tartaroccia": 69, "gattofalena": 49, "serpiuma": 57, "talpalume": 62, "volpebrace": 59, "teierone": 66, "polpofoglia": 57, "istrice": 46, "tendone": 67, "bicefalo": 66, "rospostagno": 63, "stellata": 77, "arieteghiaccio": 57, "airone": 75, "batuffolo": 31, "manta": 64, "mielarmo": 63, "ippomare": 69, "draghetto": 63, "pappagallone": 60, "granchione": 66, "scimmia_ladra": 42, "camaleonte": 57} # larghezza di ogni bestia distesa, dalla sua misura da viva
+for s in ['gi', 'lo', 'pa', 've', 'no', 'ar', 'an', 'sa']:
+    for e, q in ((0, 98), (1, 114)):
+        _T[f'ra_{s}_{e}'] = mezzi([(f'ra_{s}_{e}_{i}', Q(q + (4 if 6 <= i < 12 else 0))) for i in range(24)])
+        _T[f'rp_{s}_{e}'] = (6, 4, [([f'rp_{s}_{e}_{k}_{i}' for i in range(3)], ('secondo', 34 if k % 4 == 3 else 47), 'cella') for k in range(8)])
+for f in 'abcd': _T[f'gv_{f}'] = mezzi([(f'gv_{f}_{i}', Q([140, 78, 108, 44][i // 6])) for i in range(24)])
+_T['mg_citta'] = mezzi([(f'mc_{i}', Q([98, 122, 122, 84][i // 6] if i != 15 else 160)) for i in range(24)])
+_T['mg_citta2'] = mezzi([(f'mc_{i + 24}', Q([98, 124, 116, 72][i // 6])) for i in range(24)])
+_T['mg_volo'] = (6, 4, [([f'mw_{i}' for i in range(12)], W(58), 'cella'), ([f'mw_{i}' for i in range(12, 18)], H(50), 'cella')] + [([f'mw_{i}'], Q(m), 'centro') for i, m in ((18, 32), (19, 32), (20, 42), (21, 32), (22, 64), (23, 64))])
+_T['al_futuro'] = mezzi([(f'af_{i}', Q([94, 128, 116, 78][i // 6])) for i in range(24)])
+_T['al_porto'] = mezzi([(f'aw_{i}', Q([92, 112, 116, 78][i // 6])) for i in range(24)])
+for f, p in (('ro_citta', 'ro'), ('lu_citta', 'lu')): _T[f] = mezzi([(f'{p}_{i}', Q([88, 104, 112, 74][i // 6])) for i in range(24)])
+_T['nb_citta'] = mezzi([(f'nb_{i}', Q(([90, 100, 88, 88][i // 6]) if i not in (10, 11, 22, 23) else 56)) for i in range(24)])
+sei_ = lambda l, p: (6, 4, [([f'{p}{n}_{i}' for i in range(6)], ('secondo', m), 'cella') for n, m in l])
+_T['sx_gente'] = sei_([('robotino', 48), ('lucertolino', 50), ('paperotto', 40), ('rerobot', 66)], 'sx_')
+_T['mt_a'] = sei_([('mfuoco_m', 53), ('mgelo_m', 51), ('mbosco_m', 52), ('mstelle_m', 53)], 'fi_')
+_T['mt_b'] = sei_([('mombra_m', 51), ('mlampo_m', 51), ('mluna_m', 53), ('mferro_m', 53)], 'fi_')
+_T['mt_c'] = sei_([('allievo_m', 47), ('allievo_f', 47), ('preside_m', 54), ('volatore_m', 50)], 'fi_')
+_T['ax_a'] = sei_([('grigio', 54), ('insetto', 52), ('cristallo', 52), ('polpo', 48)], 'sx_')
+_T['ax_b'] = sei_([('melma', 40), ('medusa', 54), ('fiorone', 54), ('cervello', 50)], 'sx_')
+_T['ax_c'] = sei_([('monaco_luce', 50), ('corazziere', 50), ('sire_buio', 58), ('droide', 28)], 'sx_')
+_T['mt_ga'] = (6, 4, [([f'mq_{n}_{i}' for i in range(6)], F(.31), 'cella') for n in ['mfuoco', 'mgelo', 'mbosco', 'mstelle']])
+_T['mt_gb'] = (6, 4, [([f'mq_{n}_{i}' for i in range(6)], F(.31), 'cella') for n in ['mombra', 'mlampo', 'mluna', 'mferro']])
+_T['ax_ga'] = (6, 4, [([f'sy_{n}_{i}' for i in range(6)], F(.31), 'cella') for n in ['grigio', 'insetto', 'cristallo', 'polpo']])
+_T['ax_gb'] = (6, 4, [([f'sy_{n}_{i}' for i in range(6)], F(.31), 'cella') for n in ['melma', 'medusa', 'fiorone', 'cervello']])
+_T['mi_a'] = (6, 4, [([f'ma_{n}_{i}' for i in range(6)], ('terzo', 66), 'cella') for n in ['mfuoco', 'mgelo', 'mbosco', 'mstelle']])
+_T['mi_b'] = (6, 4, [([f'ma_{n}_{i}' for i in range(6)], ('terzo', m), 'cella') for n, m in [('mombra', 62), ('mlampo', 92), ('mluna', 60), ('mferro', 60)]])
+_T['ax_navi'] = mezzi([(f'an_{i}', Q(m)) for i, m in enumerate([76, 76, 70, 74, 74, 70, 92, 96, 100, 110, 88, 92, 190, 180, 190, 56, 72, 74, 30, 44, 46, 62, 54, 52])])
+IMPIANTI2 = {'sg_7': ['basket', 'palazzetto', 'boxe', 'dojo'], 'sg_8': ['rugby', 'skate', 'baseball', 'arrampicata'], 'sg_9': ['pista_rossa', 'trampolino', 'campo_moderno', 'scherma'], 'sg_10': ['scope', 'navicelle', 'scacchi', 'duelli']}
+LARGHI2 = {'basket': 8, 'palazzetto': 9, 'boxe': 6, 'dojo': 7, 'rugby': 10, 'skate': 8, 'baseball': 10, 'arrampicata': 7, 'pista_rossa': 10, 'trampolino': 9, 'campo_moderno': 10, 'scherma': 7, 'scope': 11, 'navicelle': 11, 'scacchi': 7, 'duelli': 8}
+for f, l in IMPIANTI2.items(): _T[f] = (2, 2, [([f'sg_{n}'], W(LARGHI2[n] * 32), 'centro') for n in l])
+_T['jo_nuovi'] = (6, 4, [([f'jn_{n}_{i}' for i in range(3)], ('secondo', 45), 'cella') for n in ['basket_m', 'basket_t', 'basket_f', 'boxe_m', 'boxe_f', 'sumo']] + [([f'jn_{n}_{i}' for i in range(2)], ('secondo', 46), 'cella') for n in ['rugby', 'skate', 'roccia']])
+_b = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'grafica', 'prompts', 'giro26', 'ordine_bestie.json')
+for i, l in enumerate(_j.load(open(_b))): _T[f'bm_{i}'] = mezzi([(f'bm_{n}', W(BM_L.get(n, 40))) for n in l])
+_T['ps_quiete'] = mezzi([(f'pq_{r}_{c}', W([50, 50, 48, 46, 38, 38][c])) for r in range(4) for c in range(6)])
+_T['ps_congedo'] = (6, 4, [([f'pc_{i}', f'pc_{i + 1}'], W(m), 'cella') for i, m in ((0, 74), (2, 74), (4, 66))] + [([f'pc_{i}'], m, 'centro') for i, m in enumerate([W(66), W(78), W(74), W(80), W(44), W(48), H(34), H(38), H(36), H(48), H(34), H(44), W(64), H(66), H(32), W(26), H(60), W(40)], 6)])
+_T['pn_peste'] = (6, 4, [([f'pn_{n}_{i}' for i in range(6)], ('secondo', 52), 'cella') for n in ('m', 'f')] + [(['pn_topo_0', 'pn_topo_1'], W(20), 'cella')] + [([f'pn_{n}'], m, 'centro') for n, m in [('carro', W(64)), ('porta', H(44)), ('falo', H(52)), ('campana', H(48)), ('erbe', H(28)), ('transenna', W(42)), ('candele', H(34)), ('pozzo', H(40)), ('bandiera', H(54)), ('letto', W(44))]])
+# le scuole di magia hanno un disegno solo per scuola: vale per tutti
+ALIAS = {f'fi_{n}_f_{i}': f'fi_{n}_m_{i}' for n in ['mfuoco', 'mgelo', 'mbosco', 'mstelle', 'mombra', 'mlampo', 'mluna', 'mferro', 'preside', 'volatore'] for i in range(6)}
 for n, q in _T.items():
     if os.path.exists(os.path.join(_o, n + '.png')): T[n] = q

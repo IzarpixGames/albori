@@ -2,7 +2,7 @@
 // Qui stanno anche le guardie (Braciere e banca centrale) e l'indole dei popoli, da mite a conquistatore.
 import { ANNO, STAGIONE, GIORNO, idx, rf, prob, uno, lim, dist, eta, destino } from './base.js';
 import { abitanti, centro, inGuerra, dichiara, statoDi } from './villaggi.js';
-import { vai, emo, muore } from './favilli.js'; import { racconta } from './cronaca.js';
+import { vai, emo, muore } from './favilli.js'; import { racconta } from './cronaca.js'; import { GOVERNI } from './forme.js';
 
 export const braciereDi = (w, v) => w.edifici.find((e) => e.v === v.id && e.k === 'braciere' && e.fatto);
 // chi non ha ancora un Braciere difende il fuoco in mezzo alle case
@@ -11,7 +11,7 @@ export const cuore = (w, R, v) => { const e = braciereDi(w, v) || w.edifici.find
 // ---- l'indole ----
 export const INDOLI = ['Mite', 'Tranquilla', 'Fiera', 'Bellicosa', 'Conquistatrice'];
 export function indole(w, v) { // 0 non farebbe male a nessuno, 100 vuole tutto
-  const c = w._.id.get(v.capo); return Math.round(lim(8 + destino(w, 'indole:' + v.id + ':' + Math.floor(w.t / ANNO / 90)) * 62 + (c ? (c.cor - 0.5) * 34 - (c.soc - 0.5) * 10 : 0) + Math.min(14, (v.vittorie || 0) * 4) + ((v._gc ?? 2) < 0.6 ? 8 : 0) + (v.conq > w.t ? 30 : 0) - Math.min(30, v.stanca || 0), 0, 100));
+  const c = w._.id.get(v.capo); return Math.round(lim(8 + destino(w, 'indole:' + v.id + ':' + Math.floor(w.t / ANNO / 90)) * 62 + (c ? (c.cor - 0.5) * 34 - (c.soc - 0.5) * 10 : 0) + Math.min(14, (v.vittorie || 0) * 4) + ((v._gc ?? 2) < 0.6 ? 8 : 0) + (v.conq > w.t ? 30 : 0) + (GOVERNI[v.gov || 0]?.g || 0) + (v.sp && v.gov > 2 ? (v.sp[1] - 2) * 4 : 0) + (v.crisi || 0) * 16 - Math.min(30, v.stanca || 0), 0, 100));
 }
 export const nomeIndole = (n) => INDOLI[Math.min(4, Math.floor(n / 20))];
 export function stagioneIndole(w, R) {
@@ -23,7 +23,7 @@ export function stagioneIndole(w, R) {
     if (inGuerra(w, c).length || !prob(w, 0.3)) return; const z = w._.zona[idx(c.x, c.y)], n = abitanti(w, c).length, s = statoDi(w, c.id);
     const o = l.filter((o) => o !== c && w._.zona[idx(o.x, o.y)] === z && (!s || statoDi(w, o.id) !== s) && abitanti(w, o).length > 5 && abitanti(w, o).length < n * 1.2 && w.t - (o.presa ?? -1e9) > ANNO * 3).sort((a, b) => dist(a.x, a.y, c.x, c.y) + abitanti(w, a).length - dist(b.x, b.y, c.x, c.y) - abitanti(w, b).length)[0]; if (o && dist(o.x, o.y, c.x, c.y) < 190) dichiara(w, R, c, o); return;
   }
-  if (w.t - (w.conqT ?? 0) < ANNO * 45 || !prob(w, 0.05)) return; const q = l.filter((v) => (v.sa.lancia || v.sa.guardia) && abitanti(w, v).length > 17 && !inGuerra(w, v).length && indole(w, v) > 52); if (!q.length) return;
+  const fame = l.some((v) => GOVERNI[v.gov || 0].g > 25); if (w.t - (w.conqT ?? 0) < ANNO * (fame ? 18 : 45) || !prob(w, fame ? 0.09 : 0.05)) return; const q = l.filter((v) => (v.sa.lancia || v.sa.guardia) && abitanti(w, v).length > 17 && !inGuerra(w, v).length && indole(w, v) > 52); if (!q.length) return;
   const v = uno(w, q), k = w._.id.get(v.capo); w.conqT = w.t; v.conq = w.t + Math.round(rf(w, 12, 30) * ANNO); v.conqN = abitanti(w, v).length; v.perse = 0; v.stanca = 0;
   racconta(w, 'guerra', 3, `${k ? `${k.nome} sale sul punto più alto di ${v.nome}, guarda fino all'orizzonte e` : `A ${v.nome} qualcuno guarda l'orizzonte e`} dice: «Tutto questo può essere nostro». Nessuno ride.`, centro(v), k?.id, { tit: `${v.nome} vuole il mondo` });
 }
@@ -38,7 +38,7 @@ export function presidia(w) {
     for (let k = 0; k < n; k++) {
       const p = l[k] && w._.id.get(l[k]), [a, b] = POSTI[k]; let x = cx + a, y = cy + b;
       if (p && !p.morto && p.v === v.id && p.f?.k === 'presidio' && p.f.e === e.id && w.t - p.f.t < GIORNO * 1.2 && p.hp > 35 && (p.st === 'monta' || p.st === 'combatte' || p.via)) continue;
-      if (p && p.f?.k === 'presidio' && p.f.e === e.id) via(p); l[k] = 0; let q = null, m = 1e9; for (const o of g) if (buono(w, o, v)) { const d = dist(o.x, o.y, x, y) + (o.st === 'dorme' ? 5 : 0) + (o.turno > w.t ? 40 : 0) - o.cor * 8; if (d < m) { m = d; q = o; } } if (!q) continue;
+      if (p && p.f?.k === 'presidio' && p.f.e === e.id) via(p); l[k] = 0; let q = null, m = 1e9; for (const o of g) if (buono(w, o, v)) { const d = dist(o.x, o.y, x, y) + (o.st === 'dorme' ? 5 : 0) + (o.turno > w.t ? 40 : 0) - o.cor * 8 - (o.me === 'combatti' ? 30 : 0); if (d < m) { m = d; q = o; } } if (!q) continue;
       if (w._.bl[idx(x | 0, y | 0)]) y += 0.6; const prima = q.f; q.f = { k: 'presidio', x, y, e: e.id, t: w.t, d: a < 0 ? -1 : 1 }; q.via = null; q.dentro = 0; q.st = 'fermo'; q.con = 0; q.att = 1; if (dist(q.x, q.y, x, y) > 0.4 && !vai(w, q, x, y)) { q.f = prima; q.att = 10; continue; } q.turno = w.t + GIORNO * 3; l[k] = q.id;
     }
     for (const id of l.splice(n)) { const p = id && w._.id.get(id); if (p?.f?.k === 'presidio' && p.f.e === e.id) via(p); } }

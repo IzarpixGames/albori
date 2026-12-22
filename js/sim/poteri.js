@@ -5,7 +5,7 @@ import { nuovoFronte, incendia, pioggiaIn } from './cielo.js';
 import { liberaSpecie, mortaBestia, nuovaBestia } from './bestie.js';
 import { abitanti, centro, deposita, aggiornaMod, aggiornaEra, nuovoVillaggio, finito, inGuerra, dichiara } from './villaggi.js';
 import { vai, emo, muore, sangue, nuovoFavillo, sposa, ammala, nuovoMorbo } from './favilli.js';
-import { arrivi, eseguiOp } from './eventi.js'; import { schiera } from './battaglie.js'; import { piovono } from './moneta.js'; import { STRANI, BOMBE, nascono, innesca } from './strani.js';
+import { MAGICI, radunoMaghi } from './maghi.js'; import { arrivi, eseguiOp } from './eventi.js'; import { schiera } from './battaglie.js'; import { piovono } from './moneta.js'; import { STRANI, BOMBE, nascono, innesca } from './strani.js';
 
 // blocco: dio (quello che fa paura), aiuta (quello che serve a loro). Quello che si posa sulla mappa sta in posabili()
 export const POTERI = [
@@ -23,9 +23,9 @@ export const POTERI = [
   { id: 'peste', nome: 'Pestilenza', icona: 'u2_peste', blocco: 'dio', fav: -14, paura: 22, info: 'Chi sta vicino al punto che scegli si ammala, e può contagiare gli altri.' },
   { id: 'locuste', nome: 'Locuste', icona: 'u2_locuste', blocco: 'dio', fav: -8, paura: 12, info: 'Divorano i raccolti e metà delle scorte di cibo del villaggio più vicino.' },
   { id: 'guerra', nome: 'Guerra', icona: 'u2_guerra', blocco: 'dio', fav: -6, paura: 4, info: 'Scegli un popolo, poi un altro: scoppia la guerra fra i due.' },
-  { id: 'pioggia', nome: 'Pioggia', icona: 'u_pioggia', blocco: 'aiuta', lieve: true, fav: 5, info: 'Fa piovere sulla zona. Dove fa freddo diventa neve. Spegne gli incendi.' },
-  { id: 'abbondanza', nome: 'Cibo', icona: 'u2_cibo', blocco: 'aiuta', lieve: true, fav: 7, info: 'Fa crescere cibo nella zona e riempie un po\' il deposito del villaggio.' },
-  { id: 'ispirazione', nome: 'Ispirazione', icona: 'u_idea', blocco: 'aiuta', lieve: true, fav: 3, info: 'Clicca vicino a un Favillo: per un giorno avrà molte più probabilità di scoprire qualcosa.' },
+  { id: 'pioggia', nome: 'Pioggia', icona: 'u_pioggia', blocco: 'aiuta', fav: 5, info: 'Fa piovere sulla zona. Dove fa freddo diventa neve. Spegne gli incendi.' },
+  { id: 'abbondanza', nome: 'Cibo', icona: 'u2_cibo', blocco: 'aiuta', fav: 7, info: 'Fa crescere cibo nella zona e riempie un po\' il deposito del villaggio.' },
+  { id: 'ispirazione', nome: 'Ispirazione', icona: 'u_idea', blocco: 'aiuta', fav: 3, info: 'Clicca vicino a un Favillo: per un giorno avrà molte più probabilità di scoprire qualcosa.' },
   { id: 'materiali', nome: 'Materiali', icona: 'u2_materiali', blocco: 'aiuta', fav: 5, info: 'Legna, pietra e quello che il villaggio sa già lavorare.' },
   { id: 'guarigione', nome: 'Guarigione', icona: 'u_cura', blocco: 'aiuta', fav: 9, info: 'Guarisce ferite e malattie nella zona.' },
   { id: 'culla', nome: 'Nascite', icona: 'u2_culla', blocco: 'aiuta', fav: 5, info: 'Nel villaggio più vicino nascono due bambini.' },
@@ -49,11 +49,10 @@ export function posabili(w, R) {
 // le cose strane e le bombe stanno nella Modalità Dio, accanto alle catastrofi
 export const stranezze = () => ({ strani: ['Cose strane', 'sx_zombie_2', Object.entries(STRANI).map(([k, d]) => ({ id: 's:' + k, nome: d.nome, icona: d.ic }))], bombe: ['Bombe', 'sx_b_tonda', Object.entries(BOMBE).map(([k, d]) => ({ id: 'x:' + k, nome: d.nome, icona: d.ic }))] });
 export const MODI = {
-  reale: { nome: 'Reale', info: 'Guardi e basta. Quello che succede, succede.' },
-  sussurri: { nome: 'Sussurri', info: 'Tre piccoli aiuti: pioggia, ispirazione, abbondanza. Hai tre soffi, ne torna uno al giorno.' },
+  reale: { nome: 'Reale', info: 'Guardi e basta. Si parte dall\'anno 0 e il tempo non corre oltre 10×.' },
   divino: { nome: 'Divina', info: 'Tutti i poteri, senza limiti. Puoi aiutarli, distruggerli, o mettere sulla mappa quello che vuoi.' },
 };
-export const permessi = (w) => (w.modo === 'divino' ? POTERI : w.modo === 'sussurri' ? POTERI.filter((p) => p.lieve) : []);
+export const permessi = (w) => (w.modo === 'divino' ? POTERI : []);
 const RISPOSTA = { pioggia: ['pioggia'], cibo: ['abbondanza'], guarigione: ['guarigione'], segno: POTERI.map((p) => p.id) };
 
 export const vicino = (w, x, y) => w.villaggi.filter((v) => abitanti(w, v).length).sort((a, b) => dist(a.x + 1, a.y + 1, x, y) - dist(b.x + 1, b.y + 1, x, y))[0];
@@ -61,13 +60,13 @@ const asciutta = (w, x, y) => dentro(x | 0, y | 0) && !w._.bl[idx(x | 0, y | 0)]
 // mettere una cosa sulla mappa
 export function posa(w, R, id, x, y) {
   if (w.modo !== 'divino' || !dentro(x | 0, y | 0)) return false; const [q, k] = [id[0], id.slice(2)];
-  if (q === 'b') { const s = R.specie[k]; if (!s || (s.indole !== 'volante' && !asciutta(w, x, y))) return 'posto'; const v = s.indole === 'domestico' && vicino(w, x, y), b = nuovaBestia(w, k, x, y, null, v && dist(v.x, v.y, x, y) < 30 ? v.id : 0); b.hp = s.vita; b.att = 30; if (!w.specie[k]) w.specie[k] = { da: w.t }; w.specie[k].fine = 0; return true; }
+  if (q === 'b') { const s = R.specie[k]; if (!s || (s.indole !== 'volante' && !asciutta(w, x, y))) return 'posto'; const v = s.indole === 'domestico' && vicino(w, x, y), b = nuovaBestia(w, k, x, y, null, v && dist(v.x, v.y, x, y) < 30 ? v.id : 0); b.hp = s.vita; b.att = 30; b.dio = 1; if (!w.specie[k]) w.specie[k] = { da: w.t }; w.specie[k].fine = 0; return true; }
   if (q === 's') { if (!STRANI[k]) return false; if (!STRANI[k].vola && !STRANI[k].etereo && !asciutta(w, x, y)) return 'posto'; return nascono(w, k, x, y); }
   if (q === 'x') return innesca(w, k, x, y);
   if (q === 'n') { const n = R.nodi[k]; if (!n || w.terra[idx(x | 0, y | 0)] <= T.ACQUA) return 'posto'; if (!pianta(w, R, k, x, y)) return 'posto'; w._.sporco = true; return true; }
   if (q === 'e') { const d = R.edifici[k], v = vicino(w, x, y); if (!d || !v) return 'nessuno'; const [a, b] = d.dim, X = Math.round(x - a / 2), Y = Math.round(y - b / 2); if (X < 2 || Y < 2 || X + a > L - 3 || Y + b > L - 3) return 'posto'; for (let j = Y; j < Y + b; j++) for (let i = X; i < X + a; i++) if (w.terra[idx(i, j)] <= T.ACQUA || w._.bl[idx(i, j)] && !w._.nodoA.has(idx(i, j)) || w._.viaC?.[idx(i, j)]) return 'posto'; if (w.edifici.some((e) => X < e.x + e.w && X + a > e.x && Y < e.y + e.h && Y + b > e.y)) return 'posto';
     const e = { id: w.prossimo++, k, v: v.id, x: X, y: Y, w: a, h: b, lav: 0, fatto: false, hp: 100, t: w.t }; w.nodi = w.nodi.filter((n) => !(n.x >= X && n.x < X + a && n.y >= Y && n.y < Y + b)); w.edifici.push(e); finito(w, R, e); v.segni['potere:casa'] = (v.segni['potere:casa'] || 0) + 1; for (const p of abitanti(w, v)) if (dist(p.x, p.y, x, y) < 9 && p.st !== 'dorme') emo(w, p, 'u_preghiera', 70); return true; }
-  if (q === 'f') { const F = R.figure?.[k], v = vicino(w, x, y); if (!F || !asciutta(w, x, y)) return 'posto'; if (!v) return 'nessuno'; const p = nuovoFavillo(w, { v: v.id, x, y, eta: rf(w, 21, 34), s: prob(w, 0.5) ? 'f' : 'm' }); p.fi = k; p.fis = 1; p.att = 60; p.bio.push({ t: w.t, s: 'compare in mezzo a una luce' }); w._.sporcoGente = true; w.anime.push({ x, y, t: w.t }); return true; }
+  if (q === 'f') { const F = R.figure?.[k], v = vicino(w, x, y); if (!F || !asciutta(w, x, y)) return 'posto'; if (!v) return 'nessuno'; const p = nuovoFavillo(w, { v: v.id, x, y, eta: rf(w, 21, 34), s: prob(w, 0.5) ? 'f' : 'm' }); p.fi = k; p.fis = 1; p.att = 60; p.bio.push({ t: w.t, s: 'compare in mezzo a una luce' }); w._.sporcoGente = true; w.anime.push({ x, y, t: w.t }); if (MAGICI.includes(k)) radunoMaghi(w, R, x, y); return true; }
   if (q === 'p') { if (!asciutta(w, x, y)) return 'posto'; if (k === 'popolo') { const X = Math.round(x) - 1, Y = Math.round(y) - 1; for (let j = Y - 1; j < Y + 4; j++) for (let i = X - 1; i < X + 3; i++) if (!dentro(i, j) || (w._.bl[idx(i, j)] && !w._.nodoA.has(idx(i, j)))) return 'posto'; if (w.villaggi.some((v) => abitanti(w, v).length && dist(v.x, v.y, X, Y) < 11)) return 'posto'; w.nodi = w.nodi.filter((n) => !(n.x >= X - 1 && n.x <= X + 2 && n.y >= Y - 1 && n.y <= Y + 3)); const m = vicino(w, x, y), v = nuovoVillaggio(w, R, X, Y); if (m) { for (const s in m.sa) if (R.ere.findIndex((e) => e.id === R.scoperte[s]?.era) <= 1) v.sa[s] = { ...m.sa[s], da: 'il cielo' }; aggiornaMod(w, R, v); aggiornaEra(w, R, v); } for (let i = 0; i < 6; i++) nuovoFavillo(w, { v: v.id, x: X + 0.5 + (i % 3) * 0.6, y: Y + 2.6 + (i > 2 ? 0.5 : 0), eta: rf(w, 17, 26), s: i % 2 ? 'f' : 'm' }); w._.sporco = true; w._.sporcoGente = true; racconta(w, 'fondazione', 3, `Sei Favilli si guardano intorno e non ricordano da dove vengono. Chiamano questo posto ${v.nome}.`, centro(v)); return true; }
     const v = vicino(w, x, y); if (!v) return 'nessuno'; const E = { uomo: [24, 'm'], donna: [23, 'f'], bimbo: [6, 'm'], bimba: [6, 'f'], vecchio: [64, 'm'], vecchia: [63, 'f'] }, l = k === 'famiglia' ? ['uomo', 'donna', 'bimbo', 'bimba'] : [k], n = l.map((t, i) => { const p = nuovoFavillo(w, { v: v.id, x: x + (i - (l.length - 1) / 2) * 0.5, y: y + (i % 2) * 0.2, eta: E[t][0] + rf(w, -2, 3), s: E[t][1] }); p.f = null; p.att = 60 + i * 10; p.bio.push({ t: w.t, s: 'compare in mezzo a una luce' }); return p; }); if (n.length > 1) sposa(w, n[0], n[1]); for (const c of n.slice(2)) { c.pd = n[0].id; c.ma = n[1].id; } w._.sporcoGente = true; w.anime.push({ x, y, t: w.t }); return true; }
   return false;
@@ -76,7 +75,6 @@ export function posa(w, R, id, x, y) {
 export function usaPotere(w, R, id, x, y, primo) {
   if (id[1] === ':') return posa(w, R, id, x, y);
   const P = permessi(w).find((p) => p.id === id); if (!P || !dentro(x | 0, y | 0)) return false;
-  if (w.modo === 'sussurri') { if (w.soffi < 1) return 'senza-soffi'; w.soffi--; }
   const gente = (r) => w.gente.filter((p) => dist(p.x, p.y, x, y) < r && !p.morto);
   switch (id) {
     case 'pioggia': { const f = nuovoFronte(w, x, y, 15, 'pioggia', 260); f.vx *= 0.3; f.vy *= 0.3; w.siccita = 0; break; }
@@ -94,8 +92,8 @@ export function usaPotere(w, R, id, x, y, primo) {
     case 'monete': case 'borse': { const v = vicino(w, x, y); if (!v) return 'nessuno'; const r = piovono(w, R, v, x, y, id === 'monete' ? 1 : -1); if (r !== true) return r; break; }
     case 'culla': { const v = vicino(w, x, y); if (!v) return 'nessuno'; const m = abitanti(w, v).filter((p) => p.s === 'f' && eta(w, p) > 17 && eta(w, p) < 45); for (let i = 0; i < 2; i++) { const a = m.length ? uno(w, m) : null, p = nuovoFavillo(w, { v: v.id, x: (a?.x ?? v.x + 1), y: (a?.y ?? v.y + 2.6), eta: 0, s: prob(w, 0.5) ? 'f' : 'm' }); if (a) { p.ma = a.id; p.pd = a.pa || 0; emo(w, a, 'u_cura', 90); } } w._.sporcoGente = true; break; }
     case 'bufera': w.gelo = w.t + GIORNO; w.geloGradi = -14; nuovoFronte(w, x, y, 26, 'pioggia', 420); break;
-    case 'ispirazione': { const g = gente(5).filter((p) => eta(w, p) > 10).sort((a, b) => dist(a.x, a.y, x, y) - dist(b.x, b.y, x, y))[0]; if (!g) { if (w.modo === 'sussurri') w.soffi++; return 'nessuno'; } g.isp = w.t + GIORNO; emo(w, g, 'u_idea', 200); break; }
-    case 'abbondanza': { let n = 0; for (const o of w.nodi) if (dist(o.x, o.y, x, y) < 8 && R.nodi[o.k].rigenera) { o.a = R.nodi[o.k].qta * 1.5; } for (let k = 0; k < 40 && n < 7; k++) n += pianta(w, R, 'cespuglio', x + rf(w, -5, 5), y + rf(w, -5, 5)); const v = vicino(w, x, y); if (v && dist(v.x, v.y, x, y) < 24) v.m.bacche = (v.m.bacche || 0) + (w.modo === 'divino' ? 40 : 12); break; }
+    case 'ispirazione': { const g = gente(5).filter((p) => eta(w, p) > 10).sort((a, b) => dist(a.x, a.y, x, y) - dist(b.x, b.y, x, y))[0]; if (!g) return 'nessuno'; g.isp = w.t + GIORNO; emo(w, g, 'u_idea', 200); break; }
+    case 'abbondanza': { let n = 0; for (const o of w.nodi) if (dist(o.x, o.y, x, y) < 8 && R.nodi[o.k].rigenera) { o.a = R.nodi[o.k].qta * 1.5; } for (let k = 0; k < 40 && n < 7; k++) n += pianta(w, R, 'cespuglio', x + rf(w, -5, 5), y + rf(w, -5, 5)); const v = vicino(w, x, y); if (v && dist(v.x, v.y, x, y) < 24) v.m.bacche = (v.m.bacche || 0) + 40; break; }
     case 'guarigione': for (const p of gente(9)) { p.hp = 100; p.malato = 0; emo(w, p, 'u_cura', 80); } break;
     case 'bosco': for (let k = 0, n = 0; k < 80 && n < 22; k++) { const X = x + rf(w, -5, 5), Y = y + rf(w, -5, 5); if (!dentro(X | 0, Y | 0)) continue; const t = w.temp[idx(X | 0, Y | 0)]; n += pianta(w, R, t < 5 ? 'pino' : t > 22 ? 'palma' : prob(w, 0.3) ? 'betulla' : 'quercia', X, Y); } break;
     case 'branco': liberaSpecie(w, R, 'cervo', 5, w, { vicino: { x, y }, libero: true }); break;

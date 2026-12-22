@@ -4,7 +4,7 @@ import { ANNO, GIORNO, rnd, rf, ri, prob, uno, lim, dist, eta } from './base.js'
 import { racconta } from './cronaca.js';
 import { abitanti, centro } from './villaggi.js';
 import { vai, emo } from './favilli.js';
-import { nuovoFronte } from './cielo.js';
+import { nuovoFronte } from './cielo.js'; import { incanto, scuola } from './scuole.js';
 
 export const figuraDi = (R, p) => (p.fi && R.figure?.[p.fi]) || null;
 const valida = (F, v) => F && v.era >= F.ere[0] && v.era <= F.ere[1] && (!F.serve || v.sa[F.serve]) && (!F.cultura || F.cultura.includes(v.cul));
@@ -52,7 +52,7 @@ export function arrivoCompito(w, R, p, v) {
     case 'ronda': case 'giro': p.att = ri(w, 24, 60); return;
     case 'furto': p.ge = 4; p.att = 26; return;
     case 'marcia': p.ge = 4 + ((w.t >> 6) & 1); p.dir = 1; p.att = 110; return;
-    case 'magia': p.att = 90; magia(w, 'stelle', p.x + p.dir * 0.6, p.y - 0.4); return;
+    case 'magia': p.att = 90; if (!scuola(p)) magia(w, 'stelle', p.x + p.dir * 0.6, p.y - 0.4); return;
     case 'rito': p.att = 150; emo(w, p, 'u_preghiera', 60); return;
     default: p.att = ri(w, 110, 170);
   }
@@ -66,7 +66,7 @@ export function fineCompito(w, R, p, v) {
     case 'rito': giu(v, 'umore', 0.8); giu(v, 'fav', 0.6); p.fama += 0.2; if (prob(w, 0.3)) magia(w, 'luce', p.x, p.y); if (prob(w, 0.02)) racconta(w, 'fede', 1, `A ${v.nome} ${p.nome} parla piano, e per un po' nessuno ha fretta.`, p, p.id); return;
     case 'spettacolo': giu(v, 'umore', 0.8); p.fama += 0.2; if (prob(w, 0.02)) racconta(w, 'tradizione', 1, `${p.nome} si mette in mezzo alla piazza di ${v.nome}, e chi passava di lì resta.`, p, p.id); return;
     case 'scuola': for (const q of abitanti(w, v)) if (q.f?.g === 'ascolta' && q.f.q === p.id) q.cur = Math.min(0.98, q.cur + 0.006); return;
-    case 'magia': { const mal = abitanti(w, v).filter((q) => !q.morto && !q.nave && q.malato > 0 && dist(q.x, q.y, p.x, p.y) < 12).slice(0, 2); if (mal.length) { for (const q of mal) { q.malato = Math.max(0, q.malato - 260); magia(w, 'luce', q.x, q.y); } p.fama += 0.5; if (prob(w, 0.06)) racconta(w, 'potere', 1, `${p.nome} posa le mani su ${mal[0].nome} e la febbre scende. A ${v.nome} se ne parla sottovoce.`, p, p.id); return; }
+    case 'magia': if (scuola(p) && incanto(w, R, p, v)) return; { const mal = abitanti(w, v).filter((q) => !q.morto && !q.nave && q.malato > 0 && dist(q.x, q.y, p.x, p.y) < 12).slice(0, 2); if (mal.length) { for (const q of mal) { q.malato = Math.max(0, q.malato - 260); magia(w, 'luce', q.x, q.y); } p.fama += 0.5; if (prob(w, 0.06)) racconta(w, 'potere', 1, `${p.nome} posa le mani su ${mal[0].nome} e la febbre scende. A ${v.nome} se ne parla sottovoce.`, p, p.id); return; }
       if (w.siccita > w.t && prob(w, 0.06)) { nuovoFronte(w, v.x, v.y, 11, 'pioggia', 200); racconta(w, 'potere', 2, `${p.nome} alza il bastone verso un cielo senza nuvole. Il giorno dopo, a ${v.nome}, piove.`, p, p.id); return; }
       let n = 0; for (const q of w.nodi) if (Math.abs(q.x - p.x) < 9 && Math.abs(q.y - p.y) < 9 && !q.cep) { const d = R.nodi[q.k]; if (d.qta && q.a < d.qta && d.attivita === 'raccogli') { q.a = Math.min(d.qta, q.a + 2); if (n++ < 2) magia(w, 'luce', q.x + 0.5, q.y + 0.9); } } giu(v, 'umore', 0.3); return; }
     case 'furto': { let r = null, m = 8; for (const k in v.m) if (v.m[k] > m) { m = v.m[k]; r = k; } if (r) v.m[r] -= Math.min(6, v.m[r] * 0.05); let g = null, bd = 34; for (const q of abitanti(w, v)) if (figuraDi(R, q)?.legge && !occupato(q)) { const d = dist(q.x, q.y, p.x, p.y); if (d < bd) { bd = d; g = q; } } p.f = f0('giro', { n: 2, scappa: 1 }); if (!vai(w, p, ...tappa(w, v, p))) p.f = null; if (g) { emo(w, g, 'u_fulmine', 60); g.car = null; g.via = null; g.f = f0('insegui', { q: p.id }); g.st = 'fermo'; if (!vai(w, g, p.x, p.y)) g.f = null; } return; }

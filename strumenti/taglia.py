@@ -289,6 +289,9 @@ if __name__ == '__main__':
     for n in [n for n in nuovi if n.startswith('u2_')]: sprite[n] = nuovi.pop(n)
     prox = impagina(sprite, 0); prox = impagina(nuovi, prox)
     for n, da in {'pecora': 'c_pecora_b', 'mucca': 'c_mucca_b'}.items(): pos.setdefault(n, pos[da]) # le bestie che hanno solo la camminata stanno ferme sul secondo passo
+    from tavole17 import ALIAS
+    for n, da in ALIAS.items():
+        if da in pos: pos.setdefault(n, pos[da])
     json.dump(pos, open(f'{OUT}/atlante.json', 'w'), separators=(',', ':')); print(len(pos), 'sprite', pagine)
 
     # logo, copertina, icona

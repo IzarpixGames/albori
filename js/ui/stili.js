@@ -23,7 +23,11 @@ export const foglioSec = (w, v, id, anni = 25) => { if (v?.sec === undefined) re
 export const nomeEd = (w, v, e, d) => (d.nomi ? d.nomi[Math.min(19, foglioSec(w, v, e.id)?.[1] ?? 9)] : d.nome);
 // la banca centrale cambia faccia ogni cinquant'anni, il Braciere ogni secolo
 export const etaBanca = (w) => Math.max(0, Math.min(47, w.cal ? Math.floor((w.t / ANNO - 100) / 50) : Math.round((Math.max(0, ...w.villaggi.map((v) => v.era || 0))) * 4.6)));
+// le città prese cambiano una casa alla volta, dal Braciere in fuori
+const ALC = { al: { p: 'al_', cuore: 12, g: [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 13, 16, 17], q: [8, 14, 15, 19, 20, 21, 22], poi: 'al_23' }, mo: { p: 'mz_', cuore: 7, g: [0, 1, 2, 3, 4, 5, 6, 10], q: [8, 9, 11], poi: 'mz_6' }, de: { p: 'mz_', cuore: 19, g: [12, 13, 14, 15, 16, 17, 18], q: [20, 21, 23], poi: 'mz_18' } };
+function presa(D, v, e, d) { const Z = ALC[v.al.r], h = H(e.id * 7 + 3), n = v.al.n; if (!Z || d.piano) return null; if (e.k === 'braciere' || d.centro) return D.a[Z.p + Z.cuore] ? Z.p + Z.cuore : null; if (h > n + 0.22) return null; if (h > n) return Z.poi; const l = (e.w || 3) > 2 ? Z.g : Z.q; return Z.p + l[Math.floor(H(e.id * 5 + 1) * l.length)]; }
 export function casa(D, w, v, e, d) {
+  if (v?.al) { const n = presa(D, v, e, d); if (n && D.a[n]) return n; }
   if (d.mondo) { const n = 'mo_s_' + etaBanca(w); return D.a[n] ? n : d.sprite; }
   if (d.id === 'braciere') { const S = foglioSec(w, v, e.id), c = S ? S[1] : Math.min(21, (v?.era || 0) * 2), n = 'mo_c_' + (c > 5 && c < 15 && v?.cul === 'gelo' ? 22 : c > 5 && c < 15 && v?.cul === 'riva' && e.id % 2 ? 23 : c >= 20 ? 20 + (e.id % 2) : c); return D.a[n] ? n : d.sprite; }
   const S = foglioSec(w, v, e.id); if (d.luogo !== undefined) { const n = (S ? S[0] : 'se_10_') + (6 + d.luogo); return D.a[n] ? n : ['cp_campo_armi', 'cp_sciamano', 'cp_locanda', 'cp_teatrino', 'cp_cerchio', 'cp_guardia'][d.luogo]; }

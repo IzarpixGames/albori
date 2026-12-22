@@ -1,5 +1,5 @@
 // Un mondo che ha già una storia: si salta avanti di decenni fondando villaggi, scoperte, case e popoli, e solo gli ultimi anni vengono vissuti davvero.
-import { L, ANNO, STAGIONE, VIL_MAX, POP_MAX, rnd, rf, ri, prob, uno, lim, idx, dist, destino, eta } from './base.js';
+import { assegnaRami } from './rami.js'; import { stagioneMestieri } from './mestieri.js'; import { L, ANNO, STAGIONE, VIL_MAX, POP_MAX, rnd, rf, ri, prob, uno, lim, idx, dist, destino, eta } from './base.js';
 import { creaMondo, prepara } from './mondo.js';
 import { SECOLI, scopri, nuovoVillaggio, cercaTerra, pianifica, finito, metaPop, abitanti, centro, aggiornaMod, aggiornaEra, capienza, quandoViene, tettoVillaggi, formaDi, riordina } from './villaggi.js';
 import { nuovoFavillo } from './favilli.js';
@@ -16,7 +16,7 @@ const lontano = (w, s) => w.villaggi.reduce((m, v) => Math.min(m, dist(v.x, v.y,
 const finti = (n) => Array.from({ length: n }, () => ({ id: 0 }));
 // passa la mano ogni tanto (yield) così chi guarda vede l'anno che corre
 export function* mondoAdulto(R, o, anni) {
-  const w = creaMondo(R, o), v0 = w.villaggi[0]; w.gente = []; w._.pop.clear(); w._.id.clear(); w._.pop.set(v0.id, finti(2)); const fine = Math.round((anni - 1) * ANNO), passo = Math.max(2, Math.ceil(anni / 160)), nd = (v) => destino(w, 'passo:' + v.id), ultCase = new Map();
+  const w = creaMondo(R, o), v0 = w.villaggi[0]; w.gente = []; w._.pop.clear(); w._.id.clear(); w._.pop.set(v0.id, finti(2)); const fine = Math.round(anni * ANNO), passo = Math.max(2, Math.ceil(anni / 160)), nd = (v) => destino(w, 'passo:' + v.id), ultCase = new Map();
   // qualcuno corre, qualcuno resta indietro di mezzo secolo o più
   const ritardo = (v) => { const q = nd(v); return w.cal ? (q < 0.14 && anni < 1990 ? 60 + q * 500 : q * 30) : q < 0.14 ? 45 + q * 500 : q * 26; }, popDi = (v, y) => Math.max(4, Math.round(metaPop(v) * lim((y - v.nato / ANNO) / 28 + 0.3, 0, 1) * (0.78 + nd(v) * 0.3)));
   const quanti = (y) => w.cal ? Math.min(VIL_MAX - 1, tettoVillaggi({ cal: 1, t: y * ANNO })) : Math.min(VIL_MAX - 1, 1 + Math.floor(Math.max(0, y - 18) / 7.5));
@@ -44,8 +44,8 @@ export function* mondoAdulto(R, o, anni) {
     for (const v of V) for (const t of Object.values(R.tradizioni)) if (t.segno === 'estinzione' && (v.segni.estinzione || 0) >= t.soglia && !v.trad.some((o) => o === t.id || R.tradizioni[o]?.gruppo === t.gruppo)) { v.trad.push(t.id); aggiornaMod(w, R, v); } }
   w.contati.nati = Math.max(w.contati.nati, w.gente.length);
   // la moneta ha già la sua storia: la banca è in piedi e gli ultimi sessant'anni di prezzi sono veri
-  if (w.mon) { const n = Math.floor(Math.min(60, Math.max(0, (fine - w.mon.da) / ANNO))) * 4; w.t = fine - n * STAGIONE; stagioneMoneta(w, R); cercaSede(w, R); const b = w._.vil.get(w.mon.sede); if (b) { costruisci(w, R, b, 30); cercaSede(w, R); } for (const v of V) { scorte(w, R, v); delete v._gc; } for (let k = n - 1; k > 0; k--) { w.t = fine - k * STAGIONE; stagioneMoneta(w, R); } w.t = fine; }
-  for (const v of V) { for (let k = 0; k < 9; k++) stagioneFigure(w, R, v); scorte(w, R, v); }
+  if (w.mon) { const n = Math.floor(Math.min(60, Math.max(0, (fine - w.mon.da) / ANNO))) * 4; w.t = fine - n * STAGIONE; stagioneMoneta(w, R, 3); cercaSede(w, R); const b = w._.vil.get(w.mon.sede); if (b) { costruisci(w, R, b, 30); cercaSede(w, R); } for (const v of V) { scorte(w, R, v); delete v._gc; } for (let k = n - 1; k > 0; k--) { w.t = fine - k * STAGIONE; stagioneMoneta(w, R, 3); } w.t = fine; }
+  assegnaRami(w, -1e9); for (const v of V) { for (let k = 0; k < 9; k++) stagioneFigure(w, R, v); scorte(w, R, v); stagioneMestieri(w, R, v); }
   for (let k = 60; k > 0; k--) { w.t = fine - k * ANNO * 1.5; stati(w, R, V.filter((v) => abitanti(w, v).length)); } w.t = fine; for (const g of Object.values(w.guerre || {})) g.fine ||= w.t; w.coda = []; w.anime = []; w.lampi = []; for (const m of w.mezzi) if (R.mezzi[m.k]?.via === 'acqua') m.att = 0; prepara(w, R); for (let k = 0; k < 12; k++) stagioneCitta(w, R); for (let k = 0; k < 16; k++) { let n = 0; for (const v of V) if (riordina(w, R, v)) n++; if (!n) break; rinfresca(w, R); } for (const v of V) stradeCitta(w, R, v, 90); rinfresca(w, R); return w;
 }
 function costruisci(w, R, v, n) { // con tutto a disposizione si alza quello che l'epoca permette

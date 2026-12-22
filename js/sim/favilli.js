@@ -1,5 +1,5 @@
 // I Favilli: bisogni, scelte, lavori, legami. Ogni Favillo decide da solo che cosa fare.
-import { affare } from './moneta.js'; import { arrivoPresidio } from './braciere.js';
+import { corpoPersona, corpoBestia, arrivoCorpo, fineCorpo } from './corpi.js'; import { voglia, armato } from './mestieri.js'; import { affare } from './moneta.js'; import { arrivoPresidio } from './braciere.js';
 import { compito, arrivoCompito, fineCompito } from './figure.js';
 import { abitudine, arrivoAbitudine, fineAbitudine, malato, pericolo, tavola, sepolto } from './abitudini.js';
 import { L, GIORNO, STAGIONE, ANNO, T, POP_MAX, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta, ora, stagione } from './base.js';
@@ -28,8 +28,9 @@ export function nuovoFavillo(w, o) {
 export function sangue(w, x, y, n = 1) { w.sangue.push({ x: +x.toFixed(2), y: +y.toFixed(2), t: w.t, n }); if (w.sangue.length > 160) w.sangue.shift(); }
 
 const CAUSE = { fame: 'di fame', malattia: 'di malattia', bestia: null, freddo: 'di freddo', guerra: 'in battaglia', fuoco: 'tra le fiamme', fulmine: 'colpito da un fulmine', meteora: 'sotto il fuoco caduto dal cielo', tornado: 'portato via dal vento', terremoto: 'sotto le macerie del terremoto', mare: 'in mare', sfida: 'per il comando', rivolta: 'nella rivolta', eta: 'di vecchiaia', zombie: 'sotto i morsi di chi era già morto', scoppio: 'in uno scoppio', alieni: 'in una luce che non è di qui' };
+const DENTI = /tirannosauro|velociraptor|smilodonte|leone/; // questi non lasciano niente da seppellire
 export function muore(w, R, p, causa) {
-  if (p.morto) return; p.morto = true; sepolto(w, p, w._.vil.get(p.v)); w._.sporcoGente = true; w.contati.morti++; w.contati.cause[causa] = (w.contati.cause[causa] || 0) + 1; if (causa === 'guerra') for (const g of Object.values(w.guerre || {})) if (!g.fine) { if (p.nem && p.nem !== g.a && p.nem !== g.b) continue; if (g.a === p.v) g.ma++; else if (g.b === p.v) g.mb++; } const v = w._.vil.get(p.v); if (v) { const c = (v.cn ||= { n: 0, m: 0, g: 0, e: 0 }); c.m++; if (causa === 'guerra') c.g++; if (causa === 'malattia') c.e++; } const e = Math.floor(eta(w, p)); w.anime.push({ x: p.x, y: p.y, t: w.t });
+  if (p.morto) return; p.morto = true; if (causa === 'bestia' && p.boia) p.mangiato = DENTI.test(p.boia) ? 1 : 0; sepolto(w, p, w._.vil.get(p.v)); corpoPersona(w, p, causa); w._.sporcoGente = true; w.contati.morti++; w.contati.cause[causa] = (w.contati.cause[causa] || 0) + 1; if (causa === 'guerra') for (const g of Object.values(w.guerre || {})) if (!g.fine) { if (p.nem && p.nem !== g.a && p.nem !== g.b) continue; if (g.a === p.v) g.ma++; else if (g.b === p.v) g.mb++; } const v = w._.vil.get(p.v); if (v) { const c = (v.cn ||= { n: 0, m: 0, g: 0, e: 0 }); c.m++; if (causa === 'guerra') c.g++; if (causa === 'malattia') c.e++; } const e = Math.floor(eta(w, p)); w.anime.push({ x: p.x, y: p.y, t: w.t });
   if (w.anime.length > 40) w.anime.shift(); if (v) { v.morti += causa === 'eta' ? 0.3 : 1; } if (p.pa) { const c = w._.id.get(p.pa); if (c) { c.pa = 0; c.bio.push({ t: w.t, s: `perde ${p.nome}` }); emo(w, c, 'u_teschio', 120); } }
   const come = causa === 'bestia' ? `${gen(p, 'sbranato', 'sbranata')} da ${p.boia || 'un animale'}` : causa === 'fulmine' ? gen(p, 'colpito', 'colpita') + ' da un fulmine' : causa === 'tornado' ? gen(p, 'portato', 'portata') + ' via dal vento' : CAUSE[causa] || '', nota = p.fama > 5 || v?.capo === p.id || p.id === w.primo || p.id === w.prima, strano = ['bestia', 'guerra', 'mare', 'sfida', 'rivolta', 'fulmine', 'meteora', 'zombie', 'scoppio', 'alieni'].includes(causa);
   // in cronaca finisce solo chi ha lasciato un segno: i primi due, chi ha scoperto qualcosa per primo al mondo, chi portava una corona
@@ -50,7 +51,7 @@ export const inAcqua = (w, p) => w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA;
 const BRIO = { rincorri: 1.4, corre: 1.35, scia: 2, calcio: 1.35, corsa: 1.6, cavalli: 2.2, pattina: 1.7, slittino: 2.2, pastore: 0.8, tennis: 1.2, volley: 1.1 };
 export const aCavallo = (p, v) => !!v?.sa.cavalcare && (v.era || 0) < 6 && p.id % 4 !== 0 && ['esplora', 'commercia', 'razzia', 'migra', 'difendi'].includes(p.f?.k);
 export function muovi(w, R, p, v) {
-  const e = eta(w, p), i = idx(p.x | 0, p.y | 0), mare = w.terra[i] <= T.ACQUA; if (mare !== !!p.barca) { if (mare) imbarca(w, p, v); else sbarca(w, p); } if (p.barca) { const b = w._.ba.get(p.barca); if (b) { b.x = p.x; b.y = p.y; b.dir = p.dir; } } let s = 0.21 * mod(v, 'passo') * (e < 12 ? 0.8 : e > 62 ? 0.72 : 1) * (p.malato ? 0.6 : 1) * (p.f?.k === 'fuggi' ? 1.05 : p.f?.k === 'guerra' ? 1.3 : p.f?.k === 'svago' ? (BRIO[p.f.s || p.f.g] || 1) : 1);
+  const e = eta(w, p), i = idx(p.x | 0, p.y | 0), mare = w.terra[i] <= T.ACQUA; if (mare !== !!p.barca) { if (mare) imbarca(w, p, v); else sbarca(w, p); } if (p.barca) { const b = w._.ba.get(p.barca); if (b) { b.x = p.x; b.y = p.y; b.dir = p.dir; } } let s = 0.21 * (p.tra ? (p.tra.t === 'b' ? 0.72 : v.era > 3 ? 1.7 : 0.85) : p.f?.k === 'corpo' && (v.era > 3) && !p.f.s ? 1.7 : 1) * mod(v, 'passo') * (e < 12 ? 0.8 : e > 62 ? 0.72 : 1) * (p.malato ? 0.6 : 1) * (p.f?.k === 'fuggi' ? 1.05 : p.f?.k === 'guerra' ? 1.3 : p.f?.k === 'svago' ? (BRIO[p.f.s || p.f.g] || 1) : 1);
   if (mare) s = 0.17 * (barcaDi(v)?.[3] ?? 0.5); else { if (w.strade?.[i]) s *= w.strade[i] > 1 ? 1.5 : 1.38; else if (w.usura[i] > 14) s *= 1.28; if (aCavallo(p, v)) s *= 1.45; }
   let tx = p.via[p.vi], ty = p.via[p.vi + 1], dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy); if (Math.abs(dx) > 0.05) p.dir = dx < 0 ? -1 : 1;
   while (d <= s) { p.x = tx; p.y = ty; s -= d; p.vi += 2; if (p.vi >= p.via.length) { p.via = null; arrivato(w, R, p, v); return; } tx = p.via[p.vi]; ty = p.via[p.vi + 1]; dx = tx - p.x; dy = ty - p.y; d = Math.hypot(dx, dy); }
@@ -62,7 +63,7 @@ export function tickFavillo(w, R, p) {
   if (p.nave) { const q = w.mezzi.find((m) => m.id === p.nave); if (q?.gente?.includes(p.id)) { p.x = q.x; p.y = q.y; p.fame = Math.min(p.fame, 45); return; } const v = w._.vil.get(p.v); aTerra(w, p, (v?.x ?? 1) + 1, (v?.y ?? 1) + 3); return; } // in viaggio su una nave: se affonda, qualcuno li ripesca
   p.fame = Math.min(100, p.fame + (p.st === 'dorme' ? 0.09 : 0.2) * (eta(w, p) < 8 ? 0.5 : 1));
   if (p.fame >= 92 && p.st !== 'mangia') { const v = w._.vil.get(p.v); if (v) for (const r in v.m) if (v.m[r] >= 3 && R.risorse[r]?.cibo) { v.m[r] -= 2; p.fame = Math.max(20, p.fame - 60 * R.risorse[r].cibo); break; } } // provviste in tasca
-  if (p.fame >= 100) { p.hp -= 0.075; p.male = 'fame'; } else if (p.malato > 0) { p.malato--; p.hp -= 0.05 / mod(w._.vil.get(p.v), 'cura'); p.male = 'malattia'; } else if (p.hp < 100) p.hp = Math.min(100, p.hp + 0.035);
+  if (p.fame >= 100) { p.hp -= 0.075; p.male = 'fame'; } else if (p.malato > 0) { p.malato--; p.hp -= p.nera === 2 ? 0.175 : 0.05 / mod(w._.vil.get(p.v), 'cura'); p.male = 'malattia'; } else if (p.hp < 100) p.hp = Math.min(100, p.hp + 0.035);
   if (p.hp <= 0) { if (w.t < ANNO * 14 && (p.id === w.primo || p.id === w.prima)) { p.hp = 25; p.fame = Math.min(p.fame, 60); } else { muore(w, R, p, p.male || 'eta'); return; } } // i primi due sono protetti: senza di loro non c'è storia
   const v = w._.vil.get(p.v); if (!v) return;
   if (p.f?.k === 'presidio') p.fame = Math.min(p.fame, 50);
@@ -75,7 +76,7 @@ export function tickFavillo(w, R, p) {
 }
 const casaDi = (w, p) => { const e = p.casa && w._.ed.get(p.casa); return e && e.fatto ? e : null; };
 const porta = (e) => [e.x + e.w / 2, e.y + e.h + 0.45];
-function deposito(w, R, v, p) { let b = null, bd = dist(p.x, p.y, v.x + 1, v.y + 2.3); for (const e of w._.dep.get(v.id) || []) { const d = dist(p.x, p.y, ...porta(e)); if (d < bd) { bd = d; b = e; } } return b ? porta(b) : [v.x + 1 + rf(w, -1.3, 1.3), v.y + 1 + rf(w, 1, 1.7)]; }
+export function deposito(w, R, v, p) { let b = null, bd = dist(p.x, p.y, v.x + 1, v.y + 2.3); for (const e of w._.dep.get(v.id) || []) { const d = dist(p.x, p.y, ...porta(e)); if (d < bd) { bd = d; b = e; } } return b ? porta(b) : [v.x + 1 + rf(w, -1.3, 1.3), v.y + 1 + rf(w, 1, 1.7)]; }
 
 function pensa(w, R, p, v) {
   const h = ora(w), e = eta(w, p); p.f = null; p.st = 'fermo'; p.dentro = 0; if (pericolo(w, R, p)) return;
@@ -101,7 +102,7 @@ function lavora(w, R, p, v, e) {
   let b = null, bp = 0; const piccolo = e < 13;
   for (const j of J) {
     if (j.max && (n[j.id] || 0) >= j.max) continue; if (piccolo && j.a !== 'raccogli') continue; if (e > 63 && (j.a === 'caccia' || j.a === 'scava')) continue;
-    let s = j.p * (0.55 + rnd(w) * 0.9) * (1 + abilita(p, j.a) * 1.5) / (1 + (n[j.id] || 0) * 0.55); // chi sa fare una cosa la rifà: così nascono i mestieri
+    let s = j.p * (0.55 + rnd(w) * 0.9) * (1 + abilita(p, j.a) * 1.5) / (1 + (n[j.id] || 0) * 0.55) * (piccolo ? 1 : voglia(v, p, j.a)); // chi sa fare una cosa la rifà: così nascono i mestieri
     if (j.a === 'caccia') s *= 0.4 + p.cor * 1.2; else if (j.a === 'esplora') s *= (p.cur + p.cor) * 0.9; else if (j.a === 'studia' || j.a === 'prova') s *= 0.5 + p.cur * 1.1; else if (j.a === 'commercia') s *= 0.4 + p.soc * 1.2; else if (j.a === 'scava' || j.a === 'costruisci' || j.a === 'taglia') s *= 0.6 + p.lab * 0.8;
     if (j.k === 'prova' && v.idea?.chi === p.id) s *= 4; if (s > bp) { bp = s; b = j; }
   }
@@ -158,7 +159,7 @@ function arrivato(w, R, p, v) {
     case 'parla': { p.st = 'parla'; p.att = ri(w, 40, 90); let q = null, bd = 2.1; for (const o of abitanti(w, v)) if (o !== p && !o.via && !o.dentro && (o.st === 'parla' || (o.st === 'guarda' && o.f?.k === 'parla'))) { const d = dist(o.x, o.y, p.x, p.y); if (d < bd) { bd = d; q = o; } } p.con = q ? q.id : 0; if (q) { p.dir = q.x < p.x ? -1 : 1; if (q.st !== 'parla' || !q.con || w._.id.get(q.con)?.st !== 'parla') { q.con = p.id; q.dir = -p.dir; q.st = 'parla'; } } else { p.st = 'guarda'; voltati(p, v.x + 1); } break; }
     case 'compito': arrivoCompito(w, R, p, v); break;
     case 'gioca': p.st = 'gioca'; p.att = ri(w, 20, 70); break;
-    case 'riporta': case 'cadavere': p.att = 6; break;
+    case 'riporta': case 'cadavere': p.att = 6; break; case 'corpo': arrivoCorpo(w, R, p, v); break; case 'portato': p.att = 900; break;
     case 'commercia': { const o = w._.vil.get(f.o); let q = null, bd = 3; if (o) for (const c of abitanti(w, o)) if (!c.via && !c.dentro && !c.nave && (c.st === 'fermo' || c.st === 'parla' || c.st === 'guarda')) { const d = dist(c.x, c.y, p.x, p.y); if (d < bd) { bd = d; q = c; } } p.att = 50; p.con = q ? q.id : 0; if (q) { p.st = 'parla'; voltati(p, q.x); } else { p.st = 'fermo'; if (o) voltati(p, o.x + 1); } break; }
     case 'razzia': if (f.c1 && !f.c2) { f.c2 = 1; p.st = 'accampa'; p.att = ri(w, 110, 230); break; } p.st = 'combatte'; p.att = ri(w, 26, 60); break;
     case 'difendi': p.st = 'combatte'; p.att = 90; break;
@@ -174,7 +175,7 @@ function caccia(w, R, p, v, f) {
   if (d > portata) { if (!vai(w, p, b.x + rf(w, -0.4, 0.4), b.y + rf(w, -0.4, 0.4))) return fallito(w, p); if (p.via.length === 2 && d > 5) { p.via[0] = p.x + (b.x - p.x) * 0.55; p.via[1] = p.y + (b.y - p.y) * 0.55; if (w._.bl[idx(p.via[0] | 0, p.via[1] | 0)]) { p.via[0] = b.x; p.via[1] = b.y; } } return; }
   p.st = 'combatte'; p.dir = b.x < p.x ? -1 : 1; b.hp -= rf(w, 2, 5) * mod(v, 'caccia.danno') * (0.7 + abilita(p, 'caccia') * 0.9); b.allarme = w.t + 60; sangue(w, b.x, b.y, 1);
   if (s.danno && prob(w, 0.16)) ferisci(w, R, p, s.danno * 0.8, 'bestia', un(s));
-  if (b.hp <= 0) { mortaBestia(w, R, b); sangue(w, b.x, b.y, 3); const q = mod(v, 'resa.caccia') * (b.g?.s || 1); const c = {}; for (const r in s.resa) c[r] = s.resa[r] * q * (0.8 + abilita(p, 'caccia') * 0.4); p.car = c; pratica(w, R, p, 'caccia'); if (s.colosso) { p.fama += 2; p.bio.push({ t: w.t, s: `abbatte ${un(s)}` }); racconta(w, 'bestia', 2, uno(w, [`${p.nome} abbatte ${un(s)}. A ${v.nome} si mangia per giorni.`, `${Su(un(s))} cade sotto i colpi di ${p.nome}. Per ${v.nome} è carne per giorni.`, `A ${v.nome} si racconta già di come ${p.nome} ha abbattuto ${un(s)}.`]), p, p.id, { nome: p.nome, tit: `La caccia ${al(s)}` }); } if (s.indole === 'predatore') p.fama += 1; p.f = { k: 'riporta' }; if (!vai(w, p, ...deposito(w, R, v, p), true)) p.att = 10; return; }
+  if (b.hp <= 0) { b.preso = 1; mortaBestia(w, R, b); const q = mod(v, 'resa.caccia') * (b.g?.s || 1); const c = {}; for (const r in s.resa) c[r] = s.resa[r] * q * (0.8 + abilita(p, 'caccia') * 0.4); const co = corpoBestia(w, R, b, c); if (!co) p.car = c; pratica(w, R, p, 'caccia'); if (s.colosso) { p.fama += 2; p.bio.push({ t: w.t, s: `abbatte ${un(s)}` }); racconta(w, 'bestia', 2, uno(w, [`${p.nome} abbatte ${un(s)}. A ${v.nome} si mangia per giorni.`, `${Su(un(s))} cade sotto i colpi di ${p.nome}. Per ${v.nome} è carne per giorni.`, `A ${v.nome} si racconta già di come ${p.nome} ha abbattuto ${un(s)}.`]), p, p.id, { nome: p.nome, tit: `La caccia ${al(s)}` }); } if (s.indole === 'predatore') p.fama += 1; if (co) { p.f = { k: 'corpo', c: co.id, s: 0 }; co.chi = p.id; p.st = 'cura'; p.att = 24; if (dist(p.x, p.y, b.x, b.y) > 1.2 && vai(w, p, b.x + (p.x < b.x ? -0.5 : 0.5), b.y)) p.att = 0; return; } p.f = { k: 'riporta' }; if (!vai(w, p, ...deposito(w, R, v, p), true)) p.att = 10; return; }
   p.att = 13;
 }
 export function ferisci(w, R, p, danno, causa, nome) { p.hp -= danno; p.male = causa; if (nome) p.boia = nome; sangue(w, p.x, p.y, danno > 12 ? 3 : 1); if (p.hp <= 0 && causa === 'bestia') { const v = w._.vil.get(p.v); if (v) v.segni.assalto = (v.segni.assalto || 0) + 1; } }
@@ -191,7 +192,7 @@ function compiuto(w, R, p, v) {
       p.f = { k: 'riporta' }; if (!vai(w, p, ...deposito(w, R, v, p), true)) fallito(w, p); break;
     }
     case 'mare': { p.st = 'fermo'; if (prob(w, 0.2)) { muore(w, R, p, 'mare'); } else { p.bagnato = w.t + 200; p.f = null; const q = deposito(w, R, v, p); p.x = f.x; p.y = f.y; vai(w, p, q[0], q[1]); p.f = { k: 'riposa' }; racconta(w, 'mare', 1, `${p.nome} cade in mare e torna a riva a nuoto.`, p, p.id); } break; }
-    case 'caccia': caccia(w, R, p, v, f); break;
+    case 'caccia': caccia(w, R, p, v, f); break; case 'corpo': fineCorpo(w, R, p, v); break;
     case 'costruisci': {
       const e = w._.ed.get(f.b); if (!e || e.fatto) { p.f = null; break; } e.lav -= 45 * (0.6 + abilita(p, 'costruisci') * 1.1) * mod(v, 'velocita.costruisci'); pratica(w, R, p, 'costruisci', 0.4); f.g = (f.g || 0) + 1;
       if (e.lav <= 0) { finito(w, R, e); p.f = null; } else if (f.g < 4) { p.st = 'lavora'; p.att = 45; } else p.f = null; break;
@@ -246,7 +247,7 @@ function tira(w, R, p, q, arma, conto) {
 function razzia(w, R, p, v, f) {
   const o = w._.vil.get(f.o); if (!o || !abitanti(w, o).length) { p.f = null; return; }
   if (f.cx && !f.c1) { f.c1 = 1; if (vai(w, p, f.cx + rf(w, -2.2, 2.2), f.cy + rf(w, 0.4, 2.2), true)) return; f.c2 = 1; } // prima ci si raduna all'accampamento
-  if (!f.la) { f.la = 1; if (v.sa.cavalcare) pratica(w, R, p, 'cavalca'); for (const q of abitanti(w, o)) { const e = eta(w, q); if (e > 15 && e < 58 && q.cor > 0.35 && q.f?.k !== 'razzia' && q.f?.k !== 'difendi' && prob(w, 0.3)) { q.dentro = 0; q.car = null; q.f = { k: 'difendi' }; q.att = 0; if (!vai(w, q, o.x + 1 + rf(w, -3, 3), o.y + 2.5 + rf(w, 0, 2))) q.f = null; } } const ar = tiratore(p) && armaDi(v); if (ar) { const da = Math.atan2(p.y - o.y, p.x - o.x) + rf(w, -0.45, 0.45), r = ar.r * rf(w, 0.7, 0.95); if (vai(w, p, o.x + 1 + Math.cos(da) * r, o.y + 1.5 + Math.sin(da) * r, true)) return; } if (!vai(w, p, o.x + 1 + rf(w, -3, 3), o.y + 1 + rf(w, 1.4, 3.5), true)) p.f = null; return; }
+  const solo = armato(w, o); if (!f.la) { f.la = 1; if (v.sa.cavalcare) pratica(w, R, p, 'cavalca'); for (const q of abitanti(w, o)) { const e = eta(w, q); if (solo && !solo.has(q)) continue; if (e > 15 && e < 58 && q.cor > 0.35 && q.f?.k !== 'razzia' && q.f?.k !== 'difendi' && prob(w, 0.3)) { q.dentro = 0; q.car = null; q.f = { k: 'difendi' }; q.att = 0; if (!vai(w, q, o.x + 1 + rf(w, -3, 3), o.y + 2.5 + rf(w, 0, 2))) q.f = null; } } const ar = tiratore(p) && armaDi(v); if (ar) { const da = Math.atan2(p.y - o.y, p.x - o.x) + rf(w, -0.45, 0.45), r = ar.r * rf(w, 0.7, 0.95); if (vai(w, p, o.x + 1 + Math.cos(da) * r, o.y + 1.5 + Math.sin(da) * r, true)) return; } if (!vai(w, p, o.x + 1 + rf(w, -3, 3), o.y + 1 + rf(w, 1.4, 3.5), true)) p.f = null; return; }
   const dif = abitanti(w, o).filter((q) => eta(w, q) > 14 && dist(q.x, q.y, p.x, p.y) < 9 && !q.nave), q = dif.length ? uno(w, dif.some((q) => !q.dentro) ? dif.filter((q) => !q.dentro) : dif) : null, arma = tiratore(p) && armaDi(v); f.g = (f.g || 0) + 1; pratica(w, R, p, 'combatti');
   if (q) { const sc = w.scontro; w.scontro = { x: +p.x.toFixed(1), y: +p.y.toFixed(1), t: w.t, da: sc && w.t - sc.t < 200 && sc.o === o.id ? sc.da : w.t, a: v.id, o: o.id }; if (arma && dist(q.x, q.y, p.x, p.y) > 1.8) { const suo = armaDi(o); if (!q.dentro) { if (q.st !== 'combatte') { q.via = null; q.car = null; q.f = { k: 'difendi' }; q.st = 'combatte'; q.att = 44; } if (suo && dist(q.x, q.y, p.x, p.y) < suo.r + 1) tira(w, R, q, p, suo); } if (p.hp > 0) tira(w, R, p, q, arma, true); if (p.hp > 0 && f.g < 7 && p.hp > 35) { p.st = 'combatte'; p.att = ri(w, 20, 36); return; } if (p.hp <= 0) return; f.g = 9; if (!f.dentro) { f.dentro = 1; if (vai(w, p, o.x + 1 + rf(w, -3, 3), o.y + 1 + rf(w, 1.4, 3.5), true)) return; } }
     q.nem = p.v; p.nem = q.v; const a = mod(v, 'difesa') * (0.6 + p.cor) * (aCavallo(p, v) ? 1.35 : 1) * rnd(w), b = mod(o, 'difesa') * (0.7 + q.cor) * rnd(w) * 1.15; p.dir = q.x < p.x ? -1 : 1; pratica(w, R, q, 'combatti'); if (q.st !== 'combatte') { q.via = null; q.f = { k: 'gioca' }; q.st = 'combatte'; q.att = 30; } if (a > b) { ferisci(w, R, q, rf(w, 22, 55), 'guerra'); if (q.hp <= 0) p.fama += 1; } else ferisci(w, R, p, rf(w, 22, 55), 'guerra'); }
@@ -293,10 +294,10 @@ function nasce(w, R, m, d, v) {
 
 // ---- malattie ----
 const MORBI = ['la febbre rossa', 'la tosse grigia', 'il male del sonno', 'la macchia blu', 'il tremito', 'la sete nera', 'il sudore freddo'];
-export function ammala(w, p, m) { if (p.malato > 0 || p.imm?.includes(m.id)) return false; p.malato = Math.round(rf(w, 0.7, 1.4) * m.durata); p.morbo = m.id; (p.imm ||= []).push(m.id); if (p.imm.length > 5) p.imm.shift(); return true; }
+export function ammala(w, p, m) { if (p.malato > 0 || p.imm?.includes(m.id)) return false; p.malato = Math.round(rf(w, 0.7, 1.4) * m.durata); p.morbo = m.id; p.nera = m.nera ? (prob(w, 0.72 / (0.75 + 0.25 * mod(w._.vil.get(p.v), 'cura'))) ? 2 : 1) : 0; (p.imm ||= []).push(m.id); if (p.imm.length > 5) p.imm.shift(); return true; }
 export function nuovoMorbo(w) { const m = { id: w.prossimo++, nome: uno(w, MORBI), contagio: rf(w, 0.35, 0.95), durata: rf(w, 500, 1300), t: w.t }; w.morbi = [...(w.morbi || []), m].slice(-6); return m; }
 function contagio(w, R, v, g) {
-  const mal = g.filter((p) => p.malato > 0 && p.morbo); if (!mal.length) { v.epi = 0; return; } const m = (w.morbi || []).find((q) => q.id === mal[0].morbo); if (!m) return;
+  const mal = g.filter((p) => p.malato > 0 && p.morbo); if (!mal.length) { v.epi = 0; return; } const m = (w.morbi || []).find((q) => q.id === mal[0].morbo); if (!m || m.nera) return; // la peste corre per conto suo, in peste.js
   for (const p of g) if (!p.morto && prob(w, m.contagio * Math.min(1, mal.length / g.length * 2.2) / (0.6 + mod(v, 'cura') * 0.5))) ammala(w, p, m);
   if (!v.epi && mal.length >= Math.max(4, g.length * 0.25)) { v.epi = 1; v.nEpi = (v.nEpi || 0) + 1; v.segni.epidemia = (v.segni.epidemia || 0) + 1; racconta(w, 'epidemia', m.detto ? 1 : 3, m.detto ? `${m.nome[0].toUpperCase() + m.nome.slice(1)} arriva anche a ${v.nome}.` : `${m.nome[0].toUpperCase() + m.nome.slice(1)} dilaga a ${v.nome}: ${mal.length} su ${g.length} non si alzano.`, centro(v)); m.detto = 1; }
 }

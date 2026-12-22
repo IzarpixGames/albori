@@ -5,7 +5,7 @@ const pausa = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 // un mondo nuovo che ha già i suoi anni: i primi decenni si vivono davvero, i secoli si raccontano
 async function nasce({ nasce: o, anni, pacchetti }) {
   ferma = false; try { const R = creaRegistro(pacchetti); let w, t = performance.now(); const dico = async (m) => { if (performance.now() - t > 90) { postMessage(m); await pausa(); t = performance.now(); } };
-    if (anni < DA_VIVERE) { w = creaMondo(R, o); const n = (anni - 1) * ANNO; while (w.t < n && !ferma) { tick(w, R); if (!(w.t & 63)) await dico({ fatto: w.t / n, anno: Math.floor(w.t / ANNO) + 1, gente: w.gente.length }); } }
+    if (anni < DA_VIVERE) { w = creaMondo(R, o); const n = anni * ANNO; while (w.t < n && !ferma) { tick(w, R); if (!(w.t & 63)) await dico({ fatto: w.t / n, anno: Math.floor(w.t / ANNO), gente: w.gente.length }); } }
     else { const g = mondoAdulto(R, o, anni); let q; while (!(q = g.next()).done) await dico(q.value); w = q.value; }
     w.visto = Date.now(); postMessage({ fine: true, stato: congela(w), meta: meta(w, R), passi: 0 });
   } catch (x) { postMessage({ errore: String(x?.stack || x) }); }
@@ -15,7 +15,7 @@ onmessage = async (e) => {
   try { const R = creaRegistro(pacchetti), w = scongela(stato, R); accogliNovita(w, R); let n = 0, t = performance.now(), n0 = Math.max(0, ...w.cronaca.map((q) => q.n)), foto = t, avere = 0, ult = t; const fine = passi || Infinity;
     while (n < fine && !ferma) {
       if (ritmo) { const o = performance.now(); avere = Math.min(ritmo * 0.25, avere + (o - ult) / 1000 * ritmo); ult = o; if (avere < 1) { await pausa(4); continue; } avere--; } tick(w, R); n++;
-      if (((n & 31) === 0 || ritmo && avere < 1) && performance.now() - t > (ritmo ? 60 : 120)) { const m = { fatto: passi ? n / passi : 0, anno: Math.floor(w.t / ANNO) + 1, gente: w.gente.length }; if (ritmo) { m.nuove = w.cronaca.filter((q) => q.n > n0 && q.p >= 3).slice(-2); n0 = Math.max(n0, w.cronaca.at(-1)?.n || 0); if (performance.now() - foto > 9000) { foto = performance.now(); m.foto = congela(w); } } postMessage(m); await pausa(); t = performance.now(); }
+      if (((n & 31) === 0 || ritmo && avere < 1) && performance.now() - t > (ritmo ? 60 : 120)) { const m = { fatto: passi ? n / passi : 0, anno: Math.floor(w.t / ANNO), gente: w.gente.length }; if (ritmo) { m.nuove = w.cronaca.filter((q) => q.n > n0 && q.p >= 3).slice(-2); n0 = Math.max(n0, w.cronaca.at(-1)?.n || 0); if (performance.now() - foto > 9000) { foto = performance.now(); m.foto = congela(w); } } postMessage(m); await pausa(); t = performance.now(); }
     }
     w.visto = Date.now(); postMessage({ fine: true, stato: congela(w), meta: meta(w, R), passi: n });
   } catch (x) { postMessage({ errore: String(x?.stack || x) }); }
