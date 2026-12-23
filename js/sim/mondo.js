@@ -1,6 +1,6 @@
 // Il cuore: crea un mondo, lo fa avanzare di un passo, lo salva e lo ricarica.
 import { L, GIORNO, STAGIONE, ANNO, BESTIE, misura, T, TPS, rnd, rf, ri, prob, lim, idx, dentro, dist, semeNuovo, anno, stagione, eta, destino, ora } from './base.js'; import { un } from './parole.js';
-import { creaTerra, popola, scegliPartenza, seminaNodo, zone, calpestabile } from './mondogen.js';
+import { creaTerra, popola, scegliPartenza, seminaNodo, occupati, zone, calpestabile } from './mondogen.js';
 import { mappaBlocchi, rotta, libera } from './strade.js';
 import { racconta } from './cronaca.js';
 import { creaLingua } from './nomi.js';
@@ -41,10 +41,15 @@ export function creaMondo(R, o = {}) {
   racconta(w, 'inizio', 3, `${a.nome} e ${b.nome} aprono gli occhi. Intorno c'è tutto, e niente ha ancora un nome. Chiamano questo posto ${v.nome}.`, { x: p.x + 1, y: p.y + 1 }, a.id, { nome: a.nome }); prepara(w, R); giornata(w, R, true); return w;
 }
 
+// dove le cose selvatiche nuove non devono spuntare: case e dintorni, strade, centro delle città
+function abitato(w) {
+  const o = occupati(w), c = mappaCitta(w); for (let i = 0; i < L * L; i++) if (c[i] === 2 || w.strade?.[i]) o[i] = 1; for (const q of Object.values(w.vie || {})) for (const i of q.p || []) o[i] = 1;
+  for (const e of w.edifici) for (let y = Math.max(0, e.y - 2); y < Math.min(L, e.y + e.h + 3); y++) for (let x = Math.max(0, e.x - 2); x < Math.min(L, e.x + e.w + 2); x++) o[idx(x, y)] = 1; return o;
+}
 // Un aggiornamento appena arrivato entra nel mondo: qui le cose nuove vengono seminate, e nessuno sa ancora che cosa siano.
 export function accogliNovita(w, R) {
-  const nuovi = []; let toccato = false;
-  for (const n of R.elNodi) if (!w.noti.nodi[n.id]) { w.noti.nodi[n.id] = 1; if (n.genera) { seminaNodo(w, R, n.id, w); toccato = true; } }
+  const nuovi = []; let toccato = false, via = null;
+  for (const n of R.elNodi) if (!w.noti.nodi[n.id]) { w.noti.nodi[n.id] = 1; if (n.genera) { seminaNodo(w, R, n.id, w, (via ||= abitato(w))); toccato = true; } }
   if (toccato) indiciMappa(w, R);
   for (const s of R.elSpecie) if (!w.noti.specie[s.id]) { w.noti.specie[s.id] = 1; if (s.n && !(s.raro && destino(w, 'c:' + s.id) > s.raro)) liberaSpecie(w, R, s.id, Math.round(s.n * BESTIE), w, w.villaggi[0] ? { lontano: w.villaggi[0] } : {}); }
   for (const s of R.elScoperte) w.noti.scoperte[s.id] ||= 1;

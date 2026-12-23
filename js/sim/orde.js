@@ -1,8 +1,8 @@
 // Le orde: chi arriva da fuori non combatte più ognuno per sé. Si radunano, marciano in ordine, assediano, prendono il Braciere e fanno della città la loro.
 // Un gruppo sta in w.orde: { id, r: razza, v: dove va, f: fase, x, y, d: direzione, via, dif: 1 se difende }. Fasi: 0 raduno, 1 marcia, 2 assedio.
 // Anche gli uomini si organizzano così (razza 'um'): la milizia davanti alla propria città, e le leghe che vanno a liberare quelle perse (v.al).
-import { L, GIORNO, STAGIONE, ANNO, T, rf, ri, prob, uno, lim, idx, dentro, dist, eta, destino } from './base.js';
-import { percorso, libera } from './strade.js';
+import { L, GIORNO, STAGIONE, ANNO, T, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta, destino } from './base.js';
+import { percorso, libera } from './strade.js'; import { calpestabile } from './mondogen.js';
 import { racconta } from './cronaca.js';
 import { abitanti, mod, centro, nuovoVillaggio, cercaTerra, lasciaStato, aggiornaMod } from './villaggi.js';
 import { muore, vai, muovi, emo, sangue, armaDi } from './favilli.js';
@@ -154,10 +154,20 @@ function citta(w, R) {
   if (!w.villaggi.some((v) => v.al)) { w.citAl = 0; return; } w.citAl = ostili(w);
   for (const v of w.villaggi) { if (!v.al) continue; const A = v.al, Z = RAZZE[A.r], l = (w.strani || []).filter((s) => s.c === v.id && s.hp > 0), n = l.length, C = cuore(w, R, v); if (!n) { cade(w, v); racconta(w, 'guerra', 2, `A ${v.nome} non c'è più nessuno, né di qui né di fuori. Il vento gira fra cose che nessuno sa usare.`, C, 0, { tit: `${v.nome} è vuota` }); continue; }
     A.n = Math.min(1, A.n + 0.045); for (const s of l) { s.fine = w.t + ANNO; s.hp = Math.min(STRANI[s.k].vita, s.hp + 25); } const giorno = Math.floor(w.t / GIORNO); if (A.nat) { const k = w.edifici.filter((e) => e.v === v.id).length; for (let i = k < 7 ? 2 : prob(w, 0.4) ? 1 : 0; i > 0 && k < 10 + n; i--) alza(w, R, v, uno(w, MURA)); }
+    if (A.r === 'al' && n > 6 && A.n > 0.75 && R.edifici.sp_navicelle && !A.pi && prob(w, 0.12)) { const e = circuito(w, R, v); A.pi = e ? 1 : 0; if (e) racconta(w, 'fondazione', 2, `Fuori da ${v.nome} compare un anello di strada sospesa. Ci passa qualcosa, così in fretta che si sente solo dopo.`, { x: e.x + 5, y: e.y + 4 }); }
     if (giorno % 2 === 0 && n < 7 + A.n * 15 && w.strani.length < 170) { nascono(w, Z.capo && n > 6 && !l.some((s) => s.k === Z.capo) ? Z.capo : uno(w, A.r === 'al' && A.n < 0.6 ? Z.truppa.slice(0, 5) : Z.truppa), C.x + rf(w, -1.5, 1.5), C.y + 0.4, 1); const s = w.strani.at(-1); s.c = v.id; }
     if (Z.pace) { if (giorno % 4 === 0) for (const o of w.villaggi) if (vive(w, o) && dist(o.x, o.y, v.x, v.y) < 70) { if (A.r === 'pa') { o.umore = Math.min(100, o.umore + 1.5); o.m.pesce = (o.m.pesce || 0) + 3; } else if (prob(w, 0.4)) { const p = uno(w, abitanti(w, o)); emo(w, p, 'u_teschio', 80); p.cur = Math.min(1, p.cur + 0.03); } } continue; }
     if (n >= 13 && w.t - A.sp > ANNO * 2 && !l.some((s) => s.o) && w.orde?.length !== 3 && prob(w, 0.2) && w.villaggi.some((o) => vive(w, o) && (A.r === 'al' || terra(w, o.x, o.y) === terra(w, v.x, v.y)))) { A.sp = w.t; const O = crea(w, A.r, 0, C.x, C.y + 1.5), q = l.sort((a, b) => (b.k === Z.capo) - (a.k === Z.capo) || a.id - b.id).slice(0, Math.round(n * 0.68)); if (A.r === 'al' && A.n > 0.7 && prob(w, 0.7)) { nascono(w, 'disco', C.x, C.y, 1); q.push(w.strani.at(-1)); } for (const s of q) unisci(s, O); }
     if (giorno % 3 === 0 && w.t - A.t > ANNO * 0.6 && !w.orde?.some((o) => o.v === v.id && o.r === 'um')) lega(w, R, v, n); }
+}
+// il circuito è grande e i sassi non lo fermano: si cerca sempre più lontano un prato senza case, strade né acqua, e si spiana
+function circuito(w, R, v) {
+  const [a, b] = R.edifici.sp_navicelle.dim, E = w.edifici.filter((e) => dist(e.x, e.y, v.x, v.y) < 75);
+  for (let k = 0; k < 420; k++) {
+    const r = 12 + k * 0.08 + rnd(w) * 6, an = rnd(w) * Math.PI * 2, x = Math.round(v.x + Math.cos(an) * r * 1.15 - a / 2), y = Math.round(v.y + Math.sin(an) * r - b / 2); if (x < 4 || y < 6 || x + a > L - 5 || y + b > L - 5) continue;
+    if (E.some((e) => x - 2 < e.x + e.w && x + a + 2 > e.x && y - 4 < e.y + e.h && y + b + 4 > e.y)) continue; let ok = true; for (let Y = y - 1; Y <= y + b && ok; Y++) for (let X = x - 1; X <= x + a; X++) { const i = idx(X, Y); if (!calpestabile(w.terra[i]) || w.strade?.[i] || w._.viaC?.[i]) { ok = false; break; } } if (!ok) continue;
+    const e = { id: w.prossimo++, k: 'sp_navicelle', v: v.id, x, y, w: a, h: b, lav: 0, fatto: true, hp: 100, t: w.t }; w.nodi = w.nodi.filter((n) => !(n.x >= x - 1 && n.x <= x + a && n.y >= y - 2 && n.y <= y + b)); w.edifici.push(e); w._.sporco = true; return e;
+  } return null;
 }
 function lega(w, R, v, n) {
   const c = w.villaggi.filter((o) => vive(w, o) && terra(w, o.x, o.y) === terra(w, v.x, v.y) && dist(o.x, o.y, v.x, v.y) < 210 && !w.orde?.some((q) => q.v === o.id) && abitanti(w, o).length > 13).sort((a, b) => dist(a.x, a.y, v.x, v.y) - dist(b.x, b.y, v.x, v.y)).slice(0, 5); if (!c.length || !prob(w, 0.22)) return;

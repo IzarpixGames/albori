@@ -830,6 +830,29 @@
    },
    "solo": "mag"
   },
+  "sp_navicelle": {
+   "nome": "Circuito delle navicelle",
+   "sesso": "m",
+   "sprite": "sg_navicelle",
+   "dim": [
+    11,
+    6
+   ],
+   "costo": {
+    "legno": 10
+   },
+   "lavoro": 720,
+   "prio": 1,
+   "serve": "fuoco",
+   "da": 6,
+   "unico": true,
+   "raggio": 13,
+   "corsa": 1,
+   "effetti": {
+    "umore": 1.04
+   },
+   "solo": "al"
+  },
   "sp_duelli": {
    "nome": "Pedana dei duelli",
    "sesso": "f",
