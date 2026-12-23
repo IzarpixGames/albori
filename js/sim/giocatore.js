@@ -61,31 +61,49 @@ function vive(w, R, p) {
   if (p.senza && p.fi) p.fi = ''; if (p.guida && !mezzoDi(w, p)) { scendiDa(w, null, p, 1); ferma(p); } else if (!p.guida && p.nave) p.nave = 0; if (p.monta && (p.barca || !w.compagni?.some((c) => c.id === p.monta))) p.monta = 0; if (p.immortale) { p.hp = 100; p.malato = 0; }
   p.fame = Math.min(100, p.fame + (p.st === 'dorme' ? 0.012 : 0.04)); if (p.fame >= 100) { p.hp -= 0.05; p.male = 'fame'; } else if (p.malato > 0) { p.malato--; p.hp -= p.nera === 2 ? 0.12 : 0.03 / mod(v, 'cura'); p.male = 'malattia'; } else if (p.hp < 100) p.hp = Math.min(100, p.hp + (p.st === 'dorme' ? 0.16 : p.fame < 60 ? 0.05 : 0.02));
   if (p.hp <= 0) return muore(w, R, p, p.male || 'eta');
-  const m = w._.mano; if (m && (m.dx || m.dy)) { if (p.f || p.st !== 'fermo') ferma(p); return passo(w, R, p, v, m.dx, m.dy, 0.3); }
-  if (p.via) return segue(w, R, p, v);
+  const m = w._.mano, liscio = w._.liscio !== undefined && w.t - w._.liscio < 3; if (m && (m.dx || m.dy)) { if (p.f || p.st !== 'fermo') ferma(p); return liscio ? undefined : passo(w, R, p, v, m.dx, m.dy, PASSO); }
+  if (p.via) return liscio ? undefined : segue(w, R, p, v);
   if (p.att > 0) { if (--p.att === 0) compiuto(w, R, p, v); return; }
   if (p.st === 'combatte' || p.st === 'parla') { p.st = 'fermo'; p.con = 0; }
 }
-const muri = (w, R, p, v) => { const q = p.guida && mezzoDi(w, p); return q ? muriMezzo(w, R, q) : p.monta ? w._.bl : barcaDi(v) ? w._.blm : w._.bl; };
-function passo(w, R, p, v, dx, dy, base, max = 9) {
+// Chi gioca si muove a ogni fotogramma, non a ogni passo del mondo: dt è la frazione di passo trascorsa. Senza finestra (nelle prove) lo muove il tick.
+const PASSO = 0.36;
+export function cammina(w, R, dt) {
+  const p = guidato(w), v = p && w._.vil.get(p.v); if (!v || (p.f && !p.f.io)) return; w._.liscio = w.t; dt = Math.min(1, dt); if (dt <= 0) return; const m = w._.mano;
+  if (m && (m.dx || m.dy)) { if (p.f || p.st !== 'fermo') ferma(p); passo(w, R, p, v, m.dx, m.dy, PASSO, 9, dt); } else if (p.via) segue(w, R, p, v, dt); else { w._.ritmo = 0; return; }
+  w._.cosa = p.f?.io ? { p, f: p.f, via: p.via, vi: p.vi, att: p.att, st: p.st } : null;
+}
+const muri = (w, R, p, v) => { const q = p.guida && mezzoDi(w, p); return q ? muriMezzo(w, R, q) : p.monta ? w._.bl : barcaDi(v) && (p.barca || p.salpa || w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA) ? w._.blm : w._.bl; }; // in acqua ci si va solo se si vuole
+function passo(w, R, p, v, dx, dy, base, max = 9, dt = 1) {
   const d = Math.hypot(dx, dy) || 1, i = idx(p.x | 0, p.y | 0), mare = w.terra[i] <= T.ACQUA, q_ = p.guida && mezzoDi(w, p), bl = muri(w, R, p, v); if (bl[i]) { const q = libera(bl, p.x, p.y); if (q) [p.x, p.y] = q; return false; } // qualcosa gli è cresciuto addosso
-  let s = base * mod(v, 'passo') * (p.malato > 0 ? 0.7 : 1) * Math.min(1, d); if (mare) s = 0.22 * (barcaDi(v)?.[3] ?? 0.5) + 0.05; else if (w.strade?.[i]) s *= 1.3; else if (w.usura[i] > 14) s *= 1.15; if (q_) s = velocitaMezzo(w, R, q_) * Math.min(1, d); else if (p.monta) s *= 1.9; else if (!mare && peso(p) > posto(w, p) + 1) s *= 0.6; s = Math.min(s, max);
+  let s = base * mod(v, 'passo') * (p.malato > 0 ? 0.7 : 1) * Math.min(1, d); if (mare) s = 0.22 * (barcaDi(v)?.[3] ?? 0.5) + 0.05; else if (w.strade?.[i]) s *= 1.3; else if (w.usura[i] > 14) s *= 1.15; if (q_) s = velocitaMezzo(w, R, q_) * Math.min(1, d); else if (p.monta) s *= 1.9; else if (!mare && peso(p) > posto(w, p) + 1) s *= 0.6; if (dt < 1) s = (w._.ritmo || s * 0.55) + (s - (w._.ritmo || s * 0.55)) * Math.min(1, dt * 0.8); w._.ritmo = s; s = Math.min(s * dt, max); // la velocità cambia dolcemente fra strada e prato
   const X = p.x + dx / d * s, Y = p.y + dy / d * s, ok = (x, y) => x > 1 && y > 1 && x < L - 1 && y < L - 1 && !bl[idx(x | 0, y | 0)]; if (Math.abs(dx) > 0.1) p.dir = dx < 0 ? -1 : 1; const x0 = p.x, y0 = p.y;
   if (ok(X, Y)) { p.x = X; p.y = Y; } else if (Math.abs(dx) > 0.1 && ok(X, p.y)) p.x = X; else if (Math.abs(dy) > 0.1 && ok(p.x, Y)) p.y = Y;
-  else { // contro uno spigolo si scivola di lato, se lì accanto si passa
-    const oriz = Math.abs(dx) > Math.abs(dy), q = oriz ? p.y : p.x, giu = q % 1 > 0.5 ? 1 : -1; let fatto = false; for (const k of [giu, -giu]) { const c = Math.floor(q) + k + 0.5, x = oriz ? X : c, y = oriz ? c : Y; if (Math.abs(c - q) > 1.05 || !ok(x, y)) continue; const z = q + k * s * 0.8; if (!(oriz ? ok(p.x, z) : ok(z, p.y))) continue; if (oriz) p.y = z; else p.x = z; fatto = true; break; } if (!fatto) return false; }
+  else { // contro un muro si scivola verso il varco più vicino, se c'è
+    const oriz = Math.abs(dx) > Math.abs(dy), q = oriz ? p.y : p.x, dritto = Math.min(Math.abs(dx), Math.abs(dy)) < 0.45 * Math.max(Math.abs(dx), Math.abs(dy)), cella = Math.floor(q), A = oriz ? p.x + Math.sign(dx) * 0.8 : p.y + Math.sign(dy) * 0.8; let verso = 0, md = 9;
+    for (const k of [1, -1]) for (let n = 1; n <= (dritto ? 3 : 1); n++) { const c = cella + k * n + 0.5; if (!(oriz ? ok(p.x, c) : ok(c, p.y))) break; if (oriz ? ok(A, c) : ok(c, A)) { if (Math.abs(c - q) < md) { md = Math.abs(c - q); verso = k; } break; } }
+    if (!verso) return false; const z = q + verso * s * 0.85; if (!(oriz ? ok(p.x, z) : ok(z, p.y))) return false; if (oriz) p.y = z; else p.x = z; }
   if (q_) { q_.x = p.x; q_.y = p.y; q_.dir = p.dir; q_.vx = (p.x - x0) / s; q_.vy = (p.y - y0) / s; q_.corre = w.t; return p.x !== x0 || p.y !== y0; }
-  const j = idx(p.x | 0, p.y | 0), ora_ = w.terra[j] <= T.ACQUA; if (ora_ !== !!p.barca) { if (ora_) imbarca(w, p, v); else sbarca(w, p); } if (p.barca) { const b = w._.ba.get(p.barca); if (b) { b.x = p.x; b.y = p.y; b.dir = p.dir; } } if (j !== i && !ora_) w.usura[j] = Math.min(60, w.usura[j] + 0.5); return p.x !== x0 || p.y !== y0;
+  const j = idx(p.x | 0, p.y | 0), ora_ = w.terra[j] <= T.ACQUA; if (ora_ !== !!p.barca) { if (ora_) imbarca(w, p, v); else sbarca(w, p); } if (!ora_ && mare) p.salpa = 0; if (p.barca) { const b = w._.ba.get(p.barca); if (b) { b.x = p.x; b.y = p.y; b.dir = p.dir; } } if (j !== i && !ora_) w.usura[j] = Math.min(60, w.usura[j] + 0.5); return p.x !== x0 || p.y !== y0;
 }
 // si va dove si è toccato, e una volta arrivati si fa quello che c'era da fare
-function segue(w, R, p, v) {
-  const f = p.f; if (f?.g) { const q = bersaglio(w, f.g); if (!q) return ferma(p); if (vicinoA(w, p, f.g) < (f.g.c === 'gente' ? 1.1 : f.r)) { const g = f.g; ferma(p); return void fa(w, R, p, g); } if ((w.t & 7) === 0 && dist(q.x, q.y, f.x, f.y) > 1.2) return void manda(w, R, p, f.g); }
-  const dx = p.via[p.vi] - p.x, dy = p.via[p.vi + 1] - p.y, d = Math.hypot(dx, dy); if (d > 0.04 && !passo(w, R, p, v, dx / d, dy / d, 0.3, d)) { if (++f.no > 5) ferma(p); return; }
-  if (d > 0.4) return; p.vi += 2; if (p.vi >= p.via.length) { const g = f?.g; ferma(p); if (g) fa(w, R, p, g); }
+function segue(w, R, p, v, dt = 1) {
+  const f = p.f; if (f?.g) { const q = bersaglio(w, f.g); if (!q) return ferma(p); if (vicinoA(w, p, f.g) < (f.g.c === 'gente' ? 1.1 : f.r)) { const g = f.g; ferma(p); return void arriva(w, R, p, g); } if ((w.t & 7) === 0 && w._.rifa !== w.t && dist(q.x, q.y, f.x, f.y) > 1.2) { w._.rifa = w.t; return void manda(w, R, p, f.g); } }
+  for (let n = 0, resto = dt; n < 6 && resto > 0.005 && p.via; n++) { // quello che avanza a una svolta si usa sul tratto dopo
+    const dx = p.via[p.vi] - p.x, dy = p.via[p.vi + 1] - p.y, d = Math.hypot(dx, dy);
+    if (d > 0.03) { const x = p.x, y = p.y; if (!passo(w, R, p, v, dx / d, dy / d, PASSO, d, resto)) { if (f && (f.no += resto) > 5) ferma(p); return; } const fatti = Math.hypot(p.x - x, p.y - y); if (Math.hypot(p.via[p.vi] - p.x, p.via[p.vi + 1] - p.y) > 0.03) { if (f && fatti < 0.002) f.no += resto; return; } resto -= d / (w._.ritmo || 1); }
+    p.vi += 2; if (p.vi >= p.via.length) { const g = f?.g; ferma(p); if (g) arriva(w, R, p, g); }
+  }
 }
+// certe cose si decidono in una finestra: il motore segnala, l'interfaccia apre
+const APRE = new Set(['ascolta', 'mercato', 'governa', 'ripaga']);
+const arriva = (w, R, p, a) => { if (!APRE.has(a.id)) return fa(w, R, p, a); w._.apri = a; return true; };
+// si tira dritto dove non c'è niente in mezzo, invece di seguire i quadretti
+function dritta(bl, x0, y0, x1, y1) { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(d / 0.2), nx = -(y1 - y0) / (d || 1) * 0.22, ny = (x1 - x0) / (d || 1) * 0.22; for (let k = 1; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n; if (bl[idx(x | 0, y | 0)] || bl[idx((x + nx) | 0, (y + ny) | 0)] || bl[idx((x - nx) | 0, (y - ny) | 0)]) return false; } return true; }
+function taglia(bl, x, y, via) { const out = []; for (let i = 0; i < via.length;) { let j = i; for (let k = i + 2; k < via.length && k < i + 60; k += 2) { if (!dritta(bl, x, y, via[k], via[k + 1])) break; j = k; } x = via[j]; y = via[j + 1]; out.push(x, y); i = j + 2; } return out; }
 export function manda(w, R, p, o) { // { x, y } oppure un'azione con il suo bersaglio
-  const q = o.id ? bersaglio(w, o) : o; if (!q) return false; const r = o.id ? portata(w, p, o) : 0; if (o.id && vicinoA(w, p, o) <= r) return fa(w, R, p, o); ferma(p); const v = w._.vil.get(p.v), bl = muri(w, R, p, v); let c = [q.x, q.y]; if (!dentro(c[0] | 0, c[1] | 0)) return false; if (bl[idx(c[0] | 0, c[1] | 0)]) c = libera(bl, ...c); const via = c && percorso(bl, p.x, p.y, ...c); if (!via) return false;
-  p.via = via; p.vi = 0; p.f = { io: 1, k: 'esci', no: 0, x: q.x, y: q.y, ...(o.id ? { g: { id: o.id, c: o.c, b: o.b }, r } : {}) }; return true;
+  const q = o.id ? bersaglio(w, o) : o; if (!q) return false; const r = o.id ? portata(w, p, o) : 0; if (o.id && vicinoA(w, p, o) <= r) return arriva(w, R, p, o); ferma(p); const v = w._.vil.get(p.v); if (!o.id && !p.guida && !p.monta && dentro(q.x | 0, q.y | 0) && w.terra[idx(q.x | 0, q.y | 0)] <= T.ACQUA && barcaDi(v)) p.salpa = 1; const bl = muri(w, R, p, v); let c = [q.x, q.y]; if (!dentro(c[0] | 0, c[1] | 0)) return false; if (bl[idx(c[0] | 0, c[1] | 0)]) c = libera(bl, ...c); const via = c && percorso(bl, p.x, p.y, ...c); if (!via) { p.salpa = 0; return false; }
+  p.via = taglia(bl, p.x, p.y, via); p.vi = 0; p.f = { io: 1, k: 'esci', no: 0, x: q.x, y: q.y, ...(o.id ? { g: { id: o.id, c: o.c, b: o.b }, r } : {}) }; return true;
 }
 
 // ---- che cosa si può fare qui ----
@@ -122,17 +140,18 @@ export function azioniSu(w, R, p, c, o) {
     if (cuore && p.v !== SOLO && v.gov) out.push(v.capo === p.id ? A('governa', 'Governa', 'stendardo', { su }) : A('guida', 'Fatti ascoltare', 'stendardo', { su })); if (d.letti) out.push(A('dorme', 'Dormi', 'u_luna', { su })); } }
   return out;
 }
+function acqua(w, p) { let m = null, md = 2.4; for (let y = (p.y | 0) - 2; y <= p.y + 2; y++) for (let x = (p.x | 0) - 2; x <= p.x + 2; x++) { if (!dentro(x, y)) continue; const i = idx(x, y), d = dist(x + 0.5, y + 0.5, p.x, p.y); if (w.terra[i] <= T.ACQUA && !w._.blm[i] && d < md) { md = d; m = [x + 0.5, y + 0.5]; } } return m; }
 // quello che c'è a portata di mano: prima la cosa più vicina, poi il resto
 export function azioni(w, R, p) {
-  const l = [], vic = (c, o, r, meno = 0) => { const a = { c, b: c === 'fuoco' ? o.x + o.y * L : c === 'nodo' ? o.i : o.id }, d = vicinoA(w, p, a); if (d <= r) l.push([d - meno, c, o]); }, qui = (o, r) => Math.abs(o.x - p.x) < r && Math.abs(o.y - p.y) < r, T_ = tiroDi(w, p);
+  const l = [], vic = (c, o, r, meno = 0) => { const a = { c, b: c === 'fuoco' ? o.x + o.y * L : c === 'nodo' ? o.i : o.id }, tengo = w._.tieni?.[c] === a.b, d = vicinoA(w, p, a); if (d <= r + (tengo ? 0.25 : 0)) l.push([d - meno - (tengo ? 0.7 : 0), c, o]); }, qui = (o, r) => Math.abs(o.x - p.x) < r && Math.abs(o.y - p.y) < r, T_ = tiroDi(w, p);
   if (p.guida) { const nave = p.guida.t === 'nave', out = []; for (const o of w.edifici) if (o.fatto && qui(o, 9)) vic('casa', o, 3); for (const o of w.gente) if (o !== p && qui(o, 3.4)) vic('gente', o, 3.2); l.sort((a, b) => a[0] - b[0]); for (const [, c, o] of l) for (const a of azioniSu(w, R, p, c, o)) if (['mercato', 'posa', 'prendi', 'ascolta', 'consegna', 'trova', 'parla'].includes(a.id) && !out.some((b) => b.id === a.id)) out.push(a);
     if (!nave || riva(w, p)) out.unshift({ id: 'smonta', nome: nave ? 'Sbarca' : 'Scendi', ic: 'u2_orma' }); if (p.fame > 12 && cibi(R, p.sacco).length) out.push({ id: 'mangia', nome: 'Mangia', ic: 'i_carne' }); return out; }
   for (const o of w.carri || []) if (qui(o, 2.4)) vic('mezzo', o, 2.4); for (const o of w.mezzi) if (qui(o, 3.6)) vic('mezzo', o, 3.6); for (const o of w.compagni || []) if (o.di === p.id && !o.giu && qui(o, 4)) vic('amico', o, 4);
   for (let y = (p.y | 0) - 3; y <= p.y + 3; y++) for (let x = (p.x | 0) - 3; x <= p.x + 3; x++) if (dentro(x, y)) { const n = w._.nodoA.get(idx(x, y)); if (n) vic('nodo', n, 1.45); }
   for (const o of w.bestie) if (!o.v && !o.morta && qui(o, T_)) vic('bestia', o, T_); for (const o of w.gente) if (o !== p && qui(o, 2.6)) { const cerca = debito(w, p, o) || offerta(w, o) || promessa(w, p, o) || o.perso && !o.trovato || p.imp?.some((i) => i.q === o.id); vic('gente', o, cerca ? 2.5 : 1.7, cerca ? 3 : 0); } for (const o of w.strani || []) if (qui(o, T_)) vic('strano', o, T_); for (const o of w.fuochi) if (qui(o, 3)) vic('fuoco', o, 2.2); for (const o of w.edifici) if (qui(o, 9)) vic('casa', o, 1.2);
   if (p.colpe) { w._.cart = Object.keys(p.colpe).map((k) => cartello(w, R, +k)).filter(Boolean).map((c) => ({ ...c, via: p.colpe[c.id].str > w.t })); for (const c of w._.cart) if (qui(c, 2)) vic('cartello', c, 1.4); }
-  const PRIMA = { strano: -9, fuoco: -6, bestia: 0.6, nodo: 0, gente: 0.1, casa: 0.2, mezzo: 0.9, amico: 1.5, cartello: 0.5 }, visti = new Set(), out = [], poi = []; l.sort((a, b) => a[0] + PRIMA[a[1]] - b[0] - PRIMA[b[1]]);
-  for (const [, c, o] of l) { if (visti.has(c)) continue; const q = azioniSu(w, R, p, c, o); if (!q.length) continue; visti.add(c); out.push(q[0]); poi.push(...q.slice(1)); } out.push(...poi); if (p.monta) out.push({ id: 'giu', nome: 'Scendi da cavallo', ic: 'u3_18' });
+  const PRIMA = { strano: -9, fuoco: -6, bestia: 0.6, nodo: 0, gente: 0.1, casa: 0.2, mezzo: 0.9, amico: 1.5, cartello: 0.5 }, visti = new Set(), out = [], poi = [], tieni = {}; l.sort((a, b) => a[0] + PRIMA[a[1]] - b[0] - PRIMA[b[1]]);
+  for (const [, c, o] of l) { if (visti.has(c)) continue; const q = azioniSu(w, R, p, c, o); if (!q.length) continue; visti.add(c); (tieni[c] = q[0].b); out.push(q[0]); poi.push(...q.slice(1)); } out.push(...poi); w._.tieni = tieni; if (!p.barca && !p.monta && barcaDi(w._.vil.get(p.v) || { sa: {} })) { const a = acqua(w, p); if (a) out.push({ id: 'salpa', nome: 'Vai in barca', ic: 'u3_21' }); } if (p.monta) out.push({ id: 'giu', nome: 'Scendi da cavallo', ic: 'u3_18' });
   if (p.fame > 12 && cibi(R, p.sacco).length) out.push({ id: 'mangia', nome: 'Mangia', ic: 'i_carne' }); if (!out.some((a) => a.id === 'dorme') && (p.v === SOLO || p.hp < 70) && (ora(w) > 20 || ora(w) < 5.4 || p.hp < 70)) out.push({ id: 'dorme', nome: 'Riposa qui', ic: 'u_luna' }); return out;
 }
 const ricetta = (w, R, v, e) => R.elRicette.find((r) => r.edificio === e.k && Object.keys(r.fa).length && sa(v, r.serve) && (!r.stagioni || r.stagioni.includes(stagione(w))) && Object.entries(r.usa).every(([u, n]) => (v.m[u] || 0) >= n));
@@ -156,6 +175,7 @@ export function fa(w, R, p, a) {
     case 'versa': { const c = w._.vil.get(o.v); if (!c) return false; let n = 0; for (const r of Object.keys(p.sacco)) { const q = p.sacco[r]; n += q; deposita(w, R, c, r, q); delete p.sacco[r]; } sconta(w, p, o.v, n / 5); return via('esci', 'cura', 6) && 'posato'; }
     case 'offri': { girati(p, o.x); const q = offri(w, R, p, o); if (q === 'esca') return q; via('esci', 'cura', 16); return q; }
     case 'monta': p.monta = o.id; p.x = o.x; p.y = o.y; ferma(p); return true;
+    case 'salpa': { const q = acqua(w, p); if (!q) return false; p.salpa = 1; return manda(w, R, p, { x: q[0], y: q[1] }); }
     case 'giu': p.monta = 0; ferma(p); return true;
     case 'sali': if (!guidabile(w, R, p, o)) return false; ferma(p); o.sti = stiva(R, o); return sali(w, R, p, o);
     case 'smonta': ferma(p); return scendiDa(w, R, p);

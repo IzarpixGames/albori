@@ -10,10 +10,12 @@ export const ARMI = {
 export const inMano = (p) => (p.arma && ARMI[p.arma]?.k ? ARMI[p.arma] : null);
 export const cercato = (w, p, v) => (p.ric?.[v] || 0) > w.t;
 const bersagliabile = (w, p, o) => o !== p && !o.morto && !o.dentro && !o.nave && !o.perso && o.v !== SOLO && o.pa !== p.id && o.ma !== p.id && o.pd !== p.id && eta(w, o) >= 16;
+// da soli si mira solo a chi ti minaccia; una persona tranquilla va scelta toccandola (w._.mirino)
+export const minaccia = (p, o) => o.f?.k === 'giustizia' || (o.f?.k === 'razzia' && o.v !== p.v);
 // a chi si sta mirando: prima chi ti minaccia, poi chi hai davanti
 export function mira(w, R, p) {
   const A = inMano(p); if (!A || p.guida) return null; const m = w._.mirino; let b = null, bd = 1e9; const prova = (c, o, x) => { const dx = o.x - p.x, d = dist(o.x, o.y, p.x, p.y); if (d > A.r) return; const s = d + x + (dx * p.dir < -0.3 ? 4 : 0) - (m === o.id ? 30 : 0); if (s < bd) { bd = s; b = { c, o, d }; } };
-  for (const o of w.strani || []) if (o.hp > 0 && o.k !== 'uovo' && !STRANI[o.k]?.etereo) prova('strano', o, -8); for (const o of w.bestie) if (!o.v && !o.morta && Math.abs(o.x - p.x) < A.r) prova('bestia', o, o.pr === p.id && o.prU ? -10 : R.specie[o.k]?.indole === 'predatore' ? -3 : 1); for (const o of w.gente) if (Math.abs(o.x - p.x) < A.r && bersagliabile(w, p, o)) prova('gente', o, o.f?.k === 'giustizia' ? -9 : 0); return b;
+  for (const o of w.strani || []) if (o.hp > 0 && o.k !== 'uovo' && !STRANI[o.k]?.etereo) prova('strano', o, -8); for (const o of w.bestie) if (!o.v && !o.morta && Math.abs(o.x - p.x) < A.r) prova('bestia', o, o.pr === p.id && o.prU ? -10 : R.specie[o.k]?.indole === 'predatore' ? -3 : 1); for (const o of w.gente) if (Math.abs(o.x - p.x) < A.r && (o.id === m || minaccia(p, o)) && bersagliabile(w, p, o)) prova('gente', o, o.f?.k === 'giustizia' ? -9 : 0); return b;
 }
 export function spara(w, R, p) {
   const A = inMano(p); if (p.pena) return false; if (!A || p.guida || p.barca) return false; if (w.t < (p.pronta || 0)) return true; p.pronta = w.t + A.ric; const v = w._.vil.get(p.v), q = mira(w, R, p); p.via = null; p.f = { io: 1, k: 'caccia', id: 'spara' }; p.st = 'combatte'; p.att = 5; p.dentro = 0;
