@@ -30,7 +30,7 @@ export function ruolo(w, v, p, i) {
   if (ca && v.sa.cavalcare && i % 4 === 3) return v.cul === 'sabbia' && v.era >= 2 ? 'cammelliere' : ca; if (i % 5 < 2 && (v.era > 0 || v.sa.scheggiatura)) { const t = ti[p.id % ti.length]; if (t !== 'arco' || v.sa.arco || v.era > 2) return t; return 'fionda'; }
   if ((v.era === 2 || v.era === 3) && p.id % 5 < 2) return PROPRI[v.cul] || 'bambu'; return mi[p.id % mi.length];
 }
-const adatti = (w, v, difesa) => { const solo = armato(w, v); return abitanti(w, v).filter((p) => { if (solo && !solo.has(p)) return false; const e = eta(w, p); return e > 15 && e < (difesa ? 62 : 56) && p.hp > (difesa ? 35 : 45) && !p.morto && !p.nave && !p.barca && p.f?.k !== 'guerra' && !(p.malato && !difesa); }); };
+const adatti = (w, v, difesa) => { const solo = armato(w, v); return abitanti(w, v).filter((p) => { if (solo && !solo.has(p)) return false; const e = eta(w, p); return p.id !== w.giu && e > 15 && e < (difesa ? 62 : 56) && p.hp > (difesa ? 35 : 45) && !p.morto && !p.nave && !p.barca && p.f?.k !== 'guerra' && !(p.malato && !difesa); }); };
 
 // un campo aperto davanti al villaggio di chi si difende, dalla parte da cui arriva il nemico
 function sito(w, R, A, B) {

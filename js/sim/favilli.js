@@ -8,7 +8,7 @@ import { racconta } from './cronaca.js';
 import { nomePersona } from './nomi.js';
 import { mod, abitanti, centro, deposita, pratica, scopri, insegna, trapela, lavori, finito, sa, capienza, metaPop } from './villaggi.js'; import { un, al, Su, primo as primoDi } from './parole.js';
 import { tempLocale, pioggiaIn, incendia } from './cielo.js';
-import { tickSoldato } from './battaglie.js'; import { mortaBestia } from './bestie.js';
+import { tickGiocatore, tickSolitario, caduto } from './giocatore.js'; import { tickSoldato } from './battaglie.js'; import { mortaBestia } from './bestie.js';
 import { occupata, imbarca, sbarca, aTerra } from './viaggi.js'; import { svago, svagoBimbo, arrivoSvago, finitoSvago } from './svago.js';
 
 export const emo = (w, p, k, d = 45) => { p.emo = { k, f: w.t + d }; };
@@ -30,7 +30,7 @@ export function sangue(w, x, y, n = 1) { w.sangue.push({ x: +x.toFixed(2), y: +y
 const CAUSE = { fame: 'di fame', malattia: 'di malattia', bestia: null, freddo: 'di freddo', guerra: 'in battaglia', fuoco: 'tra le fiamme', fulmine: 'colpito da un fulmine', meteora: 'sotto il fuoco caduto dal cielo', tornado: 'portato via dal vento', terremoto: 'sotto le macerie del terremoto', mare: 'in mare', sfida: 'per il comando', rivolta: 'nella rivolta', eta: 'di vecchiaia', zombie: 'sotto i morsi di chi era già morto', scoppio: 'in uno scoppio', alieni: 'in una luce che non è di qui' };
 const DENTI = /tirannosauro|velociraptor|smilodonte|leone/; // questi non lasciano niente da seppellire
 export function muore(w, R, p, causa) {
-  if (p.morto) return; p.morto = true; if (causa === 'bestia' && p.boia) p.mangiato = DENTI.test(p.boia) ? 1 : 0; sepolto(w, p, w._.vil.get(p.v)); corpoPersona(w, p, causa); w._.sporcoGente = true; w.contati.morti++; w.contati.cause[causa] = (w.contati.cause[causa] || 0) + 1; if (causa === 'guerra') for (const g of Object.values(w.guerre || {})) if (!g.fine) { if (p.nem && p.nem !== g.a && p.nem !== g.b) continue; if (g.a === p.v) g.ma++; else if (g.b === p.v) g.mb++; } const v = w._.vil.get(p.v); if (v) { const c = (v.cn ||= { n: 0, m: 0, g: 0, e: 0 }); c.m++; if (causa === 'guerra') c.g++; if (causa === 'malattia') c.e++; } const e = Math.floor(eta(w, p)); w.anime.push({ x: p.x, y: p.y, t: w.t });
+  if (p.morto) return; p.morto = true; if (p.id === w.giu) caduto(w, p, causa); if (causa === 'bestia' && p.boia) p.mangiato = DENTI.test(p.boia) ? 1 : 0; sepolto(w, p, w._.vil.get(p.v)); corpoPersona(w, p, causa); w._.sporcoGente = true; w.contati.morti++; w.contati.cause[causa] = (w.contati.cause[causa] || 0) + 1; if (causa === 'guerra') for (const g of Object.values(w.guerre || {})) if (!g.fine) { if (p.nem && p.nem !== g.a && p.nem !== g.b) continue; if (g.a === p.v) g.ma++; else if (g.b === p.v) g.mb++; } const v = w._.vil.get(p.v); if (v) { const c = (v.cn ||= { n: 0, m: 0, g: 0, e: 0 }); c.m++; if (causa === 'guerra') c.g++; if (causa === 'malattia') c.e++; } const e = Math.floor(eta(w, p)); w.anime.push({ x: p.x, y: p.y, t: w.t });
   if (w.anime.length > 40) w.anime.shift(); if (v) { v.morti += causa === 'eta' ? 0.3 : 1; } if (p.pa) { const c = w._.id.get(p.pa); if (c) { c.pa = 0; c.bio.push({ t: w.t, s: `perde ${p.nome}` }); emo(w, c, 'u_teschio', 120); } }
   const come = causa === 'bestia' ? `${gen(p, 'sbranato', 'sbranata')} da ${p.boia || 'un animale'}` : causa === 'fulmine' ? gen(p, 'colpito', 'colpita') + ' da un fulmine' : causa === 'tornado' ? gen(p, 'portato', 'portata') + ' via dal vento' : CAUSE[causa] || '', nota = p.fama > 5 || v?.capo === p.id || p.id === w.primo || p.id === w.prima, strano = ['bestia', 'guerra', 'mare', 'sfida', 'rivolta', 'fulmine', 'meteora', 'zombie', 'scoppio', 'alieni'].includes(causa);
   // in cronaca finisce solo chi ha lasciato un segno: i primi due, chi ha scoperto qualcosa per primo al mondo, chi portava una corona
@@ -60,6 +60,7 @@ export function muovi(w, R, p, v) {
 
 // ---- un passo di vita ----
 export function tickFavillo(w, R, p) {
+  if (p.id === w.giu) return tickGiocatore(w, R, p); if (p.v === -1) return tickSolitario(w, R, p, w._.vil.get(-1)); // chi è guidato da chi gioca, e chi sta per conto suo
   if (p.nave) { const q = w.mezzi.find((m) => m.id === p.nave); if (q?.gente?.includes(p.id)) { p.x = q.x; p.y = q.y; p.fame = Math.min(p.fame, 45); return; } const v = w._.vil.get(p.v); aTerra(w, p, (v?.x ?? 1) + 1, (v?.y ?? 1) + 3); return; } // in viaggio su una nave: se affonda, qualcuno li ripesca
   p.fame = Math.min(100, p.fame + (p.st === 'dorme' ? 0.09 : 0.2) * (eta(w, p) < 8 ? 0.5 : 1));
   if (p.fame >= 92 && p.st !== 'mangia') { const v = w._.vil.get(p.v); if (v) for (const r in v.m) if (v.m[r] >= 3 && R.risorse[r]?.cibo) { v.m[r] -= 2; p.fame = Math.max(20, p.fame - 60 * R.risorse[r].cibo); break; } } // provviste in tasca
@@ -219,7 +220,7 @@ function compiuto(w, R, p, v) {
     case 'riporta': for (const r in p.car || {}) if (p.car[r] > 0) deposita(w, R, v, r, p.car[r]); p.car = null; p.f = null; break;
     case 'commercia': {
       const o = w._.vil.get(f.o); if (o && !f.torna) { const af = affare(w, R, v, o, f.r, f.q); if (f.r) deposita(w, R, o, f.r, f.q); if (af !== undefined && af?.r) p.car = { [af.r]: af.n }; if (af !== undefined) emo(w, p, 'mv_mano', 70); let r = null, m = 9; if (af === undefined) for (const k in o.m) if (o.m[k] - (v.m[k] || 0) > m && R.risorse[k]) { m = o.m[k] - (v.m[k] || 0); r = k; } if (r) { const n = Math.min(8, o.m[r] * 0.3); o.m[r] -= n; p.car = { [r]: n }; } v.rel[o.id] = o.rel[v.id] = lim((v.rel[o.id] || 0) + 0.5, -100, 100); { const m = (w.morbi || []).at(-1); if (m && p.malato > 0) { const q = uno(w, abitanti(w, o)); if (q) ammala(w, q, m); } const z = abitanti(w, o).find((q) => q.malato > 0); if (z && m && prob(w, 0.5)) ammala(w, p, m); } trapela(w, R, o, v); trapela(w, R, v, o); pratica(w, R, p, 'commercia');
-        if (!p.pa && prob(w, 0.25)) { const c = abitanti(w, o).find((q) => q.s !== p.s && !q.pa && eta(w, q) > 15 && eta(w, q) < 40 && eta(w, p) > 15 && eta(w, p) < 45); if (c) { sposa(w, p, c); c.v = v.id; c.casa = 0; c.f = { k: 'migra' }; c.via = null; c.att = 5; w._.sporcoGente = true; } } }
+        if (!p.pa && prob(w, 0.25)) { const c = abitanti(w, o).find((q) => q.s !== p.s && !q.pa && q.id !== w.giu && eta(w, q) > 15 && eta(w, q) < 40 && eta(w, p) > 15 && eta(w, p) < 45); if (c) { sposa(w, p, c); c.v = v.id; c.casa = 0; c.f = { k: 'migra' }; c.via = null; c.att = 5; w._.sporcoGente = true; } } }
       p.f = p.car ? { k: 'riporta' } : { k: 'gioca' }; if (!vai(w, p, v.x + 1 + rf(w, -1.5, 1.5), v.y + 2.6, true)) fallito(w, p); break;
     }
     case 'cura': { const q = w._.id.get(f.q); if (q && !q.morto && dist(q.x, q.y, p.x, p.y) < 4) { const k = mod(v, 'cura') * (0.6 + abilita(p, 'cura')); q.malato = Math.max(0, q.malato - 260 * k); q.hp = Math.min(100, q.hp + 14 * k); if (v.m.erbe >= 0.5) { v.m.erbe -= 0.5; q.malato = Math.max(0, q.malato - 200); } q.leg[p.id] = lim((q.leg[p.id] || 0) + 20, -100, 100); p.fama += 0.3; } pratica(w, R, p, 'cura'); p.f = null; break; }
@@ -261,13 +262,13 @@ function razzia(w, R, p, v, f) {
 function bombarda(w, R, v, o, f) { if (!f.cx || v.era < 2) return; const l = w.edifici.filter((e) => e.v === o.id && !R.edifici[e.k].centro && !R.edifici[e.k].piano); if (!l.length) return; w.colpi = (w.colpi || []).filter((c) => w.t - c.t < 60); for (let k = 0; k < 2; k++) { const e = uno(w, l); e.hp -= rf(w, 12, 34) * (v.era >= 4 ? 1.4 : 1) * (R.edifici[e.k].meraviglia ? 0.5 : 1); w.colpi.push({ x0: f.cx, y0: f.cy, x: e.x + e.w / 2, y: e.y + e.h / 2, t: w.t + k * 14, p: v.era >= 4 ? 1 : 0 }); } }
 
 // ---- legami ----
-const parenti = (a, b) => a.ma && (a.ma === b.ma || a.pd === b.pd) || a.ma === b.id || a.pd === b.id || b.ma === a.id || b.pd === a.id;
+export const parenti = (a, b) => a.ma && (a.ma === b.ma || a.pd === b.pd) || a.ma === b.id || a.pd === b.id || b.ma === a.id || b.pd === a.id;
 export function sposa(w, a, b) { a.pa = b.id; b.pa = a.id; const t = { t: w.t }; a.bio.push({ ...t, s: `sceglie ${b.nome}` }); b.bio.push({ ...t, s: `sceglie ${a.nome}` }); emo(w, a, 'u_cura', 120); emo(w, b, 'u_cura', 120); racconta(w, 'coppia', 1, `${a.nome} e ${b.nome} dormono sotto lo stesso tetto.`, a, a.id); }
 function parla(w, R, p, v) {
   let q = null, bd = 3.2; for (const o of abitanti(w, v)) if (o !== p) { const d = dist(o.x, o.y, p.x, p.y); if (d < bd) { bd = d; q = o; } }
   pratica(w, R, p, 'parla'); if (!q) return; const s = 4 + p.soc * 4 + q.soc * 4 - Math.abs(p.cor - q.cor) * 6 + rf(w, -5, 4), l = (p.leg[q.id] = lim((p.leg[q.id] || 0) + s, -100, 100)); q.leg[p.id] = l; const ks = Object.keys(p.leg); if (ks.length > 12) { ks.sort((a, b) => Math.abs(p.leg[a]) - Math.abs(p.leg[b])); delete p.leg[ks[0]]; }
   emo(w, p, l > 40 ? 'u_cura' : l < -20 ? 'u_fulmine' : uno(w, ['u_orme', 'u_sole', 'u_cervo', 'i_bacche', 'u_luna', 'u_fiamma', 'u_mondo']), 50);
-  const ep = eta(w, p), eq = eta(w, q); if (l > 16 && p.s !== q.s && !p.pa && !q.pa && ep > 14.5 && eq > 14.5 && Math.abs(ep - eq) < 22 && !parenti(p, q) && prob(w, 0.4)) sposa(w, p, q);
+  const ep = eta(w, p), eq = eta(w, q); if (l > 16 && p.s !== q.s && !p.pa && !q.pa && ep > 14.5 && eq > 14.5 && Math.abs(ep - eq) < 22 && !parenti(p, q) && q.id !== w.giu && prob(w, 0.4)) sposa(w, p, q);
   // chi è più esperto insegna
   for (const a in q.ab) if (q.ab[a] > (p.ab[a] || 0) + 12) { p.ab[a] = (p.ab[a] || 0) + 1; break; }
 }
@@ -285,7 +286,7 @@ export function giornoFavilli(w, R, v) {
     if (p.s === 'f' && p.pa && e > 15 && e < 44 && w.t - p.ult > STAGIONE * 3) { const c = w._.id.get(p.pa); if (!c || c.v !== p.v) continue; const base = pop < 10 ? 0.24 : pop < 30 ? 0.15 : 0.105; if (prob(w, base * (gc > 1 ? 1 : gc > 0.4 ? 0.6 : 0.12) * (posti > 0.9 ? 1 : 0.55) * (0.6 + v.umore / 150) * spinta * mod(v, 'fertilita'))) nasce(w, R, p, c, v); }
   }
   // chi resta solo a lungo va a cercare altrove
-  if (w.villaggi.length > 1) for (const p of g) { const e = eta(w, p); if (!p.pa && e > 19 && e < 38 && !p.morto && prob(w, 0.02)) { const o = w.villaggi.filter((q) => q !== v && v.rel[q.id] > 0 && abitanti(w, q).some((c) => c.s !== p.s && !c.pa && !parenti(p, c) && eta(w, c) > 15 && eta(w, c) < 42)).sort((a, b) => abitanti(w, a).length / metaPop(a) - abitanti(w, b).length / metaPop(b))[0]; if (o) { p.v = o.id; p.casa = 0; p.f = { k: 'migra' }; p.via = null; p.att = 3; p.bio.push({ t: w.t, s: `lascia ${v.nome} per ${o.nome}` }); if (prob(w, 0.05)) insegna(w, R, v, o); w._.sporcoGente = true; } } }
+  if (w.villaggi.length > 1) for (const p of g) { const e = eta(w, p); if (!p.pa && p.id !== w.giu && e > 19 && e < 38 && !p.morto && prob(w, 0.02)) { const o = w.villaggi.filter((q) => q !== v && v.rel[q.id] > 0 && abitanti(w, q).some((c) => c.s !== p.s && !c.pa && !parenti(p, c) && eta(w, c) > 15 && eta(w, c) < 42)).sort((a, b) => abitanti(w, a).length / metaPop(a) - abitanti(w, b).length / metaPop(b))[0]; if (o) { p.v = o.id; p.casa = 0; p.f = { k: 'migra' }; p.via = null; p.att = 3; p.bio.push({ t: w.t, s: `lascia ${v.nome} per ${o.nome}` }); if (prob(w, 0.05)) insegna(w, R, v, o); w._.sporcoGente = true; } } }
 }
 function nasce(w, R, m, d, v) {
   const n = prob(w, 0.02) ? 2 : 1; m.ult = w.t;

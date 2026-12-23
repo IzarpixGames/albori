@@ -30,7 +30,7 @@ export function stagioneIndole(w, R) {
 
 // ---- le guardie: sempre qualcuno davanti alla porta, giorno e notte. Chi ha fame o sonno viene sostituito ----
 const POSTI = [[-0.75, 0.5], [0.75, 0.5], [-1.7, 0.35], [1.7, 0.35], [-2.5, 0.7], [2.5, 0.7]], ALTRO = new Set(['guerra', 'razzia', 'difendi', 'fuggi', 'eredi', 'migra', 'presidio', 'commercia', 'esci', 'cadavere']);
-const buono = (w, p, v) => !p.morto && !p.nave && !p.barca && p.id !== v.capo && !p.car && !(p.malato > 0) && p.hp > 45 && !ALTRO.has(p.f?.k) && eta(w, p) > 16 && eta(w, p) < 58;
+const buono = (w, p, v) => p.id !== w.giu && !p.morto && !p.nave && !p.barca && p.id !== v.capo && !p.car && !(p.malato > 0) && p.hp > 45 && !ALTRO.has(p.f?.k) && eta(w, p) > 16 && eta(w, p) < 58;
 const via = (p) => { p.f = null; p.st = 'fermo'; p.via = null; p.att = 1; };
 export function presidia(w) {
   for (const e of w.edifici) { if (!e.fatto || (e.k !== 'braciere' && e.k !== 'banca_centrale')) continue; const v = w._.vil.get(e.v), g = v && abitanti(w, v); if (!g?.length) continue;

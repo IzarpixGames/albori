@@ -18,7 +18,7 @@ export function corpoBestia(w, R, b, car) {
 export function lascia(w, p) {
   const c = p.tra; p.tra = null; if (!c) return; if (c.t === 'f') { const q = w._.id.get(c.q); if (q && !q.morto && q.f?.k === 'portato') { q.f = null; q.dentro = 0; q.st = 'fermo'; q.att = 20; q.x = p.x; q.y = p.y; } return; } mette(w, { ...c, x: p.x, y: p.y, da: Math.max(c.da, w.t - GIORNO) });
 }
-const libero = (w, p) => !p.morto && !p.nave && !p.barca && !p.dentro && !p.car && !p.tra && !(p.malato > 0) && p.hp > 50 && p.st !== 'dorme' && (!p.f || ['nodo', 'parla', 'gioca', 'svago', 'esplora', 'prega', 'abit', 'costruisci'].includes(p.f.k)) && !(p.f?.k === 'svago' && p.f.g === 'attende');
+const libero = (w, p) => !p.morto && p.id !== w.giu && !p.nave && !p.barca && !p.dentro && !p.car && !p.tra && !(p.malato > 0) && p.hp > 50 && p.st !== 'dorme' && (!p.f || ['nodo', 'parla', 'gioca', 'svago', 'esplora', 'prega', 'abit', 'costruisci'].includes(p.f.k)) && !(p.f?.k === 'svago' && p.f.g === 'attende');
 const ADATTI = { p: { cura: 0, prega: 6 }, b: { caccia: 0, cucina: 5, alleva: 5 } };
 function chiama(w, v, c, t) { let b = null, m = 60; for (const p of abitanti(w, v)) { if (!libero(w, p)) continue; const e = eta(w, p); if (e < 16 || e > 60) continue; const d = dist(p.x, p.y, c.x, c.y) + (ADATTI[t][p.me] ?? (p.me === 'combatti' ? 30 : 14)); if (d < m) { m = d; b = p; } } return b; }
 const pericolo = (w, x, y) => w.battaglie?.some((b) => dist(b.x, b.y, x, y) < 15) || (w.strani || []).some((s) => Math.abs(s.x - x) + Math.abs(s.y - y) < 12) || w.fuochi.some((f) => Math.abs(f.x - x) + Math.abs(f.y - y) < 4);

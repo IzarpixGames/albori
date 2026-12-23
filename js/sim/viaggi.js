@@ -90,7 +90,7 @@ export function tickNave(w, R, q, d, casa, v) {
 // chi si trasferisce sale a bordo: di solito giovani senza compagno, verso un popolo amico
 function imbarcati(w, q, v, o, d) {
   if ((v.rel[o.id] ?? 0) < 0 || abitanti(w, v).length < 10 || !prob(w, 0.35)) return; q.gente = []; const max = d.posti || 3;
-  for (const p of abitanti(w, v)) { if (q.gente.length >= max) break; const e = eta(w, p); if (p.morto || p.nave || p.pa || p.car || p.id === v.capo || p.barca || e < 16 || e > 40 || dist(p.x, p.y, q.x, q.y) > 26 || w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA || !prob(w, 0.25)) continue; q.gente.push(p.id); p.nave = q.id; p.dentro = 1; p.via = null; p.f = { k: 'bordo' }; p.st = 'fermo'; }
+  for (const p of abitanti(w, v)) { if (q.gente.length >= max) break; const e = eta(w, p); if (p.morto || p.id === w.giu || p.nave || p.pa || p.car || p.id === v.capo || p.barca || e < 16 || e > 40 || dist(p.x, p.y, q.x, q.y) > 26 || w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA || !prob(w, 0.25)) continue; q.gente.push(p.id); p.nave = q.id; p.dentro = 1; p.via = null; p.f = { k: 'bordo' }; p.st = 'fermo'; }
   if (!q.gente.length) delete q.gente;
 }
 export function aTerra(w, p, x, y) { p.nave = 0; p.dentro = 0; p.f = { k: 'migra' }; p.via = null; p.att = 6; p.st = 'fermo'; const q = libera(w._.bl, x, y); if (q) { p.x = q[0]; p.y = q[1]; } }
