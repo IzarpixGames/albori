@@ -7,7 +7,7 @@ import { creaLingua } from './nomi.js';
 import { tickCielo, giornoCielo, tempLocale } from './cielo.js';
 import { nuovoVillaggio, giornoVillaggio, giorniCibo, abitanti, capienza, aggiornaMod, lavori, mod } from './villaggi.js';
 import { tickFavillo, giornoFavilli, inAcqua, emo } from './favilli.js';
-import { stagioneGiocatore } from './giocatore.js'; import { tickCompagni } from './compagni.js'; import { tickRichieste } from './richieste.js'; import { tickCaccia } from './armi.js'; import { tickCorpi } from './corpi.js'; import { tickPeste } from './peste.js'; import { tickMaghi } from './maghi.js'; import { tickBattaglie, giornoBattaglie } from './battaglie.js';
+import { stagioneGiocatore } from './giocatore.js'; import { tickCompagni } from './compagni.js'; import { tickRichieste } from './richieste.js'; import { tickCaccia } from './armi.js'; import { tickBando } from './bando.js'; import { tickCorpi } from './corpi.js'; import { tickPeste } from './peste.js'; import { tickMaghi } from './maghi.js'; import { tickBattaglie, giornoBattaglie } from './battaglie.js';
 import { recinti, liberaSpecie, tickBestia, giornoBestie } from './bestie.js';
 import { giornoEventi, coppia } from './eventi.js';
 import { impatto, allarmeCielo } from './poteri.js'; import { stagioneStati, tickEredi } from './stati.js'; import { tickFigure } from './figure.js'; import { stagioneCitta, mappaCitta } from './urbano.js'; import { partite } from './svago.js';
@@ -69,7 +69,7 @@ export function tick(w, R) {
   tickCielo(w, R); if (w.t < 2000) primoGiorno(w, R);
   if (w.meteore.length) for (const q of w.meteore) if (q.d && !q.av && w.t >= q.t - q.d + 3) { q.av = 1; allarmeCielo(w, q); } else if (w.t >= q.t && !q.f) { q.f = 1; impatto(w, R, q); } if (w.meteore.length && w.t % 60 === 0) w.meteore = w.meteore.filter((q) => !q.f); if (w.botti.length && w.t - w.botti[0].t > 60) w.botti.shift();
   const g = w.gente; for (let i = 0; i < g.length; i++) if (!g[i].morto) tickFavillo(w, R, g[i]);
-  const b = w.bestie; for (let i = 0; i < b.length; i++) if (!b[i].morta) tickBestia(w, R, b[i]); if (w.compagni?.length) tickCompagni(w, R); if (w.giu || w.offerte?.length) { if (w.t % 8 === 0) { tickRichieste(w, R); tickCaccia(w); } }
+  const b = w.bestie; for (let i = 0; i < b.length; i++) if (!b[i].morta) tickBestia(w, R, b[i]); if (w.compagni?.length) tickCompagni(w, R); if (w.giu || w.offerte?.length) { if (w.t % 8 === 0) { tickRichieste(w, R); tickCaccia(w); tickBando(w, R); } }
   if (m.sporcoBe) { w.bestie = w.bestie.filter((q) => !q.morta); m.be = new Map(w.bestie.map((q) => [q.id, q])); m.sporcoBe = false; }
   for (const q of w.mezzi) tickMezzo(w, R, q); if (w.carri) for (const q of w.carri) tickCarro(w, R, q); tickMare(w, R); if (w.battaglie?.length) tickBattaglie(w, R); if (w.strani?.length || w.bombe?.length) tickStrani(w, R); if (w.babbo || w.doni?.length) tickNatale(w, R); if (w.strani?.length || w.orde?.length || w.citAl) tickOrde(w, R);
   if (w.t % 60 === 0) { for (const e of w.edifici) if (e.hp <= 0) crolla(w, R, e); if (m.crolli) { w.edifici = w.edifici.filter((e) => e.hp > 0); m.crolli = false; m.sporco = true; } }
