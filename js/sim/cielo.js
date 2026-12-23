@@ -34,7 +34,7 @@ function brucia(w, R) {
     // si allarga verso una casella vicina, più spesso sottovento
     if (pi < 0.2 && f.n > 2) { const dx = Math.round(rf(w, -1.45, 1.45) + vx * 0.55), dy = Math.round(rf(w, -1.45, 1.45) + vy * 0.55), x = f.x + dx, y = f.y + dy;
       if ((dx || dy) && dentro(x, y)) { const j = idx(x, y), m = N.get(j); let q = ARDE[w.terra[j]] || 0; if (m && R.nodi[m.k].albero && !m.cep) q += 0.06; if (w._.bl[j] && !m) q += 0.05; if (prob(w, q * secco * (f.a ? 1.25 : 1) * (1 + Math.max(0, dx * vx + dy * vy) * 0.5))) nuovi.push([x, y]); } }
-    for (const e of w.edifici) if (f.x >= e.x - 0.5 && f.x <= e.x + e.w && f.y >= e.y - 0.5 && f.y <= e.y + e.h && !R.edifici[e.k].centro) { const d = R.edifici[e.k]; e.hp -= (d.costo.pietra || 0) > (d.costo.legno || 0) ? 0.5 : 2.2; e.arde = w.t + 40; }
+    for (const e of w.edifici) if (f.x >= e.x - 0.5 && f.x <= e.x + e.w && f.y >= e.y - 0.5 && f.y <= e.y + e.h && !R.edifici[e.k].centro) { const d = R.edifici[e.k]; e.hp -= ((d.costo.pietra || 0) > (d.costo.legno || 0) ? 0.5 : 2.2) * (d.svago ? Math.min(1, 14 / (e.w * e.h)) : 1); e.arde = w.t + 40; }
     if (f.n <= 0) { if (albero) { n.cep = w.t; n.a = 0; n.br = w.t; } if (ce.length < 3000) ce.push([f.x, f.y, w.t]); }
     for (const p of w.gente) if (Math.abs(p.x - f.x - 0.5) < 0.9 && Math.abs(p.y - f.y - 0.5) < 0.9 && !p.dentro) { p.hp -= 3; p.male = 'fuoco'; }
   }
@@ -46,12 +46,14 @@ function brucia(w, R) {
   const nf = w.fuochi.length; if (!nf) w._.inc = null; else { const c = (w._.inc ||= { max: 0, detto: 0 }); c.max = Math.max(c.max, nf); if (nf >= 28 && !c.detto) { c.detto = 1; const f = w.fuochi[nf >> 1]; let v = null, bd = 1e9; for (const q of w.villaggi) { const d = dist(q.x, q.y, f.x, f.y); if (d < bd && w._.pop.get(q.id)?.length) { bd = d; v = q; } } racconta(w, 'incendio', 3, v ? uno(w, [`Il bosco vicino a ${v.nome} brucia. Il fumo si vede da lontano.`, `Un incendio corre ${st === 1 ? "nell'erba secca" : 'tra gli alberi'} a ${bd < 14 ? 'due passi da' : 'qualche giorno di cammino da'} ${v.nome}.`, `A ${v.nome} il cielo diventa rosso di notte: brucia la foresta.`]) : 'Un grande incendio divora la foresta. Nessuno lo vede.', { x: f.x, y: f.y }); } }
 }
 // il fulmine cerca le cose alte: un albero, una torre; dove cade lascia la terra bruciata
+// un campo colpito non sparisce: gli resta il segno, finché non lo rimettono a posto
+export function segna(w, R, x, y, danno) { for (const e of w.edifici) if (R.edifici[e.k].svago && e.fatto && x >= e.x && x <= e.x + e.w && y >= e.y && y <= e.y + e.h) { (e.seg ||= []).push([+x.toFixed(1), +y.toFixed(1)]); if (e.seg.length > 6) e.seg.shift(); e.hp -= danno; } }
 function fulmine(w, R, x, y) { if (!dentro(x | 0, y | 0)) return; let n = null;
   for (let r = 0; r <= 2 && !n; r++) for (let dy = -r; dy <= r && !n; dy++) for (let dx = -r; dx <= r; dx++) { const m = w._.nodoA.get(idx(lim((x | 0) + dx, 0, L - 1), lim((y | 0) + dy, 0, L - 1))); if (m && !m.cep && R.nodi[m.k]?.albero) { n = m; break; } }
   const torre = w.edifici.find((e) => e.fatto && e.k === 'torre' && Math.abs(e.x + 0.5 - x) < 3 && Math.abs(e.y + 0.5 - y) < 3);
   if (torre) { x = torre.x + 0.5; y = torre.y + 0.4; } else if (n) { x = n.x + 0.5; y = n.y + 0.6; }
   w.lampi.push({ x, y, t: w.t, nat: 1, al: n && !torre ? 1 : 0 }); if (w.terra[idx(x | 0, y | 0)] <= T.ACQUA) return;
-  (w.cenere ||= []).length < 3000 && w.cenere.push([x | 0, y | 0, w.t]);
+  (w.cenere ||= []).length < 3000 && w.cenere.push([x | 0, y | 0, w.t]); segna(w, R, x, y, 8);
   if (!torre && n && prob(w, pioggiaIn(w, x, y) > 0.6 ? 0.25 : 0.55)) { n.fulm = w.t; incendia(w, n.x, n.y); } else if (!torre && !n && prob(w, 0.06)) incendia(w, x | 0, y | 0);
   for (const p of w.gente) if (!p.dentro && Math.abs(p.x - x) < 0.9 && Math.abs(p.y - y) < 0.9 && prob(w, 0.6)) { p.hp -= 90; p.male = 'fulmine'; }
   for (const b of w.bestie) if (Math.abs(b.x - x) < 0.9 && Math.abs(b.y - y) < 0.9) b.hp -= 40; else if (Math.abs(b.x - x) + Math.abs(b.y - y) < 6 && !b.v) b.allarme = w.t + 40;

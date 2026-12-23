@@ -1,0 +1,32 @@
+// Quello che resta: ogni edificio lascia le sue macerie, in misura vera. Un campo resta un campo, bruciato e pieno di pezzi rotti.
+import * as St from './stili.js'; import { idx } from '../sim/base.js';
+const M = Math, H = (n) => { n = M.imul(n ^ (n >>> 15), 0x2c1b3c6d); n = M.imul(n ^ (n >>> 12), 0x297a2d39); return ((n ^ (n >>> 15)) >>> 0) / 4294967296; };
+const PERSI = [[/^riparo/, 0], [/^tenda|^cp_campo_armi|^cp_circo|^sauna/, 1], [/^capanna|sciamano|druid|strega/, 2], [/^torre|^faro|^to_|torre_mago|guardia|batteria|ap_torre/, 6], [/^m_(testa|eroe|fondatore|antenato|colonna)|^totem|m2_(guardiano|leone|orso)|mo_(re_|colosso|colonna)|gv_monumento|cp_(statua|monumento|cerchio)|te_totem/, 17], [/^castello|forte|^m_(porta|arena|arco)|mo_porta|cittadella|fortezza|prigione/, 8], [/mulino|_vento/, 9], [/^tempio|^cattedrale|biblioteca|universita|^consiglio|tribunale|cappella|monastero|banca|braciere|museo|teatro|^pz_|^m_|^m2_|^mo_|^te_|^gv_/, 7], [/deposito|mercat|recinto|arnie|locanda|bottega|rimessa$/, 5], [/porto|molo|pontile|rimessa_barche|cantiere_cor/, 22], [/fabbrica|centrale|stamperia|acciaieria|raffineria|chimica|arsenale|deposito_m|ci_torre|fonderia/, 12], [/gratt|op_gemelle|op_deco|hotel/, 14], [/stazione|aero|hangar|merci|scalo|supermerc|palazzetto|serra|op_|logistica/, 15], [/trasmett|radio|antenna|radar|gru|traliccio|parabola|cp_tv|sottosta/, 16], [/casa_(rete|viva|luce)|modulo|cupola|astroporto|_f$|robot|_olo|stelle|osservatorio/, 19], [/ospedale|palazzina|_m$|caserm|cp_base|scuola|parcheggio|polizia|ci_/, 13], [/mattoni|forgia|fornace|forno/, 10], [/borgo/, 11], [/pietra|pozzo|fontana/, 4], [/legno/, 3]];
+const TERRA = { calcio: 'e', rugby: 'e', base: 'e', arco: 'e', scope: 'e', lotta: 'l', volley: 'l', tennis: 'l', bocce: 'l', scacchi: 'l', roccia: 'l', skate: 'l', scherma: 'l', sumo: 'r', boxe: 'r', duello: 'r', basket: 'b', pattina: 'g', scia: 'g', slittino: 'g', nuota: 'a', rema: 'a', corsa: 'p', cavalli: 'p' };
+const PEZZI = { e: { t: [0, 1, 3], a: [2, 4, 16, 14, 13, 15], m: [19, 18] }, l: { t: [7, 3], a: [4, 15, 14, 13], m: [19, 18, 20] }, r: { t: [7], a: [17, 4, 14], m: [19, 20] }, b: { t: [7, 7], a: [6, 6, 13, 4], m: [19, 22] }, g: { t: [8, 9, 9], a: [15, 12, 14], m: [23, 18] }, a: { t: [10, 10], a: [5, 14], m: [18, 23] }, p: { t: [11, 11, 3], a: [5, 15, 13, 12], m: [18, 19] } };
+export function tipo(r, d, v) {
+  if (v?.al) return 18; if (!d) return 4; for (const [q, n] of PERSI) if (q.test(d.id)) { if (n === 3 || n === 4 || n === 11) return popolo(v, n); return n; } if (d.letti) return popolo(v, (v?.era || 0) >= 6 ? 13 : (v?.era || 0) >= 4 ? 11 : 4); return (d.costo.pietra || 0) >= (d.costo.legno || 0) ? 4 : 3;
+}
+const popolo = (v, n) => { const a = v?.era || 0; if (a >= 7) return n; if (v?.ra === 'gi') return 23; if (v?.ra === 'ar' || v?.ra === 'sa' || v?.cul === 'sabbia') return 20; if (v?.ra === 'no' || v?.cul === 'gelo') return 21; return n; };
+const campo = (d) => !!d?.svago || /^sp_/.test(d?.id || '');
+export const piatta = (R, r) => campo(R.edifici[r.k]) || (!r.k && r.w > 6); // la gente ci cammina sopra
+const mucchi = (n) => (n === 0 || n === 1 || n === 2 || n === 3 || n === 5 || n === 22 ? [19, 19] : n === 10 || n === 12 ? [21, 18] : n === 14 || n === 15 || n === 16 ? [22, 23] : n === 18 || n === 19 ? [23, 22] : [18, 18]);
+
+export function rovina(D, w, R, r, X, Y, s, t, dt) {
+  const g = D.g, d = R.edifici[r.k], v = w._.vil.get(r.v), a0 = M.min(1, M.max(0, 2 - (w.t - r.t) / 2880)), h = (n) => H((r.id || r.x * 577 + r.y) * 31 + n), fresca = w.t - r.t < 900; if (a0 <= 0) return; g.globalAlpha = a0;
+  if (piatta(R, r)) {
+    const n = d && St.casa(D, w, v, { ...r, t: r.nt || 0, fatto: true, hp: 100 }, d), A = D.a[n]; if (A) { g.globalAlpha = a0 * 0.62; D.sp(n, X(r.x + r.w / 2), Y(r.y + r.h) - 2 * s, s, 0, r.w * 32 / A[2]); g.globalAlpha = a0; }
+    const P = PEZZI[TERRA[d?.svago?.g] || 'l'], q = [], N = M.max(4, M.round(r.w * r.h / 13)); for (let i = 0; i < N; i++) { const terra = i % 3 === 0, alto = i % 3 === 1, L = terra ? P.t : alto ? P.a : P.m, c = (i * 0.618 + h(1)) % 1, b = (i * 0.755 + h(2)) % 1; q.push([r.x + 1.2 + c * (r.w - 2.4), r.y + 1.3 + b * (r.h - 1.8), L[M.floor(h(i + 9) * L.length)], terra ? 0 : 1, h(i + 40) > 0.5]); }
+    for (const [x, y] of r.seg || []) q.push([x, y + 0.6, P.t[0], 0, 0]); q.sort((a, b) => a[3] - b[3] || a[1] - b[1]); for (const [x, y, k, , f] of q) D.sp('rv_c_' + k, X(x), Y(y), s, f, k > 17 ? 0.8 : 0.92);
+  } else {
+    const k = tipo(r, d, v), A = D.a['rv_e_' + k]; if (!A) return D.sp('rovina', X(r.x + r.w / 2), Y(r.y + r.h), s, 0, 1); const z = M.min(1.3, M.max(0.62, r.w * 31 / A[2])), m = mucchi(k), x = r.x + r.w / 2, y = r.y + r.h;
+    if (s > 0.3) { g.fillStyle = '#3a2a33'; g.globalAlpha = a0 * 0.3; D.ell(X(x), Y(y) - 3 * s, r.w * 17 * s, r.w * 5 * s); g.globalAlpha = a0; } const larga = r.w * 32 - A[2] * z; if (larga > 24) for (const [q, f] of [[-1, 0], [1, 1]]) D.sp('rv_c_' + m[f], X(x) + q * (A[2] * z / 2 + larga * 0.12) * s, Y(y) - (6 + h(f) * 8) * s, s, f, 0.95);
+    D.sp('rv_e_' + k, X(x), Y(y), s, 0, z); if (r.w > 1) { D.sp('rv_c_' + m[0], X(r.x + 0.3 + h(3) * 0.5), Y(y + 0.25), s, h(4) > 0.5, 0.62); D.sp('rv_c_' + (r.ar ? 20 : m[1]), X(r.x + r.w - 0.6 - h(5) * 0.4), Y(y + 0.2), s, h(6) > 0.5, 0.6); }
+  }
+  g.globalAlpha = 1; if (fresca && s > 0.35) { const n = piatta(R, r) ? M.min(4, 2 + (r.w > 14)) : r.w > 3 ? 2 : 1; for (let i = 0; i < n; i++) { const b = M.floor(t * 5 + i * 2 + h(i) * 6) % 6, x = r.x + r.w * (n === 1 ? 0.55 : 0.2 + 0.6 * h(i + 60)), y = r.y + r.h * (piatta(R, r) ? 0.3 + 0.6 * h(i + 70) : 0.8); g.globalAlpha = M.min(1, (900 - (w.t - r.t)) / 300) * 0.85; D.sp('rv_fumo_' + b, X(x), Y(y), s, 0, 0.9); } g.globalAlpha = 1; }
+}
+// il momento del crollo: la polvere si alza lungo tutta la facciata
+export function crolli(D, w, R) {
+  const u = D.visti.rovine ?? w.t; for (const r of w.rovine || []) if (r.t > u && D.inVista(r.x + r.w / 2, r.y + r.h / 2, 10)) { const pi = piatta(R, r), n = M.max(1, M.min(5, M.round(r.w / 3))); for (let i = 0; i < n; i++) D.fxs('rv_polvere', r.x + r.w * (i + 0.5) / n, r.y + r.h * (pi ? 0.35 + (i % 2) * 0.4 : 1) + 0.2, 1 + (i % 3) * 0.15, pi ? 0.75 : M.min(1.5, 0.9 + r.w * 0.09), i % 2); D.scossa = M.max(D.scossa, 0.18); D.suTuono?.(0.35); } let m = u; for (const r of w.rovine || []) m = M.max(m, r.t); D.visti.rovine = M.min(m, w.t);
+}
+export function colpiSuCampo(D, e, d, X, Y, s) { const P = PEZZI[TERRA[d.svago?.g] || 'l']; for (const [x, y] of e.seg) D.sp('rv_c_' + P.t[0], X(x), Y(y + 0.6), s, 0, 0.9); }

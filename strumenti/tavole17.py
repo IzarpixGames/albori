@@ -184,3 +184,8 @@ ALIAS = {f'fi_{n}_f_{i}': f'fi_{n}_m_{i}' for n in ['mfuoco', 'mgelo', 'mbosco',
 ALIAS['nl_mercatino'] = 'nl_banco_0'
 for n, q in _T.items():
     if os.path.exists(os.path.join(_o, n + '.png')): T[n] = q
+# giro 27: edifici distrutti per tipo, pezzi rotti dei campi, fulmine e crollo
+T['rv_edifici'] = (6, 4, uno('rv_e', [W(86), W(84), W(84), W(88), W(92), W(90), W(66), W(104), W(110), W(86), W(94), W(94), W(108), W(104), W(100), W(116), W(96), W(92), W(100), W(98), W(92), W(94), W(92), W(96)]))
+T['rv_campi'] = (6, 4, uno('rv_c', [W(74), W(66), W(62), W(70), W(64), W(64), W(50), W(64), W(60), W(60), W(64), W(64), W(54), W(52), W(52), W(48), W(32), W(66), W(38), W(40), W(40), W(38), W(38), W(36)]))
+T['rv_fulmine'] = (6, 4, [([f'rv_{n}_{i}' for i in range(6)], m, 'cella') for n, m in [('lampo', ('terzo', 82)), ('arco', W(72)), ('polvere', ('terzo', 84)), ('fumo', ('terzo', 66))]])
+T['u3_icone'] = (6, 4, [([f'u3_{i}'], ('q', 34), 'centro') for i in range(24)])

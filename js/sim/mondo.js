@@ -7,7 +7,7 @@ import { creaLingua } from './nomi.js';
 import { tickCielo, giornoCielo, tempLocale } from './cielo.js';
 import { nuovoVillaggio, giornoVillaggio, giorniCibo, abitanti, capienza, aggiornaMod, lavori, mod } from './villaggi.js';
 import { tickFavillo, giornoFavilli, inAcqua, emo } from './favilli.js';
-import { stagioneGiocatore } from './giocatore.js'; import { tickCorpi } from './corpi.js'; import { tickPeste } from './peste.js'; import { tickMaghi } from './maghi.js'; import { tickBattaglie, giornoBattaglie } from './battaglie.js';
+import { stagioneGiocatore } from './giocatore.js'; import { tickCompagni } from './compagni.js'; import { tickRichieste } from './richieste.js'; import { tickCaccia } from './armi.js'; import { tickCorpi } from './corpi.js'; import { tickPeste } from './peste.js'; import { tickMaghi } from './maghi.js'; import { tickBattaglie, giornoBattaglie } from './battaglie.js';
 import { recinti, liberaSpecie, tickBestia, giornoBestie } from './bestie.js';
 import { giornoEventi, coppia } from './eventi.js';
 import { impatto, allarmeCielo } from './poteri.js'; import { stagioneStati, tickEredi } from './stati.js'; import { tickFigure } from './figure.js'; import { stagioneCitta, mappaCitta } from './urbano.js'; import { partite } from './svago.js';
@@ -69,7 +69,7 @@ export function tick(w, R) {
   tickCielo(w, R); if (w.t < 2000) primoGiorno(w, R);
   if (w.meteore.length) for (const q of w.meteore) if (q.d && !q.av && w.t >= q.t - q.d + 3) { q.av = 1; allarmeCielo(w, q); } else if (w.t >= q.t && !q.f) { q.f = 1; impatto(w, R, q); } if (w.meteore.length && w.t % 60 === 0) w.meteore = w.meteore.filter((q) => !q.f); if (w.botti.length && w.t - w.botti[0].t > 60) w.botti.shift();
   const g = w.gente; for (let i = 0; i < g.length; i++) if (!g[i].morto) tickFavillo(w, R, g[i]);
-  const b = w.bestie; for (let i = 0; i < b.length; i++) if (!b[i].morta) tickBestia(w, R, b[i]);
+  const b = w.bestie; for (let i = 0; i < b.length; i++) if (!b[i].morta) tickBestia(w, R, b[i]); if (w.compagni?.length) tickCompagni(w, R); if (w.giu || w.offerte?.length) { if (w.t % 8 === 0) { tickRichieste(w, R); tickCaccia(w); } }
   if (m.sporcoBe) { w.bestie = w.bestie.filter((q) => !q.morta); m.be = new Map(w.bestie.map((q) => [q.id, q])); m.sporcoBe = false; }
   for (const q of w.mezzi) tickMezzo(w, R, q); if (w.carri) for (const q of w.carri) tickCarro(w, R, q); tickMare(w, R); if (w.battaglie?.length) tickBattaglie(w, R); if (w.strani?.length || w.bombe?.length) tickStrani(w, R); if (w.babbo || w.doni?.length) tickNatale(w, R); if (w.strani?.length || w.orde?.length || w.citAl) tickOrde(w, R);
   if (w.t % 60 === 0) { for (const e of w.edifici) if (e.hp <= 0) crolla(w, R, e); if (m.crolli) { w.edifici = w.edifici.filter((e) => e.hp > 0); m.crolli = false; m.sporco = true; } }
@@ -81,7 +81,7 @@ function chiudiStagione(w, R) {
   const k = w.coda.shift(); if (k === 'bestie') return giornoBestie(w, R); if (k === 'eventi') { stagioneGiocatore(w, R); giornoEventi(w, R); stagioneCitta(w, R); return stagioneStati(w, R); } if (k === 'vie') { stagioneVie(w, R); return stagioneMare(w, R); }
   const v = w._.vil.get(k); if (v && abitanti(w, v).length) { giornoVillaggio(w, R, v); v._gc = giorniCibo(w, R, v); giornoFavilli(w, R, v); } if (w._.sporcoGente) indiciGente(w);
 }
-function crolla(w, R, e) { w._.crolli = true; const d = R.edifici[e.k], v = w._.vil.get(e.v); (w.rovine ||= []).push({ x: e.x, y: e.y, w: e.w, h: e.h, t: w.t }); if (w.rovine.length > 30) w.rovine.shift(); for (const p of w.gente) if (p.casa === e.id) p.casa = 0; w.mezzi = w.mezzi.filter((q) => q.b !== e.id); if (v && abitanti(w, v).length) racconta(w, 'crollo', d.meraviglia ? 3 : 1, `A ${v.nome} crolla: ${d.nome.toLowerCase()}.`, { x: e.x, y: e.y }); }
+function crolla(w, R, e) { w._.crolli = true; const d = R.edifici[e.k], v = w._.vil.get(e.v); (w.rovine ||= []).push({ x: e.x, y: e.y, w: e.w, h: e.h, t: w.t, id: e.id, k: e.k, v: e.v, nt: e.t, seg: e.seg, ar: e.arde > w.t - 200 ? 1 : 0 }); if (w.rovine.length > 30) w.rovine.shift(); for (const p of w.gente) if (p.casa === e.id) p.casa = 0; w.mezzi = w.mezzi.filter((q) => q.b !== e.id); if (v && abitanti(w, v).length) racconta(w, 'crollo', d.meraviglia ? 3 : 1, `A ${v.nome} crolla: ${d.nome.toLowerCase()}.`, { x: e.x, y: e.y }); }
 
 function notte(w, R) { // il freddo si fa sentire di notte
   for (const v of w.villaggi) for (const p of abitanti(w, v)) { const t = tempLocale(w, p.x, p.y); if (t < 0) { p.hp -= Math.min(34, -t * 2.4 * mod(v, 'freddo') * (p.casa ? 0.35 : 1)); if (p.hp < 40) p.male = 'freddo'; if (p.hp <= 0) p.male = 'freddo'; } }
@@ -95,7 +95,7 @@ function giornata(w, R, prima) { // ogni giorno il cielo e la natura; ogni stagi
     // la stagione di ogni villaggio si chiude in un passo suo: niente scatti quando i villaggi sono tanti
     const coda = w.villaggi.filter((v) => abitanti(w, v).length).map((v) => v.id); if (!prima) coda.push('bestie', 'eventi', 'vie'); w.coda = coda;
     if (prima) while (w.coda.length) chiudiStagione(w, R); }
-  for (const e of w.edifici) { const v = w._.vil.get(e.v); if (e.hp < 100 && v && (v.al || abitanti(w, v).length)) e.hp = Math.min(100, e.hp + 12); else if (v && !v.al && !abitanti(w, v).length && !R.edifici[e.k]?.centro) e.hp -= R.edifici[e.k]?.meraviglia ? 0.08 : 0.8; }
+  for (const e of w.edifici) { const v = w._.vil.get(e.v); if (e.hp < 100 && v && (v.al || abitanti(w, v).length)) { e.hp = Math.min(100, e.hp + 12); if (e.seg && e.hp >= 100) delete e.seg; } else if (v && !v.al && !abitanti(w, v).length && !R.edifici[e.k]?.centro) e.hp -= R.edifici[e.k]?.meraviglia ? 0.08 : 0.8; }
   if (w.t % ANNO === 0) { w.storia.push([anno(w), w.gente.length, Object.keys(w.primi).length, w.villaggi.filter((v) => abitanti(w, v).length).length, w.bestie.length, w.contati.nati, w.contati.morti]); if (w.storia.length > 600) w.storia = w.storia.filter((_, i) => i % 2 === 0 || i > w.storia.length - 60); }
   if (w._.sporco) indiciMappa(w, R);
 }
@@ -122,7 +122,7 @@ function lastrica(w, R) {
 // dove si può atterrare: aeroporti, eliporti, hangar, campi di volo
 function scali(w, R) { const m = w._; if (m.vScali !== m.vers || !m.scali) { m.vScali = m.vers; m.scali = []; for (const e of w.edifici) { const k0 = e.fatto && R.edifici[e.k]?.mezzo; if (k0 && R.mezzi[k0]?.via === 'aria' && k0 !== 'mongolfiera') m.scali.push({ x: e.x, y: e.y, w: e.w, h: e.h, v: e.v, k0 }); } } return m.scali; }
 function tickMezzo(w, R, q) {
-  const d = R.mezzi[q.k]; if (!d) return; if (q.att > 0) { q.att--; return; } const casa = w._.ed.get(q.b), v = w._.vil.get(q.v); if (!casa || !v) return; if (d.via === 'acqua') return tickNave(w, R, q, d, casa, v);
+  const d = R.mezzi[q.k]; if (!d || q.chi) return; if (q.att > 0) { q.att--; return; } const casa = w._.ed.get(q.b), v = w._.vil.get(q.v); if (!casa || !v) return; if (d.via === 'acqua') return tickNave(w, R, q, d, casa, v);
   if (q.tx === null) {
     const base = { x: casa.x + casa.w / 2 + (d.via === 'aria' ? (q.id % 5 - 2) * 0.9 : 0), y: casa.y + casa.h + 0.5 }; if (!q.fuori) { const o = w.villaggi.filter((o) => o !== v && abitanti(w, o).length); if (d.via === 'aria' && o.length && prob(w, 0.85)) { let c = o[Math.floor(rnd(w) * o.length)]; const a = scali(w, R).filter((e) => e.v !== v.id && (R.mezzi[e.k0]?.quota < 3.1) === (d.quota < 3.1)), e = a.length && a[Math.floor(rnd(w) * a.length)]; if (e) { q.tx = e.x + e.w / 2 + rf(w, -1.5, 1.5); q.ty = e.y + e.h + 0.6; q.o = e.v; } else { q.tx = c.x + 1; q.ty = c.y - 1; q.o = c.id; } } else { q.tx = lim(q.x + rf(w, -60, 60), 3, L - 4); q.ty = lim(q.y + rf(w, -60, 60), 3, L - 4); q.o = 0; } q.fuori = 1; }
     else { q.tx = q.cx ?? base.x; q.ty = q.cy ?? base.y; q.fuori = 0; }

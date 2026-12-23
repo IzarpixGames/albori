@@ -27,6 +27,7 @@ export function nasce(w, v) {
 export function paga(w, da, a, n) { const q = Math.min(n, da.soldi * 0.06); if (!(q > 0)) return 0; da.soldi -= q; a.soldi += q; return q; }
 const PESO = { cibo: 0.4, materiale: 0.5, bene: 2 };
 export const prezzo = (w, R, v, r) => { const d = R.risorse[r], n = Math.max(1, abitanti(w, v).length); return (d.tipo === 'cibo' ? d.cibo * 0.8 : PESO[d.tipo] || 0.4) * v.px * lim(1.7 - (v.m[r] || 0) / (n * 1.5), 0.5, 1.7); };
+export const valore = (w, R, v, r) => prezzo(w, R, { id: v.id, m: v.m, px: 1 }, r); // senza la moneta: quanto conta una cosa, lì
 // Uno scambio fatto: con la moneta chi porta viene pagato, e con i soldi si sceglie quel che manca a casa. Senza, vale il baratto. Torna la risorsa da riportare, o undefined se si baratta.
 export function affare(w, R, v, o, r, q) {
   if (!usa(w, v) || !usa(w, o) || morta(w) || w.mon.chiuso > w.t) { contagio(w, R, v, o); return undefined; }

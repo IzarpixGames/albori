@@ -132,12 +132,12 @@ export function stagioneVie(w, R) {
 }
 
 // ---- carri, carrozze, auto e camion ----
-const adatto = (d, v) => d.via === 'terra' && (d.secolo === undefined || v.sec === d.secolo || v.sec === d.secolo + 1) && (d.serve || []).every((s) => v.sa[s]) && !(d.fino && v.sa[d.fino]) && (!d.cultura || d.cultura.includes(v.cul));
+export const adatto = (d, v) => d.via === 'terra' && (d.secolo === undefined || v.sec === d.secolo || v.sec === d.secolo + 1) && (d.serve || []).every((s) => v.sa[s]) && !(d.fino && v.sa[d.fino]) && (!d.cultura || d.cultura.includes(v.cul));
 // dove si lascia il carro: davanti a una casa o a una bottega, mai in mezzo alla piazza
 function sosta(w, R, v) { const l = w.edifici.filter((e) => e.v === v.id && e.fatto && !R.edifici[e.k].centro && !R.edifici[e.k].svago && dist(e.x, e.y, v.x, v.y) > 5); if (!l.length) return libera(w._.bl, v.x + 1 + rf(w, -5, 5), v.y + 5 + rf(w, 0, 3)); let c = null; for (let k = 0; k < 4; k++) { const e = uno(w, l); c = libera(w._.bl, e.x + rf(w, 0, e.w), e.y + e.h + 0.8); if (c && !w.carri.some((q) => !q.via && Math.abs(q.x - c[0]) < 2 && Math.abs(q.y - c[1]) < 1.2)) break; } return c; }
 function carri(w, R, vivi) {
   w.carri ||= []; const conta = {}; for (const q of w.carri) conta[q.v] = (conta[q.v] || 0) + 1; const collegati = new Set(); for (const k in w.vie) if (percorribile(w.vie[k])) { collegati.add(w.vie[k].a); collegati.add(w.vie[k].b); }
-  w.carri = w.carri.filter((q) => { const v = w._.vil.get(q.v), d = R.mezzi[q.k]; if (!viva(w, v) || !d) return false; return q.via || adatto(d, v) || !prob(w, 0.2); }); // i vecchi modelli spariscono poco a poco
+  w.carri = w.carri.filter((q) => { const v = w._.vil.get(q.v), d = R.mezzi[q.k]; if ((q.mio || q.chi) && d) return !q.mio || !!w._.id.get(q.mio) && !w._.id.get(q.mio).morto; if (!viva(w, v) || !d) return false; return q.via || adatto(d, v) || !prob(w, 0.2); }); // i vecchi modelli spariscono poco a poco
   for (const v of vivi) { const tipi = Object.values(R.mezzi).filter((d) => adatto(d, v)); if (!tipi.length) continue; const pop = abitanti(w, v).length, max = Math.min(9, 1 + Math.floor(pop / 14) + (collegati.has(v.id) ? 1 : 0) + (v.sa.motori ? 2 : 0)); if ((conta[v.id] || 0) >= max || pop < 8 || w.carri.length > 70 || !prob(w, 0.6)) continue;
     let tot = 0; for (const d of tipi) tot += d.peso || 1; let x = rnd(w) * tot, d = tipi[0]; for (const t of tipi) { x -= t.peso || 1; if (x <= 0) { d = t; break; } } const p = sosta(w, R, v); if (!p) continue;
     w.carri.push({ id: w.prossimo++, k: d.id, v: v.id, x: p[0], y: p[1], dir: 1, via: null, att: ri(w, 20, 200), fuori: 0 }); if (!(w.visti_mezzi ||= {})[d.id]) { w.visti_mezzi[d.id] = 1; racconta(w, 'mezzo', d.nuovo ? 3 : 2, `${Su(un(d))} gira per ${v.nome}. ${d.nuovo || (d.sesso === 'f' ? 'Nessuno ne aveva mai viste.' : 'Nessuno ne aveva mai visti.')}`, centro(v)); } }
@@ -149,7 +149,7 @@ function frena(w, q) {
   if (!c) { q.fn = 0; return false; } q.freno = w.t + 6; if ((q.fn = (q.fn || 0) + 1) > 4) { q.fn = 0; q.pass = w.t + 40; } return true;
 }
 export function tickCarro(w, R, q) {
-  const d = R.mezzi[q.k], v = w._.vil.get(q.v); if (!d || !v) return;
+  const d = R.mezzi[q.k], v = w._.vil.get(q.v); if (q.chi || q.mio) return; if (!d || !v) return; // lo guida chi gioca
   if (q.via && frena(w, q)) return;
   if (q.via) { const i = idx(q.x | 0, q.y | 0), s = d.passo * (w.strade?.[i] ? 1.25 : w.usura[i] > 9 ? 1 : 0.75); if (w.usura[i] < 40 && (w.t + q.id) % 4 === 0) w.usura[i] += 0.3; if (muoviVia(q, s)) return; return arrivoCarro(w, R, q, d, v); }
   if (q.att > 0) { q.att--; return; } if (!q.fuori && (ora(w) > 20.5 || ora(w) < 5)) { q.att = 60; return; } // di notte si dorme

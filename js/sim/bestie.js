@@ -58,6 +58,7 @@ function segueQualcuno(w, s, b, v) {
 export function tickBestia(w, R, b) {
   if (b.rec && b.v && !b.pr && b.hp > 0) { const s = R.specie[b.k]; if (s && nelRecinto(w, s, b)) return; }
   if (b.att > 0 && !b.pr && ((w.t + b.id) & 7) && b.hp > 0 && !(b.allarme > w.t)) { b.att--; return; } // chi sta fermo non ha niente da decidere
+  if (b.calma > w.t && b.hp > 0) return; // qualcuno le sta offrendo da mangiare
   const s = R.specie[b.k]; if (!s) { mortaBestia(w, R, b); return; } if (b.hp <= 0) { mortaBestia(w, R, b); return; }
   if (s.indole !== 'volante' && w._.bl[idx(lim(b.x | 0, 0, L - 1), lim(b.y | 0, 0, L - 1))]) { const q = libera(w._.bl, b.x, b.y); if (q) { b.x = b.tx = q[0]; b.y = b.ty = q[1]; } } // nato in acqua o chiuso da un muro nuovo
   if (b.pr) { // insegue
