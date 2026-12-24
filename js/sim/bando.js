@@ -2,7 +2,7 @@
 // p.colpe[villaggio] = { n: quanto pesa, fam: [{ id, nome, par: [ids], ok }], t, str: cartello strappato fino a }
 // p.pena = { v, resta, tot }: si sta lavorando per chi si è offeso. Vale solo per chi è sceso a giocare.
 import { L, LUCE, rf, ri, prob, uno, lim, idx, dist, eta, ora } from './base.js';
-import { abitanti, deposita } from './villaggi.js'; import { gen, emo, vai } from './favilli.js'; import { racconta } from './cronaca.js'; import { valore } from './moneta.js'; import { contanti, borsa } from './bottega.js'; import { guidato, SOLO, leva, metti, passa } from './giocatore.js';
+import { abitanti, deposita } from './villaggi.js'; import { gen, emo, vai } from './favilli.js'; import { racconta } from './cronaca.js'; import { valore } from './moneta.js'; import { contanti, borsa } from './bottega.js'; import { guidato, SOLO, leva, metti, passa, terraLibera } from './giocatore.js';
 
 const voce = (w, s, k) => (w._.voci ||= []).push({ s, k }), ferma = (o) => { o.f = null; o.via = null; o.att = 6; o.st = 'fermo'; o.con = 0; };
 const lega = (o, p, n) => { o.leg[p.id] = lim((o.leg[p.id] || 0) + n, -100, 100); p.leg[o.id] = o.leg[p.id]; };
@@ -35,8 +35,15 @@ export function ripaga(w, R, p, o) {
   voce(w, `${o.nome}: «Questo non ${f.id && w._.id.get(f.id) ? 'basta' : `mi ridà ${f.nome}`}. Ma lo accetto.»`, 'dono'); const c = colpa(p, o.v); if (c) { c.n = Math.max(0, c.n - 1); if (c.fam.every((q) => q.ok)) perdona(w, p, o.v, 1); } return true;
 }
 export function consegnati(w, R, p, vid) {
-  const c = colpa(p, vid), v = w._.vil.get(vid); if (!c || !v || p.pena) return false; if (p.guida) return false; const tot = Math.min(30, Math.max(2, Math.round(c.n * 6))); p.pena = { v: vid, resta: tot, tot }; if (p.ric) { delete p.ric[vid]; if (!Object.keys(p.ric).length) delete p.ric; } p.arma = 'pugni'; ferma(p); p.monta = 0;
+  const c = colpa(p, vid), v = w._.vil.get(vid); if (!c || !v || p.pena) return false; if (p.guida) return false; const tot = Math.min(30, Math.max(2, Math.round(c.n * 6))); p.pena = { v: vid, resta: tot, tot }; if (p.ric) { delete p.ric[vid]; if (!Object.keys(p.ric).length) delete p.ric; } ferma(p); p.monta = 0;
   for (const o of abitanti(w, v)) if (o.f?.k === 'giustizia') ferma(o); w._.mirino = 0; p.bio.push({ t: w.t, s: `si consegna a ${v.nome}` }); racconta(w, 'incontro', 2, `${p.nome} arriva a ${v.nome} a mani vuote e si consegna.`, v, p.id); return 'pena';
+}
+// quando ti prendono: chi ha fatto del male viene portato al villaggio e sconta la pena, chi ha ucciso tanto no. Le armi restano sue: può scappare o farsi strada.
+const TROPPO = 4;
+export function arresta(w, R, p, v) {
+  const c = colpa(p, v.id); if (!c || c.n >= TROPPO || p.pena || p.guida || p.barca || p.int) return false; const e = cartello(w, R, v), t = terraLibera(w, e ? e.x + 0.6 : v.x + 1, e ? e.y + 0.8 : v.y + 3); if (!t) return false;
+  [p.x, p.y] = t; ferma(p); p.monta = 0; p.dentro = 0; p.hp = Math.max(p.hp, 45); const tot = Math.min(30, Math.max(3, Math.round(c.n * 6))); p.pena = { v: v.id, resta: tot, tot }; if (p.ric) { delete p.ric[v.id]; if (!Object.keys(p.ric).length) delete p.ric; } for (const o of abitanti(w, v)) if (o.f?.k === 'giustizia') ferma(o); w._.mirino = 0;
+  p.bio.push({ t: w.t, s: `finisce in arresto a ${v.nome}` }); voce(w, `Ti hanno ${gen(p, 'arrestato', 'arrestata')}. Lavora per ${v.nome}, oppure scappa.`, 'sfida'); racconta(w, 'incontro', 2, `${v.nome}: ${p.nome} è in arresto. Dovrà lavorare per chi ha offeso.`, v, p.id); return true;
 }
 // ogni turno di lavoro, o ogni aiuto vero, toglie un pezzo di pena
 export function sconta(w, p, vid, n) {

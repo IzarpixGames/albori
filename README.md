@@ -1,125 +1,127 @@
 <p align="center"><img src="img/logo.png" alt="Albori" width="420"></p>
 
-<p align="center"><b>Un mondo in pixel art che va avanti da solo.</b><br>Due persone si svegliano in una terra senza nomi. Il resto lo fanno loro.</p>
+<p align="center"><b>A pixel art world that carries on without you.</b><br>Two people wake up in a land with no names. The rest is up to them.</p>
 
-<p align="center">Un gioco originale <a href="https://github.com/Izarpix"><b>Izarpix</b></a></p>
+<p align="center"><a href="https://albori.nicoferretti-2.workers.dev"><b>Play it in the browser</b></a></p>
 
-<p align="center"><img src="grafica/vetrina/copertina.jpg" alt="Un accampamento al tramonto, con un villaggio e un tempio all'orizzonte" width="860"></p>
+<p align="center"><img src="grafica/vetrina/copertina.jpg" alt="A camp at sunset, with a village and a temple on the horizon" width="860"></p>
 
-Albori è una simulazione da guardare. Un **Favillo** e una **Favilla** accendono il primo fuoco, fanno figli, costruiscono una capanna e poi un villaggio. I villaggi si dividono, commerciano, si alleano e si fanno la guerra. Dopo duemila anni ci sono strade asfaltate, aeroporti e qualcuno che si lamenta del traffico.
+They light the first fire, have children, build a hut and then a village. Villages split up, trade, form alliances and go to war. Two thousand years later there are paved roads, airports and somebody complaining about the traffic.
 
-Nessuna partita è scritta prima. Tu puoi restare a guardare oppure metterci le mani, con un raccolto più ricco o con un meteorite.
+Nothing is scripted. You can sit back and watch, send a good harvest or a meteorite, or go down and live there yourself.
 
-## Duemila anni, un secolo alla volta
+> *Albori* is Italian for "first light". The game is in Italian too.
 
-| Anno 1000 | Anno 2000 |
+## Two thousand years, one century at a time
+
+| Year 1000 | Year 2000 |
 |---|---|
-| ![Un villaggio medievale fra boschi e acqua](grafica/vetrina/anno-1000.jpg) | ![Una città moderna con strade, palazzi e aerei](grafica/vetrina/anno-2000.jpg) |
+| ![A medieval village between woods and water](grafica/vetrina/anno-1000.jpg) | ![A modern city with roads, buildings and planes](grafica/vetrina/anno-2000.jpg) |
 
-Ogni secolo ha le sue case, i suoi mezzi e i suoi vestiti. Anche la gente cambia: re, suore, minatori, dame con l'ombrellino, punk, nonne con gli occhiali da sole.
+Every century has its own houses, vehicles and clothes, and its own people: kings, nuns, miners, ladies with parasols, punks, grandmothers in sunglasses.
 
-![Dodici secoli di abitanti](grafica/vetrina/persone.png)
+![Twelve centuries of inhabitants](grafica/vetrina/persone.png)
 
-Si può cominciare dall'anno 1 oppure entrare in un mondo che ha già la sua storia, fino al 2000.
+Start in the year 1, or enter a world that already has a history, up to the year 2000.
 
-## Le guerre si combattono davvero
+## Go down into it
 
-![Una battaglia fra due villaggi](grafica/vetrina/battaglia.gif)
+Pick a people, or go it alone, and become one of them. You get hungry, you age, you can start a family.
 
-Gli eserciti si schierano: fanti davanti, tiratori dietro, cavalieri sulle ali. Ogni soldato si sceglie un avversario e lo affronta in duello, i rincalzi entrano a ondate e i feriti si ritirano zoppicando. Con l'arrivo dei fucili si smette di caricare e ci si tiene a distanza.
+- **Explore and work**: gather, build, trade, take on requests, found a village of your own.
+- **Walk into buildings**: in the modern cities, offices, schools, shops, hospitals, police stations, museums and airports are open, each with something to do.
+- **Take the controls**: horses, carts, boats, pirate ships, balloons and planes.
+- **Cause trouble, if you must**: there are seventeen weapons, from the sword to the rocket launcher. People run when they hear a shot, and the law will come for you.
 
-## Le cose più interessanti
+Choose to be mortal, and carry on through your children, or immortal. It works with a keyboard, a controller or an on-screen joypad.
 
-- **Ognuno ha una giornata.** I bambini vanno a scuola, gli adulti al turno e poi a fare la spesa. Quando piove si cerca riparo, quando muore qualcuno ci si ferma.
-- **Le scoperte nascono da quello che si fa.** Sono 132, e ogni villaggio ci arriva con i suoi tempi: chi lavora la terra non pensa alle stesse cose di chi va per mare.
-- **Quattro culture.** Boschi, nevi, sabbie e coste: il posto in cui un popolo nasce decide come costruisce e come si veste.
-- **Un continente e le sue isole.** Ghiaccio a nord, deserto a sud, una calotta polare e un'isola del tesoro da qualche parte.
-- **Popoli che si uniscono.** Più villaggi possono diventare uno stato, e un paese rimasto vuoto può essere ereditato da altri.
-- **Prima il baratto, poi la moneta.** Se ne circola troppa il pane rincara, la gente ha paura e qualcuno finisce cacciato. A un certo punto nasce una banca centrale: cliccandola puoi decidere tu tasso, stampa e cambio in oro, e vedere che cosa succede.
-- **Ogni villaggio ha il suo Braciere.** È la casa di chi comanda, con le guardie alla porta. In guerra si punta lì: chi lo prende si tiene la città.
-- **La natura risponde.** Il fuoco corre col vento, gli alberi si piegano alle raffiche, i lupi scendono verso i recinti.
-- **Un mondo vivo anche a gioco chiuso.** Quando torni è passato del tempo.
+## A world that makes sense
 
-![Un paese fra neve e mare, con un mammut e un galeone](grafica/vetrina/mare-e-neve.jpg)
+![A battle between two villages](grafica/vetrina/battaglia.gif)
 
-- **Ogni popolo costruisce a modo suo.** Case di legno e carta, palazzi sulla laguna, tetti d'ardesia, cupole turchesi, mura incastrate, villaggi del nord. Chi conquista si porta dietro il suo stile.
-- **I governi cambiano.** Consigli, regni, parlamenti, dittature e nove altri modi di stare insieme: ognuno ha il suo palazzo, la sua piazza e le sue leggi.
-- **La peste arriva con le navi.** Per anni si gira col becco e la lanterna, e poi si ricomincia.
+- **Everyone has a day.** Children go to school, adults do their shift and then the shopping. When it rains people look for shelter; when somebody dies, they stop.
+- **Discoveries come from what people do.** There are 132, and farmers do not think of the same things as sailors.
+- **Four cultures** (woods, snow, sand and coast) shape how a people builds and dresses. Conquerors bring their own style along.
+- **Wars are actually fought.** Infantry in front, archers behind, cavalry on the wings, one duel at a time. Whoever takes the Brazier, the village hall, takes the city.
+- **Money has consequences.** Barter comes first, then a currency. Print too much and bread goes up, people panic, and rulers lose their seats.
+- **Governments change**: councils, kingdoms, parliaments, dictatorships and more, each with its own palace and laws.
+- **Nature answers back.** Fire runs with the wind, wolves come down to the pens, the plague arrives by ship.
+- **Time passes while you are away.** Close the game, and there will be news when you return.
 
-![Una città sulla laguna nel 1900](grafica/vetrina/laguna.jpg)
+![A town between snow and sea, with a mammoth and a galleon](grafica/vetrina/mare-e-neve.jpg)
 
-## Quello che scende dal cielo
+![A lagoon city in 1900](grafica/vetrina/laguna.jpg)
 
-Solo in modalità Divina. Dodici draghi, ognuno col suo soffio e la sua indole: c'è chi brucia i tetti e chi fa piovere sui campi. Otto scuole di magia con le loro città. Alieni di molte specie, robot, lucertole, fantasmi e papere, che si organizzano, assediano e governano. E, se lo liberi, un vecchio con la slitta che lascia regali in tutto il mondo.
+## What comes from the sky
 
-![Dodici draghi e dodici soffi](grafica/vetrina/draghi.jpg)
+In Divine mode only: twelve dragons, some of which burn roofs while others bring rain to the fields. Eight schools of magic, with cities of their own. Aliens, robots, ghosts and ducks that organise, lay siege and govern. And, if you set him free, an old man with a sleigh.
 
-![Una città di maghi](grafica/vetrina/maghi.jpg)
+![Twelve dragons and twelve kinds of breath](grafica/vetrina/draghi.jpg)
 
-## Due modi di stare al mondo
+![A city of mages](grafica/vetrina/maghi.jpg)
 
-| Modalità | Cosa puoi fare |
+## Two ways to play
+
+| Mode | What you can do |
 |---|---|
-| **Reale** | Guardare. |
-| **Divina** | Tutto: animali, piante, edifici, catastrofi, guerre, draghi, maghi e alieni, e decidere se è giorno o notte. |
+| **Real** | Watch. |
+| **Divine** | Everything: animals, plants, buildings, disasters, wars, dragons, day and night, and going down into the world. |
 
-## Come si gioca
+## Controls
+
+From above:
 
 | | Mac | iPad |
 |---|---|---|
-| Spostarsi | trascina, oppure WASD e frecce | trascina con un dito |
-| Zoom | rotella o trackpad, `+` e `-` | pizzica con due dita |
-| Conoscere qualcuno | clic | tocco |
-| Velocità | `1`-`8`, `Spazio` per la pausa | i pulsanti in alto, fino a 250× |
-| Nascondere tutto | `H` | l'occhio in basso a destra |
+| Move | drag, or `WASD` and arrows | drag with one finger |
+| Zoom | wheel or trackpad, `+` and `-` | pinch |
+| Meet somebody | click | tap |
+| Speed | `1` to `8`, `Space` to pause | the buttons at the top, up to 250× |
+| Hide everything | `H` | the eye at the bottom right |
 
-## Avviarlo
+Down in the world: arrows or `WASD` to walk, `Shift` to run, `Space` to use what you are holding, `E` to interact, `Q` to change weapon (hold it for the full list), `N` for the map.
 
-Serve solo [Node](https://nodejs.org). Non c'è niente da installare o da compilare.
+## Run it yourself
+
+You only need [Node](https://nodejs.org). There is nothing to install or build.
 
 ```sh
-git clone https://github.com/fenicola/albori.git
+git clone https://github.com/IzarpixGames/albori.git
 cd albori
 npm start
 ```
 
-Il gioco si apre su `http://127.0.0.1:4827`. I mondi restano sul tuo computer.
+The game opens at `http://127.0.0.1:4827`, and your worlds stay on your computer.
 
-### Sull'iPad
+### On an iPad
 
-![Albori sull'iPad](grafica/vetrina/ipad.jpg)
+![Albori on an iPad](grafica/vetrina/ipad.jpg)
 
-`npm run web` prepara la cartella `web/`, da mettere su un qualunque sito statico. Una volta aperto in Safari, con *Condividi → Aggiungi alla schermata Home* diventa un'app a tutto schermo che funziona anche senza rete. I mondi si salvano nel dispositivo e gli aggiornamenti entrano da soli.
+Open [the web version](https://albori.nicoferretti-2.workers.dev) in Safari and choose *Share → Add to Home Screen*. It becomes a full-screen app that also works offline. Worlds are saved on the device. To host your own copy, `npm run web` prepares a static site in `web/`.
 
-**Si gioca subito qui: [albori.nicoferretti-2.workers.dev](https://albori.nicoferretti-2.workers.dev)**
+### Moving a world
 
-### Portare un mondo altrove
+The arrow on a world's card saves it as an `.albori` file, and *Importa* opens it on another device. If the world is already there, the new copy is added next to it and nothing is overwritten.
 
-La freccia sulla scheda di un mondo lo salva in un file `.albori`. Con *Importa* si riapre su un altro dispositivo. Se il mondo c'è già, quello nuovo entra accanto e non sostituisce niente.
+## How it is made
 
-Chi ha un codice di sincronia può anche tenere gli stessi mondi allineati su più dispositivi. Senza codice il gioco resta tutto sul dispositivo.
+Plain JavaScript and a canvas, no dependencies.
 
-## Com'è fatto
-
-JavaScript puro e un canvas, senza dipendenze.
-
-- **Il motore** (`js/sim`) non sa niente di grafica: gira uguale nella finestra, in un worker e in Node. Con lo stesso seme e gli stessi interventi nasce sempre lo stesso mondo.
-- **La grafica** (`js/ui`) legge lo stato del motore e lo disegna. Gli sprite sono più di 5.000.
-- **I contenuti** (`contenuti/*.json`) sono pacchetti separati: risorse, ricette, edifici, scoperte, animali, eventi. Un pacchetto nuovo entra anche in un mondo già cominciato.
+- **The engine** (`js/sim`) knows nothing about graphics, so it runs the same in the window, in a worker or in Node. Same seed and same actions, same world.
+- **The graphics** (`js/ui`) read the engine's state and draw it, using more than 9,000 sprites.
+- **The content** (`contenuti/*.json`) comes in separate packs of resources, recipes, buildings, discoveries, animals and events. New packs also reach worlds that have already started.
 
 ```sh
-npm run valida                      # controlla i contenuti
-node strumenti/prova.mjs 200 1      # vive 200 anni senza schermo
+npm run valida                      # check the content
+node strumenti/prova.mjs 200 1      # live 200 years without a screen
 ```
 
-Gli sprite sono stati disegnati con ChatGPT, tavola per tavola, e ritagliati con `strumenti/taglia.py`.
+The sprites were drawn with ChatGPT, sheet by sheet, and cut out with `strumenti/taglia.py`.
 
-## Autore
+## License
 
-Albori è ideato e realizzato da me, [fenicola](https://github.com/fenicola). **Izarpix** è il mio marchio: il nome con cui firmo e pubblico i miei giochi.
+© 2026 Izarpix. All rights reserved. The code is public so that curious people can read it, but it is **not open source**: you may play the game and see how it works. For any other use, [open an issue](https://github.com/IzarpixGames/albori/issues) and say what you have in mind. Details are in [LICENSE](LICENSE); fonts keep [their own licenses](font/LICENZE.txt).
 
-## Licenza
+---
 
-© 2026 Izarpix. Tutti i diritti riservati.
-
-Il codice è pubblico perché chi è curioso possa leggerlo, ma **non è open source**. Puoi giocare e guardare come è fatto. Per qualunque altro uso, anche gratuito (copiare, modificare, ripubblicare, riprendere codice o grafica), serve il mio permesso scritto: [apri una segnalazione](https://github.com/fenicola/albori/issues) e raccontami che cosa vorresti farne. I dettagli sono nel file [LICENSE](LICENSE). I caratteri tipografici hanno le loro licenze, in [font/LICENZE.txt](font/LICENZE.txt).
+Made by [Izarpix](https://github.com/izarpix-community). Idea and development: [fenicola](https://github.com/fenicola).

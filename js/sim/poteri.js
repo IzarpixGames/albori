@@ -1,5 +1,5 @@
 // I poteri di chi guarda. I Favilli se ne accorgono, e ci costruiscono sopra delle credenze.
-import { L, GIORNO, ANNO, T, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta } from './base.js';
+import { panico } from './panico.js'; import { L, GIORNO, ANNO, T, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta } from './base.js';
 import { racconta } from './cronaca.js';
 import { nuovoFronte, incendia, pioggiaIn, segna } from './cielo.js';
 import { liberaSpecie, mortaBestia, nuovaBestia } from './bestie.js';
@@ -100,7 +100,7 @@ export function usaPotere(w, R, id, x, y, primo) {
     case 'bosco': for (let k = 0, n = 0; k < 80 && n < 22; k++) { const X = x + rf(w, -5, 5), Y = y + rf(w, -5, 5); if (!dentro(X | 0, Y | 0)) continue; const t = w.temp[idx(X | 0, Y | 0)]; n += pianta(w, R, t < 5 ? 'pino' : t > 22 ? 'palma' : prob(w, 0.3) ? 'betulla' : 'quercia', X, Y); } break;
     case 'branco': liberaSpecie(w, R, 'cervo', 5, w, { vicino: { x, y }, libero: true }); break;
     case 'viandanti': { const v = w.villaggi.filter((v) => abitanti(w, v).length).sort((a, b) => dist(a.x, a.y, x, y) - dist(b.x, b.y, x, y))[0]; if (!v) return 'nessuno'; arrivi(w, R, v, 2); break; }
-    case 'fulmine': w.lampi.push({ x, y, t: w.t }); incendia(w, x | 0, y | 0); for (const p of gente(1.3)) { p.hp -= 85; p.male = 'fulmine'; } for (const b of w.bestie) if (dist(b.x, b.y, x, y) < 1.4) { b.hp -= 60; if (b.hp <= 0) mortaBestia(w, R, b); } for (const e of w.edifici) if (x >= e.x && x <= e.x + e.w && y >= e.y - 1 && y <= e.y + e.h && !R.edifici[e.k].centro && !R.edifici[e.k].svago) e.hp -= 35; segna(w, R, x, y, 30); break;
+    case 'fulmine': w.lampi.push({ x, y, t: w.t }); incendia(w, x | 0, y | 0); panico(w, x, y, 13, 'u_fulmine'); for (const p of gente(1.3)) { p.hp -= 110; p.male = 'fulmine'; } for (const b of w.bestie) if (dist(b.x, b.y, x, y) < 1.4) { b.hp -= 60; if (b.hp <= 0) mortaBestia(w, R, b); } for (const e of w.edifici) if (x >= e.x && x <= e.x + e.w && y >= e.y - 1 && y <= e.y + e.h && !R.edifici[e.k].centro && !R.edifici[e.k].svago) e.hp -= 35; segna(w, R, x, y, 30); break;
     case 'lupi': for (let i = 0; i < 4; i++) { const b = nuovaBestia(w, 'lupo', x + rf(w, -1, 1), y + rf(w, -1, 1)); b.hp = R.specie.lupo.vita; w.specie.lupo ||= { da: w.t }; } break;
     case 'tornado': w.tornado.push({ x, y, a: rnd(w) * 6.28, fine: w.t + 320 }); break;
     case 'meteora': w.meteore.push({ x, y, t: w.t + 28, d: 28, mia: 1 }); break;

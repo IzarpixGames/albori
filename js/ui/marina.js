@@ -1,6 +1,6 @@
 // Come si vede la guerra sul mare: pirati, bordate, navi colpite che bruciano e vanno a fondo. Solo disegno.
 const SERIE = { pirata: 'pirata', corsaro: 'corsaro', galeone: 'galeone', corazzata: 'corazzata' };
-import { T, idx } from '../sim/base.js';
+import { T, idx } from '../sim/base.js'; import * as Vi from './viste.js';
 const DURA = 260; // passi che una nave impiega ad andare giù (mezzo minuto a 1×)
 const MAX = 1500; // poi del relitto non resta niente
 export const vivo = (w, q) => w.t - q.t < MAX;
@@ -29,7 +29,7 @@ export function ferite(D, w, m, x, y, s, max, dt) {
 }
 export function pirata(D, w, q, X, Y, s, t, dt, vel) {
   D.ora_ = t; const k = q.g ? 'pirata' : 'corsaro', n0 = D.a['na_' + k] ? 'na_' + k : 'nave_vela'; if (!D.a[n0]) return; const n = aspetto(D, w, q, n0, k, q.max), [da, db] = deriva(w, q, t), p = D.liscia(q, q.x, q.y, dt), x = X(p.x + da), y = Y(p.y + db) + 8 * s + Math.sin(t * 1.4 + q.id) * 1.8 * s, a = D.a[n0];
-  if (q.via) D.scia(x, y, s, t, q.dir, a[2] * s); D.sp(n, x, y, s, q.dir < 0, 1.3); ferite(D, w, { ...q, k }, x, y, s, q.max, dt); D.luci.push([p.x - q.dir * 1.2, p.y - 1, 2, '#ff9a5c']); D.cand.push([x, y - 34 * s, 40 * s, 'x', q]);
+  if (q.via) D.scia(x, y, s, t, q.dir, a[2] * s); { const vs = Vi.sprite(D, n, Vi.verso('x' + q.id, p.x, p.y)); D.sp(vs || n, x, y, s, vs ? 0 : q.dir < 0, 1.3); } ferite(D, w, { ...q, k }, x, y, s, q.max, dt); D.luci.push([p.x - q.dir * 1.2, p.y - 1, 2, '#ff9a5c']); D.cand.push([x, y - 34 * s, 40 * s, 'x', q]);
 }
 export function relitto(D, w, q, X, Y, s, t) {
   const e = w.t - q.t; if (e < 0 || e > MAX) return; const g = D.g, x = X(q.x), y = Y(q.y) + 8 * s, f = SERIE[q.k];

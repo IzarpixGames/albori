@@ -1,0 +1,11 @@
+Use your built-in image generation tool, exactly ONE generation call, no retries unless the result totally ignores the layout. Do not write code, do not post-process, do not inspect the image at length, do not run tests. After the generation copy the PNG from ~/.codex/generated_images to grafica/originali/va_c.png (other images are being generated at the same time by other processes: copy the file YOUR call produced). At the end only write the file name.
+The attached image shows 12 existing aircraft sprites of the game, seen from the side: 6 columns x 2 rows, in reading order A1..A6 (first row) and B1..B6 (second row). Draw THE SAME 12 aircraft, same colours, same livery, same proportions, same engines, propellers or rotors, same pixel size and outline, but from two new camera angles.
+
+STYLE: charming, high quality 16-bit era pixel art sprites. Chunky clearly visible square pixels, crisp hard edges, no anti-aliasing, no blur, no gradients, 1-pixel dark warm-brown outline (#2b1d1a), light from top-left. No drop shadows. ABSOLUTELY NO text, letters, numbers, grid lines or frames.
+CAMERA: top-down three-quarter view of a classic 16-bit role playing game, camera high and tilted, aircraft perfectly aligned with the vertical axis of the cell and left-right symmetric.
+BACKGROUND: one perfectly flat solid pure magenta #FF00FF everywhere; never use magenta, pink or purple inside the sprites.
+LAYOUT: landscape 1536x1024 image, a strict invisible grid of 6 columns x 4 rows (each cell 256x256). Exactly one aircraft centred in each cell, whole wingspan visible, filling about 78% of the cell, never touching the neighbours, at least 20 px of empty space around it.
+Row 1: aircraft A1..A6 flying AWAY from the viewer, towards the TOP of the image: we see the tail and the back of the fuselage nearest to us at the bottom, the top of both wings spread left and right, the nose far at the top.
+Row 2: the same A1..A6 flying TOWARDS the viewer, towards the BOTTOM of the image: we see the nose and cockpit windows nearest to us at the bottom, both wings spread left and right, the tail far at the top.
+Row 3: aircraft B1..B6 flying AWAY, like row 1.
+Row 4: the same B1..B6 flying TOWARDS the viewer, like row 2.

@@ -4,7 +4,17 @@ const M = Math, lim = (v, a, b) => (v < a ? a : v > b ? b : v), H = (n) => { n =
 const riga = (era) => (era < 1 ? 0 : era < 4 ? 1 : era < 6 ? 2 : 3);
 const nomeCorpo = (D, w, c) => (c.t === 'b' ? (D.a['bm_' + c.k] ? 'bm_' + c.k : null) : `pq_${riga(c.pg || 0)}_${(c.e < 14 ? 4 : c.e > 58 ? 2 : 0) + (c.s === 'f' ? 1 : 0)}`);
 function mosche(g, x, y, s, t, id) { const u = M.max(1, M.round(1.4 * s)); g.fillStyle = '#2a1540'; for (let i = 0; i < 3; i++) g.fillRect(x + M.sin(t * 5.1 + i * 2 + id) * 11 * s, y - 14 * s + M.cos(t * 6.3 + i * 3) * 6 * s, u, u); }
+// chi cade resta steso com'era vestito: il volo di uno scoppio o il crollo, poi fermo a terra
+function steso(D, w, R, c, X, Y, s, t) {
+  if (!c.p_) Object.defineProperty(c, 'p_', { value: { ...c.q, cor: 0.5, leg: {} }, enumerable: false }); const p = c.p_, n = D.spGente(w, R, p), A = D.a[n]; if (!A) return false;
+  const e = w.t - c.da + D.quota(w), dur = GIORNO * 5, g = D.g, k = lim(e / (c.o ? 6 : 3.5), 0, 1), f = 1 - (1 - k) ** 2, x = X(c.o ? c.o[0] + (c.x - c.o[0]) * f : c.x), y = Y(c.o ? c.o[1] + (c.y - c.o[1]) * f : c.y) + 3 * s, u = s * 0.8, z = c.e < 12 ? 0.85 : 1, su = c.o ? M.sin(k * M.PI) * 30 * s : 0, a = c.dir * (c.o ? M.PI * 0.5 + (1 - k) * -2.4 : dolce_(k) * M.PI * 0.5), al = lim((dur - e) / GIORNO, 0.15, 1);
+  if (D.opz.sangue && k === 1 && w.t - c.da < GIORNO * 3) { const r = lim((e - 5) / 26, 0, 1); if (r > 0) { g.globalAlpha = 0.6 * al; g.fillStyle = '#7d1f35'; D.ell(x - c.dir * 5 * s, y + s, 17 * s * r, 5.5 * s * r); g.fillStyle = '#a82c40'; D.ell(x - c.dir * 5 * s, y + 0.4 * s, 11 * s * r, 3.4 * s * r); } }
+  g.globalAlpha = 0.24 * al; g.fillStyle = '#2a1540'; D.ell(x, y + 1.5 * s, (10 + 9 * k) * s, 4 * s); g.globalAlpha = al; g.save(); g.translate(x - c.dir * A[3] * u * 0.42 * M.sin(M.min(1.57, M.abs(a))), y - su - A[2] * u * 0.26 * k); g.rotate(a); D.sp(n, 0, 0, u, c.dir > 0, z); g.restore(); g.globalAlpha = 1;
+  if (e > GIORNO && s > 0.4) D.sp('pc_21', x + 20 * s, y + 3 * s, s, 0, 0.5); return true;
+}
+const dolce_ = (k) => k * k * (3 - 2 * k);
 export function corpo(D, w, R, c, X, Y, s, t) {
+  if (c.q && c.t === 'p' && steso(D, w, R, c, X, Y, s, t)) return;
   const x = X(c.x), y = Y(c.y) + 5 * s, g = D.g, e = w.t - c.da, k = c.t === 'b' ? c.g || 1 : 0.86, dur = c.t === 'p' ? GIORNO * 5 : GIORNO * 3; g.globalAlpha = lim((dur - e) / GIORNO, 0.15, 1); const n = nomeCorpo(D, w, c), cade = lim(e / 5, 0, 1);
   if (n && D.a[n]) { const A = D.a[n]; g.fillStyle = '#2a1540'; const al = g.globalAlpha; g.globalAlpha = 0.26 * al; D.ell(x, y, A[2] * 0.46 * k * s, A[2] * 0.12 * k * s); g.globalAlpha = al; g.save(); g.translate(x, y); if (cade < 1) { g.rotate((1 - cade) * -1.1 * c.dir); g.scale(1, 1 + (1 - cade) * 0.2); } D.sp(n, 0, 0, s, c.dir < 0, k); g.restore(); }
   else { const q = R.specie[c.k]?.sprite; if (q && D.a[q]) { g.save(); g.translate(x, y - D.a[q][3] * 0.3 * s); g.rotate(M.PI); D.sp(q, 0, D.a[q][3] * 0.5 * s, s, c.dir < 0, k); g.restore(); } }

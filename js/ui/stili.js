@@ -76,7 +76,12 @@ const SEC_ERA = ['01', '04', '07', '10', '15', '17', '18', '19']; // i mondi vec
 export function abitoSec(D, w, p, e = eta(w, p)) { const v = w._.vil.get(p.v), S = foglioSec(w, v, p.id, 8) || (v && v.era > 0 && v.era < 8 ? [`se_${SEC_ERA[v.era]}_`] : null); if (!S || H(p.id * 3 + 11) > 0.84) return null;
   { const F = H(p.id * 29 + 7) < 0.74 && foglioLon(w, v, p.id, 18); if (F) { const c = p.s === 'f' ? 4 : 0, b = `rp_${F[0]}_${F[1]}_${c + (e < 16 ? 3 : e > 58 ? 2 : p.id % 2)}_`; if (e > 3 && D.a[b + '2']) return b; } }
   const f = p.s === 'f', pg = S[0].replace('se_', 'pg_'), c = f ? 4 : 0; if (e < 16 || e > 58) { const b = `${pg}${c + (e < 16 ? 3 : 2)}_`; return e > 3 && D.a[b + '2'] ? b : null; } const q = Math.floor(H(p.id * 7 + 23) * 3); if (q < 2 && D.a[`${pg}${c + q}_2`]) return `${pg}${c + q}_`; const b = S[0] + (p.s === 'f' ? 's' : 'r'); return D.a[b + '2'] ? b : null; }
+// da dietro e da davanti al passo: sc_ (fermo di spalle, passo di spalle, passo di fronte), oppure vs_ (una posa sola); l'altro piede è lo stesso disegno con le gambe girate
+function lati(D, b, n, tin = '') {
+  const m = /^(f|b)_p\d_\w+?_(a|b)$/.exec(n), s = !m && /^s_p\d_/.test(n); if (!m && !s) return null; const sc = `sc_${b}${s ? 0 : m[1] === 'b' ? 1 : 2}`, vs = `vs_${b}_${s || m[1] === 'b' ? 'su' : 'giu'}`.replace(/__(su|giu)$/, '_2_$1'), z = D.a[sc] ? sc : D.a[vs] ? vs : null; if (!z) return null; return D.tinto(z, tin + (m && m[2] === 'b' ? (z === sc ? 'g' : 'm') : '')) || z;
+}
 function vestiFigura(D, b, n) {
+  { const z = lati(D, b, n); if (z) return z; }
   const RI = [0, 1, 2, 2, 2, 2], q = (i, m) => { const z = D.a[b + i] ? b + i : b + RI[i]; return (m && D.tinto(z, 'm')) || z; }; let m; if ((m = /^(w|k|t)_\w+?_(a|b)$/.exec(n))) return q(m[2] === 'a' ? 0 : 1); if (/^p\d_/.test(n)) return q(2); if ((m = /^(f|b)_p\d_\w+?_(a|b)$/.exec(n))) return q(m[1] === 'f' ? 2 : 3, m[2] === 'b');
   if (/^s_p\d_/.test(n)) return q(3); if (/^g_p\d_\w+?_(prega|siede|parla)$/.test(n)) return q(2); if (/^g_p\d_/.test(n)) return q(n.endsWith('_b') ? 5 : 4); if (/^l_\d_|^x_balla_/.test(n)) return q(n.endsWith('a') ? 0 : 1); return n;
 }
@@ -86,6 +91,7 @@ export function vesti(D, w, p, n, e = eta(w, p)) {
   const F = figura(D, p, e); if (F) return vestiFigura(D, F, n);
   const Z = abitoSec(D, w, p, e); if (Z) return vestiFigura(D, Z, n);
   const a = abito(D, w, p); if (!a) return n; const t = TIPI[tipo(p, e)], f = p.s === 'f', fine = (foglio, i, m) => { const b = foglio + i; return D.a[b] ? D.tinto(b, a[2] + (m ? 'm' : '')) || b : n; }; let m;
+  if (t >= 12) { const z = lati(D, a[0] + (t + 2), n, a[2]); if (z) return z; }
   if ((m = /^w_p\d_\w+?_(a|b)$/.exec(n))) return fine(a[0], t + (m[1] === 'a' ? 0 : 1));
   if (/^p\d_/.test(n)) return fine(a[0], t + 2);
   if ((m = /^f_p\d_\w+?_(a|b)$/.exec(n))) return t < 12 ? fine(a[0], t + 3, m[1] === 'b') : fine(a[0], t + 2);

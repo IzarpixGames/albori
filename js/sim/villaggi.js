@@ -171,17 +171,20 @@ export function opereLibere(w, R, v) {
 }
 // il disegno di un edificio è più largo e più alto della sua base: quanto si coprirebbero due vicini, in caselle quadrate rispetto al più piccolo
 const sagoma = (k, x, y, a, b) => { const q = INGOMBRI[k] || [a, b]; const W = Math.max(q[0], a), H = Math.max(q[1], b); return [x + a / 2 - W / 2, y + b - H, x + a / 2 + W / 2, y + b]; };
+const ARIA = 0.55; // l'aria che si lascia intorno a ogni edificio, in caselle
 export function coperto(w, k, x, y, a, b, io) {
-  const s = sagoma(k, x, y, a, b); let t = 0; for (const e of w.edifici) { if (e === io || e.x > s[2] + 6 || e.x + e.w < s[0] - 6 || e.y > s[3] + 9 || e.y + e.h < s[1] - 1) continue; const q = sagoma(e.k, e.x, e.y, e.w, e.h), l = Math.min(s[2], q[2]) - Math.max(s[0], q[0]), h = Math.min(s[3], q[3]) - Math.max(s[1], q[1]); if (l > 0.25 && h > 0.25) t = Math.max(t, l * h / Math.min((s[2] - s[0]) * (s[3] - s[1]), (q[2] - q[0]) * (q[3] - q[1]))); } return t;
+  const s = sagoma(k, x, y, a, b); s[0] -= ARIA; s[1] -= ARIA * 0.6; s[2] += ARIA; s[3] += ARIA * 0.6; let t = 0; for (const e of w.edifici) { if (e === io || e.x > s[2] + 6 || e.x + e.w < s[0] - 6 || e.y > s[3] + 9 || e.y + e.h < s[1] - 1) continue; const q = sagoma(e.k, e.x, e.y, e.w, e.h); q[0] -= ARIA; q[1] -= ARIA * 0.6; q[2] += ARIA; q[3] += ARIA * 0.6; const l = Math.min(s[2], q[2]) - Math.max(s[0], q[0]), h = Math.min(s[3], q[3]) - Math.max(s[1], q[1]); if (l > 0.25 && h > 0.25) t = Math.max(t, l * h / Math.min((s[2] - s[0]) * (s[3] - s[1]), (q[2] - q[0]) * (q[3] - q[1]))); } return t;
 }
 // chi sta addosso a un altro si sposta: uno per volta, a fine stagione
 export function riordina(w, R, v) {
-  let e = null, m = 0.22; for (const q of w.edifici) { const d = R.edifici[q.k]; if (q.v !== v.id || !q.fatto || !d || d.centro || d.piano || d.svago || d.vicino === 'acqua' || q.stretto > w.t || w.mezzi.some((z) => z.b === q.id)) continue; const c = coperto(w, q.k, q.x, q.y, q.w, q.h, q); if (c > m) { m = c; e = q; } } if (!e) return false;
-  const d = { ...R.edifici[e.k], dim: [e.w, e.h] }, r = d.raggio || 3; let p = null; for (let k = 0; k < 4; k++) { d.raggio = r + k * 6; p = trovaPosto(w, R, v, d); if (p && coperto(w, e.k, p.x, p.y, e.w, e.h, e) <= Math.min(0.2, m * 0.6)) break; p = null; } if (!p) { e.stretto = w.t + ANNO * 4; return false; }
+  let e = null, m = 0.12; for (const q of w.edifici) { const d = R.edifici[q.k]; if (q.v !== v.id || !q.fatto || !d || d.centro || d.piano || d.svago || d.vicino === 'acqua' || q.stretto > w.t || q.id === w._.id.get(w.giu)?.int?.e || w.mezzi.some((z) => z.b === q.id)) continue; const c = coperto(w, q.k, q.x, q.y, q.w, q.h, q); if (c > m) { m = c; e = q; } } if (!e) return null;
+  const d = { ...R.edifici[e.k], dim: [e.w, e.h] }, r = d.raggio || 3; let p = null; for (let k = 0; k < 6; k++) { d.raggio = r + k * 7; p = trovaPosto(w, R, v, d); if (p && coperto(w, e.k, p.x, p.y, e.w, e.h, e) <= (k < 3 ? Math.min(0.12, m * 0.6) : Math.max(0.12, m * 0.45))) break; p = null; } if (!p) { e.stretto = w.t + ANNO * 4; return false; }
   e.x = p.x; e.y = p.y; w.nodi = w.nodi.filter((n) => !(n.x >= e.x - 1 && n.x <= e.x + e.w && n.y >= e.y && n.y <= e.y + e.h)); w._.sporco = true; return true;
 }
+// i paesi nati prima di questa regola fanno spazio una volta sola, quando si riapre il mondo
+export function arieggia(w, R, passi) { let n = 0; for (const v of w.villaggi) { if (!abitanti(w, v).length || v.al) continue; for (let i = 0; i < passi; i++) { const q = riordina(w, R, v); if (q === null) break; if (q) n++; } } return n; }
 export function trovaPosto(w, R, v, d) {
-  const [a, b] = d.dim, C = cultura(v), r0 = (d.raggio || 3) * (d.letti ? C.sparso : 1), bl = w._.bl, acq = d.vicino === 'acqua', nave = d.mezzo && d.mezzo !== 'barca' && R.mezzi[d.mezzo]?.via === 'acqua', z = w._.zona[idx(v.x, v.y)]; let best = null, bp = 1e9, largo = 0.8; const gy = v.era >= 4 && !d.piano ? 2 : 1; for (const e of w.edifici) if (e.v === v.id) largo += 0.014; largo = lim(largo, 1, 1.7); // una città piena si allarga
+  const [a, b] = d.dim, C = cultura(v), r0 = (d.raggio || 3) * (d.letti ? C.sparso : 1), bl = w._.bl, acq = d.vicino === 'acqua', nave = d.mezzo && d.mezzo !== 'barca' && R.mezzi[d.mezzo]?.via === 'acqua', z = w._.zona[idx(v.x, v.y)]; let best = null, bp = 1e9, largo = 0.8; const gy = v.era >= 4 && !d.piano ? 2 : 1; for (const e of w.edifici) if (e.v === v.id) largo += 0.018; largo = lim(largo, 1.1, 2.3); // una città piena si allarga
   for (let k = 0; k < (a > 3 ? 300 : 170); k++) {
     const r = r0 + rnd(w) * (4 + k * 0.09) * C.sparso * largo, an = rnd(w) * Math.PI * 2; let x = Math.round(v.x + 1 + Math.cos(an) * r * 1.15 - a / 2), y = Math.round(v.y + 1 + Math.sin(an) * r - b / 2);
     if (C.griglia && !d.piano) { x = v.x + 1 + Math.round((x - v.x - 1) / 3) * 3; y = v.y + 1 + Math.round((y - v.y - 1) / 3) * 3; } // le sabbie: isolati in fila e vicoli dritti
@@ -190,7 +193,7 @@ export function trovaPosto(w, R, v, d) {
     if (!ok || (acq && !riva) || (nave && !approdo(w, x + a / 2, y + b, 14))) continue;
     for (const e of w.edifici) if (x - 1 < e.x + e.w && x + a + 1 > e.x && y - gy < e.y + e.h && y + b + gy > e.y) { ok = false; break; } if (!ok) continue;
     let piazza = 0; const mio = d.mondo || d.id === 'braciere'; for (const e of w.edifici) { if (R.edifici[e.k]?.mondo || e.k === 'braciere') { if (x < e.x + e.w + 1 && x + a > e.x - 1 && y < e.y + e.h + 3 && y + b > e.y + e.h - 1) piazza += 60; } if (mio && e.x < x + a + 1 && e.x + e.w > x - 1 && e.y < y + b + 3 && e.y + e.h > y + b - 1) piazza += 30; } // davanti al Braciere e alla banca resta libero
-    const p = piazza + r + alberi * 0.7 * (C.sparso > 0.9 ? 0.6 : 1) + rnd(w) * 2.4 + (acq ? 0 : C.riva ? (riva ? -3.5 : 1.5) : riva ? 1 : 0) + (bp < r ? 0 : coperto(w, d.id, x, y, a, b) * 60); if (p < bp) { bp = p; best = { x, y }; }
+    const p = piazza + r + alberi * 0.7 * (C.sparso > 0.9 ? 0.6 : 1) + rnd(w) * 2.4 + (acq ? 0 : C.riva ? (riva ? -3.5 : 1.5) : riva ? 1 : 0) + (bp < r ? 0 : coperto(w, d.id, x, y, a, b) * 110); if (p < bp) { bp = p; best = { x, y }; }
   }
   return best;
 }

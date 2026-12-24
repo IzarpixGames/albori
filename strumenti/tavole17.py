@@ -192,3 +192,23 @@ T['u3_icone'] = (6, 4, [([f'u3_{i}'], ('q', 34), 'centro') for i in range(24)])
 T['gz_bando'] = (6, 4, [(['gz_0'], W(54), None), (['gz_1'], W(54), None), (['gz_2'], W(56), None), (['gz_3'], W(56), None), (['gz_4'], W(78), None), (['gz_5'], W(44), None)] + [([f'gz_{i}'], ('q', 34), 'centro') for i in range(6, 18)] + [(['gz_18'], W(34), None), (['gz_19'], W(56), None), (['gz_20'], W(34), None), (['gz_21'], W(36), None), (['gz_22'], W(22), None), (['gz_23'], W(18), None)])
 # giro 29: comandi, navi, volo, interni
 T['vo_comandi'] = (6, 4, [([f'vo_{i}'], ('q', 40), 'centro') for i in range(24)])
+# giro 30: aerei e navi visti da dietro (_su) e da davanti (_giu), armi nuove
+import json as _j; _M = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'viste.json')))
+for f, l in _M.items():
+    if not os.path.exists(os.path.join(_o, f + '.png')): continue
+    g = []
+    for r in (0, 6):
+        for v in ('su', 'giu'): g += [([f'vs_{n}_{v}'], (W(round(a * 0.92)) if f[1] == 'a' else H(round(max(b * 1.08, a * 0.62)))), 'centro') for n, a, b in l[r:r + 6]]
+    T[f] = (6, 4, g)
+if os.path.exists(os.path.join(_o, 'ar_a.png')):
+    T['ar_a'] = (6, 4, [([f'ar2_{n}'], ('q', m), 'centro') for n, m in [('spada', 36), ('lancia', 48), ('ascia', 38), ('balestra', 34), ('pistola', 26), ('doppietta', 34), ('mitra', 32), ('precisione', 42), ('fiamme', 38), ('razzo', 40), ('bacchetta', 34), ('dinamite', 30)]] + [([f'fx_vampa_{i}' for i in range(6)], ('terzo', 64), 'cella'), (['fx_razzetto'], W(30), 'centro'), (['fx_dardo'], W(24), 'centro'), ([f'fx_taglio_{i}' for i in range(4)], ('secondo_h', 56) if False else H(56), 'cella')])
+
+# giro 31: tutti visti da dietro e da davanti. sc_ = persone (fermo di spalle, passo di spalle, passo di fronte), vs_ = una posa sola
+_M = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'viste2.json')))
+for f, (t, l) in _M.items():
+    if not os.path.exists(os.path.join(_o, f + '.png')): continue
+    if t == 'otto': T[f] = (6, 4, [([f'sc_{l}_{p}_{i}' for i in range(3)], H(34 if p % 4 == 3 else 47), 'centro') for p in range(8)]); continue
+    g = []
+    for r in (0, 6):
+        for v in ('su', 'giu'): g += [([f'vs_{n}_{v}'], H(round(b * 1.22) if n.startswith(('au_', 'me_', 'v')) else b), 'centro') for n, a, b in l[r:r + 6]]
+    T[f] = (6, 4, g)

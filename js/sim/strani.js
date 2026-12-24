@@ -1,6 +1,6 @@
 // Le cose strane che solo chi guarda può mettere: morti che camminano, visitatori, temerari con la bomba, mostri, scoppi di ogni tipo.
 // Vivono in w.strani (chi si muove) e w.bombe (cosa sta per scoppiare). Senza di loro qui non si spende nulla.
-import { L, GIORNO, STAGIONE, ANNO, T, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta } from './base.js';
+import { panico } from './panico.js'; import { sbalza } from './corpi.js'; import { L, GIORNO, STAGIONE, ANNO, T, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta } from './base.js';
 import { racconta } from './cronaca.js';
 import { abitanti } from './villaggi.js';
 import { emo, muore, nuovoFavillo, vai, nuovoMorbo, ammala, sangue } from './favilli.js';
@@ -55,7 +55,8 @@ export function scoppia(w, R, k, x, y) {
   const b = BOMBE[k], r = b.r; (w.scoppi ||= []).push({ k: b.e, x, y, r, t: w.t }); if (w.scoppi.length > 24) w.scoppi.shift(); const vic = (o, m = 1) => dist(o.x, o.y, x, y) < r * m;
   if (b.e === 'festa') { for (const v of w.villaggi) if (vic(v, 2)) v.umore = lim(v.umore + 14, 0, 100); for (const p of w.gente) if (vic(p)) emo(w, p, 'u_cura', 80); return; }
   const causa = b.e === 'veleno' ? 'malattia' : b.e === 'gelo' ? 'freddo' : 'scoppio';
-  for (const p of [...w.gente]) { if (p.morto || p.nave || !vic(p)) continue; const d = dist(p.x, p.y, x, y) / r, q = b.e === 'buco' ? (d < 0.55 ? 999 : 20) : b.f * (1.1 - d) * (p.dentro ? 0.6 : 1); p.hp -= q; p.male = causa; emo(w, p, 'u_teschio', 60); if (p.hp <= 0) muore(w, R, p, causa); else if (b.e === 'melma') p.att = Math.max(p.att, 220); }
+  for (const p of [...w.gente]) { if (p.morto || p.nave || !vic(p)) continue; const d = dist(p.x, p.y, x, y) / r, q = b.e === 'buco' ? (d < 0.55 ? 999 : 20) : (b.e === 'fuoco' || b.e === 'atomo') && !p.dentro ? 999 : b.f * (1.1 - d) * (p.dentro ? 0.6 : 1); p.hp -= q; p.male = causa; emo(w, p, 'u_teschio', 60); if (p.hp <= 0) { if (b.e === 'buco') p.mangiato = 1; muore(w, R, p, causa); if (p.corpo_ && causa === 'scoppio') sbalza(w, p.corpo_, x, y, b.e === 'atomo' ? 2 : 1.2); } else if (b.e === 'melma') p.att = Math.max(p.att, 220); }
+  if (b.e !== 'gelo') panico(w, x, y, r + 12, 'u_fiamma');
   for (const q of w.bestie) if (vic(q)) { q.hp -= b.e === 'buco' ? 400 : b.f; if (q.hp <= 0) mortaBestia(w, R, q); } for (const s of w.strani || []) if (vic(s, 0.9) && !STRANI[s.k].etereo) { s.hp -= b.e === 'buco' ? 9999 : b.f * 1.6; }
   if (['fuoco', 'atomo', 'buco', 'rogo'].includes(b.e)) for (const e of w.edifici) { if (R.edifici[e.k].centro) continue; const d = dist(e.x + e.w / 2, e.y + e.h / 2, x, y) / (r + 1); if (d < 1) e.hp -= b.e === 'buco' ? 999 : b.f * (1.15 - d); }
   if (b.e === 'fuoco' || b.e === 'atomo') { w.crateri.push({ x, y, t: w.t }); if (w.crateri.length > 12) w.crateri.shift(); w.nodi = w.nodi.filter((n) => dist(n.x, n.y, x, y) > r * 0.6); w._.sporco = true; for (let i = 0; i < (b.e === 'atomo' ? 16 : 3); i++) { const a = rnd(w) * 6.28, q = r * rf(w, 0.4, 0.9); incendia(w, (x + Math.cos(a) * q) | 0, (y + Math.sin(a) * q) | 0); } }
