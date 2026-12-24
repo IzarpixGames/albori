@@ -101,5 +101,5 @@ export function creaOrienta(q, o) {
     c.onpointerup = (e) => { const f = t; t = null; if (!f || f.m > 7) return; const k = S.lato / lato(); let x = S.x + (e.offsetX - lato() / 2) * k, y = S.y + (e.offsetY - lato() / 2) * k; const r = 16 * k; let bd = r; for (const v of [...w.villaggi.filter((v) => w._.pop.get(v.id)?.length).map((v) => ({ x: v.x + 0.5, y: v.y + 2.5 })), ...mete(w, q.R(), p).l]) { const z = dist(v.x, v.y, x, y); if (z < bd) { bd = z; S.s = { x: v.x, y: v.y }; } } if (bd === r) S.s = { x: lim(x, 1, L - 2), y: lim(y, 1, L - 2) }; rifai(); };
     const via = () => D.close(); D.addEventListener('close', () => { D.classList.remove('carta'); carta = 0; }, { once: true }); D.querySelector('[data-no]').onclick = via; D.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => { S.lato = +b.dataset.l; if (S.lato < L && !S.s) { S.x = p.x; S.y = p.y; } rifai(); })); D.querySelector('[data-segna]').onclick = () => { vai(S.s, true); via(); }; D.querySelector('[data-vai]').onclick = () => { via(); vai(S.s); }; rifai();
   }
-  return { azzera, cerca, comincia, disegna, tocca, segue, aMano, chip: () => testo, clic, piccola, apri };
+  return { vai, azzera, cerca, comincia, disegna, tocca, segue, aMano, chip: () => testo, clic, piccola, apri };
 }

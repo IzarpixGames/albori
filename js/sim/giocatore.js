@@ -43,7 +43,7 @@ export function risali(w, R) { const p = guidato(w); if (p?.guida) scendiDa(w, R
 const ferma = (p) => { p.f = null; p.via = null; p.att = 0; p.con = 0; p.dentro = 0; p.st = 'fermo'; };
 // chiamata da muore(): i compagni di strada bussano al villaggio più vicino, e chi guarda può continuare con un figlio
 export function caduto(w, p, causa) {
-  w.giu = 0; const mz = mezzoDi(w, p); if (mz) mz.chi = 0; p.guida = null; p.nave = 0; w.finita = { id: p.id, nome: p.nome, s: p.s, t: w.t, e: Math.floor(eta(w, p)), causa }; if (p.v !== SOLO) return; const o = vivi(w).sort((a, b) => dist(a.x, a.y, p.x, p.y) - dist(b.x, b.y, p.x, p.y))[0]; if (!o) return;
+  w.giu = 0; const mz = mezzoDi(w, p); if (mz) mz.chi = 0; p.guida = null; p.nave = 0; w.finita = { bio: (p.bio || []).slice(-40), na: p.nato, fama: Math.round(p.fama), id: p.id, nome: p.nome, s: p.s, t: w.t, e: Math.floor(eta(w, p)), causa }; if (p.v !== SOLO) return; const o = vivi(w).sort((a, b) => dist(a.x, a.y, p.x, p.y) - dist(b.x, b.y, p.x, p.y))[0]; if (!o) return;
   for (const q of abitanti(w, { id: SOLO })) if (q !== p && !q.morto && w._.zona[idx(q.x | 0, q.y | 0)] === w._.zona[idx(o.x, o.y)]) passa(w, q, o);
 }
 export function passa(w, q, v) { q.v = v.id; q.casa = 0; ferma(q); if (q.id !== w.giu) { q.f = { k: 'migra' }; q.att = 3; } w._.sporcoGente = true; }
@@ -61,7 +61,8 @@ const cibi = (R, m) => R.elRisorse.filter((r) => r.tipo === 'cibo' && (m?.[r.id]
 export function tickGiocatore(w, R, p) { const c = w._.cosa; if (p.f && !p.f.io) { if (c?.p === p && c.f) { p.f = c.f; p.via = c.via; p.vi = c.vi; p.att = c.att; p.st = c.st; } else ferma(p); } vive(w, R, p); if (p.f?.io) w._.cosa = { p, f: p.f, via: p.via, vi: p.vi, att: p.att, st: p.st }; else w._.cosa = null; }
 function vive(w, R, p) {
   let v = w._.vil.get(p.v); if (!v) { v = creaSolo(w, R, p.x, p.y); p.v = SOLO; w._.sporcoGente = true; }
-  if (p.senza && p.fi) p.fi = ''; if (p.guida && !mezzoDi(w, p)) { scendiDa(w, null, p, 1); ferma(p); } else if (!p.guida && p.nave) p.nave = 0; if (p.monta && (p.barca || !w.compagni?.some((c) => c.id === p.monta))) p.monta = 0; if (p.immortale) { p.hp = 100; p.malato = 0; }
+  if (p.senza && p.fi) p.fi = ''; if (p.guida && !mezzoDi(w, p)) { scendiDa(w, null, p, 1); ferma(p); } else if (!p.guida && p.nave) p.nave = 0; if (p.monta && (p.barca || !w.compagni?.some((c) => c.id === p.monta))) p.monta = 0; if (p.immortale) { p.malato = 0; if (p.salvo > w.t) p.hp = Math.max(p.hp, 35); }
+  risveglio(w, p); segnali(w, R, p, v);
   p.fame = Math.min(100, p.fame + (p.st === 'dorme' ? 0.012 : 0.04)); if (p.fame >= 100) { p.hp -= 0.05; p.male = 'fame'; } else if (p.malato > 0) { p.malato--; p.hp -= p.nera === 2 ? 0.12 : 0.03 / mod(v, 'cura'); p.male = 'malattia'; } else if (p.hp < 100) p.hp = Math.min(100, p.hp + (p.st === 'dorme' ? 0.16 : p.fame < 60 ? 0.05 : 0.02));
   if (p.hp <= 0) return muore(w, R, p, p.male || 'eta');
   const m = w._.mano, liscio = w._.liscio !== undefined && w.t - w._.liscio < 3; if (m && (m.dx || m.dy)) { if (p.f || p.st !== 'fermo') ferma(p); return liscio ? undefined : passo(w, R, p, v, m.dx, m.dy, PASSO); }
@@ -75,6 +76,21 @@ export function cammina(w, R, dt) {
   const p = guidato(w), v = p && w._.vil.get(p.v); if (!v || (p.f && !p.f.io)) return; w._.liscio = w.t; dt = Math.min(1, dt); if (dt <= 0) return; const m = w._.mano;
   if (m && (m.dx || m.dy)) { if (p.f || p.st !== 'fermo') ferma(p); passo(w, R, p, v, m.dx, m.dy, PASSO, 9, dt); } else if (p.via) segue(w, R, p, v, dt); else { w._.ritmo = 0; return; }
   w._.cosa = p.f?.io ? { p, f: p.f, via: p.via, vi: p.vi, att: p.att, st: p.st } : null;
+}
+const dico = (w, s, k) => (w._.voci ||= []).push({ s, k });
+// un colpo nel sonno sveglia
+function risveglio(w, p) { const h = w._.eraHp; w._.eraHp = { id: p.id, hp: p.hp }; if (h?.id === p.id && p.st === 'dorme' && h.hp - p.hp > 1.5) { ferma(p); dico(w, `Ti ${gen(p, 'svegli ferito', 'svegli ferita')}: qualcosa ti ha colpito.`, 'morte'); } }
+// il corpo avvisa prima: la fame che consuma, gli anni che pesano. A casa propria, finché c'è cibo, qualcuno te ne porta.
+function segnali(w, R, p, v) {
+  if (p.fame >= 100 && p.hp < 40 && v.id !== SOLO && !p.pena && dist(p.x, p.y, v.x, v.y) < 26) { const c = cibi(R, v.m)[0]; if (c && v.m[c.id] >= 3) { v.m[c.id] -= 3; p.fame = 45; dico(w, `Qualcuno di ${v.nome} ti vede barcollare e ti porta da mangiare.`, 'dono'); } }
+  if (w.t % 240) return; if (p.fame >= 100 && p.hp < 70) dico(w, p.hp < 30 ? 'Se non mangi adesso, crolli.' : 'La fame ti sta consumando.', 'morte');
+  if (p.immortale) return; const resta = p.lon * (v.id === SOLO ? 1 : mod(v, 'vita')) - eta(w, p), g = resta < 0 ? 3 : resta < 2.5 ? 2 : resta < 8 ? 1 : 0; if (g > (p.sente || 0)) { p.sente = g; dico(w, ['', 'I capelli si fanno bianchi, e le salite più lunghe.', 'Le mani tremano. Non resta molto tempo.', 'Ogni alba potrebbe essere l\'ultima.'][g], 'nascita'); }
+}
+// chi è immortale non muore, ma crolla: si risveglia al sicuro, con mezzo zaino e senza chi lo inseguiva
+export function sviene(w, p) {
+  if (p.guida) scendiDa(w, null, p, 1); p.monta = 0; p.barca = 0; p.salpa = 0; for (const r in p.sacco || {}) { p.sacco[r] = Math.floor(p.sacco[r] / 2); if (!p.sacco[r]) delete p.sacco[r]; } p.hp = 40; p.malato = 0; p.male = ''; p.fame = Math.min(p.fame, 45); p.salvo = w.t + 320; delete p.ric; for (const o of w.gente) if (o.f?.k === 'giustizia') { o.f = null; o.via = null; o.att = 4; o.st = 'fermo'; }
+  const e = p.casa && w._.ed.get(p.casa), v = p.v !== SOLO && w._.vil.get(p.v), q = terraLibera(w, ...(e?.fatto ? [e.x + e.w / 2, e.y + e.h + 0.4] : v ? [v.x + 1, v.y + 3] : [p.x, p.y])); if (q) [p.x, p.y] = q; ferma(p); p.f = { io: 1, k: 'dorme', id: 'dorme', t0: w.t }; p.st = 'dorme'; p.att = 48; w._.cosa = null; w._.eraHp = null; w._.crollato = w.t;
+  p.bio.push({ t: w.t, s: 'crolla, e si rialza' }); dico(w, `${gen(p, 'Sei crollato', 'Sei crollata')}. ${e?.fatto ? 'Ti risvegli a casa' : v ? `Ti risvegli a ${v.nome}` : 'Ti risvegli per terra'}, con mezzo zaino.`, 'morte');
 }
 const muri = (w, R, p, v) => { const q = p.guida && mezzoDi(w, p); return q ? muriMezzo(w, R, q) : p.monta ? w._.bl : barcaDi(v) && (p.barca || p.salpa || w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA) ? w._.blm : w._.bl; }; // in acqua ci si va solo se si vuole
 function passo(w, R, p, v, dx, dy, base, max = 9, dt = 1) {
@@ -99,7 +115,7 @@ function segue(w, R, p, v, dt = 1) {
   }
 }
 // certe cose si decidono in una finestra: il motore segnala, l'interfaccia apre
-const APRE = new Set(['ascolta', 'mercato', 'governa', 'ripaga']);
+const APRE = new Set(['ascolta', 'mercato', 'governa', 'ripaga', 'posa', 'dona']);
 const arriva = (w, R, p, a) => { if (!APRE.has(a.id)) return fa(w, R, p, a); w._.apri = a; return true; };
 // si tira dritto dove non c'è niente in mezzo, invece di seguire i quadretti
 function dritta(bl, x0, y0, x1, y1) { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(d / 0.2), nx = -(y1 - y0) / (d || 1) * 0.22, ny = (x1 - x0) / (d || 1) * 0.22; for (let k = 1; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n; if (bl[idx(x | 0, y | 0)] || bl[idx((x + nx) | 0, (y + ny) | 0)] || bl[idx((x - nx) | 0, (y - ny) | 0)]) return false; } return true; }
@@ -140,9 +156,11 @@ export function azioniSu(w, R, p, c, o) {
   if (c === 'casa') { const d = R.edifici[o.k], mia = o.v === p.v, su = d.nome, cu = o.fatto && (d.centro || o.k === 'braciere'); if (inPena(p, o.v)) { if (!o.fatto) out.push(A('costruisci', 'Costruisci', 'u_lavoro', { su })); else if (cu || d.deposito) { if (peso(p) >= 1) out.push(A('versa', 'Lascia quello che hai', 'u2_materiali', { su: w._.vil.get(o.v).nome })); out.push(A('lavora', 'Lavora per loro', 'gz_15', { su: w._.vil.get(o.v).nome })); } if (!mia) return out; } else if (cu && colpa(p, o.v) && !p.guida) { out.push(A('consegnati', 'Consegnati', 'gz_11', { su: w._.vil.get(o.v).nome })); if (cercato(w, p, o.v)) return out; } if (!mia) { if (o.fatto && (d.centro || o.k === 'braciere' || d.deposito || /mercat|bottega/.test(o.k)) && apre(w, p, w._.vil.get(o.v))) out.push(A('mercato', 'Compra e vendi', 'u3_17', { su: w._.vil.get(o.v).nome })); return out; } if (mia && !o.fatto) out.push(A('costruisci', 'Costruisci', 'u_lavoro', { su })); if (mia && o.fatto) {
     const cuore = d.centro || o.k === 'braciere'; if (v.idea && (cuore || o.k === 'officina' || o.k === 'universita')) out.push(A('prova', 'Prova l\'idea', 'u_idea', { su })); if (ricetta(w, R, v, o)) out.push(A('ricetta', 'Lavora qui', 'u_lavoro', { su }));
     if (cuore || d.deposito || (d.letti && p.v === SOLO)) { if (peso(p) >= 1) out.push(A('posa', 'Metti in dispensa', 'u2_materiali', { su })); if (cibi(R, v.m).length && peso(p) < posto(w, p)) out.push(A('prendi', 'Prendi da mangiare', 'u2_cibo', { su })); }
-    if (cuore && p.v !== SOLO && v.gov) out.push(v.capo === p.id ? A('governa', 'Governa', 'stendardo', { su }) : A('guida', 'Fatti ascoltare', 'stendardo', { su })); if (d.letti) out.push(A('dorme', 'Dormi', 'u_luna', { su })); } }
+    if (cuore && p.v !== SOLO && v.gov) out.push(v.capo === p.id ? A('governa', 'Governa', 'stendardo', { su }) : A('guida', 'Fatti ascoltare', 'stendardo', { su: voci(w, p, v) })); if (d.letti) out.push(A('dorme', 'Dormi', 'u_luna', { su })); } }
   return out;
 }
+// quanto si è ascoltati, contro chi comanda adesso
+export const voci = (w, p, v) => { const c = w._.id.get(v.capo), io = Math.floor(ascolto(w, p)); return c && !c.morto && c.v === v.id ? `${io} contro ${Math.ceil(ascolto(w, c))}` : `${io}`; };
 function acqua(w, p) { let m = null, md = 2.4; for (let y = (p.y | 0) - 2; y <= p.y + 2; y++) for (let x = (p.x | 0) - 2; x <= p.x + 2; x++) { if (!dentro(x, y)) continue; const i = idx(x, y), d = dist(x + 0.5, y + 0.5, p.x, p.y); if (w.terra[i] <= T.ACQUA && !w._.blm[i] && d < md) { md = d; m = [x + 0.5, y + 0.5]; } } return m; }
 // quello che c'è a portata di mano: prima la cosa più vicina, poi il resto
 export function azioni(w, R, p) {
@@ -188,7 +206,7 @@ export function fa(w, R, p, a) {
     case 'caccia': case 'colpisci': girati(p, o.x); return via('caccia', 'combatte', armaDi(v) ? 9 : 6);
     case 'spegni': girati(p, o.x + 0.5); return via('esci', 'cura', 8);
     case 'parla': girati(p, o.x); via('parla', 'parla', 26); p.con = o.id; if (o.f?.k !== 'guerra' && !(o.f?.k === 'fuggi')) { o.via = null; o.car = o.car || null; o.f = { k: 'parla' }; o.st = 'parla'; o.att = 30; o.con = p.id; o.dir = p.x < o.x ? -1 : 1; } return true;
-    case 'dona': { const r = Object.keys(p.sacco).sort((x, y) => (R.risorse[y]?.cibo || 0) - (R.risorse[x]?.cibo || 0) || p.sacco[y] - p.sacco[x])[0], n = leva(p, r, 3); if (!n) return false; const c = w._.vil.get(o.v); if (c) c.m[r] = (c.m[r] || 0) + n; if (R.risorse[r]?.cibo) o.fame = Math.max(0, o.fame - 30); lega(o, p, 9 + n * 2 * (R.risorse[r]?.cibo || 1)); p.fama += 0.15; if (c && c.id !== p.v && p.v !== SOLO) amici(w, v, c, 1); emo(w, o, 'u_dono', 60); return via('esci', 'cura', 8); }
+    case 'dona': { const r = a.r && p.sacco[a.r] ? a.r : Object.keys(p.sacco).sort((x, y) => (R.risorse[y]?.cibo || 0) - (R.risorse[x]?.cibo || 0) || p.sacco[y] - p.sacco[x])[0], n = leva(p, r, 3); if (!n) return false; const c = w._.vil.get(o.v); if (c) c.m[r] = (c.m[r] || 0) + n; if (R.risorse[r]?.cibo) o.fame = Math.max(0, o.fame - 30); lega(o, p, 9 + n * 2 * (R.risorse[r]?.cibo || 1)); p.fama += 0.15; if (c && c.id !== p.v && p.v !== SOLO) amici(w, v, c, 1); emo(w, o, 'u_dono', 60); return via('esci', 'cura', 8); }
     case 'cura': { const k = 1 + abilita(p, 'cura') + (leva(p, 'erbe', 1) ? 1.5 : 0); o.malato = Math.max(0, o.malato - 200 * k); o.hp = Math.min(100, o.hp + 14 * k); lega(o, p, 14); emo(w, o, 'u_cura', 60); p.fama += 0.3; girati(p, o.x); pratica(w, R, p, 'cura'); via('cura', 'cura', 26); fatto(w, R, p, 'cura', o.id); return true; }
     case 'sposa': if (!adulto(w, o) || !adulto(w, p) || p.pa || o.pa || (o.leg?.[p.id] || 0) < 40) return false; if (o.v !== p.v) passa(w, o, v); sposa(w, p, o); return true;
     case 'entra': { const n = w._.vil.get(o.v), da = v; if (!n || !abitanti(w, n).length) return false; for (const q of da.id === SOLO ? [...abitanti(w, da)] : [p]) passa(w, q, n); if (p.pa && da.id !== SOLO) { const c = w._.id.get(p.pa); if (c) passa(w, c, n); } p.bio.push({ t: w.t, s: `entra a ${n.nome}` }); racconta(w, 'incontro', 1, `${p.nome} chiede un posto a ${n.nome}, e ${o.nome} sposta la legna per far${gen(p, 'lo', 'la')} sedere.`, p, p.id); return 'dentro'; }
@@ -196,8 +214,8 @@ export function fa(w, R, p, a) {
     case 'costruisci': girati(p, o.x + o.w / 2); return via('costruisci', 'lavora', 12, { a: 'costruisci', b: o.id });
     case 'ricetta': { const r = ricetta(w, R, v, o); if (!r) return false; for (const u in r.usa) v.m[u] -= r.usa[u]; girati(p, o.x + o.w / 2); return via('ricetta', 'lavora', pronto(p, v, r.attivita, r.lavoro), { a: r.attivita, r: r.id }); }
     case 'prova': return v.idea ? via('prova', 'lavora', 36, { a: 'prova' }) : false;
-    case 'posa': { let n = 0; for (const r of Object.keys(p.sacco)) { const q = p.sacco[r]; n += q; deposita(w, R, v, r, q); delete p.sacco[r]; } if (v.id !== SOLO) p.fama += Math.min(1, n * 0.03); w._.lav.delete(v.id); return via('esci', 'cura', 6) && 'posato'; }
-    case 'prendi': { const c = cibi(R, v.m)[0]; if (!c) return false; v.m[c.id] -= metti(w, p, c.id, Math.min(4, v.m[c.id])); return via('esci', 'cura', 6); }
+    case 'posa': { let n = 0; for (const r of Object.keys(p.sacco)) { if (a.r ? r !== a.r : a.tutto && R.risorse[r]?.tipo === 'cibo') continue; const q = p.sacco[r]; n += q; deposita(w, R, v, r, q); delete p.sacco[r]; } if (v.id !== SOLO) p.fama += Math.min(1, n * 0.03); w._.lav.delete(v.id); return via('esci', 'cura', 6) && 'posato'; }
+    case 'prendi': { const c = (a.r && cibi(R, v.m).find((c) => c.id === a.r)) || cibi(R, v.m)[0]; if (!c) return false; v.m[c.id] -= metti(w, p, c.id, Math.min(4, v.m[c.id])); return via('esci', 'cura', 6); }
     case 'mangia': return cibi(R, p.sacco).length ? via('mangia', 'mangia', 12) : false;
     case 'dorme': via('dorme', 'dorme', 24, { t0: w.t }); p.dentro = a.c === 'casa' ? 1 : 0; if (a.c === 'casa') { p.casa ||= o.id; [p.x, p.y] = [o.x + o.w / 2, o.y + o.h + 0.4]; } return true;
     case 'guida': { const c = w._.id.get(v.capo); if (!v.gov || eta(w, p) < 18) return false; if (c && c.v === v.id && !c.morto && ascolto(w, p) <= ascolto(w, c)) return 'poco'; if (c && c !== p) { c.bio.push({ t: w.t, s: `lascia il posto a ${p.nome}` }); lega(c, p, -20); } incorona(w, v, p, 'si alza accanto al fuoco, e tutti si voltano: adesso guida'); aggiornaMod(w, R, v); return 'capo'; }
@@ -240,13 +258,15 @@ export function costruibili(w, R, p) {
   return [...case_, ...altri].map((d) => ({ d, costo: Object.entries(d.costo).map(([r, q]) => ({ r, q, ho: Math.floor((p.sacco?.[r] || 0) + (v.m[r] || 0)) })) }));
 }
 const VICINI = []; for (let y = -7; y <= 9; y++) for (let x = -9; x <= 9; x++) VICINI.push([x, y]); VICINI.sort((a, b) => Math.hypot(...a) - Math.hypot(...b)); // dal più vicino in fuori
-function spiazzo(w, R, p, a, b, largo = 0) {
-  const z = w._.zona[idx(p.x | 0, p.y | 0)]; for (const [dx, dy] of VICINI) { const x = Math.round(p.x - a / 2) + dx, y = Math.floor(p.y) - b + dy; if (x < 3 || y < 3 || x + a > L - 4 || y + b > L - 4) continue; let ok = true;
-    for (let Y = y; Y < y + b && ok; Y++) for (let X = x; X < x + a && ok; X++) { const i = idx(X, Y), n = w._.nodoA.get(i); if (w._.bl[i] || w.terra[i] <= T.ACQUA || w._.zona[i] !== z || w._.viaC?.[i] || w.strade?.[i] || (n && !R.nodi[n.k]?.albero && !R.nodi[n.k]?.decoro)) ok = false; }
-    if (ok && !w.edifici.some((e) => x - 1 - largo < e.x + e.w && x + a + 1 + largo > e.x && y - 1 - largo < e.y + e.h && y + b + 1 + largo > e.y)) return { x, y }; } return null;
+// ci sta, qui? Un posto preciso, vicino a chi costruisce
+export function ciSta(w, R, p, a, b, x, y, largo = 0) {
+  if (x < 3 || y < 3 || x + a > L - 4 || y + b > L - 4) return false; const z = w._.zona[idx(p.x | 0, p.y | 0)];
+  for (let Y = y; Y < y + b; Y++) for (let X = x; X < x + a; X++) { const i = idx(X, Y), n = w._.nodoA.get(i); if (w._.bl[i] || w.terra[i] <= T.ACQUA || w._.zona[i] !== z || w._.viaC?.[i] || w.strade?.[i] || (n && !R.nodi[n.k]?.albero && !R.nodi[n.k]?.decoro)) return false; }
+  return !w.edifici.some((e) => x - 1 - largo < e.x + e.w && x + a + 1 + largo > e.x && y - 1 - largo < e.y + e.h && y + b + 1 + largo > e.y);
 }
-export function costruisci(w, R, p, k) {
-  const v = w._.vil.get(p.v), q = costruibili(w, R, p).find((c) => c.d.id === k); if (!q) return false; if (q.costo.some((c) => c.ho < c.q)) return 'manca'; const d = q.d, [a, b] = d.dim; if (v.id !== SOLO && dist(p.x, p.y, v.x, v.y) > 30) return 'lontano'; const s = spiazzo(w, R, p, a, b) || (v.id !== SOLO && trovaPosto(w, R, v, d)); if (!s) return 'posto'; // se qui è pieno, il villaggio indica dove
+export function spiazzo(w, R, p, a, b, largo = 0) { for (const [dx, dy] of VICINI) { const x = Math.round(p.x - a / 2) + dx, y = Math.floor(p.y) - b + dy; if (ciSta(w, R, p, a, b, x, y, largo)) return { x, y }; } return null; }
+export function costruisci(w, R, p, k, qui) {
+  const v = w._.vil.get(p.v), q = costruibili(w, R, p).find((c) => c.d.id === k); if (!q) return false; if (q.costo.some((c) => c.ho < c.q)) return 'manca'; const d = q.d, [a, b] = d.dim; if (v.id !== SOLO && dist(p.x, p.y, v.x, v.y) > 30) return 'lontano'; const s = qui ? ciSta(w, R, p, a, b, qui.x, qui.y) && dist(qui.x + a / 2, qui.y + b, p.x, p.y) < 16 && qui : spiazzo(w, R, p, a, b) || (v.id !== SOLO && trovaPosto(w, R, v, d)); if (!s) return 'posto'; // se qui è pieno, il villaggio indica dove
   for (const c of q.costo) { const n = leva(p, c.r, c.q); if (n < c.q) v.m[c.r] = Math.max(0, (v.m[c.r] || 0) - (c.q - n)); } if (v.id === SOLO) (v.fatti ||= {})[k] = 1; // da soli non si fa notizia
   const e = { id: w.prossimo++, k, v: v.id, x: s.x, y: s.y, w: a, h: b, lav: d.lavoro, fatto: false, hp: 100, t: w.t }; w.edifici.push(e); sgombra(w, e); w._.ed.set(e.id, e); w._.lav.delete(v.id); manda(w, R, p, { id: 'costruisci', c: 'casa', b: e.id }); return true;
 }

@@ -23,12 +23,18 @@ export function mappaCampi(w, R) { const s = new Map(); for (const e of w.edific
 
 // ricontrolla qualche pezzo per volta: neve che arriva, sentieri che nascono
 export function aggiorna(T_, w, R, quanti, campi) { const off = Math.round(offNeve(w) * 1.5) / 1.5; for (let k = 0; k < quanti; k++) { const i = T_.giro++ % (N * N), p = T_.pezzi[i]; if (!p.c) continue; const f = firma(w, i % N, (i / N) | 0, campi, off); if (f !== p.firma) p.vuole = true; } }
-export function pezzo(T_, w, cx, cy, campi, puoi) { const p = T_.pezzi[cy * N + cx]; if ((!p.c || p.vuole) && puoi()) { const off = Math.round(offNeve(w) * 1.5) / 1.5; p.firma = firma(w, cx, cy, campi, off); p.vuole = false; disegna(w, p, cx, cy, campi, off); } return p.c; }
+// Un pezzo che manca e si vede si disegna subito; quelli da rinfrescare e quelli appena fuori vista si fanno a fette, pochi millisecondi per fotogramma.
+export function pezzo(T_, w, cx, cy, campi, puoi) { const p = T_.pezzi[cy * N + cx]; if (!p.c && puoi()) { const off = Math.round(offNeve(w) * 1.5) / 1.5; p.firma = firma(w, cx, cy, campi, off); p.vuole = false; if (T_.fetta?.p === p) T_.fetta = null; disegna(w, p, cx, cy, campi, off); } else if (p.c && p.vuole && !T_.fetta) inizia(T_, w, cx, cy, campi); return p.c; }
+function inizia(T_, w, cx, cy, campi) { const p = T_.pezzi[cy * N + cx], off = Math.round(offNeve(w) * 1.5) / 1.5; p.firma = firma(w, cx, cy, campi, off); p.vuole = false; T_.fetta = { p, cx, cy, off, py: 0, im: null }; }
+export function avanza(T_, w, campi, v, ms) { // v: { x0, x1, y0, y1 } quello che si vede
+  const t0 = performance.now(); if (!T_.fetta) { const a = Math.floor(v.x0 / PZ) - 1, b = Math.floor(v.x1 / PZ) + 1, c = Math.floor(v.y0 / PZ) - 1, d = Math.floor(v.y1 / PZ) + 1; if ((b - a) * (d - c) < 90) giro: for (let cy = Math.max(0, c); cy <= Math.min(N - 1, d); cy++) for (let cx = Math.max(0, a); cx <= Math.min(N - 1, b); cx++) if (!T_.pezzi[cy * N + cx].c) { inizia(T_, w, cx, cy, campi); break giro; } }
+  const f = T_.fetta; if (!f) return; const n = PZ * SUB; while (f.py < n && performance.now() - t0 < ms) { f.im = disegna(w, f.p, f.cx, f.cy, campi, f.off, f.py, Math.min(n, f.py + 8), f.im); f.py += 8; } if (f.py >= n) T_.fetta = null;
+}
 
-function disegna(w, p, cx, cy, campi, off) {
-  const n = PZ * SUB; p.c ||= Object.assign(document.createElement('canvas'), { width: n, height: n }); const g = p.c.getContext('2d'), im = g.createImageData(n, n), D = im.data, X0 = cx * n, Y0 = cy * n, te = w.terra;
+function disegna(w, p, cx, cy, campi, off, da = 0, a_ = PZ * SUB, im = null) {
+  const n = PZ * SUB, tela = p.c || Object.assign(document.createElement('canvas'), { width: n, height: n }), g = tela.getContext('2d'); im ||= g.createImageData(n, n); const D = im.data, X0 = cx * n, Y0 = cy * n, te = w.terra;
   const terraA = (x, y) => te[idx(x < 0 ? 0 : x > L - 1 ? L - 1 : x, y < 0 ? 0 : y > L - 1 ? L - 1 : y)];
-  for (let py = 0; py < n; py++) for (let px = 0; px < n; px++) {
+  for (let py = da; py < a_; py++) for (let px = 0; px < n; px++) {
     const wx = X0 + px, wy = Y0 + py, r = h(wx, wy), n1 = liscio(wx, wy, 7), n2 = liscio(wx + 500, wy + 300, 7), n3 = liscio(wx, wy + 700, 22);
     const jx = wx / SUB + (n1 - 0.5) * 1.15 + (r - 0.5) * 0.14, jy = wy / SUB + (n2 - 0.5) * 1.15 + (h(wy, wx) - 0.5) * 0.14, tx = Math.floor(jx), ty = Math.floor(jy); let t = terraA(tx, ty), i = idx(Math.max(0, Math.min(L - 1, tx)), Math.max(0, Math.min(L - 1, ty)));
     let q, k, neve = false; const camp = campi.get(idx((wx / SUB) | 0, (wy / SUB) | 0));
@@ -55,7 +61,7 @@ function disegna(w, p, cx, cy, campi, off) {
     const c = q[k], o = (py * n + px) * 4; D[o] = c[0]; D[o + 1] = c[1]; D[o + 2] = c[2]; D[o + 3] = 255;
   }
   // schiuma lungo le rive: un pixel chiaro dove l'acqua tocca la terra
-  g.putImageData(im, 0, 0);
+  if (a_ >= n) { g.putImageData(im, 0, 0); p.c = tela; } return im;
 }
 export function mappina(w, off = offNeve(w)) { const c = Object.assign(document.createElement('canvas'), { width: L, height: L }), g = c.getContext('2d'), im = g.createImageData(L, L); for (let i = 0; i < L * L; i++) { const t = w.terra[i], q = innevato(w, i, off) && t !== T.MONTE ? PAL[T.NEVE][2] : w._.citta?.[i] === 2 ? PAL.cemento[2] : w._.citta?.[i] === 1 && t !== T.NEVE ? PAL.brullo[1] : PAL[t][t >= T.MONTE ? 2 : 1]; im.data.set([q[0], q[1], q[2], 255], i * 4); } for (const n of w.nodi) if (n.k === 'quercia' || n.k === 'pino' || n.k === 'betulla') { const i = idx(n.x, n.y); im.data.set([36, 100, 94, 255], i * 4); } g.putImageData(im, 0, 0); return c; }
 
