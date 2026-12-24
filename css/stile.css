@@ -165,3 +165,11 @@ dialog.carta .piede{position:static;padding:0;margin:12px 0 0}
 .storia{max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:5px;margin-top:12px;scrollbar-width:thin}.storia div{display:grid;grid-template-columns:78px 1fr;gap:10px;line-height:1.2}.storia b{color:var(--brace)}
 #gioco.giu.colpito::after{content:'';position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 110px 26px rgba(200,30,45,.75);animation:colpo .55s forwards}@keyframes colpo{to{opacity:0}}
 @media(max-width:700px){.corpo-giu .ritr{display:none}.cmd{width:54px}}
+/* giù, a ogni misura di schermo: niente copre un pulsante */
+#gioco.giu.conpad #angolo{bottom:auto;top:84px;right:156px}
+@media(max-width:1130px){#gioco.giu:has(#giu .costruire) :is(#mappa,#impegni,#angolo){display:none}}
+@media(max-width:700px){.corpo-giu{grid-template-columns:minmax(84px,1fr) auto auto auto auto;gap:5px}.corpo-giu .dati{padding:0 4px 0 2px}.cmd{width:52px}}
+@media(max-width:620px) and (min-height:501px){#gioco.giu:not(.aperto) #mappa,#gioco.giu.conpad:not(.aperto) #mappa{width:96px;height:96px;top:134px}#gioco.giu #angolo,#gioco.giu.conpad #angolo{top:134px;right:120px}#gioco.giu #impegni,#gioco.giu.conpad #impegni{top:240px}#gioco.giu #avvisi{top:134px;width:200px}}
+@media(max-height:500px){#gioco.giu #alto{grid-template-columns:auto 1fr auto}#gioco.giu #tempo{grid-column:auto;grid-row:auto}#gioco.giu:not(.aperto) #mappa,#gioco.giu.conpad:not(.aperto) #mappa{width:92px;height:92px;top:66px}#gioco.giu #angolo,#gioco.giu.conpad #angolo{bottom:auto;top:66px;right:114px}#gioco.giu #impegni,#gioco.giu.conpad #impegni{top:66px;right:auto;left:14px;width:230px}#gioco.giu #avvisi{top:66px;left:252px;width:260px}
+#gioco.giu #giu{bottom:8px}#gioco.conpad #giu{width:calc(100vw - 380px)}.corpo-giu{grid-template-columns:minmax(84px,1fr) auto auto auto auto}.corpo-giu .ritr,.corpo-giu .zaino,#giu .fare .ic{display:none}#giu .fare button{min-height:44px;padding:4px 9px}#giu:has(.costruire) .fare button:not(.primo){display:none}.costruire .lista{max-height:32vh}.mercato .lista{max-height:27vh}.voci{gap:4px}.voci button:not(.x){padding:6px 12px!important}#leva{width:130px;height:130px;left:12px;bottom:12px}#bottoni{right:10px;bottom:8px}}
+@media(max-width:620px) and (min-height:501px){#gioco.conpad .mercato .lista{max-height:27vh}}
