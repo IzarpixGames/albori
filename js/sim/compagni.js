@@ -26,15 +26,21 @@ export function tickCompagni(w, R) {
 }
 
 // ---- carri e navi ----
-export const mezzoDi = (w, p) => (p.guida ? (p.guida.t === 'carro' ? w.carri : w.mezzi)?.find((q) => q.id === p.guida.id) : null);
-export const guidabile = (w, R, p, q) => { const d = R.mezzi[q.k]; if (!d || q.chi || (d.via !== 'terra' && d.via !== 'acqua')) return false; if (q.mio) return q.mio === p.id; return q.v === p.v && !q.via && !(d.via === 'acqua' && (q.fuori || w.terra[idx(q.x | 0, q.y | 0)] > T.ACQUA)); };
-export function sali(w, R, p, q) { const d = R.mezzi[q.k]; p.monta = 0; p.guida = { t: d.via === 'acqua' ? 'nave' : 'carro', id: q.id }; p.nave = q.id; p.x = q.x; p.y = q.y; q.chi = p.id; q.via = null; q.st = null; q.o = 0; q.tx = q.ty = null; return true; }
+// le navi dei pirati stanno in w.pirati e non hanno un tipo loro
+const PIRATA = { nome: 'nave dei pirati', via: 'acqua', passo: 0.22, carico: 14, scafo: 110 }; export const tipo = (R, q) => (q.k ? R.mezzi[q.k] : PIRATA);
+export const mezzoDi = (w, p) => { if (!p.guida) return null; const f = (q) => q.id === p.guida.id; return p.guida.t === 'carro' ? w.carri?.find(f) : w.mezzi.find(f) || w.pirati?.find((q) => f(q) && q.hp > 0); };
+export const inVolo = (w, p) => p.guida?.t === 'aria';
+export const haCannoni = (w, R, q) => !!q && (!q.k || (tipo(R, q).via === 'acqua' && (tipo(R, q).scopo === 'guerra' || !!w._.vil.get(q.v)?.sa.polvere)));
+// quello che si può prendere con la forza: navi in mare o all'ormeggio, e quello che vola quando è a terra
+export const abbordabile = (w, R, p, q) => { const d = tipo(R, q); return !!d && !q.chi && q.mio !== p.id && !p.pena && q.hp !== 0 && (!q.k || q.v !== p.v) && (d.via === 'acqua' ? w.terra[idx(q.x | 0, q.y | 0)] <= T.ACQUA : d.via === 'aria' && q.tx === null); };
+export const guidabile = (w, R, p, q) => { const d = tipo(R, q); if (!d || q.chi) return false; if (q.mio) return q.mio === p.id; if (!q.k) return false; if (d.via === 'aria') return q.v === p.v && q.tx === null; return q.v === p.v && !q.via && !(d.via === 'acqua' && (q.fuori || w.terra[idx(q.x | 0, q.y | 0)] > T.ACQUA)); };
+export function sali(w, R, p, q) { const d = tipo(R, q); p.monta = 0; p.guida = { t: d.via === 'acqua' ? 'nave' : d.via === 'aria' ? 'aria' : 'carro', id: q.id }; p.nave = q.id; p.x = q.x; p.y = q.y; q.chi = p.id; q.via = null; q.st = null; q.o = 0; q.tx = q.ty = null; return true; }
 // chi guida in acqua può scendere solo vicino a riva
 export function riva(w, p) { const q = libera(w._.bl, p.x, p.y); return q && dist(q[0], q[1], p.x, p.y) < 5 && w.terra[idx(q[0] | 0, q[1] | 0)] > T.ACQUA ? q : null; }
 export function scendiDa(w, R, p, forza) {
-  const q = mezzoDi(w, p); let a = null; if (p.guida?.t === 'nave' || !q) { a = riva(w, p); if (!a && !forza) return 'riva'; if (!a) for (let r = 4; r < L && !a; r += 5) for (let k = 0; k < 16 && !a; k++) { const x = lim(p.x + Math.cos(k * 0.393) * r, 2, L - 3), y = lim(p.y + Math.sin(k * 0.393) * r, 2, L - 3); if (w.terra[idx(x | 0, y | 0)] > T.ACQUA && !w._.bl[idx(x | 0, y | 0)]) a = [x, y]; } } else a = libera(w._.bl, p.x - (q.dir || 1) * 0.2, p.y + 0.9);
+  const q = mezzoDi(w, p); let a = null; if (p.guida?.t === 'aria') { a = libera(w._.bl, p.x, p.y + 0.4); if (a && (dist(a[0], a[1], p.x, p.y) > 6 || w.terra[idx(a[0] | 0, a[1] | 0)] <= T.ACQUA)) a = null; if (!a && !forza) return 'atterra'; } if (!a && (p.guida?.t !== 'carro' || !q)) { a = p.guida?.t === 'aria' ? null : riva(w, p); if (!a && !forza) return 'riva'; if (!a) for (let r = 4; r < L && !a; r += 5) for (let k = 0; k < 16 && !a; k++) { const x = lim(p.x + Math.cos(k * 0.393) * r, 2, L - 3), y = lim(p.y + Math.sin(k * 0.393) * r, 2, L - 3); if (w.terra[idx(x | 0, y | 0)] > T.ACQUA && !w._.bl[idx(x | 0, y | 0)]) a = [x, y]; } } else if (!a) a = libera(w._.bl, p.x - (q.dir || 1) * 0.2, p.y + 0.9); if (q && a && p.guida?.t === 'aria') { q.x = a[0]; q.y = a[1] - 0.3; q.tx = q.ty = null; }
   p.guida = null; p.nave = 0; if (a) [p.x, p.y] = a; if (q) { q.chi = 0; q.corre = 0; q.fuori = 1; q.att = q.mio ? 0 : LUCE * 2; } return true; // un mezzo del villaggio aspetta un paio di giorni, poi torna a casa
 }
-export const velocitaMezzo = (w, R, q) => { const d = R.mezzi[q.k], i = idx(q.x | 0, q.y | 0); return d.via === 'acqua' ? lim(d.passo * 2.6, 0.32, 0.62) : lim(d.passo * 2.2, 0.36, 0.95) * (w.strade?.[i] ? 1.3 : w.usura[i] > 9 ? 1 : 0.8); };
-export const muriMezzo = (w, R, q) => (R.mezzi[q.k].via === 'acqua' ? acque(w).blw : w._.bl);
-export const stiva = (R, q) => 10 + (R.mezzi[q.k]?.carico || 4) * 6;
+export const velocitaMezzo = (w, R, q) => { const d = tipo(R, q), i = idx(q.x | 0, q.y | 0); return d.via === 'aria' ? lim(d.passo * 1.9, 0.5, 1.25) : d.via === 'acqua' ? lim(d.passo * 2.8, 0.38, 0.68) : lim(d.passo * 2.2, 0.36, 0.95) * (w.strade?.[i] ? 1.3 : w.usura[i] > 9 ? 1 : 0.8); };
+export const muriMezzo = (w, R, q) => (tipo(R, q).via === 'aria' ? (w._.cielo?.length === L * L ? w._.cielo : (w._.cielo = new Uint8Array(L * L))) : tipo(R, q).via === 'acqua' ? acque(w).blw : w._.bl);
+export const stiva = (R, q) => 10 + (tipo(R, q)?.carico || 4) * 6;

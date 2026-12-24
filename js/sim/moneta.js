@@ -144,7 +144,7 @@ export function rispondi(w, R, si, sola) {
 function riforma(w, R, B, l) { const M = w.mon; if (M.mano || !B) return; if ((M.px > 500 && M.pan < 0.3) || (M.morta && w.t - M.morta > ANNO * 2 && M.inf < 0.25)) moneteNuove(w); }
 export function moneteNuove(w) {
   const M = w.mon, B = sede(w); if (!M || !B) return false; const k = M.px, l = vivi(w), sano = M.stampa < 0.12; M.nuova++; M.cambi = [...(M.cambi || []), [w.t, k]].slice(-30);
-  for (const v of w.villaggi) if (v.soldi !== undefined) { v.soldi /= k; v.px /= k; if (v.teso) v.teso /= k; } M.massa /= k; if (M.conv) M.oro *= (M.par ?? k) / k; M.px = 1; M.par = 1; for (const q of M.storia) { q[1] = +(q[1] / k).toPrecision(5); q[3] = +(q[3] / k).toPrecision(5); }
+  for (const p of w.gente) { if (p.soldi) p.soldi /= k; if (p.conto) p.conto /= k; } for (const v of w.villaggi) if (v.soldi !== undefined) { v.soldi /= k; v.px /= k; if (v.teso) v.teso /= k; } M.massa /= k; if (M.conv) M.oro *= (M.par ?? k) / k; M.px = 1; M.par = 1; for (const q of M.storia) { q[1] = +(q[1] / k).toPrecision(5); q[3] = +(q[3] / k).toPrecision(5); }
   if (sano) { M.fid = Math.min(0.9, M.fid + 0.35); M.att *= 0.3; M.inf *= 0.4; M.morta = 0; for (const v of l) { v.inf *= 0.3; v.pan *= 0.5; } } else M.fid = Math.max(0, M.fid - 0.05);
   racconta(w, 'moneta', 3, `La banca ritira le vecchie monete e ne dà di nuove: ${k >= 2 ? `una vale quanto ${Math.round(k).toLocaleString('it-IT')} di prima` : 'stesso valore, altra faccia'}. ${sano ? 'Stavolta promette di farne poche.' : 'Ma le presse non si sono mai fermate.'}`, { x: B.x + 1, y: B.y + 2 }, 0, { tit: 'Monete nuove' }); return true;
 }

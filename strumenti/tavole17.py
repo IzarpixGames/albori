@@ -190,3 +190,5 @@ T['rv_campi'] = (6, 4, uno('rv_c', [W(74), W(66), W(62), W(70), W(64), W(64), W(
 T['rv_fulmine'] = (6, 4, [([f'rv_{n}_{i}' for i in range(6)], m, 'cella') for n, m in [('lampo', ('terzo', 82)), ('arco', W(72)), ('polvere', ('terzo', 84)), ('fumo', ('terzo', 66))]])
 T['u3_icone'] = (6, 4, [([f'u3_{i}'], ('q', 34), 'centro') for i in range(24)])
 T['gz_bando'] = (6, 4, [(['gz_0'], W(54), None), (['gz_1'], W(54), None), (['gz_2'], W(56), None), (['gz_3'], W(56), None), (['gz_4'], W(78), None), (['gz_5'], W(44), None)] + [([f'gz_{i}'], ('q', 34), 'centro') for i in range(6, 18)] + [(['gz_18'], W(34), None), (['gz_19'], W(56), None), (['gz_20'], W(34), None), (['gz_21'], W(36), None), (['gz_22'], W(22), None), (['gz_23'], W(18), None)])
+# giro 29: comandi, navi, volo, interni
+T['vo_comandi'] = (6, 4, [([f'vo_{i}'], ('q', 40), 'centro') for i in range(24)])

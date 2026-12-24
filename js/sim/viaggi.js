@@ -66,7 +66,7 @@ export const inLotta = (w, a, b) => { const m = w._, q = w.t >> 3; if (m.guT !==
 export const muoviVia = (q, passo) => { let s = passo; while (q.via.length) { const dx = q.via[0] - q.x, dy = q.via[1] - q.y, d = Math.hypot(dx, dy); if (d > 0.01) { q.vx = dx / d; q.vy = dy / d; } if (Math.abs(dx) > 0.12) q.dir = dx < 0 ? -1 : 1; if (d <= s) { q.x = q.via[0]; q.y = q.via[1]; s -= d; q.via.splice(0, 2); continue; } q.x += dx / d * s; q.y += dy / d * s; return true; } q.via = null; return false; };
 
 export function tickNave(w, R, q, d, casa, v) {
-  if (q.via) { if (muoviVia(q, d.passo)) return; return arrivoNave(w, R, q, d, v); }
+  if (q.freno > w.t) return; if (q.via) { if (muoviVia(q, d.passo)) return; return arrivoNave(w, R, q, d, v); }
   if (q.att > 0) { q.att--; return; }
   const preso = (b) => w.mezzi.some((m) => m !== q && m.bx !== undefined && Math.abs(m.bx - b.x) < 4.4 && Math.abs(m.by - b.y) < 2.6); let base = null; if (q.bx === undefined || !q.rada || preso({ x: q.bx, y: q.by })) for (const [a, b] of [[0, 0], [4, 0], [-4, 0], [0, 4], [0, -4], [7, 3], [-7, 3], [7, -4], [-7, -4], [11, 0], [-11, 0], [0, 9], [0, -9], [12, 7], [-12, 7]]) { const o = approdo(w, casa.x + casa.w / 2 + a, casa.y + casa.h + b, 14), c = o && { x: o.ax, y: o.ay }; if (c && (!base || !preso(c))) { base = c; if (!preso(c)) break; } } // ogni nave ha il suo posto
   q.rada = 1; if (base) { q.bx = base.x; q.by = base.y; }

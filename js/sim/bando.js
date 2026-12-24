@@ -58,7 +58,7 @@ export function rapina(w, R, p, o) {
   incolpa(w, p, o.v, visto ? 0.34 : 0.2); if (visto) (p.ric ||= {})[o.v] = Math.max(p.ric[o.v] || 0, w.t + LUCE * 0.3); scappa(w, p, o); return preso > 0 ? 'bottino' : 'vuoto2';
 }
 const scappa = (w, p, o) => { const a = Math.atan2(o.y - p.y, o.x - p.x); o.f = { k: 'fuggi' }; if (!vai(w, o, o.x + Math.cos(a) * 9, o.y + Math.sin(a) * 7)) o.f = null; emo(w, o, 'u_teschio', 50); };
-export const assaltabile = (w, p, q) => !!q.car && !q.chi && !q.mio && !p.pena && !p.guida && !!p.arma && p.arma !== 'pugni' && q.v !== p.v && q.car.n >= 1;
+export const assaltabile = (w, p, q) => !!q.car && (w.carri || []).includes(q) && !q.chi && !q.mio && !p.pena && !p.guida && !!p.arma && p.arma !== 'pugni' && q.v !== p.v && q.car.n >= 1;
 export function assalta(w, R, p, q) {
   if (!assaltabile(w, p, q)) return false; const n = R.risorse[q.car.r] ? metti(w, p, q.car.r, q.car.n, R) : 0; q.car.n -= n; if (n < 0.5) return 'pieno'; const v = w._.vil.get(q.v), m = q.o && w._.vil.get(q.o); q.freno = w.t + 30; incolpa(w, p, q.v, 0.5); (p.ric ||= {})[q.v] = Math.max(p.ric[q.v] || 0, w.t + LUCE * 0.4); p.fama = Math.max(0, p.fama - 1);
   if (v) racconta(w, 'sfida', 1, `Il carro di ${v.nome}${m ? ` per ${m.nome}` : ''} arriva mezzo vuoto. È stata la banda di ${p.nome}, dicono.`, q, p.id); return 'bottino';
