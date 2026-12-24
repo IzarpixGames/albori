@@ -18,9 +18,12 @@ const bloccato = (w, x, y) => !dentro(x | 0, y | 0) || !!w._.bl[idx(x | 0, y | 0
 function terraLibera(w, x, y) { // il posto asciutto più vicino a dove si guarda
   x = lim(x, 2, L - 3); y = lim(y, 2, L - 3); if (!bloccato(w, x, y)) return [x, y]; for (let r = 4; r < L; r += 6) for (let k = 0; k < 16; k++) { const q = libera(w._.bl, lim(x + Math.cos(k * 0.393) * r, 2, L - 3), lim(y + Math.sin(k * 0.393) * r, 2, L - 3)); if (q) return q; } return null;
 }
+const LEGNO = new Set(['quercia', 'pino', 'betulla', 'palma']);
 function fuoriPaese(w, x, y) { // chi sta per conto suo parte dalla natura più vicina, non in mezzo a un paese
-  const q = terraLibera(w, x, y); if (!q) return null; const case_ = w.edifici.filter((e) => Math.abs(e.x - q[0]) < 90 && Math.abs(e.y - q[1]) < 90), z = w._.zona[idx(q[0] | 0, q[1] | 0)], solo = (a, b) => !case_.some((e) => Math.abs(e.x + e.w / 2 - a) < 11 && Math.abs(e.y + e.h / 2 - b) < 9); if (solo(...q)) return q;
-  for (let r = 6; r < 80; r += 3) for (let k = 0; k < 24; k++) { const a = q[0] + Math.cos(k * 0.262) * r, b = q[1] + Math.sin(k * 0.262) * r; if (a < 6 || b < 6 || a > L - 7 || b > L - 7 || bloccato(w, a, b) || w._.zona[idx(a | 0, b | 0)] !== z || w.terra[idx(a | 0, b | 0)] <= T.ACQUA || !solo(a, b)) continue; return [(a | 0) + 0.5, (b | 0) + 0.5]; } return q;
+  const q = terraLibera(w, x, y); if (!q) return null; const case_ = w.edifici.filter((e) => Math.abs(e.x - q[0]) < 90 && Math.abs(e.y - q[1]) < 90), z = w._.zona[idx(q[0] | 0, q[1] | 0)], solo = (a, b) => !case_.some((e) => Math.abs(e.x + e.w / 2 - a) < 11 && Math.abs(e.y + e.h / 2 - b) < 9); 
+  const legna = w.nodi.filter((n) => !n.cep && n.a >= 1 && Math.abs(n.x - q[0]) < 100 && Math.abs(n.y - q[1]) < 100 && LEGNO.has(n.k)), alberi = (a, b) => legna.filter((n) => Math.abs(n.x - a) < 12 && Math.abs(n.y - b) < 9).length > 3;
+  if (solo(...q) && (alberi(...q) || !legna.length)) return q;
+  for (const bosco of [1, 0]) for (let r = 6; r < 80; r += 3) for (let k = 0; k < 24; k++) { const a = q[0] + Math.cos(k * 0.262) * r, b = q[1] + Math.sin(k * 0.262) * r; if (a < 6 || b < 6 || a > L - 7 || b > L - 7 || bloccato(w, a, b) || w._.zona[idx(a | 0, b | 0)] !== z || w.terra[idx(a | 0, b | 0)] <= T.ACQUA || !solo(a, b) || (bosco && !alberi(a, b))) continue; return [(a | 0) + 0.5, (b | 0) + 0.5]; } return q;
 }
 function creaSolo(w, R, x, y) { // chi vive per conto suo sa quello che sanno i vicini
   const o = vivi(w).sort((a, b) => dist(a.x, a.y, x, y) - dist(b.x, b.y, x, y))[0], c = (k) => (o?.[k] === undefined ? {} : { [k]: o[k] });

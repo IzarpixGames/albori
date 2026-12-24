@@ -151,3 +151,10 @@ dialog .torna{display:flex;gap:14px;align-items:center;width:100%;text-align:lef
 #gioco.conpad .corpo-giu .su{flex-direction:row;display:flex;align-items:stretch}#gioco.conpad .corpo-giu .su button{flex:1;padding:8px 6px;line-height:1.1}
 #giu .fare{flex-wrap:wrap-reverse}#giu .fare .altro{min-width:0}#giu .fare .altro.si{background:var(--viola)}.mangia.vuoto{opacity:.4}.mangia.serve:not(.vuoto){background:var(--brace);animation:serve 1s infinite alternate}@keyframes serve{to{background:var(--corallo)}}@media(pointer:coarse){#giu kbd{display:none}}
 #giu .fare{width:max-content;max-width:calc(100vw - 28px)}#gioco.conpad #giu .fare{max-width:100%}
+#gioco.giu #mappa{image-rendering:auto}
+@media(max-width:1250px){#gioco.giu:not(.aperto) #mappa{display:block;top:84px;bottom:auto;width:132px;height:132px}#gioco.giu #impegni{top:226px}}
+#gioco.giu.conpad:not(.aperto) #mappa{display:block;top:84px;bottom:auto;width:132px;height:132px}#gioco.giu.conpad #impegni{top:226px}@media(max-width:1130px){#gioco.giu #angolo{top:84px;right:156px}}
+@media(max-width:760px){#gioco.giu:not(.aperto) #mappa{width:96px;height:96px}#gioco.giu #impegni{top:190px}#gioco.giu #angolo{right:120px}}
+.primi{box-shadow:inset 4px 0 0 var(--acqua)}
+dialog.carta{width:min(860px,96vw);max-height:96vh;padding:16px;overflow:hidden}.carta .testa{display:flex;align-items:center;gap:12px;margin-bottom:12px}.carta h2{margin:0;flex:1}.carta .scelte{margin:0;display:flex;gap:4px}.carta .scelte button{padding:9px 13px;background:var(--prugna)}.carta .scelte .si{background:var(--brace);color:#2a1020}.carta canvas{display:block;margin:0 auto;touch-action:none;cursor:pointer}.carta .piede{display:flex;align-items:center;gap:8px;margin-top:12px}.carta .piede span{flex:1;font-size:18px}.carta .piede button:disabled{opacity:.35}
+dialog.carta .piede{position:static;padding:0;margin:12px 0 0}
