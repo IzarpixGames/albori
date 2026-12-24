@@ -4,6 +4,7 @@
 export const MURO = 4;
 // largo, profondo, tipo: 0 ingombra, 1 appeso, 2 steso a terra
 const M = {
+  lame_su: [2.4, 1.8, 2], lame_giu: [2.4, 1.8, 2], griglia: [3.6, 0, 1], porta_teschio: [3.8, 0, 1], trono_ossa: [4, 1.4], monte_oro: [4.4, 1.6], forziere_oro: [3.6, 1.5], forziere_tes: [3.4, 1.4], timone: [2.4, 0.8], bandiera_pir: [3.4, 0, 1], ossa: [3, 1], torcia: [0.9, 0, 1], idolo_sole: [2, 1], idolo_luna: [2, 1], idolo_teschio: [2, 1], idolo_pappagallo: [2, 1], masso: [3.2, 1], diario: [3.6, 1.2], stalagmiti: [3, 1], lastra: [3.8, 0, 1], polvere: [3, 1.2], cannone_pir: [3.6, 1.2], amache: [4, 1], cristalli: [2.8, 1],
   scrivania: [4.2, 1.5], scrivania2: [4, 1.5], sedia: [1.5, 0.8], riunioni: [9, 2.6], schedario: [1.5, 0.8], libreria: [3.8, 0.8], pianta: [1.7, 0.7], pianta2: [1.3, 0.7], acqua: [1.1, 0.7], distributore: [2, 0.9], stampante: [2.3, 1.1], server: [1.7, 0.9], divano: [4.2, 1.4], poltrona: [2.2, 1.2], tavolino: [2.4, 1.1], lavagna: [4, 0, 1], ascensore: [3.2, 0, 1], finestra: [4.6, 0, 1], quadro: [2.6, 0, 1], orologio: [1.1, 0, 1], cestino: [0.8, 0.5], attaccapanni: [1.3, 0.6], reception: [9, 1.8], lampada: [1.1, 0.5],
   sportelli: [10.5, 1.9], caveau: [5, 0, 1], caveau_ap: [5, 0, 1], lingotti: [3.6, 1.8], casse: [3, 1.6], cassette: [4.6, 0.7], postazione: [4.8, 1.6], schermo: [8.5, 0, 1], pressa: [4.2, 2], stampa: [5.6, 2], console: [6, 1.8], governatore: [5, 1.7], cordone: [2.6, 0.3], varco: [2.8, 0, 3], bancomat: [1.6, 0.9], colonna: [1.7, 1], statua: [2, 1.1], mappamondo: [6, 0, 1], divanetto: [4, 1.4], carrello: [2.2, 1.1], busto: [1.3, 0.8], bandiera: [1.5, 0.5], contasoldi: [3.6, 1.4], vetrina_monete: [2.6, 1.2],
   sbarre: [7, 0.5], branda: [3.2, 1.5], armadietti: [4, 0.8], interrogatorio: [3.6, 1.5], prove: [3.6, 0.9], rastrelliera: [3.8, 0, 1], bacheca: [3.8, 0, 1], stemma: [1.8, 0, 1], banco_polizia: [9.5, 1.8], giubbotti: [3.2, 0.9], radio: [3.8, 1.4], panca: [3.8, 0.9], banchetto: [2.4, 1.4], cattedra: [4.2, 1.5], lavagna_nera: [7, 0, 1], globo: [1.6, 0.8], laboratorio: [4.4, 1.5], tappeto_palestra: [4, 1.6, 2], canestro: [2.4, 0, 1], cavallina: [2.6, 1], pesi: [3, 1], pianoforte: [3, 1.2], mensa: [5.4, 2], scheletro: [1.3, 0.7],
@@ -16,6 +17,16 @@ const M = {
 export const MISURE = M;
 const S = (n, w, pav, mur, m, x = {}) => ({ n, w, pav, mur, m, ...x });
 const D = {
+  // la grotta del teschio (grotta.js): in basso l'ingresso e i massi, in mezzo le lame e gli idoli, in alto il capitano e il suo tesoro
+  grotta: [[18,
+    S('Tesoro del capitano', 24, 'roccia', 'roccia_m', 'torcia 3 2.9,bandiera_pir 12 3.3,torcia 21 2.9,monte_oro 4.4 7.6,monte_oro 19.4 7.4,cristalli 2.6 14.6,monte_oro 6 15.6,cristalli 21.4 15,forziere_oro 18 15.6', { d: 9, p: 'tesoro 12 10.6 2.8' }),
+    S('Ponte del capitano', 28, 'assi', 'roccia_m', 'torcia 4 2.9,bandiera_pir 9 3.3,trono_ossa 14 6.4,bandiera_pir 19 3.3,torcia 24 2.9,cannone_pir 4 6.6,timone 24.4 7,polvere 3.4 16.2,cannone_pir 24.4 16.2')],
+  [22,
+    S('Corridoio delle lame', 24, 'roccia', 'roccia_m', 'torcia 5 2.9,lastra 8.4 3.4,torcia 19 2.9,stalagmiti 2.4 6', { d: 7, s: [12] }),
+    S('Sala degli idoli', 28, 'roccia', 'roccia_m', 'torcia 5 2.9,lastra 9.6 3.4,lastra 18.4 3.4,torcia 23 2.9,idolo_sole 5 11,idolo_luna 11 11,idolo_teschio 17 11,idolo_pappagallo 23 11,cristalli 3 20.4,stalagmiti 25.4 6.4,amache 23 19.6,ossa 12 20.4', { s: [14], p: 'sole 5 12.4 2.1,luna 11 12.4 2.1,teschio 17 12.4 2.1,pappagallo 23 12.4 2.1,amaca 23 20.6 2.4' })],
+  [17,
+    S('Bocca del teschio', 24, 'roccia', 'roccia_m', 'torcia 7 2.9,torcia 17 2.9,lastra 21 3.4,diario 5.4 8.4,ossa 3 13,stalagmiti 21.4 6.6,stalagmiti 21 15.6,polvere 2.8 6.4', { s: [12], d: 11, u: 12, p: 'diario 5.4 9.8 2.3' }),
+    S('Galleria dei massi', 28, 'roccia', 'roccia_m', 'torcia 2.6 2.9,torcia 25.4 2.9,forziere_oro 25 8,cristalli 25.6 15.4,stalagmiti 2.4 6.2', { p: 'chiave 25 9.6 2.3' })]],
   // la banca di oggi: chi vuole decidere le monete viene accompagnato nella sala delle emissioni
   banca2: [[17,
     S('Zecca', 24, 'cemento', 'acciaio', 'pressa 5 9.5,pressa 11 9.5,stampa 18.5 9.5,contasoldi 6 14.5,contasoldi 11.5 14.5,carrello 16.5 14.5,casse 21 15,quadro 12 3.2,orologio 17 2.6', { d: 12, p: 'zecca 11.5 11.2 2.6', g: 'lavora 5 7 1,lavora 18.5 6.9 -1,lavora 6 12.6 1,giro 15 12 -1' }),

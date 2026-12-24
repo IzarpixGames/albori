@@ -29,7 +29,7 @@ const chiGuarda = (w, p) => (p.f?.q || (p.st === 'parla' && p.con)) && w._.id.ge
 // in due si parla a turno: uno racconta, l'altro ascolta
 export const parlaOra = (p, t) => !!p.con && (Math.floor(t / 2.6 + Math.min(p.id, p.con) * 0.37) % 2 === 0) === p.id < p.con;
 export function posa(d, w, R, p, v, e, mov, vista) {
-  if (!v) return null;
+  if (!v || p.id === w.giu && p.st === 'combatte') return null; // le armi di chi gioca le disegna mano.js
   const A = d.a, era = v?.era || 0, ve = +((R.ere[era]?.vesti || 'p1').slice(1)) || 1, f = p.s === 'f', k = v?.cul, bimbo = e < 12, vecchio = e > 58, fl = p.f, ok = (q) => (q && (q.fermo || A[q.n[0]]) && (q.fermo || q.n.length < 2 || A[q.n[1]]) ? q : null);
   if (fl?.k === 'presidio' && !mov) { const n = 'tr_' + guardiaDi(v, p); return p.st === 'combatte' ? ok({ n: [n + '_3', n + '_4'], gd: 1, v: 9, colpo: 1 }) : ok(uno(n + '_2')); } // chi sta di guardia
   const fi = figura(d, p, e); // le figure hanno i loro gesti

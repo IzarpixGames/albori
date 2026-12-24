@@ -84,7 +84,7 @@ function pensa(w, R, p, v) {
   if (p.car) { p.f = { k: 'riporta' }; if (!vai(w, p, ...deposito(w, R, v, p), true)) { p.car = null; p.att = 10; } return; }
   if (w._.bl[idx(p.x | 0, p.y | 0)] && !(barcaDi(v) && w.terra[idx(p.x | 0, p.y | 0)] <= T.ACQUA)) { const q = libera(w._.bl, p.x, p.y); if (q) { if (dist(q[0], q[1], p.x, p.y) > 0.8) { p.f = { k: 'esci' }; p.via = [q[0], q[1]]; p.vi = 0; return; } p.x = q[0]; p.y = q[1]; } } // si esce camminando, non di scatto
   if (p.fame > 58) { let c = null; for (const r of R.elRisorse) if (r.tipo === 'cibo' && v.m[r.id] >= 1 && (!c || rnd(w) < 0.45)) c = r.id; if (c) { p.f = { k: 'mangia', r: c }; if (vai(w, p, ...(p.fame < 80 && tavola(w, v, p) || deposito(w, R, v, p)), true)) return; if (p.fame > 90) { p.x = v.x + 1; p.y = v.y + 2.4; } } else if (p.fame > 88 && prob(w, 0.4) && !p.lamento) { emo(w, p, 'i_carne', 60); } }
-  if (h >= 21.4 || h < 5.4) { p.f = { k: 'dorme' }; const c = casaDi(w, p); const q = c ? porta(c) : [v.x + 1 + rf(w, -2.4, 2.4), v.y + 1.4 + rf(w, -1.2, 2)]; if (!vai(w, p, q[0], q[1], true)) { p.st = 'dorme'; p.att = 60; } return; }
+  if (h >= 21.4 || h < 5.4) { p.f = { k: 'dorme' }; const c = casaDi(w, p); const q = c ? porta(c) : [v.x + 1 + rf(w, -2.4, 2.4), v.y + 1.4 + rf(w, -1.2, 2)]; if (!vai(w, p, q[0], q[1], true)) { p.st = 'dorme'; p.att = 60; if (!c && v.era >= 3) p.dentro = 1; } return; }
   if (p.malato > 0 && prob(w, 0.5) && malato(w, v, p)) return; if (p.malato > 0 && prob(w, 0.8)) { p.f = { k: 'riposa' }; const c = casaDi(w, p); if (!vai(w, p, ...(c ? porta(c) : [v.x + 1, v.y + 2.5]), true)) p.att = 80; return; }
   if (abitudine(w, R, p, v, e, h)) return;
   if (h >= 18.8) return sera(w, R, p, v);
@@ -154,7 +154,7 @@ function arrivato(w, R, p, v) {
     case 'esplora': p.st = 'guarda'; p.att = 30; break;
     case 'prega': p.st = 'prega'; p.att = 80; emo(w, p, 'u_preghiera', 80); break;
     case 'mangia': p.st = 'mangia'; p.att = 14; break;
-    case 'dorme': p.st = 'dorme'; p.att = ri(w, 60, 110); p.dentro = casaDi(w, p) ? 1 : 0; break;
+    case 'dorme': p.st = 'dorme'; p.att = ri(w, 60, 110); p.dentro = casaDi(w, p) || v?.era >= 3 ? 1 : 0; break;
     case 'riposa': p.st = 'dorme'; p.att = 110; break;
     case 'svago': arrivoSvago(w, R, p, v); break; case 'abit': arrivoAbitudine(w, R, p, v); break;
     case 'parla': { p.st = 'parla'; p.att = ri(w, 40, 90); let q = null, bd = 2.1; for (const o of abitanti(w, v)) if (o !== p && !o.via && !o.dentro && (o.st === 'parla' || (o.st === 'guarda' && o.f?.k === 'parla'))) { const d = dist(o.x, o.y, p.x, p.y); if (d < bd) { bd = d; q = o; } } p.con = q ? q.id : 0; if (q) { p.dir = q.x < p.x ? -1 : 1; if (q.st !== 'parla' || !q.con || w._.id.get(q.con)?.st !== 'parla') { q.con = p.id; q.dir = -p.dir; q.st = 'parla'; } } else { p.st = 'guarda'; voltati(p, v.x + 1); } break; }
@@ -214,7 +214,7 @@ function compiuto(w, R, p, v) {
     }
     case 'prega': pratica(w, R, p, 'prega'); v.fav = lim(v.fav + 0.4, -100, 100); p.f = null; break;
     case 'mangia': { const r = R.risorse[f.r]; if (r) for (let k = 0; k < 4 && p.fame > 14 && v.m[f.r] >= 1; k++) { v.m[f.r] -= 1; p.fame = Math.max(0, p.fame - 38 * r.cibo * mod(v, 'cibo')); } p.f = null; break; }
-    case 'dorme': { const h = ora(w); p.dentro = 0; if (p.isp > w.t || prob(w, 0.3)) pratica(w, R, p, 'sogna', 0.7); if (h >= 21.4 || h < 5.4) { p.st = 'dorme'; p.att = 70; p.dentro = casaDi(w, p) ? 1 : 0; } else p.f = null; break; }
+    case 'dorme': { const h = ora(w); p.dentro = 0; if (p.isp > w.t || prob(w, 0.3)) pratica(w, R, p, 'sogna', 0.7); if (h >= 21.4 || h < 5.4) { p.st = 'dorme'; p.att = 70; p.dentro = casaDi(w, p) || v?.era >= 3 ? 1 : 0; } else p.f = null; break; }
     case 'parla': { parla(w, R, p, v); const q = p.con && w._.id.get(p.con); if (q && q.con === p.id && q.st === 'parla' && q.f?.k === 'parla') { q.st = 'guarda'; q.con = 0; voltati(q, v.x + 1); } p.con = 0; p.f = null; break; }
     case 'gioca': if (eta(w, p) < 13) pratica(w, R, p, 'gioca', 0.6); p.f = null; break;
     case 'riporta': for (const r in p.car || {}) if (p.car[r] > 0) deposita(w, R, v, r, p.car[r]); p.car = null; p.f = null; break;
