@@ -1,5 +1,6 @@
 // Le strade dentro i paesi: ogni porta trova la via più corta verso la piazza e le vie si uniscono fra loro. Niente monconi, niente case in mezzo.
 // Da qui passano anche carri e auto, e qui le bestie non si fermano.
+import { nelCampo } from './campi.js';
 import { L, T, idx, dentro, dist, lim } from './base.js';
 import { rotta, libera, percorso } from './strade.js';
 
@@ -12,7 +13,7 @@ export function maiBestie(w, x, y) { x |= 0; y |= 0; if (!dentro(x, y)) return t
 
 export function stradeCitta(w, R, v, quante = 2) {
   if (!v.sa.lastricato && !v.sa.asfalto) return; w.strade ||= new Uint8Array(L * L); const S = w.strade, bl = w._.bl, no = vietati(w, R), liv = v.sa.asfalto ? 2 : 1, c = libera(bl, v.x + 1.5, v.y + 3); if (!c) return; const m = idx(c[0] | 0, c[1] | 0);
-  const costo = (i) => (bl[i] || i % L < 2 || i % L > L - 3 ? 0 : S[i] ? 0.35 : no[i] ? 14 : w._.nodoA.has(i) ? 2 : 1), porte = new Set([m]); let via = false;
+  const costo = (i) => (bl[i] || nelCampo(w, i % L, (i / L) | 0) || i % L < 2 || i % L > L - 3 ? 0 : S[i] ? 0.35 : no[i] ? 14 : w._.nodoA.has(i) ? 2 : 1), porte = new Set([m]); let via = false;
   const miei = w.edifici.filter((e) => e.v === v.id && e.fatto && !R.edifici[e.k]?.centro && !R.edifici[e.k]?.piano && dist(e.x, e.y, v.x, v.y) < 46).sort((a, b) => dist(a.x, a.y, v.x, v.y) - dist(b.x, b.y, v.x, v.y));
   for (const e of miei) porte.add(porta(e));
   for (const e of miei) { if (quante <= 0) break; const i = porta(e); if (S[i] || bl[i] || w.t < (e.sv || 0)) continue; quante--; const p = rotta(i, m, costo, true, 5000, 0.35); if (!p || p.length > 80) { e.sv = w.t + 5760 * 8; continue; } for (const j of p) { if (no[j]) continue; if (S[j] < liv) S[j] = liv; w.usura[j] = Math.max(w.usura[j], 12); if (w._.nodoA.has(j)) via = true; } }

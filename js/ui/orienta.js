@@ -1,5 +1,5 @@
 // Dove sono e dove vado: la mappa di chi è sceso, le frecce ai bordi dello schermo, il segnaposto e i primi passi.
-import * as G from '../sim/giocatore.js'; import { L, idx, dist, lim } from '../sim/base.js'; import { COLORI } from './disegno.js'; import { escape as E } from './testi.js'; import * as Q from '../sim/richieste.js';
+import * as G from '../sim/giocatore.js'; import { L, idx, dist, lim } from '../sim/base.js'; import { COLORI } from './disegno.js'; import { escape as E } from './testi.js'; import * as Q from '../sim/richieste.js'; import * as Im from '../sim/imprese.js';
 
 const $ = (s) => document.querySelector(s), SCURO = '#21122f', CREMA = '#fff1dc', BRACE = '#ffb765', CORALLO = '#ff7a45', ACQUA = '#63d6bf', LILLA = '#cdb4e6';
 export const ICONE = { bimbo: 'u3_14', bestia: 'u3_15', cura: 'u3_16', voce: 'u3_13', cibo: 'u2_cibo', mat: 'u2_materiali' };
@@ -42,6 +42,7 @@ export function creaOrienta(q, o) {
   function mete(w, R, p) {
     const l = [], metti = (x) => x.m && l.push({ x: x.m.x, y: x.m.y, ...x }); if (segna) l.push({ x: segna.x, y: segna.y, k: 'segno', c: CORALLO });
     for (const i of p.imp || []) { let m = Q.meta(w, R, p, i); if (!m && i.r) m = trova(w, R, p, i.r); if (!m && i.k === 'bimbo') { const b = w._.id.get(i.q); if (b) m = zona(b); } metti({ m, k: 'imp', c: BRACE, ic: ICONE[i.k] }); }
+    if (p.impresa) { let m = Im.meta(w, R, p); if (!m && p.impresa.k === 'fame') m = trova(w, R, p, 'cibo'); if (m) metti({ m, k: 'impresa', c: CORALLO, ic: Im.icona(p.impresa) }); }
     if (manca) { if (haDi(R, p, manca.r) >= manca.n) manca = null; else metti({ m: trova(w, R, p, manca.r), k: 'manca', c: BRACE, ic: R.risorse[manca.r]?.icona }); }
     if (!p.int) { let b = null, bd = 46; for (const o of w.pirati || []) if (o.hp > 0 && !o.mio && o.s !== 'tana') { const d = dist(o.x, o.y, p.x, p.y); if (d < bd) { bd = d; b = o; } } if (b) metti({ m: b, k: 'pirata', c: CORALLO, ic: 'vo_18' }); let mia = null, md = 1e9; for (const o of [...(w.mezzi || []), ...(w.pirati || []), ...(w.carri || [])]) if (o.mio === p.id && !o.chi && o.hp !== 0) { const d = dist(o.x, o.y, p.x, p.y); if (d > 7 && d < md) { md = d; mia = o; } } if (mia) metti({ m: mia, k: 'mezzo', c: ACQUA, ic: 'vo_19' }); }
     const g = passo(w, R, p); if (g?.m) metti({ m: g.m, k: 'passo', c: ACQUA, ic: g.ic }); const h = casa(w, p); if (h && dist(h.x, h.y, p.x, p.y) > 9) metti({ m: h, k: 'casa', c: ACQUA });
@@ -102,5 +103,5 @@ export function creaOrienta(q, o) {
     c.onpointerup = (e) => { const f = t; t = null; if (!f || f.m > 7) return; const k = S.lato / lato(); let x = S.x + (e.offsetX - lato() / 2) * k, y = S.y + (e.offsetY - lato() / 2) * k; const r = 16 * k; let bd = r; for (const v of [...w.villaggi.filter((v) => w._.pop.get(v.id)?.length).map((v) => ({ x: v.x + 0.5, y: v.y + 2.5 })), ...mete(w, q.R(), p).l]) { const z = dist(v.x, v.y, x, y); if (z < bd) { bd = z; S.s = { x: v.x, y: v.y }; } } if (bd === r) S.s = { x: lim(x, 1, L - 2), y: lim(y, 1, L - 2) }; rifai(); };
     const via = () => D.close(); D.addEventListener('close', () => { D.classList.remove('carta'); carta = 0; }, { once: true }); D.querySelector('[data-no]').onclick = via; D.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => { S.lato = +b.dataset.l; if (S.lato < L && !S.s) { S.x = p.x; S.y = p.y; } rifai(); })); D.querySelector('[data-segna]').onclick = () => { vai(S.s, true); via(); }; D.querySelector('[data-vai]').onclick = () => { via(); vai(S.s); }; rifai();
   }
-  return { vai, azzera, cerca, comincia, disegna, tocca, segue, aMano, chip: () => testo, clic, piccola, apri };
+  return { vai, azzera, cerca, comincia, disegna, tocca, segue, aMano, chip: () => testo, primi: () => !!passi, clic, piccola, apri };
 }

@@ -1,5 +1,5 @@
 // I villaggi: scorte, lavori da fare, costruzioni, sapere, fede, rapporti con gli altri.
-import { modSvolta, svolta } from './svolte.js'; import { MOD as MOD_MAGHI } from './maghi.js'; import { modScuole } from './scuole.js'; import { armato } from './mestieri.js'; import { cambiaRamo } from './rami.js';
+import { diVolo, schieraVoli, assegna, sfoltisciPaese } from './campi.js'; import { modSvolta, svolta } from './svolte.js'; import { MOD as MOD_MAGHI } from './maghi.js'; import { modScuole } from './scuole.js'; import { armato } from './mestieri.js'; import { cambiaRamo } from './rami.js';
 import { INGOMBRI } from './ingombri.js';
 import { L, GIORNO, STAGIONE, ANNO, T, POP_MAX, VIL_MAX, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta, anno, stagione, affinita as calcolaAff, destino } from './base.js';
 import { calpestabile } from './mondogen.js'; import { approdo } from './viaggi.js';
@@ -153,7 +153,7 @@ export function pianifica(w, R, v) {
     const case_ = R.elEdifici.filter((d) => d.letti && sa(v, d.serve) && ottiene(d)).sort((a, b) => b.grado - a.grado);
     if (case_.length && lib < 2) cand.push({ d: case_[0], p: 5 + (lib < 0 ? 2 : 0) });
     if (case_.length && lib >= 0) { const vecchia = miei.filter((e) => e.fatto && R.edifici[e.k].letti && R.edifici[e.k].grado < case_[0].grado).sort((a, b) => R.edifici[a.k].grado - R.edifici[b.k].grado)[0]; if (vecchia) cand.push({ d: case_[0], p: 2.3, su: vecchia.id }); }
-    for (const d of R.elEdifici) { if (d.letti || d.centro || !sa(v, d.serve) || (d.luogo !== undefined && v.sec === undefined) || (d.svago && !(sport ??= vuoleSport(w, R, v, miei, pop))(d)) || pop < (d.da || 0) || (d.cultura && !d.cultura.includes(v.cul)) || (d.fino && v.sa[d.fino]) || (d.mondo && w.mon?.sede !== v.id) || (d.solo && !(d.solo === 'mag' && v.mag)) || (d.meraviglia && !(opere ||= opereLibere(w, R, v)).has(d.id))) continue; const n = conta[d.id] || 0, max = d.unico ? 1 : Math.ceil(pop / (d.ogni || 40)); if (n >= max || !ottiene(d)) continue; cand.push({ d, p: d.prio * (n ? 0.8 : d.svago?.g === 'calcio' ? 2.2 : /^(cp|ci|pz)_/.test(d.id) ? 1.45 : 1) }); }
+    const pieno = miei.length >= tettoEd(v, pop); for (const d of R.elEdifici) { if (pieno && !d.unico && !d.mondo && !d.meraviglia) continue; if (d.letti || d.centro || !sa(v, d.serve) || (d.luogo !== undefined && v.sec === undefined) || (d.svago && !(sport ??= vuoleSport(w, R, v, miei, pop))(d)) || pop < (d.da || 0) || (d.cultura && !d.cultura.includes(v.cul)) || (d.fino && v.sa[d.fino]) || (d.mondo && w.mon?.sede !== v.id) || (d.solo && !(d.solo === 'mag' && v.mag)) || (d.meraviglia && !(opere ||= opereLibere(w, R, v)).has(d.id))) continue; const n = conta[d.id] || 0, max = d.unico || diVolo(d) ? 1 : Math.ceil(pop / (d.ogni || 40)); if (n >= max || !ottiene(d)) continue; cand.push({ d, p: d.prio * (n ? 0.8 : d.svago?.g === 'calcio' ? 2.2 : /^(cp|ci|pz)_/.test(d.id) ? 1.45 : 1) }); }
     if (!cand.length) return; cand.sort((a, b) => b.p * rf(w, 0.8, 1.2) - a.p * rf(w, 0.8, 1.2)); v.piano = { k: cand[0].d.id, su: cand[0].su, t: w.t }; w._.lav.delete(v.id);
   }
   const d = R.edifici[v.piano.k]; if (!d) { v.piano = null; return; } if (!Object.entries(d.costo).every(([r, n]) => (v.m[r] || 0) >= n)) return;
@@ -170,30 +170,36 @@ export function opereLibere(w, R, v) {
   const l = R.elEdifici.filter((d) => d.meraviglia && !alzate.has(d.id) && sa(v, d.serve) && (!d.cultura || d.cultura.includes(v.cul)) && !(d.fino && v.sa[d.fino])).map((d) => [d.id, destino(w, `op:${v.id}:${d.id}`) + (d.cultura ? 0.35 : 0) + (d.serve ? 0.1 : 0)]).sort((a, b) => b[1] - a[1]); return new Set(l.slice(0, 3).map((q) => q[0]));
 }
 // il disegno di un edificio è più largo e più alto della sua base: quanto si coprirebbero due vicini, in caselle quadrate rispetto al più piccolo
-const sagoma = (k, x, y, a, b) => { const q = INGOMBRI[k] || [a, b]; const W = Math.max(q[0], a), H = Math.max(q[1], b); return [x + a / 2 - W / 2, y + b - H, x + a / 2 + W / 2, y + b]; };
-const ARIA = 0.55; // l'aria che si lascia intorno a ogni edificio, in caselle
-export function coperto(w, k, x, y, a, b, io) {
+export const sagoma = (k, x, y, a, b) => { const q = INGOMBRI[k] || [a, b]; const W = Math.max(q[0], a), H = Math.max(q[1], b); return [x + a / 2 - W / 2, y + b - H, x + a / 2 + W / 2, y + b]; };
+// l'aria che si lascia intorno a ogni edificio, in caselle: di più quando ci sono strade vere
+const ariaDi = (v) => (!v ? 0.55 : v.era >= 5 ? 1.25 : v.era >= 3 ? 0.9 : 0.6);
+// quanti edifici servono a un popolo: oltre, non si costruisce più
+export const tettoEd = (v, pop) => Math.round(14 + pop * (v.era >= 5 ? 0.62 : 0.8));
+export function coperto(w, k, x, y, a, b, io, v) {
+  const ARIA = ariaDi(v);
   const s = sagoma(k, x, y, a, b); s[0] -= ARIA; s[1] -= ARIA * 0.6; s[2] += ARIA; s[3] += ARIA * 0.6; let t = 0; for (const e of w.edifici) { if (e === io || e.x > s[2] + 6 || e.x + e.w < s[0] - 6 || e.y > s[3] + 9 || e.y + e.h < s[1] - 1) continue; const q = sagoma(e.k, e.x, e.y, e.w, e.h); q[0] -= ARIA; q[1] -= ARIA * 0.6; q[2] += ARIA; q[3] += ARIA * 0.6; const l = Math.min(s[2], q[2]) - Math.max(s[0], q[0]), h = Math.min(s[3], q[3]) - Math.max(s[1], q[1]); if (l > 0.25 && h > 0.25) t = Math.max(t, l * h / Math.min((s[2] - s[0]) * (s[3] - s[1]), (q[2] - q[0]) * (q[3] - q[1]))); } return t;
 }
 // chi sta addosso a un altro si sposta: uno per volta, a fine stagione
 export function riordina(w, R, v) {
-  let e = null, m = 0.12; for (const q of w.edifici) { const d = R.edifici[q.k]; if (q.v !== v.id || !q.fatto || !d || d.centro || d.piano || d.svago || d.vicino === 'acqua' || q.stretto > w.t || q.id === w._.id.get(w.giu)?.int?.e || w.mezzi.some((z) => z.b === q.id)) continue; const c = coperto(w, q.k, q.x, q.y, q.w, q.h, q); if (c > m) { m = c; e = q; } } if (!e) return null;
-  const d = { ...R.edifici[e.k], dim: [e.w, e.h] }, r = d.raggio || 3; let p = null; for (let k = 0; k < 6; k++) { d.raggio = r + k * 7; p = trovaPosto(w, R, v, d); if (p && coperto(w, e.k, p.x, p.y, e.w, e.h, e) <= (k < 3 ? Math.min(0.12, m * 0.6) : Math.max(0.12, m * 0.45))) break; p = null; } if (!p) { e.stretto = w.t + ANNO * 4; return false; }
+  let e = null, m = 0.12; for (const q of w.edifici) { const d = R.edifici[q.k]; if (q.v !== v.id || !q.fatto || !d || d.centro || d.piano || d.svago || d.vicino === 'acqua' || diVolo(d) || q.stretto > w.t || q.id === w._.id.get(w.giu)?.int?.e || w.mezzi.some((z) => z.b === q.id && z.k !== 'mongolfiera')) continue; const c = coperto(w, q.k, q.x, q.y, q.w, q.h, q, v); if (c > m) { m = c; e = q; } } if (!e) return null;
+  const d = { ...R.edifici[e.k], dim: [e.w, e.h] }, r = d.raggio || 3; let p = null; for (let k = 0; k < 6; k++) { d.raggio = r + k * 7; p = trovaPosto(w, R, v, d); if (p && coperto(w, e.k, p.x, p.y, e.w, e.h, e, v) <= (k < 3 ? Math.min(0.12, m * 0.6) : Math.max(0.12, m * 0.45))) break; p = null; } if (!p) { e.stretto = w.t + ANNO * 4; return false; }
   e.x = p.x; e.y = p.y; w.nodi = w.nodi.filter((n) => !(n.x >= e.x - 1 && n.x <= e.x + e.w && n.y >= e.y && n.y <= e.y + e.h)); w._.sporco = true; return true;
 }
 // i paesi nati prima di questa regola fanno spazio una volta sola, quando si riapre il mondo
-export function arieggia(w, R, passi) { let n = 0; for (const v of w.villaggi) { if (!abitanti(w, v).length || v.al) continue; for (let i = 0; i < passi; i++) { const q = riordina(w, R, v); if (q === null) break; if (q) n++; } } return n; }
+export function arieggia(w, R, passi) { let n = 0; for (const v of w.villaggi) { if (!abitanti(w, v).length || v.al) continue; for (let i = 0; i < passi; i++) { const q = riordina(w, R, v); if (q === null) break; if (q) n++; } sfoltisciPaese(w, R, v, 6); } return n; }
+const inCampo = (w, x, y, a, b) => w.villaggi.some(({ av: c }) => c && x < c.x + c.w + 1 && x + a + 1 > c.x && y < c.y + c.h + 5 && y + b > c.y - 1); // sulle piste non si costruisce
 export function trovaPosto(w, R, v, d) {
+  if (v.av && diVolo(d)) return { x: v.av.x + 1, y: v.av.y + 7 - d.dim[1] }; // poi schiera() lo mette in fila
   const [a, b] = d.dim, C = cultura(v), r0 = (d.raggio || 3) * (d.letti ? C.sparso : 1), bl = w._.bl, acq = d.vicino === 'acqua', nave = d.mezzo && d.mezzo !== 'barca' && R.mezzi[d.mezzo]?.via === 'acqua', z = w._.zona[idx(v.x, v.y)]; let best = null, bp = 1e9, largo = 0.8; const gy = v.era >= 4 && !d.piano ? 2 : 1; for (const e of w.edifici) if (e.v === v.id) largo += 0.018; largo = lim(largo, 1.1, 2.3); // una città piena si allarga
   for (let k = 0; k < (a > 3 ? 300 : 170); k++) {
     const r = r0 + rnd(w) * (4 + k * 0.09) * C.sparso * largo, an = rnd(w) * Math.PI * 2; let x = Math.round(v.x + 1 + Math.cos(an) * r * 1.15 - a / 2), y = Math.round(v.y + 1 + Math.sin(an) * r - b / 2);
     if (C.griglia && !d.piano) { x = v.x + 1 + Math.round((x - v.x - 1) / 3) * 3; y = v.y + 1 + Math.round((y - v.y - 1) / 3) * 3; } // le sabbie: isolati in fila e vicoli dritti
-    if (x < 3 || y < 3 || x + a > L - 4 || y + b > L - 4) continue; let ok = true, riva = false, alberi = 0;
+    if (x < 3 || y < 3 || x + a > L - 4 || y + b > L - 4 || inCampo(w, x, y, a, b)) continue; let ok = true, riva = false, alberi = 0;
     for (let Y = y - 1; Y <= y + b && ok; Y++) for (let X = x - 1; X <= x + a && ok; X++) { const i = idx(X, Y), dentroP = X >= x && X < x + a && Y >= y && Y < y + b; if (dentroP && (bl[i] || w._.zona[i] !== z || w._.viaC?.[i] || w.strade?.[i])) ok = false; if (!dentroP && w.terra[i] <= T.ACQUA) { if (Y === y + b && X >= x && X < x + a) ok = false; riva = true; } if (!dentroP && bl[i] && !(w.terra[i] <= T.ACQUA)) ok = false; if (dentroP) { const n = w._.nodoA.get(i); if (n) { if (R.nodi[n.k].albero) alberi++; else if (!R.nodi[n.k].decoro) ok = false; } } }
     if (!ok || (acq && !riva) || (nave && !approdo(w, x + a / 2, y + b, 14))) continue;
     for (const e of w.edifici) if (x - 1 < e.x + e.w && x + a + 1 > e.x && y - gy < e.y + e.h && y + b + gy > e.y) { ok = false; break; } if (!ok) continue;
     let piazza = 0; const mio = d.mondo || d.id === 'braciere'; for (const e of w.edifici) { if (R.edifici[e.k]?.mondo || e.k === 'braciere') { if (x < e.x + e.w + 1 && x + a > e.x - 1 && y < e.y + e.h + 3 && y + b > e.y + e.h - 1) piazza += 60; } if (mio && e.x < x + a + 1 && e.x + e.w > x - 1 && e.y < y + b + 3 && e.y + e.h > y + b - 1) piazza += 30; } // davanti al Braciere e alla banca resta libero
-    const p = piazza + r + alberi * 0.7 * (C.sparso > 0.9 ? 0.6 : 1) + rnd(w) * 2.4 + (acq ? 0 : C.riva ? (riva ? -3.5 : 1.5) : riva ? 1 : 0) + (bp < r ? 0 : coperto(w, d.id, x, y, a, b) * 110); if (p < bp) { bp = p; best = { x, y }; }
+    const p = piazza + r + alberi * 0.7 * (C.sparso > 0.9 ? 0.6 : 1) + rnd(w) * 2.4 + (acq ? 0 : C.riva ? (riva ? -3.5 : 1.5) : riva ? 1 : 0) + (bp < r ? 0 : coperto(w, d.id, x, y, a, b, null, v) * 110); if (p < bp) { bp = p; best = { x, y }; }
   }
   return best;
 }
@@ -202,7 +208,7 @@ export function finito(w, R, e) {
   if (!v.fatti[e.k]) { v.fatti[e.k] = 1; const q = minuscolo(d), f = q.sesso === 'f', T_ = plurale(q.nome) ? [`A ${v.nome} arrivano ${f ? 'le prime' : 'i primi'} ${q.nome}.`] : [`A ${v.nome} si alza ${il(q)}, ${f ? 'la prima' : 'il primo'} del villaggio.`, `Giorni di fatica, poi a ${v.nome} c'è ${un(q)}.`, `${Su(un(q))} ${f ? 'nuova' : 'nuovo'} a ${v.nome}: per un po' tutti passano a guardar${f ? 'la' : 'lo'}.`, `${v.nome} ha ${f ? 'la sua prima' : 'il suo primo'} ${q.nome}.`];
     if (d.meraviglia) racconta(w, 'meraviglia', 3, `${d.racconto || `A ${v.nome} finisce una grande opera: ${q.nome}.`}`.replaceAll('{villaggio}', v.nome), { x: e.x + e.w / 2, y: e.y + e.h / 2 }, 0, { tit: d.nome }), v.umore = Math.min(100, v.umore + 8); else racconta(w, 'costruzione', d.unico || d.grado > 3 ? 2 : 1, T_[Math.floor(rnd(w) * T_.length)], { x: e.x, y: e.y }); }
   for (const k of (d.mezzi || []).slice(1)) w.mezzi.push({ id: w.prossimo++, k, b: e.id, v: v.id, x: e.x + e.w / 2, y: e.y + e.h + 0.5, tx: null, ty: null, att: 60 + Math.floor(rnd(w) * 500) });
-  if (d.mezzo) { w.mezzi.push({ id: w.prossimo++, k: d.mezzo, b: e.id, v: v.id, x: e.x + e.w / 2, y: e.y + e.h + 0.5, tx: null, ty: null, att: 60 }); const pr = !(w.visti_mezzi ||= {})[d.mezzo]; w.visti_mezzi[d.mezzo] = 1; const M = R.mezzi[d.mezzo]; racconta(w, 'mezzo', pr ? 3 : 1, pr ? `È ${primoDi(M)} del mondo, e parte da ${v.nome}.` : `A ${v.nome} c'è ${un(M)}, pront${M.sesso === 'f' ? 'a' : 'o'} a partire.`, { x: e.x, y: e.y }); }
+  if (diVolo(d) && v.av) schieraVoli(w, R, v); if (d.mezzo) { w.mezzi.push({ id: w.prossimo++, k: d.mezzo, b: e.id, v: v.id, x: e.x + e.w / 2, y: e.y + e.h + 0.5, tx: null, ty: null, att: 60 }); const pr = !(w.visti_mezzi ||= {})[d.mezzo]; w.visti_mezzi[d.mezzo] = 1; const M = R.mezzi[d.mezzo]; racconta(w, 'mezzo', pr ? 3 : 1, pr ? `È ${primoDi(M)} del mondo, e parte da ${v.nome}.` : `A ${v.nome} c'è ${un(M)}, pront${M.sesso === 'f' ? 'a' : 'o'} a partire.`, { x: e.x, y: e.y }); if (M.via === 'aria') assegna(w, R, v); }
 }
 
 // ---- una volta al giorno ----

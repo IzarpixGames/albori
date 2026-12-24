@@ -34,7 +34,7 @@ export const haCannoni = (w, R, q) => !!q && (!q.k || (tipo(R, q).via === 'acqua
 // quello che si può prendere con la forza: navi in mare o all'ormeggio, e quello che vola quando è a terra
 export const abbordabile = (w, R, p, q) => { const d = tipo(R, q); return !!d && !q.chi && q.mio !== p.id && !p.pena && q.hp !== 0 && (!q.k || q.v !== p.v) && (d.via === 'acqua' ? w.terra[idx(q.x | 0, q.y | 0)] <= T.ACQUA : d.via === 'aria' && q.tx === null); };
 export const guidabile = (w, R, p, q) => { const d = tipo(R, q); if (!d || q.chi) return false; if (q.mio) return q.mio === p.id; if (!q.k) return false; if (d.via === 'aria') return q.v === p.v && q.tx === null; return q.v === p.v && !q.via && !(d.via === 'acqua' && (q.fuori || w.terra[idx(q.x | 0, q.y | 0)] > T.ACQUA)); };
-export function sali(w, R, p, q) { const d = tipo(R, q); p.monta = 0; p.guida = { t: d.via === 'acqua' ? 'nave' : d.via === 'aria' ? 'aria' : 'carro', id: q.id }; p.nave = q.id; p.x = q.x; p.y = q.y; q.chi = p.id; q.via = null; q.st = null; q.o = 0; q.tx = q.ty = null; return true; }
+export function sali(w, R, p, q) { const d = tipo(R, q); p.monta = 0; p.guida = { t: d.via === 'acqua' ? 'nave' : d.via === 'aria' ? 'aria' : 'carro', id: q.id }; p.nave = q.id; p.x = q.x; p.y = q.y; q.chi = p.id; q.via = null; q.st = null; q.o = 0; q.tx = q.ty = null; q.vp = null; if (d.via === 'aria') q.h = 0; return true; }
 // chi guida in acqua può scendere solo vicino a riva
 export function riva(w, p) { const q = libera(w._.bl, p.x, p.y); return q && dist(q[0], q[1], p.x, p.y) < 5 && w.terra[idx(q[0] | 0, q[1] | 0)] > T.ACQUA ? q : null; }
 export function scendiDa(w, R, p, forza) {

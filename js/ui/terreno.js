@@ -2,7 +2,7 @@
 import { L, T, idx, stagione } from '../sim/base.js'; import { scartoStagione } from '../sim/cielo.js';
 export const PZ = 16, SUB = 16; export let N = L / PZ; // SUB = pixel di terra per casella
 const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-const PAL = {
+export const PAL = {
   [T.ABISSO]: ['#28376f', '#2b3c78', '#2f4382', '#36508f'], [T.ACQUA]: ['#2f6a96', '#3377a0', '#3a87aa', '#4fa3b8'], [T.SABBIA]: ['#e8bf8c', '#f0cb99', '#f6d7a8', '#fbe4bd'],
   [T.ERBA]: ['#3a8f7c', '#439b85', '#4ea78d', '#6bbd9b'], [T.BOSCO]: ['#2b766c', '#318074', '#388a7b', '#4a9c88'], [T.SECCA]: ['#b9a066', '#c5ab6f', '#cfb67a', '#dcc68e'],
   [T.DESERTO]: ['#dd9f74', '#e6ab7f', '#edb78b', '#f5c89f'], [T.TUNDRA]: ['#7f9c96', '#8aa79f', '#96b2a8', '#a9c2b5'], [T.NEVE]: ['#c9cdee', '#dadef6', '#e9ecfb', '#f7f8ff'],

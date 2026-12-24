@@ -33,6 +33,7 @@ export function cambiaGoverno(w, R, v, g, chi) { // chi: 'dio', 'crisi', 'tempo'
   if (g === 11 && chi === 'dio') for (const [k, q] of inGuerra(w, v)) pace(w, v, w._.vil.get(+k.split(':').find((i) => i !== String(v.id))), q);
   return true;
 }
+export const firmaPace = (...a) => pace(...a);
 function pace(w, v, o, g) { g.fine = w.t; if (o) { v.rel[o.id] = o.rel[v.id] = 5; racconta(w, 'alleanza', 3, `${v.nome} e ${o.nome} firmano la pace. La guerra ${g.nome} finisce su un foglio, e non in un campo.`, centro(v), 0, { tit: 'Si firma la pace' }); } }
 
 // ---- le decisioni di chi guarda, al Braciere ----
