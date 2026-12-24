@@ -88,7 +88,7 @@ function regola(ms, dt) {
 } addEventListener('resize', misura); misura();
 const minZ = () => Math.min(tela.width, tela.height) / (L * 32) * 0.97;
 function giro(ora_) {
-  requestAnimationFrame(giro); const dt = Math.min(0.1, (ora_ - ultimo) / 1000); ultimo = ora_; if (!w || lavora) return; if (w.giu && ui.gela > ora_ && !Gi.inCabina()) return; // un colpo andato a segno ferma tutto per un attimo
+  requestAnimationFrame(giro); const dt = Math.min(0.1, (ora_ - ultimo) / 1000); ultimo = ora_; if (!w || lavora) return; if (w.giu && ui.gela > ora_ && ora_ > ui.gela - 45 && !Gi.inCabina()) return; // un colpo andato a segno ferma tutto per un attimo
   try {
     if (!$('#finestra').open) { acc += dt * TPS * ui.vel; const t0 = performance.now(); let n = 0; while (acc >= 1) { tick(w, R); acc--; n++; if (performance.now() - t0 > (ui.vel >= 50 ? 14 : 9)) { acc = Math.min(acc, 1); break; } } if (n) msPasso += ((performance.now() - t0) / n - msPasso) * Math.min(0.2, n * 0.02); if (troppo(ui.vel)) { iniziaCorsa(ui.vel); return; } }
     tasti(dt); if (w.giu && ui.vel && !$('#finestra').open && !Gi.inCabina()) cammina(w, R, dt * TPS * ui.vel); if (ui.segui && ui.scelto && !ui.scelto.morto && !ui.scelto.morta) { const p = dis.pos.get(ui.scelto.id) || ui.scelto; cam.x += (p.x - cam.x) * Math.min(1, dt * 6); cam.y += (p.y - 0.6 - cam.y) * Math.min(1, dt * 6); } if (ui.volo) { const k = Math.min(1, dt * 5); cam.x += (ui.volo.x - cam.x) * k; cam.y += (ui.volo.y - cam.y) * k; if (ui.volo.z) cam.z += (ui.volo.z - cam.z) * k; if (Math.hypot(ui.volo.x - cam.x, ui.volo.y - cam.y) < 0.05) ui.volo = null; }
@@ -97,7 +97,7 @@ function giro(ora_) {
 }
 dis.suTuono = (k) => Su.tuono(k); { // i rumori del mondo arrivano da dove succedono: più lontani, più piano
   const da = (x, y, v = 1) => { if (x === undefined) return { v: v * 0.6 }; const io = w?.giu && w._.id.get(w.giu), ox = io && !io.int ? io.x : cam.x, oy = io && !io.int ? io.y : cam.y, mz = tela.width / 64 / cam.z, r = Math.max(14, io ? 20 : mz * 1.3), d = Math.hypot(x - ox, y - oy); return { v: v * Math.max(0, 1 - d / r) ** 1.4 * (io ? 1 : Math.min(1, 0.35 + cam.z / ui.dpr * 0.5)), pan: (x - cam.x) / Math.max(6, mz) * 0.7 }; };
-  dis.suSparo = (k, x, y, mia) => { if (w && ui.vel && ui.vel <= 5) Su.sparo(k, mia ? { v: 1 } : da(x, y, 0.85)); }; dis.effetto = (n, x, y, v) => { if (w && ui.vel && ui.vel <= 5) Su.suona(n, da(x, y, v)); };
+  dis.suSparo = (k, x, y, mia, n) => { if (k === 'pugni') return void Su.suona('lancio', { v: 0.7 }); if (w && ui.vel && ui.vel <= 5) Su.sparo(k, mia ? { v: 1 } : da(x, y, 0.85)); }; dis.effetto = (n, x, y, v) => { if (w && ui.vel && ui.vel <= 5) Su.suona(n, da(x, y, v)); };
 }
 // che musica ci vuole adesso, e che rumori di fondo
 const attorno = { t: 0, acqua: 0, citta: 0 };

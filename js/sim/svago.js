@@ -2,7 +2,7 @@
 import { L, GIORNO, ANNO, T, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta, ora, stagione } from './base.js';
 import { vai, emo } from './favilli.js';
 import { abitanti, pratica, trovaPosto } from './villaggi.js'; import { maiBestie } from './vie.js';
-import { tempLocale } from './cielo.js';
+import { tempLocale } from './cielo.js'; import { alMargine } from './strade.js';
 import { racconta } from './cronaca.js';
 import { portoDi } from './viaggi.js';
 
@@ -11,7 +11,7 @@ const vicino = (w, p, v, r, ok) => { let b = null, bd = r; for (const q of abita
 const f0 = (g, extra) => ({ k: 'svago', g, ...extra });
 // due persone: la seconda si ferma e aspetta, la prima le va incontro
 function incontro(w, p, q, g) { q.via = null; q.f = f0('attende', { q: p.id }); q.st = 'svago'; q.att = 170; q.dir = p.x < q.x ? -1 : 1; p.f = f0(g, { q: q.id }); const lato = p.x < q.x ? -0.75 : 0.75; if (vai(w, p, q.x + lato, q.y) || vai(w, p, q.x - lato, q.y)) return true; q.f = null; q.att = 5; return false; }
-const presso = (w, p, v, g, r0, r1, extra) => { for (let k = 0; k < 4; k++) { const a = rnd(w) * 6.28, r = rf(w, r0, r1), x = v.x + 1 + Math.cos(a) * r, y = v.y + 1.4 + Math.sin(a) * r * 0.8; p.f = f0(g, extra); if (vai(w, p, x, y)) return true; } return false; };
+const presso = (w, p, v, g, r0, r1, extra) => { for (let k = 0; k < 4; k++) { const a = rnd(w) * 6.28, r = rf(w, r0, r1), x = v.x + 1 + Math.cos(a) * r, y = v.y + 1.4 + Math.sin(a) * r * 0.8; p.f = f0(g, extra); if (vai(w, p, ...alMargine(w, x, y))) return true; } return false; };
 const neve = (w, p) => tempLocale(w, p.x, p.y) < -1;
 
 export function svagoBimbo(w, R, p, v, e) {
@@ -27,7 +27,7 @@ export function svagoBimbo(w, R, p, v, e) {
     default: return presso(w, p, v, g, 2, 7);
   }
 }
-const corri = (w, p, v) => { const a = rnd(w) * 6.28, r = rf(w, 2, 7); return vai(w, p, v.x + 1 + Math.cos(a) * r, v.y + 1.4 + Math.sin(a) * r * 0.8); };
+const corri = (w, p, v) => { const a = rnd(w) * 6.28, r = rf(w, 2, 7); return vai(w, p, ...alMargine(w, v.x + 1 + Math.cos(a) * r, v.y + 1.4 + Math.sin(a) * r * 0.8)); };
 const scegli = (w, c) => { let tot = 0; for (const q of c) tot += q[1]; let x = rnd(w) * tot; for (const q of c) { x -= q[1]; if (x <= 0) return q[0]; } return c[0]?.[0]; };
 function caneDi(w, p, v, r) { let b = null, bd = r; for (const q of w.bestie) { if (q.v !== v.id || (q.k !== 'cane' && q.k !== 'gatto') || q.pr || q.morta || q.coccola > w.t) continue; const d = Math.abs(q.x - p.x) + Math.abs(q.y - p.y); if (d < bd) { bd = d; b = q; } } return b; }
 function carezza(w, p, b) { p.f = f0('cane', { b: b.id }); b.via = null; b.tx = b.x; b.ty = b.y; b.att = 130; b.coccola = w.t + 130; return vai(w, p, b.x + (p.x < b.x ? -0.7 : 0.7), b.y); }

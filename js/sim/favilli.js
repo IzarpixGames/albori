@@ -3,7 +3,7 @@ import { corpoPersona, corpoBestia, arrivoCorpo, fineCorpo } from './corpi.js'; 
 import { compito, arrivoCompito, fineCompito } from './figure.js';
 import { abitudine, arrivoAbitudine, fineAbitudine, malato, pericolo, tavola, sepolto } from './abitudini.js';
 import { L, GIORNO, STAGIONE, ANNO, T, POP_MAX, rnd, rf, ri, prob, uno, lim, idx, dentro, dist, eta, ora, stagione } from './base.js';
-import { percorso, libera } from './strade.js';
+import { percorso, libera, alMargine } from './strade.js';
 import { racconta } from './cronaca.js';
 import { nomePersona } from './nomi.js';
 import { mod, abitanti, centro, deposita, pratica, scopri, insegna, trapela, lavori, finito, sa, capienza, metaPop } from './villaggi.js'; import { un, al, Su, primo as primoDi } from './parole.js';
@@ -77,7 +77,7 @@ export function tickFavillo(w, R, p) {
 }
 const casaDi = (w, p) => { const e = p.casa && w._.ed.get(p.casa); return e && e.fatto ? e : null; };
 const porta = (e) => [e.x + e.w / 2, e.y + e.h + 0.45];
-export function deposito(w, R, v, p) { let b = null, bd = dist(p.x, p.y, v.x + 1, v.y + 2.3); for (const e of w._.dep.get(v.id) || []) { const d = dist(p.x, p.y, ...porta(e)); if (d < bd) { bd = d; b = e; } } return b ? porta(b) : [v.x + 1 + rf(w, -1.3, 1.3), v.y + 1 + rf(w, 1, 1.7)]; }
+export function deposito(w, R, v, p) { let b = null, bd = dist(p.x, p.y, v.x + 1, v.y + 2.3); for (const e of w._.dep.get(v.id) || []) { const d = dist(p.x, p.y, ...porta(e)); if (d < bd) { bd = d; b = e; } } return b ? porta(b) : alMargine(w, v.x + 1 + rf(w, -1.3, 1.3), v.y + 1 + rf(w, 1, 1.7)); }
 
 function pensa(w, R, p, v) {
   const h = ora(w), e = eta(w, p); p.f = null; p.st = 'fermo'; p.dentro = 0; if (pericolo(w, R, p)) return;
@@ -94,8 +94,8 @@ function pensa(w, R, p, v) {
   lavora(w, R, p, v, e);
 }
 function bimbo(w, R, p, v, e) { if (e > 2.5 && prob(w, 0.72)) { if (svagoBimbo(w, R, p, v, e)) return; p.f = null; p.via = null; } gioca(w, p, v); }
-function gioca(w, p, v) { p.f = { k: 'gioca' }; const a = rnd(w) * 6.28, r = rf(w, 1.6, 6); if (!vai(w, p, v.x + 1 + Math.cos(a) * r, v.y + 1 + Math.sin(a) * r)) p.att = 30; }
-function sera(w, R, p, v) { if (p.fi && eta(w, p) > 15 && prob(w, 0.4)) { if (compito(w, R, p, v, true)) return; p.f = null; p.via = null; } if (ora(w) >= 18.8 && prob(w, 0.42)) { const e = eta(w, p); if (e >= 13 && svago(w, R, p, v, e, true)) return; p.f = null; p.via = null; } const a = Math.PI * (0.05 + rnd(w) * 0.9) * (prob(w, 0.8) ? 1 : -1), r = rf(w, 1.5, 2.9); p.f = { k: 'parla' }; if (!vai(w, p, v.x + 1 + Math.cos(a) * r * 1.2, v.y + 1.1 + Math.sin(a) * r)) p.att = 40; }
+function gioca(w, p, v) { p.f = { k: 'gioca' }; const a = rnd(w) * 6.28, r = rf(w, 1.6, 6); if (!vai(w, p, ...alMargine(w, v.x + 1 + Math.cos(a) * r, v.y + 1 + Math.sin(a) * r))) p.att = 30; }
+function sera(w, R, p, v) { if (p.fi && eta(w, p) > 15 && prob(w, 0.4)) { if (compito(w, R, p, v, true)) return; p.f = null; p.via = null; } if (ora(w) >= 18.8 && prob(w, 0.42)) { const e = eta(w, p); if (e >= 13 && svago(w, R, p, v, e, true)) return; p.f = null; p.via = null; } const a = Math.PI * (0.05 + rnd(w) * 0.9) * (prob(w, 0.8) ? 1 : -1), r = rf(w, 1.5, 2.9); p.f = { k: 'parla' }; if (!vai(w, p, ...alMargine(w, v.x + 1 + Math.cos(a) * r * 1.2, v.y + 1.1 + Math.sin(a) * r))) p.att = 40; }
 
 function lavora(w, R, p, v, e) {
   if (p.fi && e > 15) { if (prob(w, 0.42) && compito(w, R, p, v)) return; p.f = null; p.via = null; }
@@ -130,7 +130,7 @@ function inizia(w, R, p, v, j) {
   else if (j.k === 'prova') { const o = w.edifici.find((e) => e.v === v.id && e.fatto && (e.k === 'officina' || e.k === 'universita')) ; const [x, y] = o && prob(w, 0.6) ? porta(o) : [v.x + 1 + rf(w, -2, 2), v.y + 2.6]; if (!vai(w, p, x, y)) fallito(w, p); }
   else if (j.k === 'esplora') {
     const m = barcaDi(v), R1 = 16 + Math.min(34, (w.t - v.nato) / ANNO * 2 + 8); for (let k = 0; k < 9; k++) { const a = rnd(w) * 6.28, r = rf(w, 11, R1), x = v.x + Math.cos(a) * r, y = v.y + Math.sin(a) * r; if (dentro(x | 0, y | 0) && !w._.bl[idx(x | 0, y | 0)] && (m || w._.zona[idx(x | 0, y | 0)] === w._.zona[idx(v.x, v.y)]) && vai(w, p, x, y, true)) return; } fallito(w, p);
-  } else if (j.k === 'prega') { if (!vai(w, p, v.x + 1 + rf(w, -2.6, 2.6), v.y + 2 + rf(w, 0, 1.4))) fallito(w, p); }
+  } else if (j.k === 'prega') { if (!vai(w, p, ...alMargine(w, v.x + 1 + rf(w, -2.6, 2.6), v.y + 2 + rf(w, 0, 1.4)))) fallito(w, p); }
   else if (j.k === 'commercia') { const o = w._.vil.get(j.o); if (!o) return fallito(w, p); f.o = o.id; let r = null, q = 7; for (const k in v.m) if (v.m[k] > q && R.risorse[k]) { q = v.m[k]; r = k; } if (r) { const n = Math.min(8, v.m[r] * 0.35); v.m[r] -= n; f.r = r; f.q = n; } if (!vai(w, p, o.x + 1 + rf(w, -1.5, 1.5), o.y + 2.6, true)) { if (r) v.m[r] += f.q; (v.chiuse ||= {})[o.id] = w.t + ANNO * 2; w._.lav.delete(v.id); fallito(w, p); } }
 }
 const tempoLavoro = (p, v, a, base) => Math.max(8, Math.round(base * (1.75 - abilita(p, a) * 1.1) / mod(v, 'velocita.' + a))); // chi comincia è lento, chi ha pratica vola
@@ -210,7 +210,7 @@ function compiuto(w, R, p, v) {
       for (const b of w.bestie) if (!b.v && Math.abs(b.x - p.x) < 9 && Math.abs(b.y - p.y) < 9) v.visti['#' + b.k] = 1;
       for (const o of w.villaggi) if (o !== v && v.rel[o.id] === undefined && dist(o.x, o.y, p.x, p.y) < 14 && abitanti(w, o).length) { const r = rf(w, -12, 28); v.rel[o.id] = o.rel[v.id] = r; p.fama += 2; racconta(w, 'incontro', 3, `${p.nome} di ${v.nome} vede del fumo e trova ${o.nome}. ${r > 5 ? 'Si scambiano dei doni.' : 'Si guardano a lungo, senza avvicinarsi.'}`, p, p.id); }
       if (nuovo && nuovo.pacchetto !== 'albori') racconta(w, 'incontro', 2, `${p.nome} trova qualcosa che a ${v.nome} nessuno aveva mai visto.`, p, p.id); pratica(w, R, p, 'esplora'); f.g = (f.g || 0) + 1;
-      if (f.g < 3 && ora(w) < 15) { for (let k = 0; k < 5; k++) { const a = rnd(w) * 6.28, x = p.x + Math.cos(a) * rf(w, 6, 13), y = p.y + Math.sin(a) * rf(w, 6, 13); if (dentro(x | 0, y | 0) && !w._.bl[idx(x | 0, y | 0)] && vai(w, p, x, y, true)) return; } } p.f = null; vai(w, p, v.x + 1 + rf(w, -2, 2), v.y + 2.6, true) ? (p.f = { k: 'gioca' }) : 0; break;
+      if (f.g < 3 && ora(w) < 15) { for (let k = 0; k < 5; k++) { const a = rnd(w) * 6.28, x = p.x + Math.cos(a) * rf(w, 6, 13), y = p.y + Math.sin(a) * rf(w, 6, 13); if (dentro(x | 0, y | 0) && !w._.bl[idx(x | 0, y | 0)] && vai(w, p, x, y, true)) return; } } p.f = null; vai(w, p, ...alMargine(w, v.x + 1 + rf(w, -2, 2), v.y + 2.6), true) ? (p.f = { k: 'gioca' }) : 0; break;
     }
     case 'prega': pratica(w, R, p, 'prega'); v.fav = lim(v.fav + 0.4, -100, 100); p.f = null; break;
     case 'mangia': { const r = R.risorse[f.r]; if (r) for (let k = 0; k < 4 && p.fame > 14 && v.m[f.r] >= 1; k++) { v.m[f.r] -= 1; p.fame = Math.max(0, p.fame - 38 * r.cibo * mod(v, 'cibo')); } p.f = null; break; }
@@ -221,14 +221,14 @@ function compiuto(w, R, p, v) {
     case 'commercia': {
       const o = w._.vil.get(f.o); if (o && !f.torna) { const af = affare(w, R, v, o, f.r, f.q); if (f.r) deposita(w, R, o, f.r, f.q); if (af !== undefined && af?.r) p.car = { [af.r]: af.n }; if (af !== undefined) emo(w, p, 'mv_mano', 70); let r = null, m = 9; if (af === undefined) for (const k in o.m) if (o.m[k] - (v.m[k] || 0) > m && R.risorse[k]) { m = o.m[k] - (v.m[k] || 0); r = k; } if (r) { const n = Math.min(8, o.m[r] * 0.3); o.m[r] -= n; p.car = { [r]: n }; } v.rel[o.id] = o.rel[v.id] = lim((v.rel[o.id] || 0) + 0.5, -100, 100); { const m = (w.morbi || []).at(-1); if (m && p.malato > 0) { const q = uno(w, abitanti(w, o)); if (q) ammala(w, q, m); } const z = abitanti(w, o).find((q) => q.malato > 0); if (z && m && prob(w, 0.5)) ammala(w, p, m); } trapela(w, R, o, v); trapela(w, R, v, o); pratica(w, R, p, 'commercia');
         if (!p.pa && prob(w, 0.25)) { const c = abitanti(w, o).find((q) => q.s !== p.s && !q.pa && q.id !== w.giu && eta(w, q) > 15 && eta(w, q) < 40 && eta(w, p) > 15 && eta(w, p) < 45); if (c) { sposa(w, p, c); c.v = v.id; c.casa = 0; c.f = { k: 'migra' }; c.via = null; c.att = 5; w._.sporcoGente = true; } } }
-      p.f = p.car ? { k: 'riporta' } : { k: 'gioca' }; if (!vai(w, p, v.x + 1 + rf(w, -1.5, 1.5), v.y + 2.6, true)) fallito(w, p); break;
+      p.f = p.car ? { k: 'riporta' } : { k: 'gioca' }; if (!vai(w, p, ...alMargine(w, v.x + 1 + rf(w, -1.5, 1.5), v.y + 2.6), true)) fallito(w, p); break;
     }
     case 'cura': { const q = w._.id.get(f.q); if (q && !q.morto && dist(q.x, q.y, p.x, p.y) < 4) { const k = mod(v, 'cura') * (0.6 + abilita(p, 'cura')); q.malato = Math.max(0, q.malato - 260 * k); q.hp = Math.min(100, q.hp + 14 * k); if (v.m.erbe >= 0.5) { v.m.erbe -= 0.5; q.malato = Math.max(0, q.malato - 200); } q.leg[p.id] = lim((q.leg[p.id] || 0) + 20, -100, 100); p.fama += 0.3; } pratica(w, R, p, 'cura'); p.f = null; break; }
     case 'razzia': razzia(w, R, p, v, f); break;
     case 'compito': fineCompito(w, R, p, v); break;
     case 'svago': finitoSvago(w, R, p, v); break; case 'abit': fineAbitudine(w, R, p, v); break;
     case 'eredi': { const o = w._.vil.get(p.f.o); if (!o?.eredi) { p.f = null; break; } p.fame = Math.min(p.fame, 55); if (dist(p.x, p.y, o.x + 1, o.y + 2) < 5) { p.att = 24; p.st = 'fermo'; break; } p.f.g = (p.f.g || 0) + 1; if (p.f.g > 9 || !vai(w, p, o.x + 1 + rf(w, -2.5, 2.5), o.y + 2.6 + rf(w, 0, 1.6), true)) { if (p.f.g > 9) p.f = null; else p.att = 60; } break; }
-    case 'migra': { if (dist(p.x, p.y, v.x + 1, v.y + 2) < 5) { p.f = null; break; } p.f.g = (p.f.g || 0) + 1; if (p.f.g > 6 || !vai(w, p, v.x + 1 + rf(w, -2, 2), v.y + 2.4 + rf(w, 0, 1), true)) { p.x = v.x + 1; p.y = v.y + 2.5; p.f = null; } break; }
+    case 'migra': { if (dist(p.x, p.y, v.x + 1, v.y + 2) < 5) { p.f = null; break; } p.f.g = (p.f.g || 0) + 1; if (p.f.g > 6 || !vai(w, p, ...alMargine(w, v.x + 1 + rf(w, -2, 2), v.y + 2.4 + rf(w, 0, 1)), true)) { p.x = v.x + 1; p.y = v.y + 2.5; p.f = null; } break; }
     case 'riposa': if (p.malato > 0 && p.fame < 70) { p.st = 'dorme'; p.att = 110; pratica(w, R, p, 'cura', 0.3); } else p.f = null; break;
     case 'presidio': arrivoPresidio(w, p); break;
     default: p.f = null;
@@ -255,7 +255,7 @@ function razzia(w, R, p, v, f) {
   if (p.hp <= 0) return; if (f.g < 4 && p.hp > 35 && q) { p.st = 'combatte'; p.att = ri(w, 18, 34); return; }
   const c = {}; let preso = 0; for (const r of R.elRisorse) if (o.m[r.id] > 2 && preso < 10) { const n = Math.min(5, o.m[r.id] * 0.3); o.m[r.id] -= n; c[r.id] = n; preso += n; } if (preso) p.car = c; if (prob(w, 0.12) && v.sa.fuoco) { const e = uno(w, w.edifici.filter((e) => e.v === o.id)); if (e) incendia(w, e.x, e.y + e.h - 1); }
   v.rel[o.id] = o.rel[v.id] = lim((v.rel[o.id] ?? 0) + rf(w, -5, 4), -100, 100); if (!w.razzie?.includes(f.raid)) { w.razzie = [...(w.razzie || []).slice(-30), f.raid]; bombarda(w, R, v, o, f); racconta(w, 'guerra', 2, uno(w, preso ? [`${v.nome} assale ${o.nome}. ${p.nome} torna indietro con il bottino sulle spalle.`, `Di notte ${p.nome} entra a ${o.nome} e ne esce carico.`, `${o.nome} si sveglia con i magazzini più leggeri. Si sa chi è stato: ${v.nome}.`] : [`${v.nome} assale ${o.nome}. ${p.nome} torna indietro a mani vuote.`, `${p.nome} prova a razziare ${o.nome}, ma trova tutti svegli.`]), { x: o.x, y: o.y }, p.id); }
-  p.f = { k: 'riporta' }; if (!vai(w, p, v.x + 1, v.y + 2.6, true)) fallito(w, p);
+  p.f = { k: 'riporta' }; if (!vai(w, p, ...alMargine(w, v.x + 1, v.y + 2.6), true)) fallito(w, p);
 }
 
 // le macchine d'assedio tirano dall'accampamento

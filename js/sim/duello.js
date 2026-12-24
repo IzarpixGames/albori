@@ -6,7 +6,7 @@ import { L, T, idx, lim, rf, rnd, dist } from './base.js';
 import { mezzoDi, tipo, scendiDa } from './compagni.js'; import { bersagliabile, offesa, cercato } from './armi.js'; import { incolpa } from './bando.js'; import { ferisci, muore } from './favilli.js'; import { racconta } from './cronaca.js'; import { INGOMBRI } from './ingombri.js'; import { nelCampo, pista } from './campi.js'; import { panico } from './panico.js'; import { STRANI } from './strani.js'; import { colpoMezzo } from './giocatore.js';
 
 export const TETTO = 27, MISSILI = 4;
-const ACUTO = 1.1, giro = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
+const ACUTO = 0.85, giro = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
 export const rotore = (q) => /elicottero|ae_12|ae_13|disco/.test(q?.k || '');
 export const cabina = (w, R, p) => { if (p?.guida?.t !== 'aria') return null; const q = mezzoDi(w, p); return q && q.k !== 'mongolfiera' ? q : null; }; // la mongolfiera si guarda ancora da fuori
 export const dirDi = (o) => [Math.cos(o.an) * Math.cos(o.be), Math.sin(o.an) * Math.cos(o.be), Math.sin(o.be)];
@@ -21,9 +21,8 @@ export function suolo(w, x, y) { const r = rilievo(w), X = lim(x - 0.5, 0, L - 1
 export function quotaDi(w, R, q) { const d = R.mezzi[q.k], m = 3 + (d?.quota || 3) * 1.7 + (q.id % 5) * 0.5; if (q.tx === null) return 0; if (!q.vp?.length) return m * Math.min(1, Math.hypot(q.tx - q.x, q.ty - q.y) / 14); const [x, y, k] = q.vp[0]; return Math.max(0, m * Math.max(k > 0.5 ? 0.9 : k, Math.min(0.9, Math.hypot(x - q.x, y - q.y) / 26) * (k > 0 || q.vp.length === 1 ? 1 : 0))); }
 
 const massima = (R, q) => { const d = tipo(R, q); return rotore(q) ? 11 : lim(9 + (d.passo || 0.5) * 14, 14, 21); };
-export function decolla(w, R, p) { const q = cabina(w, R, p); if (!q) return null; const aTerra = q.h === 0 || q.h === undefined && !(q.corre > w.t - 400); const pi = aTerra && !rotore(q) && nelCampo(w, p.x, p.y, 1); if (pi) { const r = pista(pi), d = L / 2 > p.x ? 1 : -1; p.x = q.x = d > 0 ? r.x0 + 0.5 : r.x1 - 0.5; p.y = q.y = r.y; q.an = d > 0 ? 0 : Math.PI; } /* si parte dalla pista */ const g = suolo(w, p.x, p.y); q.hp ??= 100; return (w._.vd = { q: q.id, h: aTerra ? g + 0.7 : Math.max(g + 3, q.h || 6), an: (q.an ?? (q.dir < 0 ? Math.PI : 0)), be: 0, ro: 0, va: 0, vb: 0, v: aTerra ? 1.5 : massima(R, q) * 0.7, gas: 0.75, tu: 100, mis: MISSILI, ric: 0, pr: 0, mira: 0, bers: null, su: aTerra ? 1.6 : 0, giu: 0, col: [], cac: [], cad: [], sc: [], ev: [], ond: 5, n: 2, hp0: q.hp, tempo: 0 }); }
+export function decolla(w, R, p) { const q = cabina(w, R, p); if (!q) return null; const aTerra = q.h === 0 || q.h === undefined && !(q.corre > w.t - 400); const pi = aTerra && !rotore(q) && nelCampo(w, p.x, p.y, 1); if (pi) { const r = pista(pi), d = L / 2 > p.x ? 1 : -1; p.x = q.x = d > 0 ? r.x0 + 0.5 : r.x1 - 0.5; p.y = q.y = r.y; q.an = d > 0 ? 0 : Math.PI; } /* si parte dalla pista */ const g = suolo(w, p.x, p.y); q.hp ??= 100; return (w._.vd = { q: q.id, h: aTerra ? g + 0.7 : Math.max(g + 3, q.h || 6), an: (q.an ?? (q.dir < 0 ? Math.PI : 0)), be: 0, ro: 0, va: 0, vb: 0, v: aTerra ? 1.5 : massima(R, q) * 0.7, gas: 0.6, tu: 100, mis: MISSILI, ric: 0, pr: 0, mira: 0, bers: null, su: aTerra ? 2.2 : 0, rit: null, col: [], cac: [], cad: [], sc: [], ev: [], ond: 5, n: 2, hp0: q.hp, tempo: 0 }); }
 export const mezzoVolo = (w) => w._.vd || null;
-export function atterrabile(w, p) { const r = 6; for (let y = Math.floor(p.y - r); y <= p.y + r; y++) for (let x = Math.floor(p.x - r); x <= p.x + r; x++) if (x > 1 && y > 1 && x < L - 2 && y < L - 2 && w.terra[idx(x, y)] > T.ACQUA && !w._.bl[idx(x, y)] && dist(x, y, p.x, p.y) < 5.5) return true; return false; }
 
 // chi si può colpire in cielo: x, y, h, e che cosa è
 export function bersagli(w, R, p, V) {
@@ -57,22 +56,53 @@ function aTerra(w, R, p, x, y, r, da, casa) {
 // ---- un istante di volo. c: { x, y (su positivo), gas, turbo, freno, fuoco, missile } ----
 export function volo(w, R, p, dt, c) {
   const V = w._.vd, q = cabina(w, R, p); if (!V || !q || V.q !== q.id) return decolla(w, R, p); dt = Math.min(dt, 0.05); V.tempo += dt; const M = massima(R, q), eli = rotore(q), g = suolo(w, p.x, p.y), k = 1 - Math.exp(-9 * dt); let x = lim(c.x || 0, -1, 1), y = lim(c.y || 0, -1, 1);
-  if (V.su > 0) { V.su -= dt; y = Math.max(y, eli ? 0.8 : 0.45); } if (V.giu) { x = 0; V.giu += dt; }
+  if (V.su > 0) { V.su -= dt; y = Math.max(y, eli ? 0.8 : 0.45); } if (V.rit) return rientro(w, R, p, V, q, M, dt, c);
   // ai bordi del mondo il muso torna da solo verso terra
   const bordo = Math.min(p.x, p.y, L - p.x, L - p.y); if (bordo < 14) { const d = giro(Math.atan2(L / 2 - p.y, L / 2 - p.x) - V.an); if (Math.abs(d) > 0.5) x = lim(x * (bordo / 14) + Math.sign(d) * (1 - bordo / 14) * 1.6, -1, 1); }
-  const lento = c.freno ? 1.35 : 1; V.va += (x * (eli ? 1.7 : 1.55) * lento - V.va) * k; V.an = giro(V.an + V.va * dt);
-  if (eli) { V.vb += (y * 6.5 - V.vb) * k; V.be += ((V.giu ? 0 : -0.1 * (V.v / M)) - V.be) * k * 0.4; } else { V.vb += (y * 1.25 * lento - V.vb) * k; V.be = lim(V.be + V.vb * dt, -ACUTO, ACUTO); if (Math.abs(y) < 0.05) V.be *= Math.exp(-dt * 0.55); }
-  V.ro += (V.va * (eli ? 0.12 : 0.33) - V.ro) * (1 - Math.exp(-6 * dt)); if (c.gas) V.gas = lim(V.gas + c.gas * dt * 0.9, 0, 1);
-  V.boost = !!c.turbo && V.tu > 2 && !V.giu; V.tu = lim(V.tu + (V.boost ? -26 : 15) * dt, 0, 100); const min = eli ? 0 : 0.42, vuole = V.giu ? (eli ? 0 : M * 0.25) : M * (V.boost ? 1.75 : c.freno ? (eli ? 0 : 0.42) : min + (1 - min) * V.gas); V.v += (vuole - V.v) * (1 - Math.exp(-dt * (V.boost ? 2.2 : 1.3)));
+  // si comanda la direzione, non la spinta: la levetta dice quanto salire e quanto girare, lasciandola l'aereo torna dritto da solo
+  const lento = c.freno ? 1.35 : 1; V.va += (x * (eli ? 1.55 : 1.2) * lento - V.va) * (1 - Math.exp(-(Math.abs(x) < 0.05 ? 7 : 4.5) * dt)); V.an = giro(V.an + V.va * dt);
+  const [ax, ay] = [Math.cos(V.an), Math.sin(V.an)], avanti = Math.max(g, suolo(w, p.x + ax * V.v * 0.7, p.y + ay * V.v * 0.7), suolo(w, p.x + ax * V.v * 1.5, p.y + ay * V.v * 1.5)), aria = V.h - avanti; // la terra che arriva: vicino al suolo il muso si rialza da solo
+  if (eli) { let vb = y * 5.5; if (V.su <= 0 && aria < 2.6) vb = Math.max(vb, (2 - aria) * 3); V.vb += (vb - V.vb) * k; V.be += (-0.1 * (V.v / M) - V.be) * k * 0.4; }
+  else { let be = y * ACUTO; if (aria < 6) be = Math.max(be, lim((2.4 - aria) * 0.22, -0.32, 0.6)); if (V.h > TETTO - 4) be = Math.min(be, (TETTO - V.h) * 0.12); V.be += (lim(be, -ACUTO, ACUTO) - V.be) * (1 - Math.exp(-dt * (Math.abs(y) < 0.05 ? 2.6 : 3.4) * lento)); }
+  V.ro += (V.va * (eli ? 0.12 : 0.38) - V.ro) * (1 - Math.exp(-6 * dt)); if (c.gas) V.gas = lim(V.gas + c.gas * dt * 0.9, 0, 1);
+  V.boost = !!c.turbo && V.tu > 2; V.tu = lim(V.tu + (V.boost ? -26 : 15) * dt, 0, 100); const min = eli ? 0 : 0.36, vuole = M * (V.boost ? 1.75 : c.freno ? (eli ? 0 : 0.36) : min + (1 - min) * V.gas); V.v += (vuole - V.v) * (1 - Math.exp(-dt * (V.boost ? 2.2 : V.su > 0 ? 2 : 1.3)));
   const [dx, dy, dh] = dirDi(V), vh = eli ? V.vb : V.v * dh; p.x = lim(p.x + dx * V.v * dt, 1.5, L - 2.5); p.y = lim(p.y + dy * V.v * dt, 1.5, L - 2.5);
-  if (V.giu) { V.h += (g + 0.5 - V.h) * (1 - Math.exp(-dt * 2.6)); V.be *= Math.exp(-dt * 3); if (V.giu > 1.8) { chiudi(w, p, q, V); const r = scendiDa(w, R, p, 1); w._.vd = null; return r; } }
-  else { V.h += vh * dt; if (V.h > TETTO) { V.h = TETTO; V.be = Math.min(V.be, 0.02); } const m = g + (V.su > 0 ? 0.6 : 1.1); if (V.h < m) { if (vh < -6 && V.su <= 0) { ferito(w, R, p, V, q, 14); V.ev.push({ n: 'impatto', x: p.x, y: p.y, h: V.h, k: 1 }); } V.h = m; if (!eli) V.be = Math.max(V.be, 0.06); } V.basso = V.h - g < 2.6 && vh < -3; }
-  q.x = p.x; q.y = p.y; q.dir = p.dir = dx < 0 ? -1 : 1; q.h = Math.round(V.h * 10) / 10; q.an = Math.round(V.an * 100) / 100; q.corre = w.t; w._.verso = { x: dx, y: dy };
+  V.h += vh * dt; if (V.h > TETTO) V.h = TETTO; { const m = g + (V.su > 0 ? 0.6 : 1.1); if (V.h < m) { V.h = m; if (!eli) V.be = Math.max(V.be, 0.06); } } V.basso = aria < 1.6 && V.su <= 0; // si può sfiorare la terra, mai rompersi contro
+  return resto(w, R, p, V, q, dt, c);
+}
+function resto(w, R, p, V, q, dt, c) {
+  const [dx, dy] = dirDi(V); q.x = p.x; q.y = p.y; q.dir = p.dir = dx < 0 ? -1 : 1; q.h = Math.round(V.h * 10) / 10; q.an = Math.round(V.an * 100) / 100; q.corre = w.t; w._.verso = { x: dx, y: dy };
   scorri(V, dt); const B = bersagli(w, R, p, V); punta(V, p, B, dt); armi(w, R, p, V, B, dt, c); proiettili(w, R, p, V, q, B, dt); inseguono(w, R, p, V, q, dt);
   for (const s of V.sc) s.t += dt; V.sc = V.sc.filter((s) => s.t < 1.4); for (const o of V.cad) { o.t += dt; o.be = Math.max(-1.2, o.be - dt * 0.7); o.ro += dt * 5; const [a, b, z] = dirDi(o); o.x = lim(o.x + a * o.v * dt, 1, L - 2); o.y = lim(o.y + b * o.v * dt, 1, L - 2); o.h += z * (o.v + o.t * 9) * dt; if (o.h < suolo(w, o.x, o.y) + 0.2) { o.via = 1; scoppio(V, o.x, o.y, o.h + 0.4, 1.5); aTerra(w, R, p, o.x, o.y, 1.6, 34, 14); } } V.cad = V.cad.filter((o) => !o.via);
   return true;
 }
-export const scende = (w, p) => { const V = w._.vd; if (!V || V.giu) return true; if (!atterrabile(w, p)) return 'atterra'; V.giu = 0.001; return true; };
+// ---- atterrare: si chiede, e l'aereo ci va da solo. Prima le piste, poi un prato libero; gli elicotteri scendono dove trovano posto ----
+const sgombra = (w, x, y) => x > 3 && y > 3 && x < L - 4 && y < L - 4 && w.terra[idx(x, y)] > T.ACQUA && w.terra[idx(x, y)] !== T.MONTE && w.terra[idx(x, y)] !== T.VETTA && !w._.bl[idx(x, y)] && !w._.nodoA?.has(idx(x, y));
+const striscia = (w, x, y, n) => { for (let i = -1; i <= n; i++) if (!sgombra(w, x + i, y) || !sgombra(w, x + i, y + 1)) return false; return true; };
+export function posto(w, p, V, eli) { // { x, y: dove si tocca terra, d: verso, l: quanto è lunga, no: nome }
+  let b = null, bd = 150; if (!eli) for (const v of w.villaggi) { if (!v.av) continue; const r = pista(v.av), d = dist((r.x0 + r.x1) / 2, r.y, p.x, p.y); if (d < bd) { bd = d; const e = p.x < (r.x0 + r.x1) / 2 ? 1 : -1; b = { x: e > 0 ? r.x0 + 1 : r.x1 - 1, y: r.y, d: e, l: r.x1 - r.x0 - 3, no: v.nome, pi: 1 }; } }
+  if (b && bd < 90) return b; const n = eli ? 1 : 9, fx = p.x + Math.cos(V.an) * (eli ? 4 : 12), fy = p.y + Math.sin(V.an) * (eli ? 4 : 12);
+  for (let r = 0; r < 130; r += r < 24 ? 1.5 : 4) for (let k = 0, m = Math.max(1, Math.round(r * 1.6)); k < m; k++) { const a = V.an + k / m * 6.283, x = Math.round(fx + Math.cos(a) * r), y = Math.round(fy + Math.sin(a) * r); if (!striscia(w, x, y, n)) continue; const e = p.x < x + n / 2 ? 1 : -1; if (b && r > bd * 0.8) return b; return { x: eli ? x + 0.5 : e > 0 ? x : x + n - 1, y: y + 0.5, d: e, l: n - 1, no: '' }; }
+  return b;
+}
+// la via per scendere: una curva morbida dal muso di adesso fino all'imbocco, poi la frenata
+function traccia(w, p, V, b, eli) { const l = dist(p.x, p.y, b.x, b.y), dietro = (b.x - p.x) * b.d < 9, x1 = b.x - b.d * (eli ? 0 : 11), k = Math.max(eli ? 3 : 16, l * 0.9); return { b, s: 0, f: 0, pt: eli ? [[p.x, p.y], [b.x, b.y]] : [[p.x, p.y], [lim(x1, 4, L - 5), b.y], [b.x, b.y]], t0: [Math.cos(V.an) * k, Math.sin(V.an) * k], h0: V.h, k, dietro, eli, l }; }
+export const scende = (w, p, R) => {
+  const V = w._.vd; if (!V) return true; if (V.rit) { if (!V.rit.f) V.rit = null; return true; } if (V.su > 0) return true; const q = R && cabina(w, R, p), eli = rotore(q), b = posto(w, p, V, eli); if (!b) return 'atterra'; V.rit = traccia(w, p, V, b, eli); return true;
+};
+function rientro(w, R, p, V, q, M, dt, c) {
+  const r = V.rit, b = r.b, g0 = suolo(w, b.x, b.y) + 0.55, x0 = p.x, y0 = p.y, h0 = V.h; r.t = (r.t || 0) + dt; V.boost = false; V.basso = false; V.tu = lim(V.tu + 15 * dt, 0, 100);
+  if (!r.f && r.t > 0.7 && (Math.abs(c.x || 0) > 0.75 || Math.abs(c.y || 0) > 0.75)) { V.rit = null; V.be = lim(V.be, -0.3, 0.3); return true; } // muovendo forte la levetta si riprendono i comandi
+  if (r.eli) { const d = dist(p.x, p.y, b.x, b.y), v = Math.min(M, d * 1.6 + 0.4), a = Math.atan2(b.y - p.y, b.x - p.x); if (d > 0.15) { V.v += (v - V.v) * (1 - Math.exp(-3 * dt)); const s = Math.min(d, V.v * dt); p.x += Math.cos(a) * s; p.y += Math.sin(a) * s; if (d > 2) V.an = giro(V.an + lim(giro(a - V.an) * 3, -1.8, 1.8) * dt); } else V.v = 0; const alto = d > 6 ? Math.max(g0 + 5, suolo(w, p.x, p.y) + 4) : g0 + Math.max(0, d - 0.4) * 0.8; V.h += lim((alto - V.h) * 2, -5, 5) * dt; V.be *= Math.exp(-dt * 3); V.ro *= Math.exp(-dt * 3); if (d < 0.4 && V.h < g0 + 0.12) r.f += dt; if (r.f > 0.5) return fermo(w, R, p, V, q); }
+  else if (!r.f) { // curva di Hermite in due tratti
+    const [A, B, C] = r.pt, uno = r.s < 1, u = uno ? r.s : r.s - 1, kB = Math.min(r.k, 26), m0 = uno ? r.t0 : [b.d * kB, 0], m1 = uno ? [b.d * kB, 0] : [b.d * 11, 0], P0 = uno ? A : B, P1 = uno ? B : C, P = (t) => { const a = t * t * (3 - 2 * t), h = t * (1 - t) * (1 - t), e = t * t * (t - 1); return [P0[0] + (P1[0] - P0[0]) * a + m0[0] * h + m1[0] * e, P0[1] + (P1[1] - P0[1]) * a + m0[1] * h + m1[1] * e]; };
+    const e = 0.004, svelto = (t) => { const q1 = P(Math.min(1, t + e)), q0 = P(Math.min(1, t + e) - e); return Math.hypot(q1[0] - q0[0], q1[1] - q0[1]) / e; }, va = uno ? M * (r.l > 50 ? 1 : 0.72) : Math.max(5, M * 0.5); V.v += (va - V.v) * (1 - Math.exp(-1.6 * dt)); { let s = u; for (let i = 0; i < 6; i++) s += V.v * dt / 6 / Math.max(3, svelto(s)); r.s += Math.min(0.08, s - u); } const n = P(uno ? Math.min(1, r.s) : Math.min(1, r.s - 1)); p.x = lim(n[0], 1.5, L - 2.5); p.y = lim(n[1], 1.5, L - 2.5);
+    const a = Math.atan2(p.y - y0, p.x - x0), da = Math.hypot(p.x - x0, p.y - y0) > 1e-4 ? giro(a - V.an) : 0; V.an = giro(V.an + lim(da * (1 - Math.exp(-9 * dt)), -2.4 * dt, 2.4 * dt)); V.ro += (lim(da / Math.max(dt, 0.004) * 0.3, -0.6, 0.6) - V.ro) * (1 - Math.exp(-4 * dt));
+    const f = Math.min(1, r.s), z = f * f * (3 - 2 * f), alto = r.s < 1 ? Math.max(r.h0 + (g0 + 3.4 - r.h0) * z, suolo(w, p.x, p.y) + 1.6) : g0 + 3.4 * (1 - Math.min(1, r.s - 1)) ** 1.5; V.h += (alto - V.h) * (1 - Math.exp(-5 * dt)); if (r.s >= 2) { r.f = 0.001; V.h = g0; V.ev.push({ n: 'impatto', k: 0.35 }); }
+  } else { r.f += dt; const fre = Math.max(0.6, b.l / 2.2); V.v = Math.max(0, V.v - Math.max(5, V.v * V.v / (2 * Math.max(3, b.l * 0.8))) * dt); p.x += b.d * V.v * dt; p.y = b.y; V.h += (suolo(w, p.x, p.y) + 0.55 - V.h) * (1 - Math.exp(-8 * dt)); V.an = giro(V.an + giro((b.d > 0 ? 0 : Math.PI) - V.an) * (1 - Math.exp(-5 * dt))); V.ro *= Math.exp(-dt * 6); if (V.v < 0.3 || r.f > fre + 3) return fermo(w, R, p, V, q); }
+  if (!r.eli) V.be += (lim(Math.atan2(V.h - h0, Math.max(0.01, Math.hypot(p.x - x0, p.y - y0))), -0.35, 0.35) * (r.f ? 0 : 1) - V.be) * (1 - Math.exp(-4 * dt)); r.m = r.f ? 0 : dist(p.x, p.y, b.x, b.y); return resto(w, R, p, V, q, dt, { ...c, fuoco: 0, missile: 0 });
+}
+function fermo(w, R, p, V, q) { chiudi(w, p, q, V); const r = scendiDa(w, R, p, 1); w._.vd = null; return r; }
 function chiudi(w, p, q, V) { q.h = 0; q.an = Math.round(V.an * 100) / 100; if (q.hp !== undefined) q.hp = Math.max(20, q.hp); }
 
 // il bersaglio agganciato: quello più vicino al centro del muso
@@ -83,7 +113,7 @@ function punta(V, p, B, dt) {
 // dove sparare perché il colpo e il bersaglio si incontrino
 export function anticipo(V, p, b, vel) { const t = b.l / vel; return [b.x + b.vx * t - p.x, b.y + b.vy * t - p.y, b.h + b.vh * t - V.h]; }
 function armi(w, R, p, V, B, dt, c) {
-  V.pr -= dt; if (V.mis < MISSILI) { V.ric += dt; if (V.ric > 7) { V.ric = 0; V.mis++; } } if (V.giu || V.su > 1) return; const d = dirDi(V), lx = -Math.sin(V.an), ly = Math.cos(V.an);
+  V.pr -= dt; if (V.mis < MISSILI) { V.ric += dt; if (V.ric > 7) { V.ric = 0; V.mis++; } } if (V.rit || V.su > 1) return; const d = dirDi(V), lx = -Math.sin(V.an), ly = Math.cos(V.an);
   if (c.fuoco && V.pr <= 0) { V.pr = 0.085; V.lato = -(V.lato || 1); let u = d; const b = V.bers; if (b) { const q = anticipo(V, p, b, 70 + V.v), l = Math.hypot(...q), a = Math.acos(lim((q[0] * d[0] + q[1] * d[1] + q[2] * d[2]) / l, -1, 1)); if (a < 0.16) { const f = lim(1.25 - a / 0.16, 0, 0.92); u = d.map((n, i) => n + (q[i] / l - n) * f); } } const s = () => rf(w, -0.006, 0.006), v = 70 + V.v; V.col.push({ x: p.x + lx * 0.5 * V.lato + d[0], y: p.y + ly * 0.5 * V.lato + d[1], h: V.h - 0.18, vx: (u[0] + s()) * v, vy: (u[1] + s()) * v, vh: (u[2] + s()) * v, t: 1, mio: 1 }); V.ev.push({ n: 'mitra', k: 0.7 }); }
   if (c.missile && V.mis > 0 && !(V.mpr > V.tempo)) { V.mpr = V.tempo + 0.7; V.mis--; const v = 30 + V.v; V.col.push({ x: p.x + d[0] * 1.2, y: p.y + d[1] * 1.2, h: V.h - 0.45, vx: d[0] * v, vy: d[1] * v, vh: d[2] * v, v, t: 3.6, mio: 1, mis: 1, b: V.mira >= 1 ? V.bers.o : null }); V.ev.push({ n: 'razzo', k: 1 }); }
 }
@@ -103,7 +133,7 @@ function proiettili(w, R, p, V, q, B, dt) {
   } V.col = V.col.filter((c) => c.t > 0);
 }
 function ferito(w, R, p, V, q, danno, c) {
-  if (V.giu) return; q.hp = (q.hp ?? 100) - danno; V.male = 1; if (c) V.da = Math.atan2(-c.vy, -c.vx); V.ev.push({ n: 'impatto', k: 1 }); if (q.hp > 0) return;
+  if (V.rit?.f || V.su > 1) return; q.hp = (q.hp ?? 100) - danno; V.male = 1; if (c) V.da = Math.atan2(-c.vy, -c.vx); V.ev.push({ n: 'impatto', k: 1 }); if (q.hp > 0) return;
   precipita(V, p.x, p.y, V.h, V.an, V.v, q.k); w.mezzi = w.mezzi.filter((z) => z !== q); w._.sporco = true; p.guida = null; p.nave = 0; const n = w._.bl; let t = null; for (let r = 0; r < 90 && !t; r += 1.5) for (let k = 0; k < 14 && !t; k++) { const x = lim(p.x + Math.cos(k * 0.449) * r, 2, L - 3), y = lim(p.y + Math.sin(k * 0.449) * r, 2, L - 3), i = idx(x | 0, y | 0); if (w.terra[i] > T.ACQUA && !n[i]) t = [x, y]; } if (t) [p.x, p.y] = t; w._.vd = null; w._.para = { t: w.t }; p.hp = Math.max(Math.min(p.hp, 12), p.hp - 22); p.urto = w.t; p.bio.push({ t: w.t, s: "si lancia da un aereo in fiamme" }); (w._.voci ||= []).push({ s: "L'aereo è perduto. Il paracadute si apre.", k: 'morte' });
 }
 

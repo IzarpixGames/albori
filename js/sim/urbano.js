@@ -12,8 +12,9 @@ export function mappaCitta(w) {
     for (let y = v.y - R; y <= v.y + R; y++) for (let x = v.x - R; x <= v.x + R; x++) { if (!dentro(x, y)) continue; const i = idx(x, y), t = w.terra[i]; if (t <= T.ACQUA || t === T.MONTE || t === T.VETTA) continue; const d = Math.hypot(x - v.x - 1, (y - v.y - 1) * 1.1) / r + (h(x >> 2, y >> 2) - 0.5) * 0.42; if (d < 0.86) m[i] = 2; else if (d < 1.4 && !m[i]) m[i] = 1; } }
   w._.citta = m; w._.vCitta = firma; return m;
 }
+export function riordinaCitta(w, R, v) { riordina(w, R, v); stradeCitta(w, R, v, 2); } // una città per passo: tutte insieme fermavano il gioco per un decimo di secondo
 export function stagioneCitta(w, R) {
-  const m = mappaCitta(w); let via = 0; for (const v of w.villaggi) if (abitanti(w, v).length) { riordina(w, R, v); stradeCitta(w, R, v, 2); } const tieni = w.nodi.filter((n) => { const c = m[idx(n.x, n.y)]; if (!c || n.sx !== undefined) return true; const d = R.nodi[n.k]; if (!d?.albero && !d?.rigenera && !d?.decoro && c < 2) return true; if (h(n.x * 7 + 3, n.y * 5 + 1) < (c === 2 ? 0.04 : 0.3) || !prob(w, c === 2 ? 0.45 : 0.2)) return true; via++; return false; });
+  const m = mappaCitta(w); let via = 0; const tieni = w.nodi.filter((n) => { const c = m[idx(n.x, n.y)]; if (!c || n.sx !== undefined) return true; const d = R.nodi[n.k]; if (!d?.albero && !d?.rigenera && !d?.decoro && c < 2) return true; if (h(n.x * 7 + 3, n.y * 5 + 1) < (c === 2 ? 0.04 : 0.3) || !prob(w, c === 2 ? 0.45 : 0.2)) return true; via++; return false; });
   if (via) { w.nodi = tieni; w._.sporco = true; w.maxAlberi = Math.max(200, (w.maxAlberi || 0) - via * 0.9); w.maxPiante = Math.max(120, (w.maxPiante || 0) - via * 0.1); }
   if (w.bestie.some((b) => selvatica(R, b) && m[idx(b.x | 0, b.y | 0)] === 2)) w.bestie = w.bestie.filter((b) => { if (!selvatica(R, b) || m[idx(b.x | 0, b.y | 0)] !== 2 || !prob(w, 0.6)) return true; w._.be?.delete(b.id); return false; }); // gli animali selvatici stanno alla larga
   // le città non tagliano più: comprano da lontano, e il cibo arriva dalle fabbriche

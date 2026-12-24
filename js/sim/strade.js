@@ -1,5 +1,5 @@
 // Movimento: linea retta quando si può, A* quando c'è di mezzo un ostacolo.
-import { L, L_MAX, idx, dentro } from './base.js';
+import { L, L_MAX, T, idx, dentro } from './base.js';
 import { calpestabile } from './mondogen.js';
 
 const G = new Float32Array(L_MAX * L_MAX), DA = new Int32Array(L_MAX * L_MAX), TIM = new Int32Array(L_MAX * L_MAX), CH = new Int32Array(L_MAX * L_MAX); let timbro = 0;
@@ -18,6 +18,11 @@ export function linea(bl, x0, y0, x1, y1) {
   const d = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(d / 0.45), i0 = idx(x0 | 0, y0 | 0);
   for (let k = 1; k <= n; k++) { const i = idx((x0 + (x1 - x0) * k / n) | 0, (y0 + (y1 - y0) * k / n) | 0); if (bl[i] && i !== i0) return false; }
   return true;
+}
+// l'asfalto è delle macchine: chi si ferma a giocare o a chiacchierare si sposta sul bordo. w.strade 2 = asfalto
+export function alMargine(w, x, y) {
+  const S = w.strade; if (!S || !dentro(x | 0, y | 0) || S[idx(x | 0, y | 0)] !== 2) return [x, y];
+  for (let r = 1; r < 6; r++) for (let k = 0; k < 8; k++) { const X = (x | 0) + DX[k] * r, Y = (y | 0) + DY[k] * r; if (dentro(X, Y) && S[idx(X, Y)] !== 2 && !w._.bl[idx(X, Y)] && w.terra[idx(X, Y)] > T.ACQUA) return [X + x % 1, Y + y % 1]; } return [x, y];
 }
 const DX = [1, -1, 0, 0, 1, 1, -1, -1], DY = [0, 0, 1, -1, 1, -1, 1, -1];
 export function percorso(bl, x0, y0, x1, y1) { // restituisce [x,y,x,y,...] oppure null
