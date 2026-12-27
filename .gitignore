@@ -16,3 +16,5 @@ RIPRENDI.txt
 .claude/
 grafica/prompts/giro31/*.png
 .wrangler/
+# dettagli per Claude
+_claude/
